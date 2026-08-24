@@ -717,7 +717,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
     }
 }
 
-static void DrawScanline(uint16_t *pixels, uint16_t vcount)
+static void DrawScanline(uint16_t *pixels, uint16_t *overlayPixels, uint16_t vcount)
 {
     unsigned int mode = REG_DISPCNT & 7;
     unsigned char numOfBgs = (mode == 0 || mode == 2 ? 4 : 3);
@@ -918,7 +918,10 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                         }
                     }
                     //write the pixel to scanline buffer output
-                    pixels[xpos] = color;
+                    if (overlayPixels != NULL && bgnum == 0)
+                        overlayPixels[xpos] = color;
+                    else
+                        pixels[xpos] = color;
                 }
             }
         }
@@ -932,7 +935,10 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 if (windowsEnabled && !(scanline.winMask[xpos] & WINMASK_OBJ))
                         continue;
                 //draw the pixel
-                pixels[xpos] = src[xpos];
+                if (overlayPixels != NULL)
+                    overlayPixels[xpos] = src[xpos];
+                else
+                    pixels[xpos] = src[xpos];
             }
         }
     }
@@ -949,7 +955,7 @@ uint16_t *memsetu16(uint16_t *dst, uint16_t fill, size_t count)
     return start;
 }
 
-void DrawFrame(uint16_t *pixels)
+static void DrawFrameInternal(uint16_t *pixels, uint16_t *overlayPixels)
 {
     int i;
     for (i = 0; i < DISPLAY_HEIGHT; i++)
@@ -971,6 +977,8 @@ void DrawFrame(uint16_t *pixels)
             // Forced blank is a white scanout on GBA.  Timing still advances,
             // so HBlank DMA and interrupts below remain active.
             memsetu16(&pixels[i * DISPLAY_WIDTH], RGB_WHITE, DISPLAY_WIDTH);
+            if (overlayPixels != NULL)
+                memsetu16(&overlayPixels[i * DISPLAY_WIDTH], 0, DISPLAY_WIDTH);
         }
         else
         {
@@ -991,7 +999,11 @@ void DrawFrame(uint16_t *pixels)
             }
 
             memsetu16(&pixels[i * DISPLAY_WIDTH], backdropColor, DISPLAY_WIDTH);
-            DrawScanline(&pixels[i * DISPLAY_WIDTH], i);
+            if (overlayPixels != NULL)
+                memsetu16(&overlayPixels[i * DISPLAY_WIDTH], 0, DISPLAY_WIDTH);
+            DrawScanline(&pixels[i * DISPLAY_WIDTH],
+                         overlayPixels != NULL ? &overlayPixels[i * DISPLAY_WIDTH] : NULL,
+                         i);
         }
 
         REG_DISPSTAT |= INTR_FLAG_HBLANK;
@@ -1006,5 +1018,15 @@ void DrawFrame(uint16_t *pixels)
         REG_DISPSTAT &= ~INTR_FLAG_HBLANK;
         REG_DISPSTAT &= ~INTR_FLAG_VCOUNT;
     }
+}
+
+void DrawFrame(uint16_t *pixels)
+{
+    DrawFrameInternal(pixels, NULL);
+}
+
+void DrawFrameLayers(uint16_t *basePixels, uint16_t *overlayPixels)
+{
+    DrawFrameInternal(basePixels, overlayPixels);
 }
 #endif

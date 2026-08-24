@@ -29,6 +29,7 @@ $relative = $repoRoot.Substring($driveRoot.Length).Replace('\', '/')
 $wslSource = "/mnt/$drive/$relative"
 $exePath = Join-Path $repoRoot 'build\windows\pokeemerald.exe'
 $dllPath = Join-Path $repoRoot 'build\windows\SDL2.dll'
+$speedOverlayPath = Join-Path $repoRoot 'build\windows\resources\ui\speed_indicator.bmp'
 
 if (-not (Get-Command wsl.exe -ErrorAction SilentlyContinue)) {
     throw 'wsl.exe was not found on PATH.'
@@ -208,8 +209,20 @@ rsync_args=(
 if [[ "$checksum" == 1 ]]; then
     rsync_args+=(--checksum)
 fi
+set +e
 rsync "${rsync_args[@]}" \
     "$src/" "$dst/" | tee "$sync_log"
+sync_status="${PIPESTATUS[0]}"
+set -e
+if [[ "$sync_status" == 24 ]]; then
+    # The incremental list includes the previous dirty set so deletions reach
+    # the mirror. If a whole generated tree was removed, rsync reports its
+    # now-missing descendants as vanished even though this is the intended
+    # transition. The successful build below remains the completion gate.
+    printf 'Source paths were removed since the previous sync; continuing after rsync code 24.\n'
+elif [[ "$sync_status" != 0 ]]; then
+    exit "$sync_status"
+fi
 
 # rsync deliberately preserves source timestamps. A reverted file can then
 # be older than an object already in the WSL cache even though its contents
@@ -244,6 +257,13 @@ while IFS='|' read -r change path; do
 done < "$sync_log"
 
 cd "$dst"
+
+# Refresh only the 3D model runtime graph. This consumes scene.json and model
+# catalog inputs; it intentionally does not generate map.bin, layouts, or maps.
+printf 'Validating and compiling 3D map scenes...\n'
+python3 tools/validate_map_scenes.py --project-root "$dst" --source-only
+python3 tools/compile_map_scenes.py --project-root "$dst"
+python3 tools/validate_map_scenes.py --project-root "$dst"
 
 # The host preprocessor consumes generated maps, learnsets, and build/assets.
 # Let the authoritative ARM graph refresh those inputs incrementally before
@@ -303,25 +323,34 @@ make -j"$jobs" -f Makefile_pc WINDOWS=1 \
 
 exe="$dst/build/windows/pokeemerald.exe"
 dll="$dst/build/windows/SDL2.dll"
+speed_overlay="$dst/build/windows/resources/ui/speed_indicator.bmp"
 test -s "$exe"
 test -s "$dll"
+test -s "$speed_overlay"
 
 # Copy only the runnable Windows payload back to the source tree. The temp
 # names keep an interrupted WSL build from leaving a truncated executable.
 mkdir -p "$src/build/windows"
+mkdir -p "$src/build/windows/resources/ui"
 tmp_exe="$src/build/windows/.pokeemerald.exe.tmp.$$"
 tmp_dll="$src/build/windows/.SDL2.dll.tmp.$$"
-rm -f "$tmp_exe" "$tmp_dll"
+tmp_speed_overlay="$src/build/windows/resources/ui/.speed_indicator.bmp.tmp.$$"
+rm -f "$tmp_exe" "$tmp_dll" "$tmp_speed_overlay"
 cp -f "$exe" "$tmp_exe"
 cp -f "$dll" "$tmp_dll"
+cp -f "$speed_overlay" "$tmp_speed_overlay"
 test -s "$tmp_exe"
 test -s "$tmp_dll"
+test -s "$tmp_speed_overlay"
 mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"
 mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"
+mv -f "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"
 touch "$dst/.windows-sync-marker"
 
-printf 'Copied pokeemerald.exe and SDL2.dll back to %s/build/windows\n' "$src"
-sha256sum "$src/build/windows/pokeemerald.exe" "$src/build/windows/SDL2.dll"
+printf 'Copied the Windows executable, SDL2 runtime, and host UI assets to %s/build/windows\n' "$src"
+sha256sum "$src/build/windows/pokeemerald.exe" \
+    "$src/build/windows/SDL2.dll" \
+    "$src/build/windows/resources/ui/speed_indicator.bmp"
 '@
 
 $script64 = ConvertTo-Base64 $bashScript
@@ -340,7 +369,7 @@ if ($buildExit -ne 0) {
     throw "WSL Windows host build failed with exit code $buildExit."
 }
 
-foreach ($artifact in @($exePath, $dllPath)) {
+foreach ($artifact in @($exePath, $dllPath, $speedOverlayPath)) {
     if (-not (Test-Path -LiteralPath $artifact -PathType Leaf)) {
         throw "Expected build artifact was not copied back: $artifact"
     }

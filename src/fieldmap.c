@@ -19,6 +19,9 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_behaviors_frlg.h"
 #include "wild_encounter.h"
+#ifdef PLATFORM_SDL2
+#include "platform.h"
+#endif
 
 struct ConnectionFlags
 {
@@ -773,6 +776,10 @@ bool8 CameraMove(s32 x, s32 y)
         gCamera.y = old_y - gSaveBlock1Ptr->pos.y;
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
+#ifdef PLATFORM_SDL2
+        Platform_OnMapLoaded((u8)gSaveBlock1Ptr->location.mapGroup,
+                             (u8)gSaveBlock1Ptr->location.mapNum);
+#endif
         MoveMapViewToBackup(direction);
     }
 

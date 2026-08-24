@@ -49,6 +49,9 @@
 #include "new_game.h"
 #include "oras_dowse.h"
 #include "palette.h"
+#ifdef PLATFORM_SDL2
+#include "platform.h"
+#endif
 #include "play_time.h"
 #include "random.h"
 #include "roamer.h"
@@ -677,6 +680,10 @@ static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
+#ifdef PLATFORM_SDL2
+    Platform_OnMapLoaded((u8)gSaveBlock1Ptr->location.mapGroup,
+                         (u8)gSaveBlock1Ptr->location.mapNum);
+#endif
 }
 
 static void SetPlayerCoordsFromWarp(void)
@@ -707,6 +714,10 @@ void WarpIntoMap(void)
     ApplyCurrentWarp();
     LoadCurrentMapData();
     SetPlayerCoordsFromWarp();
+#ifdef PLATFORM_SDL2
+    Platform_OnMapLoaded((u8)gSaveBlock1Ptr->location.mapGroup,
+                         (u8)gSaveBlock1Ptr->location.mapNum);
+#endif
 }
 
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)

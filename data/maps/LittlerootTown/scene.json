@@ -1,0 +1,79 @@
+{
+    "dimensions": [
+        32,
+        32
+    ],
+    "ground_height": 0,
+    "instances": [
+        {
+            "enabled": true,
+            "id": "map_0047_tex_0008_0000",
+            "layer": "environment",
+            "model": "map_0047_tex_0008",
+            "position": [
+                10,
+                0,
+                17
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "map_0045_tex_0008_0000",
+            "layer": "environment",
+            "model": "map_0045_tex_0008",
+            "position": [
+                10,
+                0,
+                10
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "map_0046_tex_0008_0000",
+            "layer": "environment",
+            "model": "map_0046_tex_0008",
+            "position": [
+                10,
+                0,
+                10
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        }
+    ],
+    "map": "MAP_LITTLEROOT_TOWN",
+    "schema_version": 1,
+    "world_origin": [
+        0,
+        0,
+        0
+    ]
+}

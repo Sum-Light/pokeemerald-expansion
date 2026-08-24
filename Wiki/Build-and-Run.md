@@ -65,8 +65,20 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 | Select | `\` |
 | L / R | `A` / `S` |
 | 方向键 | Arrow keys |
-| 速度 1x 到 9x 循环 | `+` |
+| 速度 1x 到 9x 循环 | 主键盘 `=` / `+` 实体键，或小键盘 `+` |
+| 速度降低一级（最低 1x） | 主键盘 `-`，或小键盘 `-` |
 | 按住无限加速 | `Space` |
+| 3D 地图俯仰角 | 鼠标滚轮（25-85 度） |
 
 SDL game controller 支持 A/B、Start/Back、肩键、方向键和左摇杆。窗口失去焦点时
 会清理按住状态，避免按键粘连。
+
+倍率提示由 SDL 直接加载 `resources/ui/speed_indicator.bmp`，不读取或解析 GBA
+字体资源。Windows 构建会将该图片复制到 `build/windows/resources/ui/`。
+
+## 3D 地图数据
+
+源模型生成、可选地图导出、场景编译和数据边界见
+[3D Map Pipeline](Map-3D-Pipeline.md)。Windows 构建前应确保
+`validate_map_scenes.ps1` 与 `compile_map_scenes.ps1` 已成功；当前启用场景仅为
+未白镇。

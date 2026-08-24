@@ -43,6 +43,7 @@ build/windows/SDL2.dll
 | 存档与 RTC | 完成 |
 | M4A、DirectSound 与 CGB 音频游戏路径 | 完成 |
 | 2D 显示模式 0/1/2 | 完成 |
+| 未白镇 3D 建筑与模型管线 | 完成 |
 | RFU/link 传输 | 未实现 |
 | 显示模式 3/4/5 | 未实现 |
 | Android 与可选显示设置 | 待办 |
@@ -54,6 +55,7 @@ build/windows/SDL2.dll
 - [Architecture](Architecture.md)：宿主边界、线程和模块职责
 - [Project Map](Project-Map.md)：代码、测试与文档所有权
 - [Build and Run](Build-and-Run.md)：构建、启动和操作方式
+- [3D Map Pipeline](Map-3D-Pipeline.md)：模型导入、摆放、编译与运行时数据边界
 - [Windows WSL Build](Windows-WSL-Build.md)：PowerShell 增量镜像与交叉编译
 - [Validation](Validation.md)：测试矩阵和预期结果
 - [Development Workflow](Development-Workflow.md)：日常修改协议

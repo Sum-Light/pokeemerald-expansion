@@ -6,6 +6,12 @@
 | `include/platform.h` | 通用宿主生命周期、输入、帧、存档、RTC、计时和音频 API |
 | `include/platform/` | DMA、CGB 音频和帧绘制的内部接口 |
 | `src/platform/` | SDL2 及所有宿主硬件替代实现 |
+| `include/platform/map_3d_renderer.h`、`src/platform/map_3d_renderer.c` | 3D 地图场景宿主接口与软件 renderer |
+| `resources/map_models/`、`data/maps/*/scene.json` | 模型目录与地图摆放编辑源 |
+| `resources/maps/runtime/`、`src/data/map_scenes.inc.c` | 生成的运行时模型批次与查找表 |
+| `tools/generate_platinum_data.ps1` | 默认安全的模型目录与当前场景 runtime 总入口 |
+| `tools/generate_platinum_maps.ps1` | 仅由显式 `-ExportMaps` 调用的白金地图导出器 |
+| `tools/*map_scenes*`、`tools/*platinum*` | 场景校验/编译与白金源模型同步管线 |
 | `test/native/` | hardware、renderer、SDL、save、RTC、audio、runtime 等 focused smoke |
 | `tools/build_wsl_fast.ps1` | Windows 到 WSL ext4 的增量镜像、MinGW 构建和产物回传 |
 | `tools/setup_repository.ps1` | 安装或验证版本化 Codex Skill junction |
@@ -28,6 +34,7 @@
 | --- | --- |
 | MMIO、DMA 和时钟 | `hardware_smoke.c` |
 | BG/OBJ/窗口/扫描线 | `renderer_smoke.c` |
+| GBA 基础层与 3D 覆盖层拆分 | `renderer_smoke.c` 的 layered frame 用例 |
 | SDL 输入、帧、退出和加速 | `sdl_smoke.c` |
 | flash 原子保存 | `flash_smoke.c` |
 | RTC | `rtc_smoke.c` |

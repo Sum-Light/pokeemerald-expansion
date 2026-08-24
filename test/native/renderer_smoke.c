@@ -97,6 +97,27 @@ static void TestTextBackground(void)
     CHECK((frame[FRAME_PIXELS - 1] & 0x7FFF) == green);
 }
 
+static void TestLayeredFrame(void)
+{
+    static u16 base[FRAME_PIXELS];
+    static u16 overlay[FRAME_PIXELS];
+    const u16 backdrop = RGB_BLUE;
+
+    ResetVideoState();
+    *(u16 *)PLTT = backdrop;
+    FillTextBackground(RGB_GREEN);
+    DrawFrameLayers(base, overlay);
+
+    CHECK(base[0] == backdrop);
+    CHECK((overlay[0] & 0x7FFF) == RGB_GREEN);
+    CHECK((overlay[0] & 0x8000) != 0);
+
+    REG_DISPCNT |= DISPCNT_FORCED_BLANK;
+    DrawFrameLayers(base, overlay);
+    CHECK(base[0] == RGB_WHITE);
+    CHECK(overlay[0] == 0);
+}
+
 static void TestEightBitTransparency(void)
 {
     static u16 frame[FRAME_PIXELS];
@@ -291,6 +312,7 @@ int main(void)
 {
     TestBackdrop();
     TestTextBackground();
+    TestLayeredFrame();
     TestEightBitTransparency();
     TestWindowOneRegisters();
     TestScanlineInterrupts();

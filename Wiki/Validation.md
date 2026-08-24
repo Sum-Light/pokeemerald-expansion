@@ -9,6 +9,7 @@
 | Wiki / Skill | Markdown 链接检查、Skill validator、PowerShell setup 解析 |
 | 单个硬件或算法模块 | 对应 `test/native/*_smoke.c` 目标 |
 | renderer / SDL / audio / runtime 共享逻辑 | `make -j4 -f Makefile_pc check` |
+| 模型目录或 `scene.json` | 场景 validate、compile、再次 validate |
 | C、脚本、data 或 song 对象图 | `host-link-audit`，游戏未解析文件必须为空 |
 | Windows ABI、链接或包装器 | PowerShell WSL 构建、PE32 检查、dummy SDL 启动 |
 | sanitizer 修复 | 隔离的 `build/native-san` 构建和启动 |
@@ -21,6 +22,18 @@ make -j4 -f Makefile_pc check
 
 默认 suite 覆盖：hardware、renderer、SDL、flash、random、decompress、RTC、
 M4A、CGB audio、malloc、runtime boundary 和 text mask。
+
+3D 场景数据验证：
+
+```powershell
+.\tools\validate_map_scenes.ps1
+.\tools\compile_map_scenes.ps1
+.\tools\validate_map_scenes.ps1
+```
+
+默认 generate 还应确认 `data/maps/` 下没有新增 `Platinum*` 目录、模型类别只有
+`terrain`/`building`，且 runtime manifest 的 source scene 数与实际启用的
+`scene.json` 数一致。
 
 ## 完整对象与链接审计
 
@@ -43,7 +56,7 @@ build/native/link/game-unresolved.txt
 
 `unresolved.txt` 可以包含允许的 SDL/libc 导入；`game-unresolved.txt` 必须为空。
 
-当前完整快照为 392 个 C translation units、14 个 data assembly units、530 个
+当前完整快照为 394 个 C translation units、14 个 data assembly units、530 个
 MIDI sources，游戏侧未解析符号为 0。源文件数量变化时应更新这个快照，不能把它
 硬编码成永久条件。
 

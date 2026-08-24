@@ -30,6 +30,7 @@ HOST_EXECUTABLE ?= build/windows/pokeemerald.exe
 SDL_CFLAGS ?= -I$(WINDOWS_SDL_DIR)/include -I$(WINDOWS_SDL_DIR)/include/SDL2 -DSDL_MAIN_HANDLED
 SDL_LIBS ?= -L$(WINDOWS_SDL_DIR)/lib -lSDL2
 WINDOWS_SDL_DLL ?= $(WINDOWS_SDL_DIR)/bin/SDL2.dll
+WINDOWS_SPEED_OVERLAY ?= resources/ui/speed_indicator.bmp
 HOST_ASM_FIXUP ?= $(HOST_OBJCOPY) --prefix-symbol _
 HOST_REL_LDFLAGS ?= -r
 HOST_EXECUTABLE_LDFLAGS := -m32 -mconsole -static-libgcc -Wl,--gc-sections
@@ -46,6 +47,9 @@ HOST_REL_LDFLAGS ?= -m elf_i386 -r
 HOST_EXECUTABLE_LDFLAGS := -m32 -no-pie -Wl,--gc-sections
 HOST_MAIN_SYMBOL := main
 endif
+
+# The map 3D software renderer uses the C math library on both host targets.
+SDL_LIBS += -lm
 
 # The Expansion source contains game-text and INCGFX directives that cannot be
 # passed directly to a host compiler.  Keep the audit on the same preprocessing
@@ -156,10 +160,8 @@ RENDERER_SMOKE_OBJS := $(addprefix $(NATIVE_BUILD_DIR)/,$(RENDERER_SMOKE_SRCS:.c
 RENDERER_SMOKE := $(NATIVE_BUILD_DIR)/renderer-smoke
 
 SDL_SMOKE_SRCS := $(NATIVE_HARDWARE_SRCS) src/gpu_regs.c $(NATIVE_RENDERER_SRCS) \
-    $(NATIVE_SDL_SRCS) test/native/sdl_smoke.c
-SDL_SMOKE_FONT_OBJS := $(HOST_OBJECT_BUILD_DIR)/src/fonts.o
-SDL_SMOKE_OBJS := $(addprefix $(NATIVE_BUILD_DIR)/,$(SDL_SMOKE_SRCS:.c=.o)) \
-    $(SDL_SMOKE_FONT_OBJS)
+    $(NATIVE_SDL_SRCS) test/native/map_3d_renderer_stub.c test/native/sdl_smoke.c
+SDL_SMOKE_OBJS := $(addprefix $(NATIVE_BUILD_DIR)/,$(SDL_SMOKE_SRCS:.c=.o))
 SDL_SMOKE := $(NATIVE_BUILD_DIR)/sdl-smoke
 
 FLASH_SMOKE_SRCS := src/platform/bios.c $(NATIVE_FLASH_SRCS) test/native/flash_smoke.c
@@ -245,10 +247,10 @@ host-link-audit: $(HOST_LINK_AUDIT_OBJ)
 	@mkdir -p $(dir $(HOST_LINK_UNRESOLVED))
 ifeq ($(WINDOWS),1)
 	@$(HOST_NM) -u $(HOST_LINK_AUDIT_OBJ) | awk '{name=$$2; sub(/^_/, "", name); print name}' | sort -u > $(HOST_LINK_UNRESOLVED)
-	@grep -Ev '^(SDL_|__|_imp_|_bss_start__$$|_image_base__$$|_setjmp3$$|fclose$$|ferror$$|fflush$$|fopen$$|fread$$|fwrite$$|memcpy$$|memmove$$|memset$$|puts$$|remove$$|strcmp$$|strlen$$)' $(HOST_LINK_UNRESOLVED) > $(HOST_LINK_GAME_UNRESOLVED) || true
+	@grep -Ev '^(SDL_|__|_imp_|_bss_start__$$|_image_base__$$|_setjmp3$$|ceilf$$|cosf$$|fclose$$|ferror$$|fflush$$|floorf$$|fmaxf$$|fminf$$|fopen$$|fread$$|free$$|fwrite$$|malloc$$|memcmp$$|memcpy$$|memmove$$|memset$$|puts$$|realloc$$|remove$$|sinf$$|sprintf$$|strcpy$$|strcmp$$|strlen$$|strncmp$$|strrchr$$|strtod$$|tolower$$)' $(HOST_LINK_UNRESOLVED) > $(HOST_LINK_GAME_UNRESOLVED) || true
 else
 	@$(HOST_NM) -u $(HOST_LINK_AUDIT_OBJ) | awk '{print $$2}' | sort -u > $(HOST_LINK_UNRESOLVED)
-	@grep -Ev '^(SDL_|__|_setjmp$$|fclose$$|ferror$$|fflush$$|fopen$$|fprintf$$|fread$$|fwrite$$|localtime$$|longjmp$$|memcpy$$|memmove$$|memset$$|mktime$$|puts$$|remove$$|rename$$|snprintf$$|stderr$$|strcmp$$|strlen$$|time$$|vsnprintf$$)' $(HOST_LINK_UNRESOLVED) > $(HOST_LINK_GAME_UNRESOLVED) || true
+	@grep -Ev '^(SDL_|__|_setjmp$$|ceilf$$|cosf$$|fclose$$|ferror$$|fflush$$|floorf$$|fmaxf$$|fminf$$|fopen$$|fprintf$$|fread$$|free$$|fwrite$$|localtime$$|longjmp$$|malloc$$|memcmp$$|memcpy$$|memmove$$|memset$$|mktime$$|puts$$|realloc$$|remove$$|rename$$|sinf$$|snprintf$$|sprintf$$|stderr$$|strcpy$$|strcmp$$|strlen$$|strncmp$$|strrchr$$|strtod$$|time$$|tolower$$|vsnprintf$$)' $(HOST_LINK_UNRESOLVED) > $(HOST_LINK_GAME_UNRESOLVED) || true
 endif
 	@echo "portable host link audit wrote $(HOST_LINK_UNRESOLVED) and $(HOST_LINK_GAME_UNRESOLVED)"
 
@@ -267,11 +269,13 @@ $(HOST_EXECUTABLE): $(HOST_LINK_AUDIT_OBJ) | host-executable-prepare
 	@test -s $@.tmp
 	@mv -f $@.tmp $@
 
-windows-executable: host-link-audit $(HOST_EXECUTABLE)
+windows-executable: host-link-audit $(HOST_EXECUTABLE) $(WINDOWS_SPEED_OVERLAY)
 	@test -s $(HOST_EXECUTABLE)
 	@test -s $(WINDOWS_SDL_DLL)
 	cp -f $(WINDOWS_SDL_DLL) $(dir $(HOST_EXECUTABLE))
-	@echo "Windows executable and SDL2.dll staged in $(dir $(HOST_EXECUTABLE))"
+	mkdir -p $(dir $(HOST_EXECUTABLE))resources/ui
+	cp -f $(WINDOWS_SPEED_OVERLAY) $(dir $(HOST_EXECUTABLE))resources/ui/
+	@echo "Windows executable, SDL2.dll, and host UI assets staged in $(dir $(HOST_EXECUTABLE))"
 
 $(HOST_AUDIT_BUILD_DIR)/%.o: %.c $(HOST_PREPROC)
 	@mkdir -p $(dir $@)

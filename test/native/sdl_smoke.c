@@ -211,35 +211,60 @@ static bool HasSpeedOverlayPixels(void)
     return false;
 }
 
+static bool PixelEquals(int x, int y, uint32_t expected)
+{
+    uint32_t pixel;
+
+    return Platform_ReadPixel(x, y, &pixel) && pixel == expected;
+}
+
 static void TestHostSpeedControls(void)
 {
     CHECK(Platform_GetSpeedMultiplier() == 1);
     CHECK(!Platform_IsFastForward());
 
-    PushKeyEvent(SDL_KEYDOWN, SDLK_PLUS);
+    // Match the physical main-keyboard =/+ key independently of modifiers.
+    PushKeyEvent(SDL_KEYDOWN, SDLK_EQUALS);
     CHECK(Platform_PumpEvents());
     CHECK(Platform_GetSpeedMultiplier() == 2);
     CHECK(!Platform_IsFastForward());
     CHECK(Platform_PresentFrame());
     CHECK(HasSpeedOverlayPixels());
+    CHECK(PixelEquals(220, 4, 0xFFFFFFFF));
 
-    PushKeyEvent(SDL_KEYUP, SDLK_PLUS);
+    PushKeyEvent(SDL_KEYUP, SDLK_EQUALS);
     CHECK(Platform_PumpEvents());
-    PushKeyEvent(SDL_KEYDOWN, SDLK_PLUS);
+    PushKeyEvent(SDL_KEYDOWN, SDLK_KP_PLUS);
     CHECK(Platform_PumpEvents());
     CHECK(Platform_GetSpeedMultiplier() == 3);
 
-    PushKeyEvent(SDL_KEYUP, SDLK_PLUS);
+    PushKeyEvent(SDL_KEYUP, SDLK_KP_PLUS);
+    PushKeyEvent(SDL_KEYDOWN, SDLK_MINUS);
+    CHECK(Platform_PumpEvents());
+    CHECK(Platform_GetSpeedMultiplier() == 2);
+
+    PushKeyEvent(SDL_KEYUP, SDLK_MINUS);
+    PushKeyEvent(SDL_KEYDOWN, SDLK_KP_MINUS);
+    CHECK(Platform_PumpEvents());
+    CHECK(Platform_GetSpeedMultiplier() == 1);
+
+    PushKeyEvent(SDL_KEYUP, SDLK_KP_MINUS);
+    PushKeyEvent(SDL_KEYDOWN, SDLK_MINUS);
+    CHECK(Platform_PumpEvents());
+    CHECK(Platform_GetSpeedMultiplier() == 1);
+
+    PushKeyEvent(SDL_KEYUP, SDLK_MINUS);
     PushKeyEvent(SDL_KEYDOWN, SDLK_SPACE);
     CHECK(Platform_PumpEvents());
     CHECK(Platform_IsFastForward());
     CHECK(Platform_PresentFrame());
     CHECK(HasSpeedOverlayPixels());
+    CHECK(PixelEquals(216, 4, 0xFFFFFFFF));
 
     PushKeyEvent(SDL_KEYUP, SDLK_SPACE);
     CHECK(Platform_PumpEvents());
     CHECK(!Platform_IsFastForward());
-    CHECK(Platform_GetSpeedMultiplier() == 3);
+    CHECK(Platform_GetSpeedMultiplier() == 1);
 }
 
 static void TestAudioQueue(void)

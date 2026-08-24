@@ -6,6 +6,8 @@
 | --- | --- |
 | Host hardware | 进程内 registers、palette、VRAM、OAM、BIOS、DMA 和 cycle timing |
 | Video | SDL2 window、240x160 integer scaling、forced blank、BG/OBJ/window/affine modes 0/1/2 |
+| 3D maps | GLB/TGA 软件渲染、深度缓冲、地图连接邻域缓存、BG0/OBJ 覆盖合成与滚轮俯仰 |
+| 3D data | 398 项源模型（176 terrain、222 building）；当前只编译未白镇 3 个建筑实例，默认不导出白金地图 |
 | Input | 键盘、热插拔 controller、focus 清理、Windows held-key polling |
 | Pacing | 单一 59.7275 Hz frame clock、1x-9x 和按住无限加速 |
 | Save | Expansion flash sector 映像与跨平台事务式替换 |
@@ -24,12 +26,13 @@
 - `SoftReset` 只做有序线程退出，不执行完整进程内内存重置和重启。
 - `RegisterRamReset` 不清理作为独立宿主全局区存在的 EWRAM/IWRAM。
 - Android 和可选显示设置仍未纳入当前启动路径。
+- 3D 场景不产生碰撞、事件或可行走地图；这些仍必须由原有地图数据定义。
 
 ## 当前验证快照
 
 | 指标 | 值 |
 | --- | --- |
-| C translation units | 392 |
+| C translation units | 394 |
 | Data assembly units | 14 |
 | MIDI sources | 530 |
 | Game-only unresolved symbols | 0 |

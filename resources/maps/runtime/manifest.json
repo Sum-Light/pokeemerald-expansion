@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "asset_root": "resources/maps/runtime",
+  "assets": [
+    {
+      "key": "map_scene_e9ad9e5bfa3e38cd",
+      "path": "assets/e9ad9e5bfa3e38cdfecfc723478f818f97b6db456208085606831901cb5b934b.glb",
+      "sha256": "e9ad9e5bfa3e38cdfecfc723478f818f97b6db456208085606831901cb5b934b",
+      "vertices": 38104,
+      "indices": 6066,
+      "primitives": 11
+    }
+  ],
+  "scenes": [
+    {
+      "map": "MAP_LITTLEROOT_TOWN",
+      "source": "data/maps/LittlerootTown/scene.json",
+      "world_origin": [
+        0,
+        0,
+        0
+      ],
+      "ground_height": 0,
+      "batches": [
+        "map_scene_e9ad9e5bfa3e38cd"
+      ]
+    }
+  ],
+  "limits": {
+    "max_vertices_per_asset": 100000,
+    "max_indices_per_asset": 150000,
+    "max_primitives_per_asset": 24,
+    "soft_neighborhood_assets": 48,
+    "hard_neighborhood_assets": 64,
+    "hard_neighborhood_instances": 256
+  },
+  "summary": {
+    "source_scenes": 1,
+    "assets": 1,
+    "runtime_instances": 1,
+    "textures": 11,
+    "max_neighborhood_assets": 1,
+    "max_neighborhood_instances": 1,
+    "vertices": 38104,
+    "indices": 6066,
+    "primitives": 11,
+    "batches_per_map": 1
+  }
+}

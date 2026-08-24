@@ -35,6 +35,7 @@ Expansion C / scripts / data / assets
 | `src/platform/native_main.c` | SDL 启动、游戏线程、退出、存档生命周期和 59.7275 Hz 帧时钟 |
 | `src/platform/sdl2.c` | 窗口、键盘/手柄、事件、帧提交、音频队列和加速状态 |
 | `src/platform/gba_easy_draw.c` | 调色板、BG、OBJ、窗口和仿射显示模式 0/1/2 |
+| `src/platform/map_3d_renderer.c` | GLB/TGA 加载、3D 地图场景缓存、投影、深度缓冲和软件光栅化 |
 | `src/platform/bios.c` | 进程内 MMIO 和常用 BIOS 原语 |
 | `src/platform/dma.c` | immediate/HBlank、repeat、计数和 destination reload |
 | `src/platform/flash.c` | 128 KiB flash 映像与事务式文件替换 |
@@ -54,6 +55,11 @@ SDL 启动器线程拥有窗口事件、显示和桌面生命周期。游戏逻�
 `native_main.c` 是唯一帧时钟所有者。SDL renderer 不启用桌面 VSync，否则
 桌面刷新率会与 GBA 的 59.7275 Hz 时钟叠加并造成音画漂移。显示保持
 `240 x 160` 逻辑分辨率、整数缩放和 nearest-neighbor 采样。
+
+存在当前地图的 3D 场景时，`gba_easy_draw.c` 将游戏画面拆为基础层与
+BG0/OBJ 覆盖层；SDL 按“基础 GBA 层、3D 场景、覆盖层”的顺序合成。3D 加载和
+SDL texture 操作仍由启动器线程执行，游戏线程只通过 `Platform_OnMapLoaded`
+提交地图编号，因此不改变既有帧握手和 SDL 所有权。
 
 ## ABI 约束
 

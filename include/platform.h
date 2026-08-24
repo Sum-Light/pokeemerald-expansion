@@ -18,6 +18,7 @@ bool Platform_PresentFrame(void);
 bool Platform_PresentPendingFrame(void);
 bool Platform_IsFramePending(void);
 bool Platform_ReadPixel(int x, int y, uint32_t *pixel);
+void Platform_OnMapLoaded(u16 mapGroup, u16 mapNum);
 u16 Platform_GetKeyInput(void);
 // Host-only pacing controls. They are no-ops outside PLATFORM_SDL2 and are
 // intentionally separate from the GBA key register state.

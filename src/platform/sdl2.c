@@ -16,17 +16,22 @@
 #include "gba/types.h"
 #include "gba/gba.h"
 #include "gba/m4a_internal.h"
-#include "constants/characters.h"
-#include "fonts.h"
+#include "main.h"
 #include "platform.h"
 #include "platform/dma.h"
 #include "platform/framedraw.h"
+#include "platform/map_3d_renderer.h"
+
+extern void CB2_Overworld(void);
+extern void CB2_OverworldBasic(void);
 
 extern void (*gIntrTable[])(void);
 
 static SDL_Window *sWindow;
 static SDL_Renderer *sRenderer;
 static SDL_Texture *sTexture;
+static SDL_Texture *sOverlayTexture;
+static SDL_Texture *sSpeedOverlayTexture;
 static SDL_GameController *sController;
 static SDL_sem *sVBlankSemaphore;
 static SDL_mutex *sInputMutex;
@@ -43,9 +48,17 @@ static bool sKeyboardFocused;
 static bool sInitialized;
 static u32 sSpeedMultiplier = 1;
 static bool sFastForwardHeld;
+#ifdef _WIN32
+static bool sWindowsSpeedCycleHeld;
+static bool sWindowsSpeedDecreaseHeld;
+#endif
 
 #define CONTROLLER_DEAD_ZONE 16000
 #define HOST_SPEED_MAX_MULTIPLIER 9
+#define SPEED_OVERLAY_CELL_WIDTH 24
+#define SPEED_OVERLAY_CELL_HEIGHT 12
+#define SPEED_OVERLAY_CELL_COUNT 9
+#define SPEED_OVERLAY_PATH "resources/ui/speed_indicator.bmp"
 
 static void LockInputState(void)
 {
@@ -111,16 +124,30 @@ static u16 KeycodeToButton(SDL_Keycode keycode)
 static bool IsSpeedCycleKey(const SDL_KeyboardEvent *event)
 {
     return event->keysym.sym == SDLK_PLUS
+        || event->keysym.sym == SDLK_EQUALS
         || event->keysym.sym == SDLK_KP_PLUS
         || event->keysym.scancode == SDL_SCANCODE_KP_PLUS
-        || (event->keysym.sym == SDLK_EQUALS
-         && (event->keysym.mod & KMOD_SHIFT) != 0);
+        || event->keysym.scancode == SDL_SCANCODE_EQUALS;
+}
+
+static bool IsSpeedDecreaseKey(const SDL_KeyboardEvent *event)
+{
+    return event->keysym.sym == SDLK_MINUS
+        || event->keysym.sym == SDLK_KP_MINUS
+        || event->keysym.scancode == SDL_SCANCODE_MINUS
+        || event->keysym.scancode == SDL_SCANCODE_KP_MINUS;
 }
 
 static void CycleSpeedMultiplier(void)
 {
     if (++sSpeedMultiplier > HOST_SPEED_MAX_MULTIPLIER)
         sSpeedMultiplier = 1;
+}
+
+static void DecreaseSpeedMultiplier(void)
+{
+    if (sSpeedMultiplier > 1)
+        sSpeedMultiplier--;
 }
 
 static bool KeyboardFastForwardState(void)
@@ -134,6 +161,20 @@ static bool KeyboardFastForwardState(void)
 
     return held;
 }
+
+#ifdef _WIN32
+static bool WindowsSpeedCycleState(void)
+{
+    return (GetAsyncKeyState(VK_OEM_PLUS) & 0x8000) != 0
+        || (GetAsyncKeyState(VK_ADD) & 0x8000) != 0;
+}
+
+static bool WindowsSpeedDecreaseState(void)
+{
+    return (GetAsyncKeyState(VK_OEM_MINUS) & 0x8000) != 0
+        || (GetAsyncKeyState(VK_SUBTRACT) & 0x8000) != 0;
+}
+#endif
 
 static u16 KeyboardStateToButtons(void)
 {
@@ -254,95 +295,84 @@ static uint32_t GbaColorToArgb(u16 color)
     return 0xFF000000 | (red << 16) | (green << 8) | blue;
 }
 
-// The speed indicator is a host overlay. It reuses the game's generated
-// latin_small font asset, but is blitted after DrawFrame so it never consumes
-// GBA windows, sprites, palettes, or VRAM.
-static void DrawSpeedGlyph(uint32_t *pixels, u16 glyphId, int x, int y,
-                           uint32_t color)
+static uint32_t GbaOverlayColorToArgb(u16 color)
 {
-    const u8 *glyph = (const u8 *)(gFontSmallLatinGlyphs + 0x20 * glyphId);
-    u32 width = gFontSmallLatinGlyphWidths[glyphId];
+    return (color & 0x8000) != 0 ? GbaColorToArgb(color) : 0;
+}
 
-    if (width > 16)
-        width = 16;
-
-    for (u32 row = 0; row < 13; row++)
+static SDL_Surface *LoadSpeedOverlayBmp(void)
+{
+    static const char *const relativePaths[] =
     {
-        for (u32 column = 0; column < width; column++)
+        SPEED_OVERLAY_PATH,
+        "../../" SPEED_OVERLAY_PATH,
+    };
+    SDL_Surface *surface;
+    char *basePath;
+
+    for (size_t i = 0; i < sizeof(relativePaths) / sizeof(relativePaths[0]); i++)
+    {
+        surface = SDL_LoadBMP(relativePaths[i]);
+        if (surface != NULL)
+            return surface;
+    }
+
+    basePath = SDL_GetBasePath();
+    if (basePath != NULL)
+    {
+        for (size_t i = 0; i < sizeof(relativePaths) / sizeof(relativePaths[0]); i++)
         {
-            u32 tileOffset = (column >= 8 ? 0x10 : 0)
-                           + (row >= 8 ? 0x20 : 0);
-            const u8 *rowData = glyph + tileOffset + ((row & 7) * 2);
-            u8 packed = rowData[(column & 7) / 4];
-            u8 value = (packed >> ((column & 3) * 2)) & 3;
-            int pixelX = x + (int)column;
-            int pixelY = y + (int)row;
+            size_t pathSize = SDL_strlen(basePath)
+                            + SDL_strlen(relativePaths[i]) + 1;
+            char *path = SDL_malloc(pathSize);
 
-            if (value != 0
-             && pixelX >= 0 && pixelX < DISPLAY_WIDTH
-             && pixelY >= 0 && pixelY < DISPLAY_HEIGHT)
-                pixels[pixelY * DISPLAY_WIDTH + pixelX] = color;
+            if (path != NULL)
+            {
+                SDL_snprintf(path, pathSize, "%s%s", basePath, relativePaths[i]);
+                surface = SDL_LoadBMP(path);
+                SDL_free(path);
+                if (surface != NULL)
+                {
+                    SDL_free(basePath);
+                    return surface;
+                }
+            }
         }
+        SDL_free(basePath);
     }
+
+    fprintf(stderr, "Speed overlay image was not found: %s\n", SPEED_OVERLAY_PATH);
+    return NULL;
 }
 
-static u32 SpeedTextGlyphs(u16 *glyphs)
+static bool DrawSpeedOverlay(void)
 {
-    u32 count = 0;
+    SDL_Rect source;
+    SDL_Rect destination = {
+        DISPLAY_WIDTH - SPEED_OVERLAY_CELL_WIDTH - 3,
+        2,
+        SPEED_OVERLAY_CELL_WIDTH,
+        SPEED_OVERLAY_CELL_HEIGHT,
+    };
+    u32 cell;
 
-    if (sFastForwardHeld)
-    {
-        glyphs[count++] = CHAR_M;
-        glyphs[count++] = CHAR_A;
-        glyphs[count++] = CHAR_X;
-    }
-    else
-    {
-        u32 multiplier = sSpeedMultiplier;
-
-        if (multiplier >= 10)
-            glyphs[count++] = CHAR_0 + (multiplier / 10);
-        glyphs[count++] = CHAR_0 + (multiplier % 10);
-        glyphs[count++] = CHAR_x;
-    }
-
-    return count;
-}
-
-static void DrawSpeedOverlay(uint32_t *pixels)
-{
-    u16 glyphs[4];
-    u32 count;
-    u32 width = 0;
-    int x;
-
-    // Keep the normal 1x screen unobstructed. The indicator appears whenever
-    // a user-selected multiplier or hold-to-accelerate mode is active.
     if (!sFastForwardHeld && sSpeedMultiplier == 1)
-        return;
+        return true;
 
-    count = SpeedTextGlyphs(glyphs);
-    for (u32 i = 0; i < count; i++)
-        width += gFontSmallLatinGlyphWidths[glyphs[i]] + (i + 1 < count);
-
-    x = DISPLAY_WIDTH - (int)width - 3;
-    // A one-pixel black shadow keeps the white asset legible over bright maps.
-    for (u32 i = 0; i < count; i++)
-    {
-        DrawSpeedGlyph(pixels, glyphs[i], x + 1, 2 + 1, 0xFF000000);
-        x += gFontSmallLatinGlyphWidths[glyphs[i]] + 1;
-    }
-
-    x = DISPLAY_WIDTH - (int)width - 3;
-    for (u32 i = 0; i < count; i++)
-    {
-        DrawSpeedGlyph(pixels, glyphs[i], x, 2, 0xFFFFFFFF);
-        x += gFontSmallLatinGlyphWidths[glyphs[i]] + 1;
-    }
+    cell = sFastForwardHeld ? SPEED_OVERLAY_CELL_COUNT - 1
+                            : sSpeedMultiplier - 2;
+    source.x = cell * SPEED_OVERLAY_CELL_WIDTH;
+    source.y = 0;
+    source.w = SPEED_OVERLAY_CELL_WIDTH;
+    source.h = SPEED_OVERLAY_CELL_HEIGHT;
+    return SDL_RenderCopy(sRenderer, sSpeedOverlayTexture,
+                          &source, &destination) == 0;
 }
 
 static bool CreateRenderer(void)
 {
+    SDL_Surface *speedOverlay;
+
     // native_main.c owns the 59.7275 Hz GBA frame clock.  Do not let SDL add
     // a second (usually 60 Hz) present clock here: the two clocks drift and
     // make queued audio periodically lead or lag the rendered frame.
@@ -360,7 +390,34 @@ static bool CreateRenderer(void)
     sTexture = SDL_CreateTexture(sRenderer, SDL_PIXELFORMAT_ARGB8888,
                                  SDL_TEXTUREACCESS_STREAMING,
                                  DISPLAY_WIDTH, DISPLAY_HEIGHT);
-    return sTexture != NULL;
+    sOverlayTexture = SDL_CreateTexture(sRenderer, SDL_PIXELFORMAT_ARGB8888,
+                                        SDL_TEXTUREACCESS_STREAMING,
+                                        DISPLAY_WIDTH, DISPLAY_HEIGHT);
+    if (sTexture == NULL || sOverlayTexture == NULL)
+        return false;
+
+    SDL_SetTextureBlendMode(sTexture, SDL_BLENDMODE_NONE);
+    SDL_SetTextureBlendMode(sOverlayTexture, SDL_BLENDMODE_BLEND);
+
+    speedOverlay = LoadSpeedOverlayBmp();
+    if (speedOverlay == NULL)
+        return false;
+    if (speedOverlay->w != SPEED_OVERLAY_CELL_WIDTH * SPEED_OVERLAY_CELL_COUNT
+     || speedOverlay->h != SPEED_OVERLAY_CELL_HEIGHT)
+    {
+        fprintf(stderr, "Speed overlay image has invalid dimensions: %dx%d\n",
+                speedOverlay->w, speedOverlay->h);
+        SDL_FreeSurface(speedOverlay);
+        return false;
+    }
+    SDL_SetColorKey(speedOverlay, SDL_TRUE,
+                    SDL_MapRGB(speedOverlay->format, 255, 0, 255));
+    sSpeedOverlayTexture = SDL_CreateTextureFromSurface(sRenderer, speedOverlay);
+    SDL_FreeSurface(speedOverlay);
+    if (sSpeedOverlayTexture == NULL)
+        return false;
+    SDL_SetTextureBlendMode(sSpeedOverlayTexture, SDL_BLENDMODE_BLEND);
+    return true;
 }
 
 static void CloseAudio(void)
@@ -479,6 +536,10 @@ bool Platform_Init(const char *title, int scale, bool hidden)
     sKeyboardFocused = true;
     sSpeedMultiplier = 1;
     sFastForwardHeld = false;
+#ifdef _WIN32
+    sWindowsSpeedCycleHeld = false;
+    sWindowsSpeedDecreaseHeld = false;
+#endif
     OpenFirstController();
     SDL_AtomicSet(&sQuitRequested, 0);
     // Start outside the visible scanlines so the first GPU-register writes are
@@ -496,6 +557,11 @@ void Platform_RequestQuit(void)
         SDL_SemPost(sVBlankSemaphore);
 }
 
+void Platform_OnMapLoaded(u16 mapGroup, u16 mapNum)
+{
+    Map3DRenderer_OnMapLoaded(mapGroup, mapNum);
+}
+
 void Platform_Shutdown(void)
 {
     Platform_RequestQuit();
@@ -509,6 +575,11 @@ void Platform_Shutdown(void)
 
     if (sVBlankSemaphore != NULL)
         SDL_DestroySemaphore(sVBlankSemaphore);
+    Map3DRenderer_Shutdown();
+    if (sSpeedOverlayTexture != NULL)
+        SDL_DestroyTexture(sSpeedOverlayTexture);
+    if (sOverlayTexture != NULL)
+        SDL_DestroyTexture(sOverlayTexture);
     if (sTexture != NULL)
         SDL_DestroyTexture(sTexture);
     if (sRenderer != NULL)
@@ -518,6 +589,8 @@ void Platform_Shutdown(void)
 
     sVBlankSemaphore = NULL;
     sController = NULL;
+    sSpeedOverlayTexture = NULL;
+    sOverlayTexture = NULL;
     sTexture = NULL;
     sRenderer = NULL;
     sWindow = NULL;
@@ -527,6 +600,10 @@ void Platform_Shutdown(void)
     sKeyboardFocused = false;
     sSpeedMultiplier = 1;
     sFastForwardHeld = false;
+#ifdef _WIN32
+    sWindowsSpeedCycleHeld = false;
+    sWindowsSpeedDecreaseHeld = false;
+#endif
     UnlockInputState();
     if (sInputMutex != NULL)
         SDL_DestroyMutex(sInputMutex);
@@ -595,6 +672,10 @@ bool Platform_PumpEvents(void)
 {
     SDL_Event event;
     bool result = true;
+#ifdef _WIN32
+    bool speedCycleHandled = false;
+    bool speedDecreaseHandled = false;
+#endif
 
     LockInputState();
 
@@ -612,12 +693,23 @@ bool Platform_PumpEvents(void)
             {
                 sKeyboardKeys = 0;
                 sFastForwardHeld = false;
+#ifdef _WIN32
+                sWindowsSpeedCycleHeld = false;
+                sWindowsSpeedDecreaseHeld = false;
+#endif
                 sKeyboardFocused = false;
             }
             else if (event.window.event == SDL_WINDOWEVENT_FOCUS_GAINED)
             {
                 sKeyboardFocused = true;
             }
+        }
+        if (event.type == SDL_MOUSEWHEEL)
+        {
+            int wheelSteps = event.wheel.y;
+            if (event.wheel.direction == SDL_MOUSEWHEEL_FLIPPED)
+                wheelSteps = -wheelSteps;
+            Map3DRenderer_AdjustPitch(wheelSteps);
         }
         if (event.type == SDL_KEYDOWN || event.type == SDL_KEYUP)
         {
@@ -636,7 +728,21 @@ bool Platform_PumpEvents(void)
             if (event.type == SDL_KEYDOWN
              && event.key.repeat == 0
              && IsSpeedCycleKey(&event.key))
+            {
                 CycleSpeedMultiplier();
+#ifdef _WIN32
+                speedCycleHandled = true;
+#endif
+            }
+            if (event.type == SDL_KEYDOWN
+             && event.key.repeat == 0
+             && IsSpeedDecreaseKey(&event.key))
+            {
+                DecreaseSpeedMultiplier();
+#ifdef _WIN32
+                speedDecreaseHandled = true;
+#endif
+            }
         }
         if (event.type == SDL_CONTROLLERDEVICEADDED)
         {
@@ -685,6 +791,21 @@ bool Platform_PumpEvents(void)
          && (SDL_GetWindowFlags(sWindow) & SDL_WINDOW_INPUT_FOCUS) != 0)
             sFastForwardHeld = KeyboardFastForwardState();
     }
+#ifdef _WIN32
+    {
+        bool speedCycleHeld = sKeyboardFocused && WindowsSpeedCycleState();
+        bool speedDecreaseHeld = sKeyboardFocused && WindowsSpeedDecreaseState();
+
+        if (speedCycleHeld && !sWindowsSpeedCycleHeld && !speedCycleHandled)
+            CycleSpeedMultiplier();
+        if (speedDecreaseHeld
+         && !sWindowsSpeedDecreaseHeld
+         && !speedDecreaseHandled)
+            DecreaseSpeedMultiplier();
+        sWindowsSpeedCycleHeld = speedCycleHeld;
+        sWindowsSpeedDecreaseHeld = speedDecreaseHeld;
+    }
+#endif
     UnlockInputState();
     return result;
 }
@@ -697,22 +818,45 @@ bool Platform_IsQuitRequested(void)
 bool Platform_PresentFrame(void)
 {
     static u16 gbaPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
+    static u16 gbaOverlayPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
     static uint32_t argbPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
+    static uint32_t argbOverlayPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
+    SDL_Rect viewport = {0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT};
+    bool map3DActive;
 
     if (!sInitialized)
         return false;
 
-    DrawFrame(gbaPixels);
+    map3DActive = (gMain.callback2 == CB2_Overworld
+                || gMain.callback2 == CB2_OverworldBasic)
+               && Map3DRenderer_SyncMap();
+    if (map3DActive)
+        DrawFrameLayers(gbaPixels, gbaOverlayPixels);
+    else
+        DrawFrame(gbaPixels);
     for (int i = 0; i < DISPLAY_WIDTH * DISPLAY_HEIGHT; i++)
+    {
         argbPixels[i] = GbaColorToArgb(gbaPixels[i]);
-    DrawSpeedOverlay(argbPixels);
-
+        if (map3DActive)
+            argbOverlayPixels[i] = GbaOverlayColorToArgb(gbaOverlayPixels[i]);
+    }
     if (SDL_UpdateTexture(sTexture, NULL, argbPixels,
                           DISPLAY_WIDTH * sizeof(argbPixels[0])) != 0)
         return false;
     if (SDL_RenderClear(sRenderer) != 0)
         return false;
     if (SDL_RenderCopy(sRenderer, sTexture, NULL, NULL) != 0)
+        return false;
+    if (map3DActive)
+    {
+        if (SDL_UpdateTexture(sOverlayTexture, NULL, argbOverlayPixels,
+                              DISPLAY_WIDTH * sizeof(argbOverlayPixels[0])) != 0)
+            return false;
+        Map3DRenderer_Render(sRenderer, &viewport);
+        if (SDL_RenderCopy(sRenderer, sOverlayTexture, NULL, NULL) != 0)
+            return false;
+    }
+    if (!DrawSpeedOverlay())
         return false;
 
     SDL_RenderPresent(sRenderer);
