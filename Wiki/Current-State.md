@@ -1,0 +1,49 @@
+# Current State
+
+## 已实现
+
+| 领域 | 当前能力 |
+| --- | --- |
+| Host hardware | 进程内 registers、palette、VRAM、OAM、BIOS、DMA 和 cycle timing |
+| Video | SDL2 window、240x160 integer scaling、forced blank、BG/OBJ/window/affine modes 0/1/2 |
+| Input | 键盘、热插拔 controller、focus 清理、Windows held-key polling |
+| Pacing | 单一 59.7275 Hz frame clock、1x-9x 和按住无限加速 |
+| Save | Expansion flash sector 映像与跨平台事务式替换 |
+| RTC | reset/status/date/time 的 BCD 验证和宿主时钟操作 |
+| Audio | M4A sequencing、DirectSound、DPCM、envelope、gain、reverb、CGB 四声道 |
+| Script/data | effect-tagged command/special/native pointer 调用和完整宿主对象图 |
+| Windows | 32 位 PE、SDL2.dll staging、原生 dummy-driver 启动 |
+| Safety | battle transition、Pokedex、field effect 等高风险生命周期防护 |
+
+## 明确限制
+
+- Bitmap display modes 3、4、5 未实现。
+- RFU/link transport 未实现；wireless 检测和回调在宿主端报告不可用。
+- FIFO/timer/DMA-special 的硬件级音频消费仍未实现。
+- generic multiboot、serial 和 GameCube multiboot 不执行真实传输。
+- `SoftReset` 只做有序线程退出，不执行完整进程内内存重置和重启。
+- `RegisterRamReset` 不清理作为独立宿主全局区存在的 EWRAM/IWRAM。
+- Android 和可选显示设置仍未纳入当前启动路径。
+
+## 当前验证快照
+
+| 指标 | 值 |
+| --- | --- |
+| C translation units | 392 |
+| Data assembly units | 14 |
+| MIDI sources | 530 |
+| Game-only unresolved symbols | 0 |
+| Windows architecture | PE32 Intel 80386 |
+
+这些数值是当前源树快照。新增或删除合法源码后应更新 Wiki，而不是让构建因旧计数失败。
+
+## 下一阶段候选
+
+优先级由后续用户任务决定：
+
+- 继续验证实际游戏流程中的 renderer/audio 边界
+- 完善桌面显示选项
+- 评估 link transport 的宿主协议实现
+- 在 Windows 上扩大长时间运行和存档恢复测试
+
+默认不安排 GBA 构建维护工作。

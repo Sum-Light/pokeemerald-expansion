@@ -1,0 +1,359 @@
+[CmdletBinding()]
+param(
+    [ValidateRange(1, 128)]
+    [int] $Jobs = 4,
+
+    [string] $Distro = 'Ubuntu',
+
+    # Keep the build tree on WSL's ext4 filesystem. Compiling under /mnt is
+    # substantially slower for this project.
+    [string] $WslRepo = '/home/summer/pokeemerald-expansion-port',
+
+    [switch] $Clean
+)
+
+$ErrorActionPreference = 'Stop'
+
+function ConvertTo-Base64([string] $Value) {
+    [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($Value))
+}
+
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path.TrimEnd('\')
+$driveRoot = [IO.Path]::GetPathRoot($repoRoot)
+if (-not $driveRoot -or $driveRoot.Length -lt 2 -or $driveRoot[1] -ne ':') {
+    throw "The repository must be on a Windows drive: $repoRoot"
+}
+
+$drive = $driveRoot.Substring(0, 1).ToLowerInvariant()
+$relative = $repoRoot.Substring($driveRoot.Length).Replace('\', '/')
+$wslSource = "/mnt/$drive/$relative"
+$exePath = Join-Path $repoRoot 'build\windows\pokeemerald.exe'
+$dllPath = Join-Path $repoRoot 'build\windows\SDL2.dll'
+
+if (-not (Get-Command wsl.exe -ErrorAction SilentlyContinue)) {
+    throw 'wsl.exe was not found on PATH.'
+}
+
+if (-not (Get-Command git.exe -ErrorAction SilentlyContinue)) {
+    throw 'git.exe was not found on PATH.'
+}
+if ($WslRepo -notmatch '^/(?:home/[^/]+/[^/]+(?:/.+)?|root/[^/]+(?:/.+)?)$') {
+    throw "The WSL build directory must be below a user's home directory: $WslRepo"
+}
+if ($WslRepo.Split('/') | Where-Object { $_ -eq '.' -or $_ -eq '..' }) {
+    throw "The WSL build directory cannot contain '.' or '..' segments: $WslRepo"
+}
+
+# Native Windows Git is much faster than asking WSL to walk a mounted drive.
+# Keep enough state to include files that were reverted, deleted, or changed
+# by a later commit, while leaving ignored generated files intact in WSL.
+$stateIdentity = "$repoRoot|$Distro|$WslRepo"
+$sha256 = [Security.Cryptography.SHA256]::Create()
+try {
+    $stateHash = $sha256.ComputeHash([Text.Encoding]::UTF8.GetBytes($stateIdentity))
+} finally {
+    $sha256.Dispose()
+}
+$stateKey = (([BitConverter]::ToString($stateHash) -replace '-', '').Substring(0, 16)).ToLowerInvariant()
+$stateRoot = Join-Path $env:LOCALAPPDATA "Codex\wsl-build\pokeemerald-expansion-windows\$stateKey"
+New-Item -ItemType Directory -Force -Path $stateRoot | Out-Null
+$headFile = Join-Path $stateRoot 'head.txt'
+$dirtyFile = Join-Path $stateRoot 'dirty.txt'
+$syncFile = Join-Path $stateRoot "sync-$PID-$([guid]::NewGuid().ToString('N')).txt"
+
+$currentHead = (& git.exe -c core.quotePath=false -C $repoRoot rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $currentHead) {
+    throw 'Could not read the Git HEAD used for WSL synchronization.'
+}
+$currentDirty = @(
+    & git.exe -c core.quotePath=false -C $repoRoot diff --no-renames --name-only HEAD
+    & git.exe -c core.quotePath=false -C $repoRoot ls-files --others --exclude-standard
+) | Where-Object { $_ } | Sort-Object -Unique
+
+$null = & wsl.exe -d $Distro -- test -f "$WslRepo/.windows-sync-marker"
+$markerPresent = $LASTEXITCODE -eq 0
+$hasSyncState = (Test-Path -LiteralPath $headFile) -and $markerPresent
+if ($hasSyncState) {
+    $previousHead = (Get-Content -Raw -LiteralPath $headFile).Trim()
+    $previousDirty = if (Test-Path -LiteralPath $dirtyFile) {
+        @(Get-Content -LiteralPath $dirtyFile)
+    } else {
+        @()
+    }
+    if ($previousHead -and $previousHead -ne $currentHead) {
+        $headChanges = @(& git.exe -c core.quotePath=false -C $repoRoot diff --no-renames --name-only $previousHead $currentHead)
+        if ($LASTEXITCODE -ne 0) {
+            # The previous commit may have been removed by a rebase or GC.
+            # Re-bootstrap instead of risking an incomplete delta.
+            $hasSyncState = $false
+        }
+    } else {
+        $headChanges = @()
+    }
+    if ($hasSyncState) {
+        $syncPaths = @($currentDirty + $previousDirty + $headChanges) |
+            Where-Object { $_ } | Sort-Object -Unique
+    } else {
+        $syncPaths = $currentDirty
+    }
+} else {
+    # A bootstrap extracts the current HEAD as one tar stream, then overlays
+    # only working-tree changes. This avoids 30,000 slow /mnt file lookups.
+    $syncPaths = $currentDirty
+}
+
+[IO.File]::WriteAllLines($syncFile, [string[]] $syncPaths, [Text.UTF8Encoding]::new($false))
+$stateDriveRoot = [IO.Path]::GetPathRoot($syncFile)
+$stateDrive = $stateDriveRoot.Substring(0, 1).ToLowerInvariant()
+$stateRelative = $syncFile.Substring($stateDriveRoot.Length).Replace('\', '/')
+$wslSyncFile = "/mnt/$stateDrive/$stateRelative"
+
+# Keep the shell logic in one quoted payload. This avoids PowerShell and bash
+# both trying to interpret paths or make variables before they reach WSL.
+$bashScript = @'
+set -euo pipefail
+
+decode() {
+    printf '%s' "$1" | base64 --decode
+}
+
+src="$(decode "$1")"
+dst="$(decode "$2")"
+sync_file="$(decode "$3")"
+jobs="$4"
+clean="$5"
+checksum="$6"
+bootstrap="$7"
+
+case "$dst" in
+    /home/*|/root/*) ;;
+    *)
+        printf 'Refusing unsafe WSL build destination: %s\n' "$dst" >&2
+        exit 2
+        ;;
+esac
+
+for tool in base64 flock rsync make find grep realpath sed tar git g++ python3 \
+    i686-w64-mingw32-gcc i686-w64-mingw32-cpp \
+    i686-w64-mingw32-as i686-w64-mingw32-ld \
+    i686-w64-mingw32-objcopy i686-w64-mingw32-nm; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        printf 'Missing WSL build dependency: %s\n' "$tool" >&2
+        exit 2
+    fi
+done
+
+test -f /usr/i686-w64-mingw32/lib/libSDL2.dll.a || {
+    printf 'Missing MinGW SDL2 import library.\n' >&2
+    exit 2
+}
+test -f /usr/i686-w64-mingw32/include/SDL2/SDL.h || {
+    printf 'Missing MinGW SDL2 development headers.\n' >&2
+    exit 2
+}
+test -s /usr/i686-w64-mingw32/bin/SDL2.dll || {
+    printf 'Missing MinGW SDL2.dll runtime.\n' >&2
+    exit 2
+}
+test -d "$src" || {
+    printf 'Windows source path is not visible in WSL: %s\n' "$src" >&2
+    exit 2
+}
+test -f "$sync_file" || {
+    printf 'Windows sync list is not visible in WSL: %s\n' "$sync_file" >&2
+    exit 2
+}
+
+resolved_dst="$(realpath -m "$dst")"
+case "$resolved_dst" in
+    /home/*/*|/root/*) ;;
+    *)
+        printf 'Resolved WSL destination escaped the allowed home directory: %s\n' "$resolved_dst" >&2
+        exit 2
+        ;;
+esac
+dst="$resolved_dst"
+
+if [[ -e "$dst" && ! -f "$dst/Makefile_pc" ]]; then
+    if find "$dst" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null | grep -q .; then
+        printf 'Refusing non-repository WSL build destination: %s\n' "$dst" >&2
+        exit 2
+    fi
+fi
+
+mkdir -p "$dst"
+exec 9>"$dst/.windows-build.lock"
+flock 9
+sync_log="$(mktemp)"
+cleanup() {
+    rm -f "$sync_log"
+}
+trap cleanup EXIT
+
+if [[ "$bootstrap" == 1 ]]; then
+    printf 'Bootstrapping WSL mirror from Git HEAD...\n'
+    find "$dst" -mindepth 1 -maxdepth 1 \
+        ! -name '.windows-build.lock' -exec rm -rf -- {} +
+    git -c safe.directory="$src" -C "$src" archive --format=tar HEAD \
+        | tar -xf - -C "$dst"
+fi
+
+printf 'Syncing %s -> %s\n' "$src" "$dst"
+rsync_args=(
+    -a --ignore-missing-args --delete-missing-args
+    --no-owner --no-group --omit-dir-times
+    --itemize-changes --out-format='%i|%n%L'
+    --files-from="$sync_file"
+)
+if [[ "$checksum" == 1 ]]; then
+    rsync_args+=(--checksum)
+fi
+rsync "${rsync_args[@]}" \
+    "$src/" "$dst/" | tee "$sync_log"
+
+# rsync deliberately preserves source timestamps. A reverted file can then
+# be older than an object already in the WSL cache even though its contents
+# changed. Touch only files reported by rsync so normal builds remain fast.
+while IFS='|' read -r change path; do
+    [[ -n "$path" ]] || continue
+    [[ "$change" == *deleting* ]] && continue
+    if [[ "$change" == '>'* && -f "$dst/$path" ]]; then
+        touch "$dst/$path"
+    fi
+done < "$sync_log"
+
+# Host object rules intentionally stay lightweight and do not enumerate every
+# included header.  Invalidate the object cache when a header, build rule,
+# asset, or generated-data input changed.
+needs_clean="$clean"
+if [[ "$bootstrap" == 1 ]]; then
+    needs_clean=1
+fi
+while IFS='|' read -r change path; do
+    [[ -n "$path" ]] || continue
+    [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
+    if [[ "$change" == *deleting* ]]; then
+        needs_clean=1
+        continue
+    fi
+    case "$path" in
+        Makefile*|*.mk|*.h|*.inc|*.inc.c|charmap.txt|graphics/*|src/data/*|tools/*|sound/*|data/*)
+            needs_clean=1
+            ;;
+    esac
+done < "$sync_log"
+
+cd "$dst"
+
+# The host preprocessor consumes generated maps, learnsets, and build/assets.
+# Let the authoritative ARM graph refresh those inputs incrementally before
+# invoking the separate Windows host graph.
+export PATH="/opt/devkitpro/devkitARM/bin:$PATH"
+if ! command -v arm-none-eabi-gcc >/dev/null 2>&1; then
+    printf 'Missing devkitARM at /opt/devkitpro/devkitARM.\n' >&2
+    exit 2
+fi
+printf 'Refreshing generated game data and asset cache...\n'
+generated_were_missing="$bootstrap"
+for generated in \
+    build/assets/graphics/crash_screen/assertf.pal.gbapal \
+    data/maps/PetalburgCity/events.inc \
+    src/data/tutor_moves.h \
+    sound/direct_sound_samples/cries/bulbasaur.bin; do
+    if [[ ! -s "$generated" ]]; then
+        generated_were_missing=1
+    fi
+done
+if [[ "$generated_were_missing" == 1 ]]; then
+    printf 'Generated inputs are incomplete; rebuilding the ARM graph from clean state...\n'
+    make -f Makefile clean
+fi
+make -j"$jobs" -f Makefile rom
+for generated in \
+    build/assets/graphics/crash_screen/assertf.pal.gbapal \
+    data/maps/PetalburgCity/events.inc \
+    data/maps/PetalburgCity/header.inc \
+    src/data/tutor_moves.h \
+    src/data/pokemon/teachable_learnsets.h \
+    sound/direct_sound_samples/cries/bulbasaur.bin; do
+    if [[ ! -s "$generated" ]]; then
+        printf 'Required generated build input is missing: %s\n' "$generated" >&2
+        exit 2
+    fi
+done
+while IFS= read -r sample_bin; do
+    if [[ ! -s "$sample_bin" ]]; then
+        printf 'Referenced generated sound sample is missing: %s\n' "$sample_bin" >&2
+        exit 2
+    fi
+done < <(sed -n 's/^[[:space:]]*\.incbin[[:space:]]*"\([^"]*\.bin\)".*/\1/p' sound/direct_sound_data.inc)
+if [[ "$generated_were_missing" == 1 ]]; then
+    needs_clean=1
+fi
+
+if [[ "$needs_clean" == 1 ]]; then
+    make -f Makefile_pc WINDOWS=1 clean
+fi
+
+printf 'Building Windows host with %s jobs...\n' "$jobs"
+make -j"$jobs" -f Makefile_pc WINDOWS=1 \
+    HOST_EXECUTABLE=build/windows/pokeemerald.exe \
+    WINDOWS_SDL_DLL=/usr/i686-w64-mingw32/bin/SDL2.dll \
+    windows-executable
+
+exe="$dst/build/windows/pokeemerald.exe"
+dll="$dst/build/windows/SDL2.dll"
+test -s "$exe"
+test -s "$dll"
+
+# Copy only the runnable Windows payload back to the source tree. The temp
+# names keep an interrupted WSL build from leaving a truncated executable.
+mkdir -p "$src/build/windows"
+tmp_exe="$src/build/windows/.pokeemerald.exe.tmp.$$"
+tmp_dll="$src/build/windows/.SDL2.dll.tmp.$$"
+rm -f "$tmp_exe" "$tmp_dll"
+cp -f "$exe" "$tmp_exe"
+cp -f "$dll" "$tmp_dll"
+test -s "$tmp_exe"
+test -s "$tmp_dll"
+mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"
+mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"
+touch "$dst/.windows-sync-marker"
+
+printf 'Copied pokeemerald.exe and SDL2.dll back to %s/build/windows\n' "$src"
+sha256sum "$src/build/windows/pokeemerald.exe" "$src/build/windows/SDL2.dll"
+'@
+
+$script64 = ConvertTo-Base64 $bashScript
+$source64 = ConvertTo-Base64 $wslSource
+$repo64 = ConvertTo-Base64 $WslRepo
+$sync64 = ConvertTo-Base64 $wslSyncFile
+$cleanFlag = if ($Clean) { 1 } else { 0 }
+$checksumFlag = if ($hasSyncState) { 1 } else { 0 }
+$bootstrapFlag = if ($hasSyncState) { 0 } else { 1 }
+$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag"
+
+& wsl.exe -d $Distro -- bash -lc $wslCommand
+$buildExit = $LASTEXITCODE
+Remove-Item -LiteralPath $syncFile -Force -ErrorAction SilentlyContinue
+if ($buildExit -ne 0) {
+    throw "WSL Windows host build failed with exit code $buildExit."
+}
+
+foreach ($artifact in @($exePath, $dllPath)) {
+    if (-not (Test-Path -LiteralPath $artifact -PathType Leaf)) {
+        throw "Expected build artifact was not copied back: $artifact"
+    }
+    $info = Get-Item -LiteralPath $artifact
+    if ($info.Length -le 0) {
+        throw "Build artifact is empty: $artifact"
+    }
+}
+
+# Advance sync state only after both build artifacts reached Windows. A failed
+# sync/build will therefore retry the same candidate set on the next run.
+[IO.File]::WriteAllLines($dirtyFile, [string[]] $currentDirty, [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($headFile, "$currentHead`n", [Text.UTF8Encoding]::new($false))
+
+Write-Host "Windows host build complete: $exePath"
+exit 0

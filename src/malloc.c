@@ -20,6 +20,9 @@ void PutMemBlockHeader(void *block, struct MemBlock *prev, struct MemBlock *next
     header->locationLo = 0;
     header->prev = prev;
     header->next = next;
+#ifdef PORTABLE
+    header->locationHost = NULL;
+#endif
 }
 
 void PutFirstMemBlockHeader(void *block, u32 size)
@@ -74,8 +77,12 @@ static void *AllocInternal(void *heapStart, u32 size, const char *location)
                         splitBlock->next->prev = splitBlock;
                 }
 
+#ifdef PORTABLE
+                pos->locationHost = location;
+#else
                 pos->locationHi = ((uintptr_t)location) >> 14;
                 pos->locationLo = (uintptr_t)location;
+#endif
 
                 return pos->data;
             }
@@ -266,5 +273,9 @@ const char *MemBlockLocation(const struct MemBlock *block)
     if (!block->allocated)
         return NULL;
 
+#ifdef PORTABLE
+    return block->locationHost;
+#else
     return (const char *)(ROM_START | (block->locationHi << 14) | block->locationLo);
+#endif
 }

@@ -43,6 +43,11 @@ If you're new to git and GitHub, [Team Aqua's Asset Repo](https://github.com/Paw
 
 For detailed documentation, visit the [pokeemerald-expansion documentation page](https://rh-hideout.github.io/pokeemerald-expansion/).
 
+# [Desktop Host Wiki](Wiki/Home.md)
+
+The `multiplatform` branch's local Wiki documents the 32-bit SDL2 host, Windows
+WSL/MinGW build, native validation, runtime controls, and current limitations.
+
 # [Contributions](CONTRIBUTING.md)
 If you are looking to [report a bug](CONTRIBUTING.md#Bug-Report), [open a pull request](CONTRIBUTING.md#Pull-Requests), or [request a feature](CONTRIBUTING.md#Feature-Request), our [`CONTRIBUTING.md`](CONTRIBUTING.md) has guides for each.
 

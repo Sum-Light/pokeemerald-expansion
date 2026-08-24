@@ -374,6 +374,7 @@ static void CreateTextEntrySprites(void);
 static void CreateInputTargetIcon(void);
 static u8 HandleKeyboardEvent(void);
 static u8 SwapKeyboardPage(void);
+static void Task_HandleInput(u8);
 static u8 GetInputEvent(void);
 static void SetInputState(u8);
 static void DrawTextEntryBox(void);
@@ -544,6 +545,9 @@ static void NamingScreen_InitBGs(void)
 
 static void CreateNamingScreenTask(void)
 {
+    if (GetTaskCount() >= NUM_TASKS)
+        return;
+
     CreateTask(Task_NamingScreen, 2);
     SetMainCallback2(CB2_NamingScreen);
 }
@@ -612,16 +616,25 @@ static const u8 sPageToKeyboardId[KBPAGE_COUNT] =
 
 static u8 PageToNextGfxId(u8 page)
 {
+    if (page >= KBPAGE_COUNT)
+        return PAGE_SWAP_OTHERS;
+
     return sPageToNextGfxId[page];
 }
 
 static u8 CurrentPageToNextKeyboardId(void)
 {
+    if (sNamingScreen == NULL || sNamingScreen->currentPage >= KBPAGE_COUNT)
+        return KEYBOARD_LETTERS_UPPER;
+
     return sPageToNextKeyboardId[sNamingScreen->currentPage];
 }
 
 static u8 CurrentPageToKeyboardId(void)
 {
+    if (sNamingScreen == NULL || sNamingScreen->currentPage >= KBPAGE_COUNT)
+        return KEYBOARD_LETTERS_UPPER;
+
     return sPageToKeyboardId[sNamingScreen->currentPage];
 }
 
@@ -703,6 +716,25 @@ static bool8 MainState_Exit(void)
         else
             SetMainCallback2(sNamingScreen->returnCallback);
         DestroyTask(FindTaskIdByFunc(Task_NamingScreen));
+#ifdef PORTABLE
+        {
+            u8 taskId;
+
+            taskId = FindTaskIdByFunc(Task_HandleInput);
+            if (taskId != TASK_NONE)
+                DestroyTask(taskId);
+            taskId = FindTaskIdByFunc(Task_UpdateButtonFlash);
+            if (taskId != TASK_NONE)
+                DestroyTask(taskId);
+            taskId = FindTaskIdByFunc(Task_HandlePageSwapAnim);
+            if (taskId != TASK_NONE)
+                DestroyTask(taskId);
+        }
+        ResetVHBlank();
+        // Sprite callbacks can still run during the host frame transition.
+        // Clear them before freeing the naming-screen state they reference.
+        ResetSpriteData();
+#endif
         FreeAllWindowBuffers();
         FREE_AND_SET_NULL(sNamingScreen);
     }
@@ -815,6 +847,9 @@ static void StartPageSwapAnim(void)
 {
     u8 taskId;
 
+    if (GetTaskCount() >= NUM_TASKS)
+        return;
+
     taskId = CreateTask(Task_HandlePageSwapAnim, 0);
     Task_HandlePageSwapAnim(taskId);
 }
@@ -909,13 +944,22 @@ static void CreateButtonFlashTask(void)
 {
     u8 taskId;
 
+    if (GetTaskCount() >= NUM_TASKS)
+        return;
+
     taskId = CreateTask(Task_UpdateButtonFlash, 3);
     gTasks[taskId].tButtonId = BUTTON_COUNT;
 }
 
 static void TryStartButtonFlash(u8 button, bool8 keepFlashing, bool8 interruptCurFlash)
 {
-    struct Task *task = &gTasks[FindTaskIdByFunc(Task_UpdateButtonFlash)];
+    u8 taskId = FindTaskIdByFunc(Task_UpdateButtonFlash);
+    struct Task *task;
+
+    if (taskId == TASK_NONE)
+        return;
+
+    task = &gTasks[taskId];
 
     if (button == task->tButtonId && !interruptCurFlash)
     {
@@ -1618,6 +1662,9 @@ static void HandleDpadMovement(struct Task *);
 
 static void CreateInputHandlerTask(void)
 {
+    if (GetTaskCount() >= NUM_TASKS)
+        return;
+
     CreateTask(Task_HandleInput, 1);
 }
 
@@ -1625,12 +1672,18 @@ static u8 GetInputEvent(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_HandleInput);
 
+    if (taskId == TASK_NONE)
+        return INPUT_NONE;
+
     return gTasks[taskId].tKeyboardEvent;
 }
 
 static void SetInputState(u8 state)
 {
     u8 taskId = FindTaskIdByFunc(Task_HandleInput);
+
+    if (taskId == TASK_NONE)
+        return;
 
     gTasks[taskId].tState = state;
 }

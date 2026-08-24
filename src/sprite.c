@@ -366,10 +366,10 @@ void BuildOamBuffer(void)
 
         // y in [-128...159], so (159 - y) in [0..287].
         spritePriorities[toSort++]
-            = (sprite->oam.priority << 30)
-            | (sprite->subpriority << 22)
-            | (((159 - y) & 0x1FF) << 13)
-            | (index << 0);
+            = ((u32)sprite->oam.priority << 30)
+            | ((u32)sprite->subpriority << 22)
+            | ((u32)((159 - y) & 0x1FF) << 13)
+            | (u32)index;
     }
 
     SortSprites(spritePriorities, toSort);

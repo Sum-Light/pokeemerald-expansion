@@ -476,6 +476,9 @@ static void CreateMonSpritesAtPos(u16, u16);
 static bool8 UpdateDexListScroll(u8, u8, u8);
 static u16 TryDoPokedexScroll(u16, u16);
 static void UpdateSelectedMonSpriteId(void);
+static bool8 IsPokedexTaskActive(u8 taskId);
+static u8 CreatePokedexTask(TaskFunc func, u8 priority);
+static void ClampPokedexSelection(void);
 static bool8 TryDoInfoScreenScroll(void);
 static u8 ClearMonSprites(void);
 static u16 GetPokemonSpriteToDisplay(u16);
@@ -2018,8 +2021,19 @@ void CB2_OpenPokedexPlusHGSS(void)
         break;
     case 2:
         sPokedexView = AllocZeroed(sizeof(struct PokedexView));
+        if (sPokedexView == NULL)
+        {
+            SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+            break;
+        }
         ResetPokedexView(sPokedexView);
-        CreateTask(Task_OpenPokedexMainPage, 0);
+        if (CreatePokedexTask(Task_OpenPokedexMainPage, 0) == TASK_NONE)
+        {
+            Free(sPokedexView);
+            sPokedexView = NULL;
+            SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+            break;
+        }
         sPokedexView->dexMode = gSaveBlock2Ptr->pokedex.mode;
         if (!IsNationalPokedexEnabled())
             sPokedexView->dexMode = DEX_MODE_HOENN;
@@ -2045,6 +2059,7 @@ void CB2_OpenPokedexPlusHGSS(void)
         SetVBlankCallback(VBlankCB_Pokedex);
         SetMainCallback2(CB2_Pokedex);
         CreatePokedexList(sPokedexView->dexMode, sPokedexView->dexOrder);
+        ClampPokedexSelection();
         m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x80);
         break;
     }
@@ -2074,6 +2089,14 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->ownCount = 0;
     for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
         pokedexView->monSpriteIds[i] = 0xFFFF;
+    pokedexView->typeIconSpriteIds[0] = SPRITE_NONE;
+    pokedexView->typeIconSpriteIds[1] = SPRITE_NONE;
+    pokedexView->statBarsSpriteId = SPRITE_NONE;
+    pokedexView->statBarsBgSpriteId = SPRITE_NONE;
+    pokedexView->categoryIconSpriteId = SPRITE_NONE;
+    pokedexView->selectedMonSpriteId = SPRITE_NONE;
+    pokedexView->sEvoScreenData.arrowSpriteId = SPRITE_NONE;
+    pokedexView->sFormScreenData.arrowSpriteId = SPRITE_NONE;
     pokedexView->pokeBallRotationStep = 0;
     pokedexView->pokeBallRotationBackup = 0;
     pokedexView->pokeBallRotation = 0;
@@ -2100,6 +2123,70 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr3); i++)
         pokedexView->unkArr3[i] = 0;
     pokedexView->originalSearchSelectionNum = 0;
+}
+
+static bool8 IsPokedexTaskActive(u8 taskId)
+{
+    return taskId < NUM_TASKS && gTasks[taskId].isActive;
+}
+
+static bool8 IsPokedexSpriteId(u16 spriteId)
+{
+    return spriteId != SPRITE_NONE && spriteId < MAX_SPRITES;
+}
+
+static u8 CreatePokedexTask(TaskFunc func, u8 priority)
+{
+    // CreateTask returns task 0 when the table is exhausted, which is also a
+    // valid task id. Check capacity before calling it so callers never treat
+    // an unrelated task 0 as their child task.
+    if (GetTaskCount() >= NUM_TASKS)
+        return TASK_NONE;
+    return CreateTask(func, priority);
+}
+
+static void ClampPokedexSelection(void)
+{
+    if (sPokedexView->pokemonListCount == 0)
+        sPokedexView->selectedPokemon = 0;
+    else if (sPokedexView->selectedPokemon >= sPokedexView->pokemonListCount)
+        sPokedexView->selectedPokemon = sPokedexView->pokemonListCount - 1;
+}
+
+static void FreePokedexMonIconTaskData(u8 taskId, u8 dataIndex)
+{
+    if (taskId >= NUM_TASKS || dataIndex >= NUM_TASK_DATA)
+        return;
+    if (IsPokedexSpriteId(gTasks[taskId].data[dataIndex]))
+        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[dataIndex]]);
+    gTasks[taskId].data[dataIndex] = SPRITE_NONE;
+}
+
+static void FreePokedexMonPicTaskData(u8 taskId, u8 dataIndex)
+{
+    if (dataIndex >= NUM_TASK_DATA)
+        return;
+    if (IsPokedexSpriteId(gTasks[taskId].data[dataIndex]))
+        FreeAndDestroyMonPicSprite((u16)gTasks[taskId].data[dataIndex]);
+    gTasks[taskId].data[dataIndex] = SPRITE_NONE;
+}
+
+static void FreePokedexTrainerPicTaskData(u8 taskId, u8 dataIndex)
+{
+    if (dataIndex >= NUM_TASK_DATA)
+        return;
+    if (IsPokedexSpriteId(gTasks[taskId].data[dataIndex]))
+        FreeAndDestroyTrainerPicSprite((u16)gTasks[taskId].data[dataIndex]);
+    gTasks[taskId].data[dataIndex] = SPRITE_NONE;
+}
+
+static void DestroyPokedexArrowSprite(u8 *spriteId)
+{
+    if (spriteId == NULL)
+        return;
+    if (*spriteId < MAX_SPRITES)
+        DestroySprite(&gSprites[*spriteId]);
+    *spriteId = SPRITE_NONE;
 }
 
 static void VBlankCB_Pokedex(void)
@@ -2143,10 +2230,14 @@ static void Task_HandlePokedexInput(u8 taskId)
     }
     else
     {
-        if (JOY_NEW(A_BUTTON) && sPokedexView->pokedexList[sPokedexView->selectedPokemon].seen)
+        if (JOY_NEW(A_BUTTON)
+         && sPokedexView->selectedPokemon < sPokedexView->pokemonListCount
+         && sPokedexView->pokedexList[sPokedexView->selectedPokemon].seen)
         {
             TryDestroyStatBars();
             UpdateSelectedMonSpriteId();
+            if (sPokedexView->selectedMonSpriteId >= MAX_SPRITES)
+                return;
             BeginNormalPaletteFade(~(1 << (gSprites[sPokedexView->selectedMonSpriteId].oam.paletteNum + 16)), 0, 0, 0x10, RGB_BLACK);
             gSprites[sPokedexView->selectedMonSpriteId].callback = SpriteCB_MoveMonForInfoScreen;
             gTasks[taskId].func = Task_OpenInfoScreenAfterMonMovement;
@@ -2165,9 +2256,13 @@ static void Task_HandlePokedexInput(u8 taskId)
         }
         else if (JOY_NEW(SELECT_BUTTON))
         {
+            u8 searchTaskId;
+            searchTaskId = LoadSearchMenu();
+            if (searchTaskId == TASK_NONE)
+                return;
             PlaySE(SE_SELECT);
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
-            gTasks[taskId].tLoadScreenTaskId = LoadSearchMenu();
+            gTasks[taskId].tLoadScreenTaskId = searchTaskId;
             sPokedexView->screenSwitchState = 0;
             sPokedexView->pokeBallRotationBackup = sPokedexView->pokeBallRotation;
             sPokedexView->selectedPokemonBackup = sPokedexView->selectedPokemon;
@@ -2230,6 +2325,8 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
                 gMain.newKeys |= START_BUTTON;  //Exit menu
                 break;
             case 2: //LIST BOTTOM
+                if (sPokedexView->pokemonListCount == 0)
+                    break;
                 sPokedexView->selectedPokemon = sPokedexView->pokemonListCount - 1;
                 sPokedexView->pokeBallRotation = sPokedexView->pokemonListCount * 16 + POKEBALL_ROTATION_BOTTOM;
                 ClearMonSprites();
@@ -2267,17 +2364,31 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
 // Opening the info screen from list view. Pokémon sprite is moving to its new position, wait for it to arrive
 static void Task_OpenInfoScreenAfterMonMovement(u8 taskId)
 {
+    if (sPokedexView->selectedMonSpriteId >= MAX_SPRITES)
+    {
+        gTasks[taskId].func = Task_HandlePokedexInput;
+        return;
+    }
+
     if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
     {
+        u8 infoTaskId;
         sPokedexView->currentPageBackup = sPokedexView->currentPage;
-        gTasks[taskId].tLoadScreenTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
+        infoTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
+        if (infoTaskId == TASK_NONE)
+        {
+            gSprites[sPokedexView->selectedMonSpriteId].callback = SpriteCB_PokedexListMonSprite;
+            gTasks[taskId].func = Task_HandlePokedexInput;
+            return;
+        }
+        gTasks[taskId].tLoadScreenTaskId = infoTaskId;
         gTasks[taskId].func = Task_WaitForExitInfoScreen;
     }
 }
 
 static void Task_WaitForExitInfoScreen(u8 taskId)
 {
-    if (gTasks[gTasks[taskId].tLoadScreenTaskId].isActive)
+    if (IsPokedexTaskActive(gTasks[taskId].tLoadScreenTaskId))
     {
         // While active, handle scroll input
         if (sPokedexView->currentPage == PAGE_INFO && !IsInfoScreenScrolling(gTasks[taskId].tLoadScreenTaskId) && TryDoInfoScreenScroll())
@@ -2295,18 +2406,32 @@ static void Task_WaitForExitInfoScreen(u8 taskId)
 
 static void Task_ClosePokedex(u8 taskId)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroyTask(taskId);
+        SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+        return;
+    }
+
     if (!gPaletteFade.active)
     {
         gSaveBlock2Ptr->pokedex.mode = sPokedexView->dexMode;
         if (!IsNationalPokedexEnabled())
             gSaveBlock2Ptr->pokedex.mode = DEX_MODE_HOENN;
         gSaveBlock2Ptr->pokedex.order = sPokedexView->dexOrder;
+        // Stop host VBlank work before releasing the view. Resetting sprite
+        // data also prevents the current CB2 frame from running interface
+        // callbacks that still reference sPokedexView.
+        SetVBlankCallback(NULL);
         ClearMonSprites();
+        ResetSpriteData();
         FreeWindowAndBgBuffers();
         DestroyTask(taskId);
         SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
         m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x100);
         Free(sPokedexView);
+        sPokedexView = NULL;
+        sPokedexListItem = NULL;
     }
 }
 
@@ -2407,6 +2532,7 @@ static bool8 LoadPokedexListPage(u8 page)
             sPokedexListItem->owned  = GetSetPokedexFlag(sPokedexView->originalSearchSelectionNum, FLAG_GET_CAUGHT);
             sPokedexView->originalSearchSelectionNum = 0;
         }
+        ClampPokedexSelection();
         CreateMonSpritesAtPos(sPokedexView->selectedPokemon, 0xE);
         sPokedexView->statBarsSpriteId = 0xFF;  //stat bars
         CreateStatBars(&sPokedexView->pokedexList[sPokedexView->selectedPokemon]); //stat bars
@@ -2489,7 +2615,9 @@ static void CreatePokedexList(u8 dexMode, u8 order)
     case ORDER_NUMERICAL:
         if (temp_isHoennDex)
         {
-            for (i = 0; i < temp_dexCount; i++)
+            // REGIONAL_DEX_COUNT includes the NONE/sentinel entry. Only
+            // regional numbers 1..COUNT-1 have a national mapping.
+            for (i = 0; i < temp_dexCount - 1; i++)
             {
                 temp_dexNum = RegionalToNationalOrder(i + 1);
                 sPokedexView->pokedexList[i].dexNum = temp_dexNum;
@@ -2524,7 +2652,9 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Alphabetical[i];
 
-            if ((!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
+            if (temp_dexNum > 0 && temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_SEEN))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2538,7 +2668,9 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
-            if ((!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum > 0 && temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2552,7 +2684,9 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Weight[i];
 
-            if ((!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum > 0 && temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2566,7 +2700,9 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
-            if ((!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum > 0 && temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2580,7 +2716,9 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
-            if ((!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0) && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
+            if (temp_dexNum > 0 && temp_dexNum <= NATIONAL_DEX_COUNT
+             && (!temp_isHoennDex || NationalToRegionalOrder(temp_dexNum) != 0)
+             && GetSetPokedexFlag(temp_dexNum, FLAG_GET_CAUGHT))
             {
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = temp_dexNum;
                 sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
@@ -2773,8 +2911,11 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 ignored)
     if (dexNum != 0xFFFF)
     {
         spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
-        gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
-        gSprites[spriteId].data[5] = -32;
+        if (spriteId < MAX_SPRITES)
+        {
+            gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+            gSprites[spriteId].data[5] = -32;
+        }
     }
 
     // Create mid mon sprite
@@ -2782,8 +2923,11 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 ignored)
     if (dexNum != 0xFFFF)
     {
         spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
-        gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
-        gSprites[spriteId].data[5] = 0;
+        if (spriteId < MAX_SPRITES)
+        {
+            gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+            gSprites[spriteId].data[5] = 0;
+        }
     }
 
     // Create bottom mon sprite
@@ -2791,8 +2935,11 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 ignored)
     if (dexNum != 0xFFFF)
     {
         spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
-        gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
-        gSprites[spriteId].data[5] = 32;
+        if (spriteId < MAX_SPRITES)
+        {
+            gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+            gSprites[spriteId].data[5] = 32;
+        }
     }
 
     CreateMonListEntry(0, selectedMon, ignored);
@@ -2817,7 +2964,7 @@ static bool8 UpdateDexListScroll(u8 direction, u8 monMoveIncrement, u8 scrollTim
         case 1: // Up
             for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
             {
-                if (sPokedexView->monSpriteIds[i] != 0xFFFF)
+                if (sPokedexView->monSpriteIds[i] < MAX_SPRITES)
                     gSprites[sPokedexView->monSpriteIds[i]].data[5] += monMoveIncrement;
             }
             step = LIST_SCROLL_STEP * (scrollTimerMax - sPokedexView->scrollTimer) / scrollTimerMax;
@@ -2827,7 +2974,7 @@ static bool8 UpdateDexListScroll(u8 direction, u8 monMoveIncrement, u8 scrollTim
         case 2: // Down
             for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
             {
-                if (sPokedexView->monSpriteIds[i] != 0xFFFF)
+                if (sPokedexView->monSpriteIds[i] < MAX_SPRITES)
                     gSprites[sPokedexView->monSpriteIds[i]].data[5] -= monMoveIncrement;
             }
             step = LIST_SCROLL_STEP * (scrollTimerMax - sPokedexView->scrollTimer) / scrollTimerMax;
@@ -2857,8 +3004,11 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
         if (dexNum != 0xFFFF)
         {
             spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
-            gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
-            gSprites[spriteId].data[5] = -64;
+            if (spriteId < MAX_SPRITES)
+            {
+                gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+                gSprites[spriteId].data[5] = -64;
+            }
         }
         if (sPokedexView->listVOffset > 0)
             sPokedexView->listVOffset--;
@@ -2870,8 +3020,11 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
         if (dexNum != 0xFFFF)
         {
             spriteId = CreatePokedexMonSprite(dexNum, SCROLLING_MON_X, 0x50);
-            gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
-            gSprites[spriteId].data[5] = 64;
+            if (spriteId < MAX_SPRITES)
+            {
+                gSprites[spriteId].callback = SpriteCB_PokedexListMonSprite;
+                gSprites[spriteId].data[5] = 64;
+            }
         }
         if (sPokedexView->listVOffset < LIST_SCROLL_STEP - 1)
             sPokedexView->listVOffset++;
@@ -2889,6 +3042,12 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 ignored)
     u8 i;
     u16 startingPos;
     u8 scrollDir = 0;
+
+    if (sPokedexView->pokemonListCount <= 1)
+    {
+        sPokedexView->scrollSpeed = 0;
+        return selectedMon < sPokedexView->pokemonListCount ? selectedMon : 0;
+    }
 
     if (JOY_HELD(DPAD_UP) && (selectedMon > 0))
     {
@@ -2960,7 +3119,8 @@ static void UpdateSelectedMonSpriteId(void)
     {
         u16 spriteId = sPokedexView->monSpriteIds[i];
 
-        if (gSprites[spriteId].x2 == 0 && gSprites[spriteId].y2 == 0 && spriteId != 0xFFFF)
+        if (spriteId < MAX_SPRITES
+         && gSprites[spriteId].x2 == 0 && gSprites[spriteId].y2 == 0)
             sPokedexView->selectedMonSpriteId = spriteId;
     }
 }
@@ -2970,13 +3130,17 @@ static bool8 TryDoInfoScreenScroll(void)
     u16 nextPokemon;
     u16 selectedPokemon = sPokedexView->selectedPokemon;
 
+    if (sPokedexView->pokemonListCount <= 1)
+        return FALSE;
+
     if (sPokedexView->sEvoScreenData.fromEvoPage)
         return FALSE;
 
     if (JOY_NEW(DPAD_UP) && selectedPokemon)
     {
+        u16 guard = 0;
         nextPokemon = selectedPokemon;
-        while (nextPokemon != 0)
+        while (nextPokemon != 0 && guard++ < sPokedexView->pokemonListCount)
         {
             nextPokemon = GetNextPosition(1, nextPokemon, 0, sPokedexView->pokemonListCount - 1);
 
@@ -2998,8 +3162,9 @@ static bool8 TryDoInfoScreenScroll(void)
     }
     else if (JOY_NEW(DPAD_DOWN) && selectedPokemon < sPokedexView->pokemonListCount - 1)
     {
+        u16 guard = 0;
         nextPokemon = selectedPokemon;
-        while (nextPokemon < sPokedexView->pokemonListCount - 1)
+        while (nextPokemon < sPokedexView->pokemonListCount - 1 && guard++ < sPokedexView->pokemonListCount)
         {
             nextPokemon = GetNextPosition(0, nextPokemon, 0, sPokedexView->pokemonListCount - 1);
 
@@ -3028,7 +3193,7 @@ static u8 ClearMonSprites(void)
 
     for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
     {
-        if (sPokedexView->monSpriteIds[i] != 0xFFFF)
+        if (IsPokedexSpriteId(sPokedexView->monSpriteIds[i]))
         {
             FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[i]);
             sPokedexView->monSpriteIds[i] = 0xFFFF;
@@ -3057,6 +3222,9 @@ static u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y)
         {
             u8 spriteId = CreateMonSpriteFromNationalDexNumberHGSS(num, x, y, i);
 
+            if (spriteId >= MAX_SPRITES)
+                return SPRITE_NONE;
+
             gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
             gSprites[spriteId].oam.priority = 3;
             gSprites[spriteId].data[0] = 0;
@@ -3073,6 +3241,18 @@ static u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y)
 #define LIST_RIGHT_SIDE_TEXT_X 204
 #define LIST_RIGHT_SIDE_TEXT_X_OFFSET 13
 #define LIST_RIGHT_SIDE_TEXT_Y_OFFSET 13
+static void SetPokedexInterfaceSpriteAnim(u8 spriteId, u8 animNum)
+{
+    if (spriteId < MAX_SPRITES)
+        StartSpriteAnim(&gSprites[spriteId], animNum);
+}
+
+static void SetPokedexInterfaceSpriteInvisible(u8 spriteId)
+{
+    if (spriteId < MAX_SPRITES)
+        gSprites[spriteId].invisible = TRUE;
+}
+
 static void CreateInterfaceSprites(u8 page)
 {
     u8 spriteId;
@@ -3081,10 +3261,14 @@ static void CreateInterfaceSprites(u8 page)
 
     // Scroll arrows
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 10, 4, 0);
-    gSprites[spriteId].sIsDownArrow = FALSE;
+    if (spriteId < MAX_SPRITES)
+        gSprites[spriteId].sIsDownArrow = FALSE;
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 10, 156, 0);
-    gSprites[spriteId].sIsDownArrow = TRUE;
-    gSprites[spriteId].vFlip = TRUE;
+    if (spriteId < MAX_SPRITES)
+    {
+        gSprites[spriteId].sIsDownArrow = TRUE;
+        gSprites[spriteId].vFlip = TRUE;
+    }
 
     CreateSprite(&sScrollBarSpriteTemplate, 6, 20, 0);
 
@@ -3096,54 +3280,54 @@ static void CreateInterfaceSprites(u8 page)
         CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 6, 1);
         // Hoenn own
         spriteId = CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 7, 1);
-        StartSpriteAnim(&gSprites[spriteId], 1);
+        SetPokedexInterfaceSpriteAnim(spriteId, 1);
 
         // Hoenn seen value - 100s
         drawNextDigit = FALSE;
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X + LIST_RIGHT_SIDE_TEXT_X_OFFSET, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = sPokedexView->seenCount / 100;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         if (digitNum != 0)
             drawNextDigit = TRUE;
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn seen value - 10s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X + LIST_RIGHT_SIDE_TEXT_X_OFFSET + 8, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (sPokedexView->seenCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit)
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn seen value - 1s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X + LIST_RIGHT_SIDE_TEXT_X_OFFSET + 16, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (sPokedexView->seenCount % 100) % 10;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
 
 
         // Hoenn owned value - 100s
         drawNextDigit = FALSE;
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X + LIST_RIGHT_SIDE_TEXT_X_OFFSET, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = sPokedexView->ownCount / 100;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         if (digitNum != 0)
             drawNextDigit = TRUE;
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn owned value - 10s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X + LIST_RIGHT_SIDE_TEXT_X_OFFSET + 8, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (sPokedexView->ownCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit)
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn owned value - 1s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X + LIST_RIGHT_SIDE_TEXT_X_OFFSET + 16, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (sPokedexView->ownCount % 100) % 10;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
     }
     else if (page == PAGE_MAIN)
     {
@@ -3160,75 +3344,75 @@ static void CreateInterfaceSprites(u8 page)
         CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 6, 1);
         // Hoenn own
         spriteId = CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 7, 1);
-        StartSpriteAnim(&gSprites[spriteId], 1);
+        SetPokedexInterfaceSpriteAnim(spriteId, 1);
 
         // National text
         spriteId = CreateSprite(&sHoennNationalTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 73 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET - 6, 1);
-        StartSpriteAnim(&gSprites[spriteId], 1);
+        SetPokedexInterfaceSpriteAnim(spriteId, 1);
         // National seen
         CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 78 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 6, 1);
         // National own
         spriteId = CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 88 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 6, 1);
-        StartSpriteAnim(&gSprites[spriteId], 1);
+        SetPokedexInterfaceSpriteAnim(spriteId, 1);
 
         // Hoenn seen value - 100s
         seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
         drawNextDigit = FALSE;
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX100s, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = seenOwnedCount / 100;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         if (digitNum != 0)
             drawNextDigit = TRUE;
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn seen value - 10s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX10s, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (seenOwnedCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit)
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn seen value - 1s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX1s, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (seenOwnedCount % 100) % 10;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
 
         seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
         // Hoenn owned value - 100s
         drawNextDigit = FALSE;
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX100s, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = seenOwnedCount / 100;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         if (digitNum != 0)
             drawNextDigit = TRUE;
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn owned value - 10s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX10s, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (seenOwnedCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit)
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // Hoenn owned value - 1s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX1s, 55 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = (seenOwnedCount % 100) % 10;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
 
         //****************************
         // National seen value - 1000s
         drawNextDigit = FALSE;
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX1000s, 78 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = sPokedexView->seenCount / 1000;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         if (digitNum != 0)
             drawNextDigit = TRUE;
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // National seen value - 100s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX100s, 78 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
@@ -3236,33 +3420,33 @@ static void CreateInterfaceSprites(u8 page)
         if (digitNum != 0 || drawNextDigit)
         {
             drawNextDigit = TRUE;
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         }
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // National seen value - 10s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX10s, 78 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = ((sPokedexView->seenCount % 1000) % 100) / 10;
         if (digitNum != 0 || drawNextDigit)
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // National seen value - 1s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX1s, 78 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = ((sPokedexView->seenCount % 1000) % 100) % 10;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
 
         // National owned value - 1000s
         drawNextDigit = FALSE;
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX1000s, 88 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = sPokedexView->ownCount / 1000;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         if (digitNum != 0)
             drawNextDigit = TRUE;
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // National owned value - 100s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX100s, 88 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
@@ -3270,34 +3454,34 @@ static void CreateInterfaceSprites(u8 page)
         if (digitNum != 0 || drawNextDigit)
         {
             drawNextDigit = TRUE;
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         }
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // National owned value - 10s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX10s, 88 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = ((sPokedexView->ownCount % 1000) % 100) / 10;
         if (digitNum != 0 || drawNextDigit)
-            StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
         else
-            gSprites[spriteId].invisible = TRUE;
+            SetPokedexInterfaceSpriteInvisible(spriteId);
 
         // National owned value - 1s
         spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX1s, 88 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET, 1);
         digitNum = ((sPokedexView->ownCount % 1000) % 100) % 10;
-        StartSpriteAnim(&gSprites[spriteId], digitNum);
+        SetPokedexInterfaceSpriteAnim(spriteId, digitNum);
     }
 
     if (page == PAGE_MAIN)
     {
         spriteId = CreateSprite(&sDexListStartMenuCursorSpriteTemplate, 168, 96, 1);
-        gSprites[spriteId].invisible = TRUE;
+        SetPokedexInterfaceSpriteInvisible(spriteId);
     }
     else // PAGE_SEARCH_RESULTS
     {
         spriteId = CreateSprite(&sDexListStartMenuCursorSpriteTemplate, 168, 80, 1);
-        gSprites[spriteId].invisible = TRUE;
+        SetPokedexInterfaceSpriteInvisible(spriteId);
     }
 }
 
@@ -3308,6 +3492,12 @@ static void SpriteCB_EndMoveMonForInfoScreen(struct Sprite *sprite)
 
 static void SpriteCB_SeenOwnInfo(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
         DestroySprite(sprite);
 }
@@ -3340,9 +3530,16 @@ static void SpriteCB_PokedexListMonSprite(struct Sprite *sprite)
 {
     u8 monId = sprite->data[1];
 
+    if (sPokedexView == NULL || monId >= MAX_MONS_ON_SCREEN)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
     {
-        FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[monId]);
+        if (IsPokedexSpriteId(sPokedexView->monSpriteIds[monId]))
+            FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[monId]);
         sPokedexView->monSpriteIds[monId] = 0xFFFF;
     }
     else
@@ -3367,7 +3564,8 @@ static void SpriteCB_PokedexListMonSprite(struct Sprite *sprite)
 
         if ((sprite->data[5] <= -64 || sprite->data[5] >= 64) && sprite->data[0] != 0)
         {
-            FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[monId]);
+            if (IsPokedexSpriteId(sPokedexView->monSpriteIds[monId]))
+                FreeAndDestroyMonPicSprite(sPokedexView->monSpriteIds[monId]);
             sPokedexView->monSpriteIds[monId] = 0xFFFF;
         }
     }
@@ -3375,14 +3573,31 @@ static void SpriteCB_PokedexListMonSprite(struct Sprite *sprite)
 
 static void SpriteCB_Scrollbar(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
         DestroySprite(sprite);
+    else if (sPokedexView->pokemonListCount <= 1)
+        sprite->invisible = TRUE;
     else
+    {
+        sprite->invisible = FALSE;
         sprite->y2 = sPokedexView->selectedPokemon * 120 / (sPokedexView->pokemonListCount - 1);
+    }
 }
 
 static void SpriteCB_ScrollArrow(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
     {
         DestroySprite(sprite);
@@ -3390,6 +3605,12 @@ static void SpriteCB_ScrollArrow(struct Sprite *sprite)
     else
     {
         u8 r0;
+
+        if (sPokedexView->pokemonListCount <= 1)
+        {
+            sprite->invisible = TRUE;
+            return;
+        }
 
         if (sprite->sIsDownArrow)
         {
@@ -3418,12 +3639,24 @@ static void SpriteCB_ScrollArrow(struct Sprite *sprite)
 
 static void SpriteCB_DexListInterfaceText(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
         DestroySprite(sprite);
 }
 
 static void SpriteCB_RotatingPokeBall(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
     {
         DestroySprite(sprite);
@@ -3449,6 +3682,12 @@ static void SpriteCB_RotatingPokeBall(struct Sprite *sprite)
 
 static void SpriteCB_DexListStartMenuCursor(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
     {
         DestroySprite(sprite);
@@ -3565,21 +3804,29 @@ static const u8 sBaseStatOffsets[] =
 };
 static void TryDestroyStatBars(void)
 {
+    if (sPokedexView == NULL)
+        return;
+
     if (sPokedexView->statBarsSpriteId != 0xFF)
     {
         FreeSpriteTilesByTag(TAG_STAT_BAR);
         //FreeSpriteOamMatrix(&gSprites[sPokedexView->statBarsSpriteId]);
-        DestroySprite(&gSprites[sPokedexView->statBarsSpriteId]);
+        if (sPokedexView->statBarsSpriteId < MAX_SPRITES)
+            DestroySprite(&gSprites[sPokedexView->statBarsSpriteId]);
         sPokedexView->statBarsSpriteId = 0xFF;
     }
 }
 static void TryDestroyStatBarsBg(void)
 {
+    if (sPokedexView == NULL)
+        return;
+
     if (sPokedexView->statBarsBgSpriteId != 0xFF)
     {
         FreeSpriteTilesByTag(TAG_STAT_BAR_BG);
         //FreeSpriteOamMatrix(&gSprites[sPokedexView->statBarsBgSpriteId]);
-        DestroySprite(&gSprites[sPokedexView->statBarsBgSpriteId]);
+        if (sPokedexView->statBarsBgSpriteId < MAX_SPRITES)
+            DestroySprite(&gSprites[sPokedexView->statBarsBgSpriteId]);
         sPokedexView->statBarsBgSpriteId = 0xFF;
     }
 }
@@ -3587,6 +3834,10 @@ static void CreateStatBars(struct PokedexListItem *dexMon)
 {
     u8 offset_x = 184; //Moves the complete stat box left/right
     u8 offset_y = 16; //Moves the complete stat box up/down
+
+    if (sPokedexView == NULL || dexMon == NULL || dexMon->dexNum == 0xFFFF)
+        return;
+
     TryDestroyStatBars();
 
     sPokedexView->justScrolled = FALSE;
@@ -3599,6 +3850,9 @@ static void CreateStatBars(struct PokedexListItem *dexMon)
         static const u8 sBarsYOffset[] = {3, 13, 23, 33, 43, 53};
         struct SpriteSheet sheet = {gfx, 64 * 64, TAG_STAT_BAR};
         enum Species species = NationalPokedexNumToSpecies(dexMon->dexNum);
+
+        if (gfx == NULL)
+            return;
 
         memcpy(gfx, sStatBarsGfx, sizeof(sStatBarsGfx));
         for (i = 0; i < NUM_STATS; i++)
@@ -3634,7 +3888,7 @@ static void CreateStatBars(struct PokedexListItem *dexMon)
     {
         return;
     }
-    sPokedexView->statBarsSpriteId = CreateSprite(&sStatBarSpriteTemplate, 36+offset_x, 107+offset_y, 10);
+    sPokedexView->statBarsSpriteId = CreateSpriteUnchecked(&sStatBarSpriteTemplate, 36+offset_x, 107+offset_y, 10);
 }
 static void CreateStatBarsBg(void) //stat bars background text
 {
@@ -3642,37 +3896,60 @@ static void CreateStatBarsBg(void) //stat bars background text
     u8 offset_x = 184; //Moves the complete stat box left/right
     u8 offset_y = 16; //Moves the complete stat box up/down
 
+    if (sPokedexView == NULL)
+        return;
+
     TryDestroyStatBarsBg();
 
     LoadSpriteSheet(&sheetStatBarsBg);
-    sPokedexView->statBarsBgSpriteId = CreateSprite(&sStatBarBgSpriteTemplate, 36+offset_x, 107+offset_y, 0);
+    sPokedexView->statBarsBgSpriteId = CreateSpriteUnchecked(&sStatBarBgSpriteTemplate, 36+offset_x, 107+offset_y, 0);
 }
 // Hack to destroy sprites when a Pokémon data is being loaded in
 static bool32 IsMonInfoBeingLoaded(void)
 {
-    return (gSprites[sPokedexView->selectedMonSpriteId].callback == SpriteCB_MoveMonForInfoScreen);
+    return sPokedexView != NULL
+        && sPokedexView->selectedMonSpriteId < MAX_SPRITES
+        && gSprites[sPokedexView->selectedMonSpriteId].callback == SpriteCB_MoveMonForInfoScreen;
 }
 static void SpriteCB_StatBars(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (IsMonInfoBeingLoaded())
         sprite->invisible = TRUE;
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
     {
         FreeSpriteTilesByTag(TAG_STAT_BAR);
-        FreeSpriteOamMatrix(&gSprites[sPokedexView->statBarsSpriteId]);
-        DestroySprite(&gSprites[sPokedexView->statBarsSpriteId]);
+        if (sPokedexView->statBarsSpriteId < MAX_SPRITES)
+        {
+            FreeSpriteOamMatrix(&gSprites[sPokedexView->statBarsSpriteId]);
+            DestroySprite(&gSprites[sPokedexView->statBarsSpriteId]);
+        }
         sPokedexView->statBarsSpriteId = 0xFF;
     }
 }
 static void SpriteCB_StatBarsBg(struct Sprite *sprite)
 {
+    if (sPokedexView == NULL)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+
     if (IsMonInfoBeingLoaded())
         sprite->invisible = TRUE;
     if (sPokedexView->currentPage != PAGE_MAIN && sPokedexView->currentPage != PAGE_SEARCH_RESULTS)
     {
         FreeSpriteTilesByTag(TAG_STAT_BAR_BG);
-        FreeSpriteOamMatrix(&gSprites[sPokedexView->statBarsBgSpriteId]);
-        DestroySprite(&gSprites[sPokedexView->statBarsBgSpriteId]);
+        if (sPokedexView->statBarsBgSpriteId < MAX_SPRITES)
+        {
+            FreeSpriteOamMatrix(&gSprites[sPokedexView->statBarsBgSpriteId]);
+            DestroySprite(&gSprites[sPokedexView->statBarsBgSpriteId]);
+        }
         sPokedexView->statBarsBgSpriteId = 0xFF;
     }
 }
@@ -3691,13 +3968,22 @@ static void SpriteCB_StatBarsBg(struct Sprite *sprite)
 #define tMonSpriteId     data[4]
 #define tTrainerSpriteId data[5]
 
+static void ReleaseInfoScreenMonSprite(u8 taskId)
+{
+    FreePokedexMonPicTaskData(taskId, 4);
+    gTasks[taskId].tMonSpriteId = SPRITE_NONE;
+    gTasks[taskId].tMonSpriteDone = FALSE;
+}
+
 static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
 {
     u8 taskId;
 
     sPokedexListItem = item;
     gAreaTimeOfDay = GetTimeOfDayForDex();
-    taskId = CreateTask(Task_LoadInfoScreen, 0);
+    taskId = CreatePokedexTask(Task_LoadInfoScreen, 0);
+    if (taskId == TASK_NONE)
+        return TASK_NONE;
     gTasks[taskId].tScrolling = FALSE;
     gTasks[taskId].tMonSpriteDone = TRUE; // Already has sprite from list view
     gTasks[taskId].tBgLoaded = FALSE;
@@ -3718,6 +4004,8 @@ static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
 
 static bool8 IsInfoScreenScrolling(u8 taskId)
 {
+    if (!IsPokedexTaskActive(taskId))
+        return FALSE;
     if (!gTasks[taskId].tScrolling && gTasks[taskId].func == Task_HandleInfoScreenInput)
         return FALSE;
     else
@@ -3790,7 +4078,8 @@ static void Task_LoadInfoScreen(u8 taskId)
         if (!gTasks[taskId].tMonSpriteDone)
         {
             gTasks[taskId].tMonSpriteId = (u16)CreateMonSpriteFromNationalDexNumberHGSS(sPokedexListItem->dexNum, MON_PAGE_X, MON_PAGE_Y, 0);
-            gSprites[gTasks[taskId].tMonSpriteId].oam.priority = 0;
+            if (IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
+                gSprites[gTasks[taskId].tMonSpriteId].oam.priority = 0;
         }
         gMain.state++;
         break;
@@ -3800,7 +4089,7 @@ static void Task_LoadInfoScreen(u8 taskId)
 
         if (gTasks[taskId].tBgLoaded)
             preservedPalettes = 0x14; // each bit represents a palette index
-        if (gTasks[taskId].tMonSpriteDone)
+        if (gTasks[taskId].tMonSpriteDone && IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
             preservedPalettes |= (1 << (gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum + 16));
         BeginNormalPaletteFade(~preservedPalettes, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(gPokedexVBlankCB);
@@ -3890,7 +4179,7 @@ static void Task_SwitchScreensFromInfoScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        ReleaseInfoScreenMonSprite(taskId);
         switch (sPokedexView->screenSwitchState)
         {
         case 1:
@@ -3911,7 +4200,7 @@ static void Task_LoadInfoScreenWaitForFade(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        ReleaseInfoScreenMonSprite(taskId);
         gTasks[taskId].func = Task_LoadInfoScreen;
     }
 }
@@ -3920,7 +4209,7 @@ static void Task_ExitInfoScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        ReleaseInfoScreenMonSprite(taskId);
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
     }
@@ -4107,6 +4396,13 @@ void Task_DisplayCaughtMonDexPageHGSS(u8 taskId)
         break;
     case 1:
         sPokedexView = AllocZeroed(sizeof(struct PokedexView)); //for type icons
+        if (sPokedexView == NULL)
+        {
+            FreeInfoScreenWindowAndBgBuffers();
+            SetVBlankCallback(gPokedexVBlankCB);
+            DestroyTask(taskId);
+            return;
+        }
         ResetPokedexView(sPokedexView);
 
         if (GetSpeciesFormTable(species) != NULL)
@@ -4143,7 +4439,8 @@ void Task_DisplayCaughtMonDexPageHGSS(u8 taskId)
         const u16 *paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, FALSE, personality);
 
         spriteId = Pokedex_CreateCaughtMonSprite(species, MON_PAGE_X, MON_PAGE_Y);
-        LoadPalette(paletteData, OBJ_PLTT_ID(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+        if (spriteId < MAX_SPRITES)
+            LoadPalette(paletteData, OBJ_PLTT_ID(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
         SetVBlankCallback(gPokedexVBlankCB);
         gTasks[taskId].tMonSpriteId = spriteId;
@@ -4177,7 +4474,8 @@ static void Task_HandleCaughtMonPageInput(u8 taskId)
         BeginNormalPaletteFade(PALETTES_BG, 0, 0, 16, RGB_BLACK);
         SetSpriteInvisibility(0, TRUE);
         SetSpriteInvisibility(1, TRUE);
-        gSprites[gTasks[taskId].tMonSpriteId].callback = SpriteCB_SlideCaughtMonToCenter;
+        if (IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
+            gSprites[gTasks[taskId].tMonSpriteId].callback = SpriteCB_SlideCaughtMonToCenter;
         gTasks[taskId].func = Task_ExitCaughtMonPage;
     }
     // Flicker caught screen color
@@ -4220,14 +4518,20 @@ static void Task_ExitCaughtMonPage(u8 taskId)
         species = gTasks[taskId].tSpecies;
         otId = ((u16)gTasks[taskId].tOtIdHi << 16) | (u16)gTasks[taskId].tOtIdLo;
         personality = ((u16)gTasks[taskId].tPersonalityHi << 16) | (u16)gTasks[taskId].tPersonalityLo;
-        paletteNum = gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum;
-        paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, otId, personality);
-        LoadPalette(paletteData, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+        if (IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
+        {
+            paletteNum = gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum;
+            paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, otId, personality);
+            LoadPalette(paletteData, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+        }
 
         if (sPokedexView)
         {
+            SetVBlankCallback(NULL);
+            ResetSpriteData();
             Free(sPokedexView);
             sPokedexView = NULL;
+            sPokedexListItem = NULL;
         }
 
         DestroyTask(taskId);
@@ -4329,13 +4633,18 @@ static void PrintStatsScreenTextSmallWhite(u8 windowId, const u8* str, u8 left, 
 //Type Icon
 static void SetSpriteInvisibility(u8 spriteArrayId, bool8 invisible)
 {
-    gSprites[sPokedexView->typeIconSpriteIds[spriteArrayId]].invisible = invisible;
+    if (spriteArrayId < ARRAY_COUNT(sPokedexView->typeIconSpriteIds)
+     && sPokedexView->typeIconSpriteIds[spriteArrayId] < MAX_SPRITES)
+        gSprites[sPokedexView->typeIconSpriteIds[spriteArrayId]].invisible = invisible;
 }
 
 static void SetTypeIconPosAndPal(u8 typeId, u8 x, u8 y, u8 spriteArrayId)
 {
     struct Sprite *sprite;
 
+    if (spriteArrayId >= ARRAY_COUNT(sPokedexView->typeIconSpriteIds)
+     || sPokedexView->typeIconSpriteIds[spriteArrayId] >= MAX_SPRITES)
+        return;
     sprite = &gSprites[sPokedexView->typeIconSpriteIds[spriteArrayId]];
     StartSpriteAnim(sprite, typeId);
     if (typeId < NUMBER_OF_MON_TYPES)
@@ -4387,7 +4696,7 @@ static void CreateTypeIconSprites(void)
     for (i = 0; i < 2; i++)
     {
         if (sPokedexView->typeIconSpriteIds[i] == 0xFF)
-            sPokedexView->typeIconSpriteIds[i] = CreateSprite(&gSpriteTemplate_MoveTypes, 10, 10, 2);
+            sPokedexView->typeIconSpriteIds[i] = CreateSpriteUnchecked(&gSpriteTemplate_MoveTypes, 10, 10, 2);
 
         SetSpriteInvisibility(i, TRUE);
     }
@@ -4710,7 +5019,10 @@ static void LoadTilesetTilemapHGSS(u8 page)
 static u8 ShowCategoryIcon(enum DamageCategory category)
 {
     if (sPokedexView->categoryIconSpriteId == 0xFF)
-        sPokedexView->categoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 139, 90, 0);
+        sPokedexView->categoryIconSpriteId = CreateSpriteUnchecked(&gSpriteTemplate_CategoryIcons, 139, 90, 0);
+
+    if (sPokedexView->categoryIconSpriteId >= MAX_SPRITES)
+        return SPRITE_NONE;
 
     gSprites[sPokedexView->categoryIconSpriteId].invisible = FALSE;
     StartSpriteAnim(&gSprites[sPokedexView->categoryIconSpriteId], category);
@@ -4719,7 +5031,7 @@ static u8 ShowCategoryIcon(enum DamageCategory category)
 
 static void DestroyCategoryIcon(void)
 {
-    if (sPokedexView->categoryIconSpriteId != 0xFF)
+    if (sPokedexView->categoryIconSpriteId < MAX_SPRITES)
         DestroySprite(&gSprites[sPokedexView->categoryIconSpriteId]);
     sPokedexView->categoryIconSpriteId = 0xFF;
 }
@@ -4820,6 +5132,10 @@ static void Task_LoadStatsScreen(u8 taskId)
         {
             u16 r2;
 
+            // Data[3] owns the optional move-item sprite.  Do not let the
+            // zeroed task slot be mistaken for an existing sprite.
+            gTasks[taskId].data[3] = SPRITE_NONE;
+
             sPokedexView->currentPage = STATS_SCREEN;
             gPokedexVBlankCB = gMain.vblankCallback;
             SetVBlankCallback(NULL);
@@ -4874,8 +5190,9 @@ static void Task_LoadStatsScreen(u8 taskId)
             u32 personality = GetPokedexMonPersonality(species);
             FreeMonIconPalettes(); //Free space for new pallete
             LoadMonIconPalettePersonality(species, personality); //Loads pallete for current mon
-            gTasks[taskId].data[6] = CreateMonIcon(species, SpriteCB_MonIcon, 18, 31, 4, personality); //Create Pokémon sprite
-            gSprites[gTasks[taskId].data[4]].oam.priority = 0;
+            gTasks[taskId].data[4] = CreateMonIcon(species, SpriteCB_MonIcon, 18, 31, 4, personality); //Create Pokémon sprite
+            if (IsPokedexSpriteId(gTasks[taskId].data[4]))
+                gSprites[gTasks[taskId].data[4]].oam.priority = 0;
         }
         gMain.state++;
         break;
@@ -4886,6 +5203,7 @@ static void Task_LoadStatsScreen(u8 taskId)
         PrintStatsScreen_Abilities(taskId);
         PrintStatsScreen_Moves_Top(taskId);
         PrintStatsScreen_Moves_Description(taskId);
+        PrintStatsScreen_DestroyMoveItemIcon(taskId);
         PrintStatsScreen_Moves_BottomText(taskId);
         PrintStatsScreen_Moves_Bottom(taskId);
         if (!sPokedexListItem->owned)
@@ -4899,7 +5217,7 @@ static void Task_LoadStatsScreen(u8 taskId)
 
         if (gTasks[taskId].data[2] != 0)
             preservedPalettes = 0x14; // each bit represents a palette index
-        if (gTasks[taskId].data[1] != 0)
+        if (gTasks[taskId].data[1] != 0 && IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
             preservedPalettes |= (1 << (gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum + 16));
         BeginNormalPaletteFade(~preservedPalettes, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(gPokedexVBlankCB);
@@ -5044,10 +5362,16 @@ static void Task_HandleStatsScreenInput(u8 taskId)
 
 static void PrintStatsScreen_DestroyMoveItemIcon(u8 taskId)
 {
+    if (taskId >= NUM_TASKS)
+        return;
     FreeSpriteTilesByTag(ITEM_TAG);                         //Destroy item icon
     FreeSpritePaletteByTag(ITEM_TAG);                       //Destroy item icon
-    FreeSpriteOamMatrix(&gSprites[gTasks[taskId].data[3]]); //Destroy item icon
-    DestroySprite(&gSprites[gTasks[taskId].data[3]]);       //Destroy item icon
+    if (IsPokedexSpriteId(gTasks[taskId].data[3]))
+    {
+        FreeSpriteOamMatrix(&gSprites[gTasks[taskId].data[3]]); //Destroy item icon
+        DestroySprite(&gSprites[gTasks[taskId].data[3]]);       //Destroy item icon
+    }
+    gTasks[taskId].data[3] = SPRITE_NONE;
 }
 
 static bool8 CalculateMoves(void)
@@ -5069,7 +5393,8 @@ static bool8 CalculateMoves(void)
     if (HGSS_SHOW_EGG_MOVES_FOR_EVOS)
     {
         enum Species preSpecies = species;
-        while (preSpecies != SPECIES_NONE)
+        u32 guard = 0;
+        while (preSpecies != SPECIES_NONE && guard++ < NUM_SPECIES)
         {
             numEggMoves = GetEggMovesBySpecies(preSpecies, statsMovesEgg);
             preSpecies = GetSpeciesPreEvolution(preSpecies);
@@ -5105,7 +5430,8 @@ static enum Move GetSelectedMove(enum Species species, u32 selected)
         if (!HGSS_SHOW_EGG_MOVES_FOR_EVOS)
             return GetSpeciesEggMoves(species)[selected];
         enum Species preSpecies = species;
-        while (GetSpeciesPreEvolution(preSpecies) != SPECIES_NONE)
+        u32 guard = 0;
+        while (GetSpeciesPreEvolution(preSpecies) != SPECIES_NONE && guard++ < NUM_SPECIES)
             preSpecies = GetSpeciesPreEvolution(preSpecies);
         return GetSpeciesEggMoves(preSpecies)[selected];
     }
@@ -5199,9 +5525,12 @@ static void PrintStatsScreen_Moves_Top(u8 taskId)
 
     //Egg/TM/Level/Tutor Item Icon
     gTasks[taskId].data[3] = AddItemIconSprite(ITEM_TAG, ITEM_TAG, item);
-    gSprites[gTasks[taskId].data[3]].x2 = 203;
-    gSprites[gTasks[taskId].data[3]].y2 = 39;
-    gSprites[gTasks[taskId].data[3]].oam.priority = 0;
+    if (IsPokedexSpriteId(gTasks[taskId].data[3]))
+    {
+        gSprites[gTasks[taskId].data[3]].x2 = 203;
+        gSprites[gTasks[taskId].data[3]].y2 = 39;
+        gSprites[gTasks[taskId].data[3]].oam.priority = 0;
+    }
 
 }
 
@@ -5859,12 +6188,15 @@ static void Task_SwitchScreensFromStatsScreen(u8 taskId)
     {
         FreeSpriteTilesByTag(ITEM_TAG);                         //Destroy item icon
         FreeSpritePaletteByTag(ITEM_TAG);                       //Destroy item icon
-        FreeSpriteOamMatrix(&gSprites[gTasks[taskId].data[3]]); //Destroy item icon
-        DestroySprite(&gSprites[gTasks[taskId].data[3]]);       //Destroy item icon
+        if (IsPokedexSpriteId(gTasks[taskId].data[3]))
+        {
+            FreeSpriteOamMatrix(&gSprites[gTasks[taskId].data[3]]); //Destroy item icon
+            DestroySprite(&gSprites[gTasks[taskId].data[3]]);       //Destroy item icon
+        }
         FreeMonIconPalettes();                                          //Destroy Pokémon icon sprite
-        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); //Destroy Pokémon icon sprite
+        FreePokedexMonIconTaskData(taskId, 4); //Destroy Pokémon icon sprite
 
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
         switch (sPokedexView->screenSwitchState)
         {
         case 1:
@@ -5893,12 +6225,15 @@ static void Task_ExitStatsScreen(u8 taskId)
     {
         FreeSpriteTilesByTag(ITEM_TAG);                         //Destroy item icon
         FreeSpritePaletteByTag(ITEM_TAG);                       //Destroy item icon
-        FreeSpriteOamMatrix(&gSprites[gTasks[taskId].data[3]]); //Destroy item icon
-        DestroySprite(&gSprites[gTasks[taskId].data[3]]);       //Destroy item icon
+        if (IsPokedexSpriteId(gTasks[taskId].data[3]))
+        {
+            FreeSpriteOamMatrix(&gSprites[gTasks[taskId].data[3]]); //Destroy item icon
+            DestroySprite(&gSprites[gTasks[taskId].data[3]]);       //Destroy item icon
+        }
         FreeMonIconPalettes();                                          //Destroy Pokémon icon sprite
-        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); //Destroy Pokémon icon sprite
+        FreePokedexMonIconTaskData(taskId, 4); //Destroy Pokémon icon sprite
 
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
     }
@@ -5954,6 +6289,7 @@ static void ResetEvoScreenDataStruct(void)
     sPokedexView->sEvoScreenData.numAllEvolutions = 0;
     sPokedexView->sEvoScreenData.numSeen = 0;
     sPokedexView->sEvoScreenData.menuPos = 0;
+    sPokedexView->sEvoScreenData.arrowSpriteId = SPRITE_NONE;
     for (i = 0; i < 10; i++)
     {
         sPokedexView->sEvoScreenData.targetSpecies[i] = 0;
@@ -5962,11 +6298,26 @@ static void ResetEvoScreenDataStruct(void)
 
 }
 
+static void AddEvolutionCount(u8 count)
+{
+    u8 capacity = ARRAY_COUNT(sPokedexView->sEvoScreenData.targetSpecies);
+
+    if (sPokedexView->sEvoScreenData.numAllEvolutions >= capacity)
+        return;
+    if (count > capacity - sPokedexView->sEvoScreenData.numAllEvolutions)
+        count = capacity - sPokedexView->sEvoScreenData.numAllEvolutions;
+    sPokedexView->sEvoScreenData.numAllEvolutions += count;
+}
+
 static void GetSeenFlagTargetSpecies(void)
 {
     u8 i;
     enum Species species;
-    for (i = 0; i < sPokedexView->sEvoScreenData.numAllEvolutions; i++)
+    sPokedexView->sEvoScreenData.numSeen = 0;
+    for (i = 0;
+         i < sPokedexView->sEvoScreenData.numAllEvolutions
+      && i < ARRAY_COUNT(sPokedexView->sEvoScreenData.targetSpecies);
+         i++)
     {
         species = sPokedexView->sEvoScreenData.targetSpecies[i];
         if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
@@ -6031,7 +6382,8 @@ static void Task_LoadEvolutionScreen(u8 taskId)
             PrintPreEvolutions(taskId, species);
             gTasks[taskId].data[4] = CreateMonIcon(species, SpriteCB_MonIcon, 18 + 32*sPokedexView->numPreEvolutions, 31, 4, personality); //Create Pokémon sprite
             EvoFormsPage_PrintNavigationButtons(); // Navigation buttons
-            gSprites[gTasks[taskId].data[4]].oam.priority = 0;
+            if (IsPokedexSpriteId(gTasks[taskId].data[4]))
+                gSprites[gTasks[taskId].data[4]].oam.priority = 0;
         }
         gMain.state++;
         break;
@@ -6049,11 +6401,25 @@ static void Task_LoadEvolutionScreen(u8 taskId)
         if (sPokedexView->sEvoScreenData.numAllEvolutions > 0 && sPokedexView->sEvoScreenData.numSeen > 0)
         {
             u32 pos;
-            for (pos = 0; !sPokedexView->sEvoScreenData.seen[pos]; pos++)
-                ;
-            sPokedexView->sEvoScreenData.menuPos = pos;
-            sPokedexView->sEvoScreenData.arrowSpriteId = CreateSprite(&gSpriteTemplate_Arrow, 7, 58 + 9 * pos, 0);
-            gSprites[sPokedexView->sEvoScreenData.arrowSpriteId].animNum = 2;
+            for (pos = 0;
+                 pos < sPokedexView->sEvoScreenData.numAllEvolutions
+              && pos < ARRAY_COUNT(sPokedexView->sEvoScreenData.seen)
+              && !sPokedexView->sEvoScreenData.seen[pos];
+                 pos++)
+            {
+            }
+            if (pos < sPokedexView->sEvoScreenData.numAllEvolutions
+             && pos < ARRAY_COUNT(sPokedexView->sEvoScreenData.seen))
+            {
+                sPokedexView->sEvoScreenData.menuPos = pos;
+                sPokedexView->sEvoScreenData.arrowSpriteId = CreateSpriteUnchecked(&gSpriteTemplate_Arrow, 7, 58 + 9 * pos, 0);
+                if (sPokedexView->sEvoScreenData.arrowSpriteId < MAX_SPRITES)
+                    gSprites[sPokedexView->sEvoScreenData.arrowSpriteId].animNum = 2;
+            }
+            else
+            {
+                sPokedexView->sEvoScreenData.numSeen = 0;
+            }
         }
         gMain.state++;
         break;
@@ -6064,7 +6430,7 @@ static void Task_LoadEvolutionScreen(u8 taskId)
 
         if (gTasks[taskId].data[2] != 0)
             preservedPalettes = 0x14; // each bit represents a palette index
-        if (gTasks[taskId].data[1] != 0)
+        if (gTasks[taskId].data[1] != 0 && IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
             preservedPalettes |= (1 << (gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum + 16));
         BeginNormalPaletteFade(~preservedPalettes, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(gPokedexVBlankCB);
@@ -6117,35 +6483,59 @@ static void Task_HandleEvolutionScreenInput(u8 taskId)
         u8 base_y = 58;
         u8 base_y_offset = 9;
         u8 pos = sPokedexView->sEvoScreenData.menuPos;
-        u8 max = sPokedexView->sEvoScreenData.numAllEvolutions - 1;
+        u8 count = sPokedexView->sEvoScreenData.numAllEvolutions;
+        u8 max;
+
+        if (count > ARRAY_COUNT(sPokedexView->sEvoScreenData.seen))
+            count = ARRAY_COUNT(sPokedexView->sEvoScreenData.seen);
+        if (count == 0)
+            return;
+        max = count - 1;
+        if (pos > max)
+            pos = 0;
         if (JOY_NEW(DPAD_DOWN))
         {
+            u8 attempts = 0;
             do
             {
                 if (pos < max)
                     pos++;
                 else
                     pos = 0;
-            } while (!sPokedexView->sEvoScreenData.seen[pos]);
-            gSprites[sPokedexView->sEvoScreenData.arrowSpriteId].y = sPokedexView->sEvoScreenData.arrowSpriteDist[pos] + base_y + base_y_offset * pos;
-            sPokedexView->sEvoScreenData.menuPos = pos;
+                attempts++;
+            } while (!sPokedexView->sEvoScreenData.seen[pos] && attempts <= max);
+            if (attempts <= max)
+            {
+                if (sPokedexView->sEvoScreenData.arrowSpriteId < MAX_SPRITES)
+                    gSprites[sPokedexView->sEvoScreenData.arrowSpriteId].y = sPokedexView->sEvoScreenData.arrowSpriteDist[pos] + base_y + base_y_offset * pos;
+                sPokedexView->sEvoScreenData.menuPos = pos;
+            }
         }
         else if (JOY_NEW(DPAD_UP))
         {
+            u8 attempts = 0;
             do
             {
                 if (pos > 0)
                     pos--;
                 else
                     pos = max;
-            } while (!sPokedexView->sEvoScreenData.seen[pos]);
+                attempts++;
+            } while (!sPokedexView->sEvoScreenData.seen[pos] && attempts <= max);
 
-            gSprites[sPokedexView->sEvoScreenData.arrowSpriteId].y = sPokedexView->sEvoScreenData.arrowSpriteDist[pos] + base_y + base_y_offset * pos;
-            sPokedexView->sEvoScreenData.menuPos = pos;
+            if (attempts <= max)
+            {
+                if (sPokedexView->sEvoScreenData.arrowSpriteId < MAX_SPRITES)
+                    gSprites[sPokedexView->sEvoScreenData.arrowSpriteId].y = sPokedexView->sEvoScreenData.arrowSpriteDist[pos] + base_y + base_y_offset * pos;
+                sPokedexView->sEvoScreenData.menuPos = pos;
+            }
         }
 
         if (JOY_NEW(A_BUTTON))
         {
+            if (sPokedexView->sEvoScreenData.menuPos >= count
+             || !sPokedexView->sEvoScreenData.seen[sPokedexView->sEvoScreenData.menuPos])
+                return;
             enum Species targetSpecies   = sPokedexView->sEvoScreenData.targetSpecies[sPokedexView->sEvoScreenData.menuPos];
             enum NationalDexOrder dexNum = SpeciesToNationalPokedexNum(targetSpecies);
             if (sPokedexView->isSearchResults && sPokedexView->originalSearchSelectionNum == 0)
@@ -6221,7 +6611,8 @@ static void HandleTargetSpeciesPrintIcon(u8 taskId, enum Species targetSpecies, 
         gTasks[taskId].data[4+base_i] = CreateMonIcon(targetSpecies, SpriteCB_MonIcon, 45 + 26*base_i, 31, 4, personality);
     else
         gTasks[taskId].data[4+base_i] = CreateMonIcon(targetSpecies, SpriteCB_MonIcon, 50 + 32*base_i, 31, 4, personality);
-    gSprites[gTasks[taskId].data[4+base_i]].oam.priority = 0;
+    if (IsPokedexSpriteId(gTasks[taskId].data[4+base_i]))
+        gSprites[gTasks[taskId].data[4+base_i]].oam.priority = 0;
 }
 
 static void CreateCaughtBallEvolutionScreen(enum Species targetSpecies, u8 x, u8 y, u16 unused)
@@ -6263,7 +6654,8 @@ static void HandlePreEvolutionSpeciesPrint(u8 taskId, enum Species preSpecies, e
         u32 personality = GetPokedexMonPersonality(preSpecies);
         LoadMonIconPalettePersonality(preSpecies, personality); //Loads pallete for current mon
         gTasks[taskId].data[4+base_i] = CreateMonIcon(preSpecies, SpriteCB_MonIcon, 18 + 32*base_i, 31, 4, personality); //Create Pokémon sprite
-        gSprites[gTasks[taskId].data[4+base_i]].oam.priority = 0;
+        if (IsPokedexSpriteId(gTasks[taskId].data[4+base_i]))
+            gSprites[gTasks[taskId].data[4+base_i]].oam.priority = 0;
     }
 }
 
@@ -6307,7 +6699,7 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
                 preEvolutionOne = baseFormSpecies;
                 numPreEvolutions += 1;
                 sPokedexView->numPreEvolutions = numPreEvolutions;
-                sPokedexView->sEvoScreenData.numAllEvolutions += numPreEvolutions;
+                AddEvolutionCount(numPreEvolutions);
                 sPokedexView->sEvoScreenData.isMega = TRUE;
 
                 CopyItemName(GetSpeciesFormChanges(species)->param1, gStringVar2); //item
@@ -6361,7 +6753,7 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
         sPokedexView->sEvoScreenData.targetSpecies[1] = preEvolutionTwo;
 
         sPokedexView->numPreEvolutions = numPreEvolutions;
-        sPokedexView->sEvoScreenData.numAllEvolutions += numPreEvolutions;
+        AddEvolutionCount(numPreEvolutions);
         return numPreEvolutions;
     }
 
@@ -6412,7 +6804,7 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
     //FillWindowPixelRect(0, PIXEL_FILL(5), 33 + 32*numPreEvolutions, 18, 1, 32); //PIXEL_FILL(15) for black
 
     sPokedexView->numPreEvolutions = numPreEvolutions;
-    sPokedexView->sEvoScreenData.numAllEvolutions += numPreEvolutions;
+    AddEvolutionCount(numPreEvolutions);
 
     return numPreEvolutions;
 }
@@ -6468,6 +6860,10 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
     if (sPokedexView->sEvoScreenData.isMega)
         return;
 
+    if (*depth_i >= ARRAY_COUNT(sPokedexView->sEvoScreenData.arrowSpriteDist)
+     || *depth_i >= ARRAY_COUNT(sPokedexView->sEvoScreenData.targetSpecies))
+        return;
+
     StringCopy(gStringVar1, GetSpeciesName(species));
 
     sPokedexView->sEvoScreenData.arrowSpriteDist[*depth_i] = numLines;
@@ -6493,11 +6889,14 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
         times = 10;
 
     gTasks[taskId].data[3] = times;
-    sPokedexView->sEvoScreenData.numAllEvolutions += times;
+    AddEvolutionCount(times);
 
     //If there are evolutions find out which and print them 1 by 1
     for (i = 0; i < times; i++)
     {
+        if (*depth_i >= ARRAY_COUNT(sPokedexView->sEvoScreenData.targetSpecies)
+         || *depth_i >= ARRAY_COUNT(sPokedexView->sEvoScreenData.arrowSpriteDist))
+            break;
         targetSpecies = evolutions[i].targetSpecies;
         if (!IsSpeciesEnabled(targetSpecies))
             continue;
@@ -6849,7 +7248,8 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
 
         numLines = CountLineBreaks(gStringVar4) * fontHeight;
 
-        sPokedexView->sEvoScreenData.arrowSpriteDist[*depth_i + 1] = numLines;
+        if (*depth_i + 1 < ARRAY_COUNT(sPokedexView->sEvoScreenData.arrowSpriteDist))
+            sPokedexView->sEvoScreenData.arrowSpriteDist[*depth_i + 1] = numLines;
 
         PrintEvolutionTargetSpeciesAndMethod(taskId, targetSpecies, depth+1, depth_i, alreadyPrintedIcons, icon_depth_i, numLines);
     }//For loop end
@@ -6861,12 +7261,13 @@ static void Task_SwitchScreensFromEvolutionScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeMonIconPalettes();                                          //Destroy Pokémon icon sprite
-        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); //Destroy Pokémon icon sprite
-        for (i = 1; i <= gTasks[taskId].data[3]; i++)
+        FreePokedexMonIconTaskData(taskId, 4); //Destroy Pokémon icon sprite
+        for (i = 1; i <= gTasks[taskId].data[3] && 4 + i < NUM_TASK_DATA; i++)
         {
-            FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4+i]]); //Destroy Pokémon icon sprite
+            FreePokedexMonIconTaskData(taskId, 4 + i); //Destroy Pokémon icon sprite
         }
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        DestroyPokedexArrowSprite(&sPokedexView->sEvoScreenData.arrowSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
 
         switch (sPokedexView->screenSwitchState)
         {
@@ -6892,12 +7293,13 @@ static void Task_ExitEvolutionScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeMonIconPalettes();                                          //Destroy Pokémon icon sprite
-        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); //Destroy Pokémon icon sprite
-        for (i = 1; i <= gTasks[taskId].data[3]; i++)
+        FreePokedexMonIconTaskData(taskId, 4); //Destroy Pokémon icon sprite
+        for (i = 1; i <= gTasks[taskId].data[3] && 4 + i < NUM_TASK_DATA; i++)
         {
-            FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4+i]]); //Destroy Pokémon icon sprite
+            FreePokedexMonIconTaskData(taskId, 4 + i); //Destroy Pokémon icon sprite
         }
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        DestroyPokedexArrowSprite(&sPokedexView->sEvoScreenData.arrowSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
 
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
@@ -6954,13 +7356,16 @@ static void Task_LoadFormsScreen(u8 taskId)
     case 3:
         if (gTasks[taskId].data[1] == 0)
         {
+            sPokedexView->sFormScreenData.arrowSpriteId = SPRITE_NONE;
+            sPokedexView->sFormScreenData.inSubmenu = FALSE;
             //Icon
             enum Species species = NationalPokedexNumToSpeciesHGSS(sPokedexListItem->dexNum);
             u32 personality = GetPokedexMonPersonality(species);
             FreeMonIconPalettes(); //Free space for new pallete
             LoadMonIconPalettePersonality(species, personality); //Loads pallete for current mon
             gTasks[taskId].data[4] = CreateMonIcon(species, SpriteCB_MonIcon, 18, 31, 4, personality); //Create Pokémon sprite
-            gSprites[gTasks[taskId].data[4]].oam.priority = 0;
+            if (IsPokedexSpriteId(gTasks[taskId].data[4]))
+                gSprites[gTasks[taskId].data[4]].oam.priority = 0;
         }
         EvoFormsPage_PrintNavigationButtons(); // Navigation buttons
         sPokedexView->sFormScreenData.menuPos = 1;
@@ -6980,7 +7385,7 @@ static void Task_LoadFormsScreen(u8 taskId)
 
         if (gTasks[taskId].data[2] != 0)
             preservedPalettes = 0x14; // each bit represents a palette index
-        if (gTasks[taskId].data[1] != 0)
+        if (gTasks[taskId].data[1] != 0 && IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
             preservedPalettes |= (1 << (gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum + 16));
         BeginNormalPaletteFade(~preservedPalettes, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(gPokedexVBlankCB);
@@ -7027,8 +7432,9 @@ static void Task_HandleFormsScreenInput(u8 taskId)
         if (JOY_NEW(A_BUTTON) && sPokedexView->sFormScreenData.numForms != 0)
         {
             sPokedexView->sFormScreenData.inSubmenu = TRUE;
-            sPokedexView->sFormScreenData.arrowSpriteId = CreateSprite(&gSpriteTemplate_Arrow, base_x + offset_x, base_y, 0);
-            gSprites[sPokedexView->sFormScreenData.arrowSpriteId].animNum = 2;
+            sPokedexView->sFormScreenData.arrowSpriteId = CreateSpriteUnchecked(&gSpriteTemplate_Arrow, base_x + offset_x, base_y, 0);
+            if (sPokedexView->sFormScreenData.arrowSpriteId < MAX_SPRITES)
+                gSprites[sPokedexView->sFormScreenData.arrowSpriteId].animNum = 2;
             EvoFormsPage_PrintNavigationButtons();
         }
 
@@ -7077,8 +7483,11 @@ static void Task_HandleFormsScreenInput(u8 taskId)
 
         row = menuPos / 7;
         column = menuPos % 7;
-        gSprites[sPokedexView->sFormScreenData.arrowSpriteId].x = base_x + offset_x * column;
-        gSprites[sPokedexView->sFormScreenData.arrowSpriteId].y = base_y + offset_y * row;
+        if (sPokedexView->sFormScreenData.arrowSpriteId < MAX_SPRITES)
+        {
+            gSprites[sPokedexView->sFormScreenData.arrowSpriteId].x = base_x + offset_x * column;
+            gSprites[sPokedexView->sFormScreenData.arrowSpriteId].y = base_y + offset_y * row;
+        }
 
         sPokedexView->sFormScreenData.menuPos = menuPos;
 
@@ -7104,7 +7513,7 @@ static void Task_HandleFormsScreenInput(u8 taskId)
 
         if (JOY_NEW(B_BUTTON))
         {
-            DestroySprite(&gSprites[sPokedexView->sFormScreenData.arrowSpriteId]);
+            DestroyPokedexArrowSprite(&sPokedexView->sFormScreenData.arrowSpriteId);
             sPokedexView->sFormScreenData.inSubmenu = FALSE;
             EvoFormsPage_PrintNavigationButtons();
         }
@@ -7142,6 +7551,10 @@ static void PrintForms(u8 taskId, enum Species species)
             continue;
         else
         {
+            // Task data[4..15] stores the icon ids used by the cleanup paths.
+            // Do not let a large form table write past the task's data array.
+            if (times >= NUM_TASK_DATA - 5)
+                break;
             u32 personality = GetPokedexMonPersonality(speciesForm);
             sPokedexView->sFormScreenData.formIds[j++] = i;
             times += 1;
@@ -7150,7 +7563,8 @@ static void PrintForms(u8 taskId, enum Species species)
                 gTasks[taskId].data[4+times] = CreateMonIcon(speciesForm, SpriteCB_MonIcon, 52 + 34*(times-1), 31, 4, personality); //Create Pokémon sprite
             else if (times < 14)
                 gTasks[taskId].data[4+times] = CreateMonIcon(speciesForm, SpriteCB_MonIcon, 18 + 34*(times-7), 70 - y_offset_icons, 4, personality); //Create Pokémon sprite
-            gSprites[gTasks[taskId].data[4+times]].oam.priority = 0;
+            if (IsPokedexSpriteId(gTasks[taskId].data[4+times]))
+                gSprites[gTasks[taskId].data[4+times]].oam.priority = 0;
         }
     }
     gTasks[taskId].data[3] = times;
@@ -7170,12 +7584,13 @@ static void Task_SwitchScreensFromFormsScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeMonIconPalettes();                                          //Destroy Pokémon icon sprite
-        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); //Destroy Pokémon icon sprite
-        for (i = 1; i <= gTasks[taskId].data[3]; i++)
+        FreePokedexMonIconTaskData(taskId, 4); //Destroy Pokémon icon sprite
+        for (i = 1; i <= gTasks[taskId].data[3] && 4 + i < NUM_TASK_DATA; i++)
         {
-            FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4+i]]); //Destroy Pokémon icon sprite
+            FreePokedexMonIconTaskData(taskId, 4 + i); //Destroy Pokémon icon sprite
         }
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        DestroyPokedexArrowSprite(&sPokedexView->sFormScreenData.arrowSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
 
         switch (sPokedexView->screenSwitchState)
         {
@@ -7195,12 +7610,13 @@ static void Task_ExitFormsScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeMonIconPalettes();                                          //Destroy Pokémon icon sprite
-        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); //Destroy Pokémon icon sprite
-        for (i = 1; i <= gTasks[taskId].data[3]; i++)
+        FreePokedexMonIconTaskData(taskId, 4); //Destroy Pokémon icon sprite
+        for (i = 1; i <= gTasks[taskId].data[3] && 4 + i < NUM_TASK_DATA; i++)
         {
-            FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4+i]]); //Destroy Pokémon icon sprite
+            FreePokedexMonIconTaskData(taskId, 4 + i); //Destroy Pokémon icon sprite
         }
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        DestroyPokedexArrowSprite(&sPokedexView->sFormScreenData.arrowSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
 
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
@@ -7263,7 +7679,8 @@ static void Task_LoadCryScreen(u8 taskId)
         break;
     case 5:
         gTasks[taskId].tMonSpriteId = CreateMonSpriteFromNationalDexNumberHGSS(sPokedexListItem->dexNum, MON_PAGE_X, MON_PAGE_Y, 0);
-        gSprites[gTasks[taskId].tMonSpriteId].oam.priority = 0;
+        if (IsPokedexSpriteId(gTasks[taskId].tMonSpriteId))
+            gSprites[gTasks[taskId].tMonSpriteId].oam.priority = 0;
         gDexCryScreenState = 0;
         gMain.state++;
         break;
@@ -7386,7 +7803,7 @@ static void Task_SwitchScreensFromCryScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         FreeCryScreen();
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
         switch (sPokedexView->screenSwitchState)
         {
         default:
@@ -7460,23 +7877,29 @@ static void Task_LoadSizeScreen(u8 taskId)
         break;
     case 5:
         spriteId = CreateSizeScreenTrainerPic(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender), 152, 56, 0);
-        gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
-        gSprites[spriteId].oam.matrixNum = 1;
-        gSprites[spriteId].oam.priority = 0;
-        gSprites[spriteId].y2 = GetTrainerOffsetFromNationalDexNumber(sPokedexListItem->dexNum);
-        SetOamMatrix(1, GetTrainerScaleFromNationalDexNumber(sPokedexListItem->dexNum), 0, 0, GetTrainerScaleFromNationalDexNumber(sPokedexListItem->dexNum));
-        LoadPalette(sSizeScreenSilhouette_Pal, OBJ_PLTT_ID2(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+        if (spriteId < MAX_SPRITES)
+        {
+            gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
+            gSprites[spriteId].oam.matrixNum = 1;
+            gSprites[spriteId].oam.priority = 0;
+            gSprites[spriteId].y2 = GetTrainerOffsetFromNationalDexNumber(sPokedexListItem->dexNum);
+            SetOamMatrix(1, GetTrainerScaleFromNationalDexNumber(sPokedexListItem->dexNum), 0, 0, GetTrainerScaleFromNationalDexNumber(sPokedexListItem->dexNum));
+            LoadPalette(sSizeScreenSilhouette_Pal, OBJ_PLTT_ID2(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+        }
         gTasks[taskId].tTrainerSpriteId = spriteId;
         gMain.state++;
         break;
     case 6:
         spriteId = CreateMonSpriteFromNationalDexNumberHGSS(sPokedexListItem->dexNum, 88, 56, 1);
-        gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
-        gSprites[spriteId].oam.matrixNum = 2;
-        gSprites[spriteId].oam.priority = 0;
-        gSprites[spriteId].y2 = GetPokemonOffsetFromNationalDexNumber(sPokedexListItem->dexNum);
-        SetOamMatrix(2, GetPokemonScaleFromNationalDexNumber(sPokedexListItem->dexNum), 0, 0, GetPokemonScaleFromNationalDexNumber(sPokedexListItem->dexNum));
-        LoadPalette(sSizeScreenSilhouette_Pal, OBJ_PLTT_ID2(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+        if (spriteId < MAX_SPRITES)
+        {
+            gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
+            gSprites[spriteId].oam.matrixNum = 2;
+            gSprites[spriteId].oam.priority = 0;
+            gSprites[spriteId].y2 = GetPokemonOffsetFromNationalDexNumber(sPokedexListItem->dexNum);
+            SetOamMatrix(2, GetPokemonScaleFromNationalDexNumber(sPokedexListItem->dexNum), 0, 0, GetPokemonScaleFromNationalDexNumber(sPokedexListItem->dexNum));
+            LoadPalette(sSizeScreenSilhouette_Pal, OBJ_PLTT_ID2(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+        }
         gTasks[taskId].tMonSpriteId = spriteId;
         CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
         CopyBgTilemapBufferToVram(1);
@@ -7555,8 +7978,8 @@ static void Task_SwitchScreensFromSizeScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
-        FreeAndDestroyTrainerPicSprite(gTasks[taskId].tTrainerSpriteId);
+        FreePokedexMonPicTaskData(taskId, 4);
+        FreePokedexTrainerPicTaskData(taskId, 5);
         switch (sPokedexView->screenSwitchState)
         {
         default:
@@ -7586,7 +8009,7 @@ static void Task_SwitchScreensFromSizeScreen(u8 taskId)
 //************************************
 static void Task_WaitForExitSearch(u8 taskId)
 {
-    if (!gTasks[gTasks[taskId].tLoadScreenTaskId].isActive)
+    if (!IsPokedexTaskActive(gTasks[taskId].tLoadScreenTaskId))
     {
         ClearMonSprites();
         TryDestroyStatBars();
@@ -7637,12 +8060,16 @@ static void Task_HandleSearchResultsInput(u8 taskId)
     }
     else
     {
-        if (JOY_NEW(A_BUTTON) && sPokedexView->pokedexList[sPokedexView->selectedPokemon].seen)
+        if (JOY_NEW(A_BUTTON)
+         && sPokedexView->selectedPokemon < sPokedexView->pokemonListCount
+         && sPokedexView->pokedexList[sPokedexView->selectedPokemon].seen)
         {
             u32 a;
 
             TryDestroyStatBars();
             UpdateSelectedMonSpriteId();
+            if (sPokedexView->selectedMonSpriteId >= MAX_SPRITES)
+                return;
             a = (1 << (gSprites[sPokedexView->selectedMonSpriteId].oam.paletteNum + 16));
             gSprites[sPokedexView->selectedMonSpriteId].callback = SpriteCB_MoveMonForInfoScreen;
             BeginNormalPaletteFade(~a, 0, 0, 0x10, RGB_BLACK);
@@ -7662,8 +8089,12 @@ static void Task_HandleSearchResultsInput(u8 taskId)
         }
         else if (JOY_NEW(SELECT_BUTTON))
         {
+            u8 searchTaskId;
+            searchTaskId = LoadSearchMenu();
+            if (searchTaskId == TASK_NONE)
+                return;
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
-            gTasks[taskId].tLoadScreenTaskId = LoadSearchMenu();
+            gTasks[taskId].tLoadScreenTaskId = searchTaskId;
             sPokedexView->screenSwitchState = 0;
             gTasks[taskId].func = Task_WaitForExitSearch;
             PlaySE(SE_PC_LOGIN);
@@ -7721,6 +8152,8 @@ static void Task_HandleSearchResultsStartMenuInput(u8 taskId)
                 gMain.newKeys |= START_BUTTON;
                 break;
             case 2: //LIST BOTTOM
+                if (sPokedexView->pokemonListCount == 0)
+                    break;
                 sPokedexView->selectedPokemon = sPokedexView->pokemonListCount - 1;
                 sPokedexView->pokeBallRotation = sPokedexView->pokemonListCount * 16 + POKEBALL_ROTATION_BOTTOM;
                 ClearMonSprites();
@@ -7762,10 +8195,24 @@ static void Task_HandleSearchResultsStartMenuInput(u8 taskId)
 
 static void Task_OpenSearchResultsInfoScreenAfterMonMovement(u8 taskId)
 {
+    if (sPokedexView->selectedMonSpriteId >= MAX_SPRITES)
+    {
+        gTasks[taskId].func = Task_HandleSearchResultsInput;
+        return;
+    }
+
     if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
     {
+        u8 infoTaskId;
         sPokedexView->currentPageBackup = sPokedexView->currentPage;
-        gTasks[taskId].tLoadScreenTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
+        infoTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
+        if (infoTaskId == TASK_NONE)
+        {
+            gSprites[sPokedexView->selectedMonSpriteId].callback = SpriteCB_PokedexListMonSprite;
+            gTasks[taskId].func = Task_HandleSearchResultsInput;
+            return;
+        }
+        gTasks[taskId].tLoadScreenTaskId = infoTaskId;
         sPokedexView->selectedMonSpriteId = -1;
         gTasks[taskId].func = Task_WaitForExitSearchResultsInfoScreen;
     }
@@ -7773,7 +8220,7 @@ static void Task_OpenSearchResultsInfoScreenAfterMonMovement(u8 taskId)
 
 static void Task_WaitForExitSearchResultsInfoScreen(u8 taskId)
 {
-    if (gTasks[gTasks[taskId].tLoadScreenTaskId].isActive)
+    if (IsPokedexTaskActive(gTasks[taskId].tLoadScreenTaskId))
     {
         // While active, handle scroll input
         if (sPokedexView->currentPage == PAGE_INFO && !IsInfoScreenScrolling(gTasks[taskId].tLoadScreenTaskId) && TryDoInfoScreenScroll())
@@ -7935,12 +8382,14 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
         }
     }
 
+    ClampPokedexSelection();
+
     return resultsCount;
 }
 
 static u8 LoadSearchMenu(void)
 {
-    return CreateTask(Task_LoadSearchMenu, 0);
+    return CreatePokedexTask(Task_LoadSearchMenu, 0);
 }
 
 static void PrintSearchTextToFit(const u8 *str, u32 x, u32 y, u32 width)
@@ -8750,6 +9199,12 @@ static bool8 SearchParamCantScrollDown(u8 taskId)
 
 static void SpriteCB_SearchParameterScrollArrow(struct Sprite *sprite)
 {
+    if (!IsPokedexTaskActive(sprite->sTaskId))
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
+
     if (gTasks[sprite->sTaskId].func == Task_HandleSearchParameterInput)
     {
         u8 val;
@@ -8783,15 +9238,21 @@ static void CreateSearchParameterScrollArrows(u8 taskId)
     u8 spriteId;
 
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, 4, 0);
-    gSprites[spriteId].sTaskId = taskId;
-    gSprites[spriteId].sIsDownArrow = FALSE;
-    gSprites[spriteId].callback = SpriteCB_SearchParameterScrollArrow;
+    if (spriteId < MAX_SPRITES)
+    {
+        gSprites[spriteId].sTaskId = taskId;
+        gSprites[spriteId].sIsDownArrow = FALSE;
+        gSprites[spriteId].callback = SpriteCB_SearchParameterScrollArrow;
+    }
 
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, 108, 0);
-    gSprites[spriteId].sTaskId = taskId;
-    gSprites[spriteId].sIsDownArrow = TRUE;
-    gSprites[spriteId].vFlip = TRUE;
-    gSprites[spriteId].callback = SpriteCB_SearchParameterScrollArrow;
+    if (spriteId < MAX_SPRITES)
+    {
+        gSprites[spriteId].sTaskId = taskId;
+        gSprites[spriteId].sIsDownArrow = TRUE;
+        gSprites[spriteId].vFlip = TRUE;
+        gSprites[spriteId].callback = SpriteCB_SearchParameterScrollArrow;
+    }
 }
 
 #undef sTaskId

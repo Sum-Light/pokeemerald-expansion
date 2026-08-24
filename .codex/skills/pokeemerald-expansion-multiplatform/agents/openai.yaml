@@ -1,0 +1,4 @@
+interface:
+  display_name: "pokeemerald-expansion Multiplatform"
+  short_description: "Maintain the SDL2 host and Windows executable pipeline"
+  default_prompt: "Use $pokeemerald-expansion-multiplatform to update the SDL2 host, verify the Windows build, and keep the project Wiki current."

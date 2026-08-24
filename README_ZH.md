@@ -42,6 +42,11 @@
 
 详细说明文档，请见[pokeemerald-expansion文档页](https://rh-hideout.github.io/pokeemerald-expansion/)。
 
+# [桌面宿主 Wiki](Wiki/Home.md)
+
+`multiplatform` 分支的本地 Wiki 记录 32 位 SDL2 宿主、Windows WSL/MinGW
+构建、宿主验证、操作方式和当前限制。
+
 # [贡献](CONTRIBUTING.md)
 如果您想要[报告bug](CONTRIBUTING.md#Bug-Report)，[新建拉取请求](CONTRIBUTING.md#Pull-Requests)，或者[请求新功能](CONTRIBUTING.md#Feature-Request)，我们的[`CONTRIBUTING_ZH.md`](CONTRIBUTING_ZH.md)文件中有针对每一项的指南。
 
