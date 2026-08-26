@@ -9,6 +9,7 @@
 #include "rtc.h"
 #include "scanline_effect.h"
 #include "overworld.h"
+#include "field_screen_effect.h"
 #include "play_time.h"
 #include "random.h"
 #include "dma3.h"
@@ -27,6 +28,9 @@
 #include "constants/rgb.h"
 #ifdef PORTABLE
 #include "platform.h"
+#ifdef PLATFORM_SDL2
+#include "data/map_group_count.h"
+#endif
 #endif
 
 static void VBlankIntr(void);
@@ -92,6 +96,9 @@ static void CallCallbacks(void);
 static void SeedRngWithRtc(void);
 #endif
 static void ReadKeys(void);
+#ifdef PLATFORM_SDL2
+static void HandlePlatformDebugRequests(void);
+#endif
 void InitIntrHandlers(void);
 static void WaitForVBlank(void);
 void EnableVCountIntrAtLine150(void);
@@ -151,6 +158,9 @@ void AgbMainLoop(void)
             break;
 #endif
         ReadKeys();
+#ifdef PLATFORM_SDL2
+        HandlePlatformDebugRequests();
+#endif
 
         if (gSoftResetDisabled == FALSE
          && JOY_HELD_RAW(A_BUTTON)
@@ -189,6 +199,21 @@ void AgbMainLoop(void)
         WaitForVBlank();
     }
 }
+
+#ifdef PLATFORM_SDL2
+static void HandlePlatformDebugRequests(void)
+{
+    u8 mapGroup, mapNum;
+
+    if (!Platform_TakeMapWarpRequest(&mapGroup, &mapNum))
+        return;
+    if (mapGroup >= ARRAY_COUNT(MAP_GROUP_COUNT) || mapNum >= MAP_GROUP_COUNT[mapGroup])
+        return;
+    SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
+}
+#endif
 
 static void UpdateLinkAndCallCallbacks(void)
 {

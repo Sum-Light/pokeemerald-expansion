@@ -108,6 +108,22 @@ $stateDriveRoot = [IO.Path]::GetPathRoot($syncFile)
 $stateDrive = $stateDriveRoot.Substring(0, 1).ToLowerInvariant()
 $stateRelative = $syncFile.Substring($stateDriveRoot.Length).Replace('\', '/')
 $wslSyncFile = "/mnt/$stateDrive/$stateRelative"
+$archiveFile = $null
+$wslArchiveFile = ''
+if (-not $hasSyncState) {
+    # Windows Git understands linked-worktree .git files containing Windows
+    # absolute paths; WSL Git cannot resolve those paths through /mnt.
+    $archiveFile = Join-Path $stateRoot "head-$PID-$([guid]::NewGuid().ToString('N')).tar"
+    $archiveArg = "--output=$archiveFile"
+    & git.exe -C $repoRoot archive --format=tar $archiveArg $currentHead
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $archiveFile -PathType Leaf)) {
+        Remove-Item -LiteralPath $syncFile -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $archiveFile -Force -ErrorAction SilentlyContinue
+        throw 'Could not create the Git archive used to bootstrap the WSL mirror.'
+    }
+    $archiveRelative = $archiveFile.Substring($stateDriveRoot.Length).Replace('\', '/')
+    $wslArchiveFile = "/mnt/$stateDrive/$archiveRelative"
+}
 
 # Keep the shell logic in one quoted payload. This avoids PowerShell and bash
 # both trying to interpret paths or make variables before they reach WSL.
@@ -125,6 +141,7 @@ jobs="$4"
 clean="$5"
 checksum="$6"
 bootstrap="$7"
+archive_file="$(decode "$8")"
 
 case "$dst" in
     /home/*|/root/*) ;;
@@ -176,7 +193,10 @@ esac
 dst="$resolved_dst"
 
 if [[ -e "$dst" && ! -f "$dst/Makefile_pc" ]]; then
-    if find "$dst" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null | grep -q .; then
+    if find "$dst" -mindepth 1 -maxdepth 1 \
+        ! -name '.windows-build.lock' \
+        ! -name '.windows-sync-marker' \
+        -print -quit 2>/dev/null | grep -q .; then
         printf 'Refusing non-repository WSL build destination: %s\n' "$dst" >&2
         exit 2
     fi
@@ -193,10 +213,16 @@ trap cleanup EXIT
 
 if [[ "$bootstrap" == 1 ]]; then
     printf 'Bootstrapping WSL mirror from Git HEAD...\n'
+    test -f "$archive_file" || {
+        printf 'Windows Git bootstrap archive is not visible in WSL: %s\n' "$archive_file" >&2
+        exit 2
+    }
     find "$dst" -mindepth 1 -maxdepth 1 \
         ! -name '.windows-build.lock' -exec rm -rf -- {} +
-    git -c safe.directory="$src" -C "$src" archive --format=tar HEAD \
-        | tar -xf - -C "$dst"
+    tar -xf "$archive_file" -C "$dst"
+    # Archive mirrors intentionally have no .git directory. Permit the root
+    # Makefile to prepare generated host inputs without requiring Git history.
+    touch "$dst/.histignore"
 fi
 
 printf 'Syncing %s -> %s\n' "$src" "$dst"
@@ -353,18 +379,24 @@ sha256sum "$src/build/windows/pokeemerald.exe" \
     "$src/build/windows/resources/ui/speed_indicator.bmp"
 '@
 
-$script64 = ConvertTo-Base64 $bashScript
+# PowerShell here-strings inherit this file's CRLF checkout. Normalize the
+# payload before Bash parses it inside WSL.
+$script64 = ConvertTo-Base64 ($bashScript -replace "`r`n", "`n")
 $source64 = ConvertTo-Base64 $wslSource
 $repo64 = ConvertTo-Base64 $WslRepo
 $sync64 = ConvertTo-Base64 $wslSyncFile
+$archive64 = ConvertTo-Base64 $wslArchiveFile
 $cleanFlag = if ($Clean) { 1 } else { 0 }
 $checksumFlag = if ($hasSyncState) { 1 } else { 0 }
 $bootstrapFlag = if ($hasSyncState) { 0 } else { 1 }
-$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag"
+$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag $archive64"
 
 & wsl.exe -d $Distro -- bash -lc $wslCommand
 $buildExit = $LASTEXITCODE
 Remove-Item -LiteralPath $syncFile -Force -ErrorAction SilentlyContinue
+if ($archiveFile) {
+    Remove-Item -LiteralPath $archiveFile -Force -ErrorAction SilentlyContinue
+}
 if ($buildExit -ne 0) {
     throw "WSL Windows host build failed with exit code $buildExit."
 }

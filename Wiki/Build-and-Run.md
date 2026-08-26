@@ -73,6 +73,8 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 SDL game controller 支持 A/B、Start/Back、肩键、方向键和左摇杆。窗口失去焦点时
 会清理按住状态，避免按键粘连。
 
+F1 无碰撞和 F2 地图跳转见 [Host Debug Controls](Host-Debug-Controls.md)。
+
 倍率提示由 SDL 直接加载 `resources/ui/speed_indicator.bmp`，不读取或解析 GBA
 字体资源。Windows 构建会将该图片复制到 `build/windows/resources/ui/`。
 

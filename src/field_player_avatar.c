@@ -16,6 +16,9 @@
 #include "oras_dowse.h"
 #include "overworld.h"
 #include "party_menu.h"
+#ifdef PLATFORM_SDL2
+#include "platform.h"
+#endif
 #include "random.h"
 #include "rotating_gate.h"
 #include "rtc.h"
@@ -965,6 +968,11 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
 
+#ifdef PLATFORM_SDL2
+    if (objectEvent->isPlayer && Platform_IsNoClipEnabled())
+        return COLLISION_NONE;
+#endif
+
     if (collision == COLLISION_ELEVATION_MISMATCH && CanStopSurfing(x, y, direction))
         return COLLISION_STOP_SURFING;
 
@@ -989,6 +997,11 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction, u8 metatileBehavior)
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
+
+#ifdef PLATFORM_SDL2
+    if (objectEvent->isPlayer && Platform_IsNoClipEnabled())
+        return COLLISION_NONE;
+#endif
 
     if (collision == COLLISION_NONE)
     {

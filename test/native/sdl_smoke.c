@@ -87,6 +87,16 @@ static void PushWindowFocusEvent(Uint8 windowEvent)
     CHECK(SDL_PushEvent(&event) == 1);
 }
 
+static void PushTextInputEvent(const char *text)
+{
+    SDL_Event event;
+
+    SDL_zero(event);
+    event.type = SDL_TEXTINPUT;
+    snprintf(event.text.text, sizeof(event.text.text), "%s", text);
+    CHECK(SDL_PushEvent(&event) == 1);
+}
+
 static void PushControllerButtonEvent(Uint32 type, Uint8 button)
 {
     SDL_Event event;
@@ -267,6 +277,38 @@ static void TestHostSpeedControls(void)
     CHECK(Platform_GetSpeedMultiplier() == 1);
 }
 
+static void TestHostDebugControls(void)
+{
+    u8 mapGroup = 0;
+    u8 mapNum = 0;
+
+    CHECK(!Platform_IsNoClipEnabled());
+    PushKeyEvent(SDL_KEYDOWN, SDLK_F1);
+    CHECK(Platform_PumpEvents());
+    CHECK(Platform_IsNoClipEnabled());
+    PushKeyEvent(SDL_KEYUP, SDLK_F1);
+    CHECK(Platform_PumpEvents());
+    PushKeyEvent(SDL_KEYDOWN, SDLK_F1);
+    CHECK(Platform_PumpEvents());
+    CHECK(!Platform_IsNoClipEnabled());
+    PushKeyEvent(SDL_KEYUP, SDLK_F1);
+    CHECK(Platform_PumpEvents());
+
+    CHECK(!Platform_TakeMapWarpRequest(&mapGroup, &mapNum));
+    PushKeyEvent(SDL_KEYDOWN, SDLK_F2);
+    CHECK(Platform_PumpEvents());
+    PushKeyEvent(SDL_KEYUP, SDLK_F2);
+    PushTextInputEvent("3 4");
+    PushKeyEvent(SDL_KEYDOWN, SDLK_KP_ENTER);
+    CHECK(Platform_PumpEvents());
+    CHECK(Platform_TakeMapWarpRequest(&mapGroup, &mapNum));
+    CHECK(mapGroup == 3);
+    CHECK(mapNum == 4);
+    CHECK(!Platform_TakeMapWarpRequest(&mapGroup, &mapNum));
+    PushKeyEvent(SDL_KEYUP, SDLK_KP_ENTER);
+    CHECK(Platform_PumpEvents());
+}
+
 static void TestAudioQueue(void)
 {
     s8 right[32];
@@ -400,6 +442,7 @@ int main(void)
     TestVBlankInterruptGating();
     TestInput();
     TestHostSpeedControls();
+    TestHostDebugControls();
     TestAudioQueue();
     TestMonotonicCycleCounter();
     TestVBlankHandshake();

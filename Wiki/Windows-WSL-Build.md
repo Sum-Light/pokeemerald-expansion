@@ -32,7 +32,7 @@ SDL2 的默认 MinGW 路径为：
 ## 同步与构建流程
 
 1. 根据 Windows 仓库、发行版和 WSL 目标计算独立状态目录。
-2. 首次用 `git archive HEAD` 在 ext4 建立受 Git 控制的基线。
+2. 首次由 Windows Git 生成 `HEAD` 归档，再在 ext4 建立受 Git 控制的基线；这也支持 `.git` 含 Windows 绝对路径的 linked worktree。归档镜像没有 `.git`，包装器会创建仅供生成宿主输入使用的 `.histignore`。
 3. 用 Git 的 dirty/untracked 清单覆盖本地未提交内容。
 4. 后续只同步当前 dirty、上次 dirty 和两个 HEAD 之间的增量；删除也会传播。
 5. 对真正传输的文件更新时间，并按变化类型失效宿主对象缓存。
@@ -71,5 +71,6 @@ SDL2 的默认 MinGW 路径为：
 
 - WSL 目标必须位于 `/home/<user>/<child>` 或 `/root/<child>` 下。
 - 拒绝 `.`、`..` 段，并在 WSL 内用 `realpath -m` 再验证。
-- 已存在但不是该仓库镜像的目录不会被接管或删除。
+- 已存在但不是该仓库镜像的目录不会被接管或删除；只残留包装器自己的锁或同步标记时允许重新 bootstrap。
+- 传入 WSL 的内嵌 Bash 脚本会先统一为 LF，避免 CRLF 检出污染 shell 语法。
 - 状态文件位于 `%LOCALAPPDATA%\Codex\wsl-build\pokeemerald-expansion-windows\`。

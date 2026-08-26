@@ -2,6 +2,7 @@
 - [Architecture](Architecture.md)
 - [Project Map](Project-Map.md)
 - [Build and Run](Build-and-Run.md)
+- [Host Debug Controls](Host-Debug-Controls.md)
 - [3D Map Pipeline](Map-3D-Pipeline.md)
 - [Windows WSL Build](Windows-WSL-Build.md)
 - [Validation](Validation.md)

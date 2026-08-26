@@ -26,6 +26,9 @@
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#ifdef PLATFORM_SDL2
+#include "platform.h"
+#endif
 #include "palette.h"
 #include "party_menu.h"
 #include "pokemon.h"
@@ -6514,6 +6517,11 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
     if (FlagGet(OW_FLAG_NO_COLLISION))
         return COLLISION_NONE;
     #endif
+
+#ifdef PLATFORM_SDL2
+    if (objectEvent->isPlayer && Platform_IsNoClipEnabled())
+        return COLLISION_NONE;
+#endif
 
     objectEvent->directionOverwrite = DIR_NONE;
 
