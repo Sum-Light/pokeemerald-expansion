@@ -1,1091 +1,746 @@
-Route104_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route104_OnFrame
-	map_script MAP_SCRIPT_ON_TRANSITION, Route104_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route104_OnFrame:
-	map_script_2 VAR_BOARD_BRINEY_BOAT_STATE, 1, Route104_EventScript_StartSailToDewford
-	.2byte 0
-
-Route104_EventScript_StartSailToDewford::
-	lockall
-	goto Route104_EventScript_SailToDewford
-	end
-
-Route104_OnTransition:
-	call Common_EventScript_SetupRivalGfxId
-	call Route104_EventScript_TrySetRivalPos
-	call Route104_EventScript_ShowOrHideWhiteHerbFlorist
-	end
-
-Route104_EventScript_ShowOrHideWhiteHerbFlorist::
-	goto_if_unset FLAG_MET_PRETTY_PETAL_SHOP_OWNER, Route104_EventScript_HideWhiteHerbFlorist
-	goto_if_unset FLAG_BADGE03_GET, Route104_EventScript_HideWhiteHerbFlorist
-	clearflag FLAG_HIDE_ROUTE_104_WHITE_HERB_FLORIST
-	return
-
-Route104_EventScript_HideWhiteHerbFlorist::
-	setflag FLAG_HIDE_ROUTE_104_WHITE_HERB_FLORIST
-	return
-
-Route104_EventScript_TrySetRivalPos::
-	goto_if_ge VAR_BOARD_BRINEY_BOAT_STATE, 1, Route104_EventScript_DontSetRivalPos
-	goto_if_set FLAG_MET_RIVAL_RUSTBORO, Route104_EventScript_DontSetRivalPos
-	goto_if_unset FLAG_REGISTER_RIVAL_POKENAV, Route104_EventScript_DontSetRivalPos
-	setobjectxyperm LOCALID_ROUTE104_RIVAL, 17, 52
-	return
-
-Route104_EventScript_DontSetRivalPos::
-	return
-
-Route104_EventScript_Rival::
-	lockall
-	setvar VAR_0x8008, 1
-	applymovement LOCALID_ROUTE104_RIVAL, Common_Movement_FacePlayer
-	waitmovement 0
-	goto Route104_EventScript_RivalEncounter
-
-Route104_EventScript_RivalTrigger::
-	lockall
-	setflag FLAG_HIDE_RUSTBORO_CITY_RIVAL
-	setvar VAR_RUSTBORO_CITY_STATE, 8
-	setvar VAR_ROUTE104_STATE, 2
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	delay 10
-	addobject LOCALID_ROUTE104_RIVAL
-	clearflag FLAG_HIDE_ROUTE_104_RIVAL
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerBackUp
-	waitmovement 0
-	applymovement LOCALID_ROUTE104_RIVAL, Route104_Movement_RivalExitBrineysCottage
-	waitmovement 0
-	delay 20
-	setvar VAR_0x8008, 0
-	call RustboroCity_EventScript_PlayRivalMusic
-	playse SE_PIN
-	applymovement LOCALID_ROUTE104_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_ROUTE104_RIVAL, Common_Movement_Delay48
-	waitmovement 0
-	goto Route104_EventScript_RivalEncounter
-
-@ Unused, shares script with Rustboro encounter instead
-Route104_EventScript_PlayRivalMusic::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Route104_EventScript_PlayMayMusic
-	goto_if_eq VAR_RESULT, FEMALE, Route104_EventScript_PlayBrendanMusic
-	return
-
-Route104_EventScript_PlayMayMusic::
-	playbgm MUS_ENCOUNTER_MAY, TRUE
-	return
-
-Route104_EventScript_PlayBrendanMusic::
-	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	return
-
-Route104_EventScript_RivalEncounter::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Route104_EventScript_MayEncounter
-	goto_if_eq VAR_RESULT, FEMALE, Route104_EventScript_BrendanEncounter
-	end
-
-Route104_EventScript_MayEncounter::
-	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE_104, Route104_EventScript_MayDefeated
-	goto_if_set FLAG_REGISTER_RIVAL_POKENAV, Route104_EventScript_MayAskToBattle
-	setflag FLAG_REGISTER_RIVAL_POKENAV
-	msgbox Route104_Text_MayWeShouldRegister, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox Route104_Text_RegisteredMay, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_RIVAL_MATCH_CALL
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerFaceRival
-	applymovement LOCALID_ROUTE104_RIVAL, Route104_Movement_RivalWalkSlowLeft
-	msgbox Route104_Text_MayHowsYourPokedex, MSGBOX_DEFAULT
-	closemessage
-	waitmovement 0
-	applymovement LOCALID_ROUTE104_RIVAL, Route104_Movement_RivalApproachPlayer
-	waitmovement 0
-	copyobjectxytoperm LOCALID_ROUTE104_RIVAL
-	msgbox Route104_Text_MayMinesDecentLetsBattle, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route104_EventScript_BattleMay
-	msgbox Route104_Text_MayHaventRaisedPokemon, MSGBOX_DEFAULT
-	call Route104_EventScript_RestoreMusic
-	releaseall
-	end
-
-Route104_Movement_RivalWalkSlowLeft:
-	walk_slow_left
-	step_end
-
-Route104_Movement_RivalApproachPlayer:
-	walk_down
-	face_right
-	step_end
-
-Route104_Movement_PlayerFaceRival:
-	delay_4
-	walk_in_place_faster_left
-	step_end
-
-Route104_EventScript_MayAskToBattle::
-	msgbox Route104_Text_MayLetsBattle, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route104_EventScript_BattleMay
-	msgbox Route104_Text_MayHaventRaisedPokemon, MSGBOX_DEFAULT
-	releaseall
-	end
-
-Route104_EventScript_BattleMay::
-	msgbox Route104_Text_MayIntro, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, Route104_EventScript_BattleMayTreecko
-	case 1, Route104_EventScript_BattleMayTorchic
-	case 2, Route104_EventScript_BattleMayMudkip
-	end
-
-Route104_EventScript_MayDefeated::
-	msgbox Route104_Text_MayPostBattle, MSGBOX_DEFAULT
-	call_if_eq VAR_0x8008, 0, Route104_EventScript_RestoreMusic
-	releaseall
-	end
-
-Route104_EventScript_RestoreMusic::
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	return
-
-Route104_EventScript_BattleMayTreecko::
-	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TREECKO, Route104_Text_MayDefeat
-	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
-	goto Route104_EventScript_MayDefeated
-	end
-
-Route104_EventScript_BattleMayTorchic::
-	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TORCHIC, Route104_Text_MayDefeat
-	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
-	goto Route104_EventScript_MayDefeated
-	end
-
-Route104_EventScript_BattleMayMudkip::
-	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_MUDKIP, Route104_Text_MayDefeat
-	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
-	goto Route104_EventScript_MayDefeated
-	end
-
-Route104_EventScript_BrendanEncounter::
-	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE_104, Route104_EventScript_BrendanDefeated
-	goto_if_set FLAG_REGISTER_RIVAL_POKENAV, Route104_EventScript_BrendanAskToBattle
-	setflag FLAG_REGISTER_RIVAL_POKENAV
-	msgbox Route104_Text_BrendanWeShouldRegister, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox Route104_Text_RegisteredBrendan, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_RIVAL_MATCH_CALL
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerFaceRival
-	applymovement LOCALID_ROUTE104_RIVAL, Route104_Movement_RivalWalkSlowLeft
-	msgbox Route104_Text_BrendanHowsYourPokedex, MSGBOX_DEFAULT
-	closemessage
-	waitmovement 0
-	applymovement LOCALID_ROUTE104_RIVAL, Route104_Movement_RivalApproachPlayer
-	waitmovement 0
-	copyobjectxytoperm LOCALID_ROUTE104_RIVAL
-	msgbox Route104_Text_BrendanDoingGreatLetsBattle, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route104_EventScript_BattleBrendan
-	msgbox Route104_Text_BrendanNoConfidence, MSGBOX_DEFAULT
-	call Route104_EventScript_RestoreMusic
-	releaseall
-	end
-
-Route104_EventScript_BrendanAskToBattle::
-	msgbox Route104_Text_BrendanLetsBattle, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route104_EventScript_BattleBrendan
-	msgbox Route104_Text_BrendanNoConfidence, MSGBOX_DEFAULT
-	releaseall
-	end
-
-Route104_EventScript_BattleBrendan::
-	msgbox Route104_Text_BrendanIntro, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, Route104_EventScript_BattleBrendanTreecko
-	case 1, Route104_EventScript_BattleBrendanTorchic
-	case 2, Route104_EventScript_BattleBrendanMudkip
-	end
-
-Route104_EventScript_BrendanDefeated::
-	msgbox Route104_Text_BrendanPostBattle, MSGBOX_DEFAULT
-	call_if_eq VAR_0x8008, 0, Route104_EventScript_RestoreMusic
-	releaseall
-	end
-
-Route104_EventScript_BattleBrendanTreecko::
-	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_TREECKO, Route104_Text_BrendanDefeat
-	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
-	goto Route104_EventScript_BrendanDefeated
-	end
-
-Route104_EventScript_BattleBrendanTorchic::
-	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_TORCHIC, Route104_Text_BrendanDefeat
-	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
-	goto Route104_EventScript_BrendanDefeated
-	end
-
-Route104_EventScript_BattleBrendanMudkip::
-	trainerbattle_no_intro TRAINER_BRENDAN_RUSTBORO_MUDKIP, Route104_Text_BrendanDefeat
-	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
-	goto Route104_EventScript_BrendanDefeated
-	end
-
-Route104_Movement_PlayerBackUp:
-	lock_facing_direction
-	walk_down
-	unlock_facing_direction
-	step_end
-
-Route104_Movement_RivalExitBrineysCottage:
-	walk_down
-	step_end
-
-Route104_EventScript_ExpertF::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104, Route104_EventScript_ReceivedBerry
-	msgbox Route104_Text_PlantBerriesInSoilTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_CHESTO_BERRY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104
-	msgbox Route104_Text_TrainersOftenMakeMonHoldBerries, MSGBOX_DEFAULT
-	release
-	end
-
-Route104_EventScript_ReceivedBerry::
-	msgbox Route104_Text_TrainersOftenMakeMonHoldBerries, MSGBOX_DEFAULT
-	release
-	end
-
-Route104_EventScript_WhiteHerbFlorist::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_WHITE_HERB, Route104_EventScript_ReceivedWhiteHerb
-	msgbox Route104_Text_DontNeedThisTakeIt, MSGBOX_DEFAULT
-	giveitem ITEM_WHITE_HERB
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_WHITE_HERB
-	release
-	end
-
-Route104_EventScript_ReceivedWhiteHerb::
-	msgbox Route104_Text_FlowerShopSellingSaplings, MSGBOX_DEFAULT
-	release
-	end
-
-Route104_EventScript_Girl1::
-	msgbox Route104_Text_BrineyLivesInSeasideCottage, MSGBOX_NPC
-	end
-
-Route104_EventScript_BugCatcher::
-	msgbox Route104_Text_WhatsItLikeAtBottomOfSea, MSGBOX_SIGN
-	end
-
-Route104_EventScript_BrineysCottageSign::
-	msgbox Route104_Text_MrBrineysCottage, MSGBOX_SIGN
-	end
-
-Route104_EventScript_RouteSignPetalburg::
-	msgbox Route104_Text_RouteSignPetalburg, MSGBOX_SIGN
-	end
-
-Route104_EventScript_RouteSignRustboro::
-	msgbox Route104_Text_RouteSignRustboro, MSGBOX_SIGN
-	end
-
-Route104_EventScript_FlowerShopSign::
-	msgbox Route104_Text_PrettyPetalFlowShop, MSGBOX_SIGN
-	end
-
-Route104_EventScript_TrainerTipsDoubleBattles::
-	msgbox Route104_Text_TrainerTipsDoubleBattles, MSGBOX_SIGN
-	end
-
-Route104_EventScript_Boy1::
-	msgbox Route104_Text_ThrowBallAtWeakenedPokemon, MSGBOX_NPC
-	end
-
-Route104_EventScript_Woman::
-	msgbox Route104_Text_OnlyThrowBallAtWildPokemon, MSGBOX_NPC
-	end
-
-Route104_EventScript_Boy2::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_TM_BULLET_SEED, Route104_EventScript_ReceivedBulletSeed
-	msgbox Route104_Text_LikeFillingMouthWithSeedsTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_TM_BULLET_SEED
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_TM_BULLET_SEED
-	release
-	end
-
-Route104_EventScript_ReceivedBulletSeed::
-	msgbox Route104_Text_TMsAreOneTimeUse, MSGBOX_DEFAULT
-	release
-	end
-
-Route104_EventScript_Girl2::
-	msgbox Route104_Text_ImNotATrainer, MSGBOX_NPC
-	end
-
-Route104_EventScript_SailToDewford::
-	setobjectsubpriority LOCALID_ROUTE104_BRINEY, MAP_ROUTE104, 0
-	setobjectsubpriority LOCALID_PLAYER, MAP_ROUTE104, 0
-	applymovement LOCALID_ROUTE104_BRINEY, Route104_Movement_BrineyBoardBoat
-	waitmovement 0
-	removeobject LOCALID_ROUTE104_BRINEY
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerBoardBoat
-	waitmovement 0
-	hideobjectat LOCALID_PLAYER, MAP_ROUTE104
-	call Common_EventScript_PlayBrineysBoatMusic
-	goto_if_set FLAG_ENABLE_NORMAN_MATCH_CALL, Route104_EventScript_SailToDewfordNoCall
-	goto_if_unset FLAG_ENABLE_NORMAN_MATCH_CALL, Route104_EventScript_SailToDewfordDadCalls
-	end
-
-Route104_EventScript_SailToDewfordNoCall::
-	applymovement LOCALID_ROUTE104_BOAT, Route104_Movement_SailToDewford
-	applymovement LOCALID_PLAYER, Route104_Movement_SailToDewford
-	waitmovement 0
-	goto Route104_EventScript_ArriveInDewford
-
-Route104_EventScript_SailToDewfordDadCalls::
-	applymovement LOCALID_ROUTE104_BOAT, Route104_Movement_SailToDewfordBeforeDadCalls
-	applymovement LOCALID_PLAYER, Route104_Movement_SailToDewfordBeforeDadCalls
-	waitmovement 0
-	pokenavcall Route104_Text_DadPokenavCall
-	waitmessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox Route104_Text_RegisteredDadInPokenav, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_NORMAN_MATCH_CALL
-	applymovement LOCALID_PLAYER, Route104_Movement_SailToDewfordAfterDadCalls
-	applymovement LOCALID_ROUTE104_BOAT, Route104_Movement_SailToDewfordAfterDadCalls, MAP_ROUTE104
-	waitmovement LOCALID_ROUTE104_BOAT, MAP_ROUTE104
-	waitmovement 0
-	goto Route104_EventScript_ArriveInDewford
-
+	.ifndef Route104_EventScript_ArriveInDewford
 Route104_EventScript_ArriveInDewford::
-	delay 50
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerExitBoat
-	waitmovement 0
-	call Common_EventScript_StopBrineysBoatMusic
-	showobjectat LOCALID_PLAYER, MAP_DEWFORD_TOWN
-	applymovement LOCALID_PLAYER, Route104_Movement_PlayerMoveForBriney
-	waitmovement 0
-	setobjectxyperm LOCALID_DEWFORD_BRINEY, 12, 8
-	addobject LOCALID_DEWFORD_BRINEY
-	setobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN, 0
-	clearflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
-	applymovement LOCALID_DEWFORD_BRINEY, Route104_Movement_BrineyExitBoat
-	waitmovement 0
-	addobject LOCALID_DEWFORD_BOAT
-	clearflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
-	call Common_EventScript_StopBrineysBoatMusic
-	setflag FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT
-	hideobjectat LOCALID_ROUTE104_BOAT, MAP_ROUTE104
-	copyvar VAR_BRINEY_LOCATION, VAR_0x8008
-	resetobjectsubpriority LOCALID_PLAYER, MAP_ROUTE104
-	resetobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN
-	copyobjectxytoperm LOCALID_DEWFORD_BRINEY
-	setvar VAR_BOARD_BRINEY_BOAT_STATE, 0
-	goto_if_unset FLAG_DELIVERED_STEVEN_LETTER, Route104_EventScript_DeliverLetterReminder
-	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, Route104_EventScript_LandedInDewford
-	end
+	.byte 0
+	.endif
 
-Route104_EventScript_DeliverLetterReminder::
-	msgbox Route104_Text_LandedInDewfordDeliverLetter, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef Route104_EventScript_BattleBrendan
+Route104_EventScript_BattleBrendan::
+	.byte 0
+	.endif
 
-Route104_EventScript_LandedInDewford::
-	msgbox DewfordTown_Text_BrineyLandedInDewford, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef Route104_EventScript_BattleBrendanMudkip
+Route104_EventScript_BattleBrendanMudkip::
+	.byte 0
+	.endif
 
-Route104_Movement_SailToDewfordBeforeDadCalls:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	step_end
+	.ifndef Route104_EventScript_BattleBrendanTorchic
+Route104_EventScript_BattleBrendanTorchic::
+	.byte 0
+	.endif
 
-Route104_Movement_SailToDewfordAfterDadCalls:
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef Route104_EventScript_BattleBrendanTreecko
+Route104_EventScript_BattleBrendanTreecko::
+	.byte 0
+	.endif
 
-Route104_Movement_SailToDewford:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_faster_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef Route104_EventScript_BattleMay
+Route104_EventScript_BattleMay::
+	.byte 0
+	.endif
 
-Route104_Movement_PlayerBoardBoat:
-	walk_left
-	walk_down
-	walk_down
-	step_end
+	.ifndef Route104_EventScript_BattleMayMudkip
+Route104_EventScript_BattleMayMudkip::
+	.byte 0
+	.endif
 
-Route104_Movement_PlayerExitBoat:
-	walk_down
-	step_end
+	.ifndef Route104_EventScript_BattleMayTorchic
+Route104_EventScript_BattleMayTorchic::
+	.byte 0
+	.endif
 
-Route104_Movement_PlayerMoveForBriney:
-	walk_down
-	walk_left
-	walk_in_place_faster_right
-	step_end
+	.ifndef Route104_EventScript_BattleMayTreecko
+Route104_EventScript_BattleMayTreecko::
+	.byte 0
+	.endif
 
-Route104_Movement_BrineyBoardBoat:
-	walk_down
-	walk_down
-	step_end
-
-Route104_Movement_BrineyExitBoat:
-	walk_down
-	walk_in_place_faster_left
-	step_end
-
-Route104_EventScript_Ivan::
-	trainerbattle_single TRAINER_IVAN, Route104_Text_IvanIntro, Route104_Text_IvanDefeat
-	msgbox Route104_Text_IvanPostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route104_EventScript_Billy
 Route104_EventScript_Billy::
-	trainerbattle_single TRAINER_BILLY, Route104_Text_BillyIntro, Route104_Text_BillyDefeat
-	msgbox Route104_Text_BillyPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route104_EventScript_Haley::
-	trainerbattle_single TRAINER_HALEY_1, Route104_Text_HaleyIntro, Route104_Text_HaleyDefeat, Route104_EventScript_TryRegisterHaleyAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route104_EventScript_RematchHaley
-	setvar VAR_0x8004, TRAINER_HALEY_1
-	specialvar VAR_RESULT, IsTrainerRegistered
-	goto_if_eq VAR_RESULT, FALSE, Route104_EventScript_TryRegisterHaley
-	msgbox Route104_Text_HaleyPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route104_EventScript_Boy1
+Route104_EventScript_Boy1::
+	.byte 0
+	.endif
 
-Route104_EventScript_TryRegisterHaleyAfterBattle::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	goto_if_set FLAG_HAS_MATCH_CALL, Route104_EventScript_RegisterHaleyAfterBattle
-	release
-	end
+	.ifndef Route104_EventScript_Boy2
+Route104_EventScript_Boy2::
+	.byte 0
+	.endif
 
-Route104_EventScript_RegisterHaleyAfterBattle::
-	msgbox Route104_Text_HaleyRegister2, MSGBOX_DEFAULT
-	register_matchcall TRAINER_HALEY_1
-	release
-	end
+	.ifndef Route104_EventScript_BrendanAskToBattle
+Route104_EventScript_BrendanAskToBattle::
+	.byte 0
+	.endif
 
-Route104_EventScript_TryRegisterHaley::
-	goto_if_set FLAG_HAS_MATCH_CALL, Route104_EventScript_RegisterHaley
-	msgbox Route104_Text_HaleyPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route104_EventScript_BrendanDefeated
+Route104_EventScript_BrendanDefeated::
+	.byte 0
+	.endif
 
-Route104_EventScript_RegisterHaley::
-	msgbox Route104_Text_HaleyRegister1, MSGBOX_DEFAULT
-	register_matchcall TRAINER_HALEY_1
-	release
-	end
+	.ifndef Route104_EventScript_BrendanEncounter
+Route104_EventScript_BrendanEncounter::
+	.byte 0
+	.endif
 
-Route104_EventScript_RematchHaley::
-	trainerbattle_rematch TRAINER_HALEY_1, Route104_Text_HaleyRematchIntro, Route104_Text_HaleyRematchDefeat
-	msgbox Route104_Text_HaleyPostRematch, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route104_EventScript_BrineysCottageSign
+Route104_EventScript_BrineysCottageSign::
+	.byte 0
+	.endif
 
-Route104_EventScript_Winston::
-	trainerbattle_single TRAINER_WINSTON_1, Route104_Text_WinstonIntro, Route104_Text_WinstonDefeat, Route104_EventScript_TryRegisterWinstonAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route104_EventScript_RematchWinston
-	setvar VAR_0x8004, TRAINER_WINSTON_1
-	specialvar VAR_RESULT, IsTrainerRegistered
-	goto_if_eq VAR_RESULT, FALSE, Route104_EventScript_TryRegisterWinston
-	msgbox Route104_Text_WinstonPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route104_EventScript_BugCatcher
+Route104_EventScript_BugCatcher::
+	.byte 0
+	.endif
 
-Route104_EventScript_TryRegisterWinstonAfterBattle::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	goto_if_set FLAG_HAS_MATCH_CALL, Route104_EventScript_RegisterWinstonAfterBattle
-	release
-	end
-
-Route104_EventScript_RegisterWinstonAfterBattle::
-	msgbox Route104_Text_WinstonRegister2, MSGBOX_DEFAULT
-	register_matchcall TRAINER_WINSTON_1
-	release
-	end
-
-Route104_EventScript_TryRegisterWinston::
-	goto_if_set FLAG_HAS_MATCH_CALL, Route104_EventScript_RegisterWinston
-	msgbox Route104_Text_WinstonPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route104_EventScript_RegisterWinston::
-	msgbox Route104_Text_WinstonRegister1, MSGBOX_DEFAULT
-	register_matchcall TRAINER_WINSTON_1
-	release
-	end
-
-Route104_EventScript_RematchWinston::
-	trainerbattle_rematch TRAINER_WINSTON_1, Route104_Text_WinstonRematchIntro, Route104_Text_WinstonRematchDefeat
-	msgbox Route104_Text_WinstonPostRematch, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route104_EventScript_Cindy
 Route104_EventScript_Cindy::
-	trainerbattle_single TRAINER_CINDY_1, Route104_Text_CindyIntro, Route104_Text_CindyDefeat, Route104_EventScript_TryRegisterCindyAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route104_EventScript_RematchCindy
-	setvar VAR_0x8004, TRAINER_CINDY_1
-	specialvar VAR_RESULT, IsTrainerRegistered
-	goto_if_eq VAR_RESULT, FALSE, Route104_EventScript_TryRegisterCindy
-	msgbox Route104_Text_CindyPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-Route104_EventScript_TryRegisterCindyAfterBattle::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	goto_if_set FLAG_HAS_MATCH_CALL, Route104_EventScript_RegisterCindyAfterBattle
-	release
-	end
-
-Route104_EventScript_RegisterCindyAfterBattle::
-	msgbox Route104_Text_CindyRegister2, MSGBOX_DEFAULT
-	register_matchcall TRAINER_CINDY_1
-	release
-	end
-
-Route104_EventScript_TryRegisterCindy::
-	goto_if_set FLAG_HAS_MATCH_CALL, Route104_EventScript_RegisterCindy
-	msgbox Route104_Text_CindyPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route104_EventScript_RegisterCindy::
-	msgbox Route104_Text_CindyRegister1, MSGBOX_DEFAULT
-	register_matchcall TRAINER_CINDY_1
-	release
-	end
-
-Route104_EventScript_RematchCindy::
-	trainerbattle_rematch TRAINER_CINDY_1, Route104_Text_CindyRematchIntro, Route104_Text_CindyRematchDefeat
-	msgbox Route104_Text_CindyPostRematch, MSGBOX_AUTOCLOSE
-	end
-
-Route104_EventScript_Gina::
-	trainerbattle_double TRAINER_GINA_AND_MIA_1, Route104_Text_GinaIntro, Route104_Text_GinaDefeat, Route104_Text_GinaNotEnoughMons
-	special GetPlayerBigGuyGirlString
-	msgbox Route104_Text_GinaPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route104_EventScript_Mia::
-	trainerbattle_double TRAINER_GINA_AND_MIA_1, Route104_Text_MiaIntro, Route104_Text_MiaDefeat, Route104_Text_MiaNotEnoughMons
-	special GetPlayerBigGuyGirlString
-	msgbox Route104_Text_MiaPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef Route104_EventScript_Darian
 Route104_EventScript_Darian::
-	trainerbattle_single TRAINER_DARIAN, Route104_Text_DarianIntro, Route104_Text_DarianDefeat
-	msgbox Route104_Text_DarianPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route104_Text_BrineyLivesInSeasideCottage:
-    .string "那就是哈奇老人住的海边小屋。\n他曾经是个伟大的水手，\p即使永远都是风雨交加，\n他也从未害怕过大海。$"
+	.ifndef Route104_EventScript_DeliverLetterReminder
+Route104_EventScript_DeliverLetterReminder::
+	.byte 0
+	.endif
 
-Route104_Text_WhatsItLikeAtBottomOfSea:
-    .string "大海，嗯？\p不知道海底\n是什么样子的？$"
+	.ifndef Route104_EventScript_DontSetRivalPos
+Route104_EventScript_DontSetRivalPos::
+	.byte 0
+	.endif
 
-Route104_Text_ThrowBallAtWeakenedPokemon:
-    .string "投出精灵球之前，\n要先让野生宝可梦变弱。\p如果它中毒或被灼伤、催眠的话，\n会更容易捕捉到它。$"
+	.ifndef Route104_EventScript_FlowerShopSign
+Route104_EventScript_FlowerShopSign::
+	.byte 0
+	.endif
 
-Route104_Text_OnlyThrowBallAtWildPokemon:
-    .string "你不能偷\n别人的宝可梦，\p你只能向野生的宝可梦\n投掷精灵球。$"
+	.ifndef Route104_EventScript_Gina
+Route104_EventScript_Gina::
+	.byte 0
+	.endif
 
-Route104_Text_ImNotATrainer:
-    .string "哦，不，\n我不是训练家，\p但要是被训练家看见的话，\n他们就会向你挑战。\p如果你不想对战，\n最好躲着他们的视线。$"
+	.ifndef Route104_EventScript_Girl1
+Route104_EventScript_Girl1::
+	.byte 0
+	.endif
 
-Route104_Text_LikeFillingMouthWithSeedsTakeThis:
-    .string "我喜欢在嘴里塞满种子，\n然后飞速射出去！\p这个给你，你也可以试试！\p把它给宝可梦使用，宝可梦就能\n学会快速射出种子的招式。$"
+	.ifndef Route104_EventScript_Girl2
+Route104_EventScript_Girl2::
+	.byte 0
+	.endif
 
-Route104_Text_TMsAreOneTimeUse:
-    .string "要提醒你！\pTM，就是招式学习器，\n只能使用一次。\p一旦你用了，它就会消失。\n所以使用之前要三思！$"
+	.ifndef Route104_EventScript_Haley
+Route104_EventScript_Haley::
+	.byte 0
+	.endif
 
-Route104_Text_DontNeedThisTakeIt:
-    .string "这间花店最近\n开始卖小树，\p我太兴奋了，\n买了太多的东西。\p这个白色香草我不需要了，\n你想要吗？$"
+	.ifndef Route104_EventScript_HideWhiteHerbFlorist
+Route104_EventScript_HideWhiteHerbFlorist::
+	.byte 0
+	.endif
 
-Route104_Text_FlowerShopSellingSaplings:
-    .string "这间花店最近\n开始卖小树，\p我太兴奋了，买了太多的东西。\n我该把它们放在哪儿呢？$"
+	.ifndef Route104_EventScript_Ivan
+Route104_EventScript_Ivan::
+	.byte 0
+	.endif
 
-Route104_Text_MrBrineysCottage:
-    .string "哈奇老人的小屋$"
+	.ifndef Route104_EventScript_LandedInDewford
+Route104_EventScript_LandedInDewford::
+	.byte 0
+	.endif
 
-Route104_Text_RouteSignPetalburg:
-    .string "1O4号道路\n{RIGHT_ARROW}橙华市$"
+	.ifndef Route104_EventScript_MayAskToBattle
+Route104_EventScript_MayAskToBattle::
+	.byte 0
+	.endif
 
-Route104_Text_RouteSignRustboro:
-    .string "104号道路\n{UP_ARROW}卡那兹市$"
+	.ifndef Route104_EventScript_MayDefeated
+Route104_EventScript_MayDefeated::
+	.byte 0
+	.endif
 
-Route104_Text_PrettyPetalFlowShop:
-    .string "圣橙华花店$"
+	.ifndef Route104_EventScript_MayEncounter
+Route104_EventScript_MayEncounter::
+	.byte 0
+	.endif
 
-Route104_Text_TrainerTipsDoubleBattles:
-    .string "有用的公告牌！\p在丰缘地区中，一些结伴的训练家会向\n别人发起2对2的挑战，称作双打对战。\p在双打对战中，\n训练家要派出2只宝可梦，\l即列表左边的和最上边的。\l一定要注意宝可梦的排列顺序。$"
+	.ifndef Route104_EventScript_Mia
+Route104_EventScript_Mia::
+	.byte 0
+	.endif
 
-Route104_Text_MayWeShouldRegister:
-    .string "小遥：啊，{PLAYER}{KUN}！\p得文给你的宝可导航装了\n对战寻呼系统对吧？\p我们互相登记一下信息吧，\n这样就能随时联系了。$"
+	.ifndef Route104_EventScript_PlayBrendanMusic
+Route104_EventScript_PlayBrendanMusic::
+	.byte 0
+	.endif
 
-Route104_Text_RegisteredMay:
-    .string "{PLAYER}把小遥\n登记到宝可导航里了。$"
+	.ifndef Route104_EventScript_PlayMayMusic
+Route104_EventScript_PlayMayMusic::
+	.byte 0
+	.endif
 
-Route104_Text_MayHowsYourPokedex:
-    .string "小遥：对了，{PLAYER}{KUN}，\n你的宝可梦图鉴进展如何？$"
+	.ifndef Route104_EventScript_PlayRivalMusic
+Route104_EventScript_PlayRivalMusic::
+	.byte 0
+	.endif
 
-Route104_Text_MayMinesDecentLetsBattle:
-    .string "我这边已经很充实了。\n所以……\l要不要来场对战？$"
+	.ifndef Route104_EventScript_ReceivedBulletSeed
+Route104_EventScript_ReceivedBulletSeed::
+	.byte 0
+	.endif
 
-Route104_Text_MayHaventRaisedPokemon:
-    .string "小遥：哎——为什么？\p你没有好好捕捉和培育\n宝可梦吗？\p作为训练家可不应该这样！$"
+	.ifndef Route104_EventScript_ReceivedWhiteHerb
+Route104_EventScript_ReceivedWhiteHerb::
+	.byte 0
+	.endif
 
-Route104_Text_MayLetsBattle:
-    .string "小遥：所以，怎么样？\n要不要来场对战？$"
+	.ifndef Route104_EventScript_RegisterCindy
+Route104_EventScript_RegisterCindy::
+	.byte 0
+	.endif
 
-Route104_Text_MayIntro:
-    .string "小遥：你刚刚成为训练家，\n{PLAYER}{KUN}。我可不会输哦！$"
+	.ifndef Route104_EventScript_RegisterCindyAfterBattle
+Route104_EventScript_RegisterCindyAfterBattle::
+	.byte 0
+	.endif
 
-Route104_Text_MayDefeat:
-    .string "呜哇！\n比想象中厉害得多……$"
+	.ifndef Route104_EventScript_RegisterHaley
+Route104_EventScript_RegisterHaley::
+	.byte 0
+	.endif
 
-Route104_Text_MayPostBattle:
-    .string "小遥：你的宝可梦\n培育得不错嘛！\p不过也不要只顾着战斗，\n像哈奇老人那样和宝可梦\l做朋友也很重要哦！$"
+	.ifndef Route104_EventScript_RegisterHaleyAfterBattle
+Route104_EventScript_RegisterHaleyAfterBattle::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanWeShouldRegister:
-    .string "小悠：嘿，{PLAYER}！\p得文给你的宝可导航\n装了对战寻呼系统吧？\p我们互相登记一下信息吧，\n这样我们就能随时联系了。$"
+	.ifndef Route104_EventScript_RegisterWinston
+Route104_EventScript_RegisterWinston::
+	.byte 0
+	.endif
 
-Route104_Text_RegisteredBrendan:
-    .string "把小悠\n登记到宝可导航里了。$"
+	.ifndef Route104_EventScript_RegisterWinstonAfterBattle
+Route104_EventScript_RegisterWinstonAfterBattle::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanHowsYourPokedex:
-    .string "小悠：{PLAYER}，你的宝可梦图鉴进展如何？\n有几页了吗？$"
+	.ifndef Route104_EventScript_RematchCindy
+Route104_EventScript_RematchCindy::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanDoingGreatLetsBattle:
-    .string "我？我这边很顺利！\p来场对战让你看看\n我的成果如何？$"
+	.ifndef Route104_EventScript_RematchHaley
+Route104_EventScript_RematchHaley::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanNoConfidence:
-    .string "小悠：怎么了？\n对自己的宝可梦没信心吗？$"
+	.ifndef Route104_EventScript_RematchWinston
+Route104_EventScript_RematchWinston::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanLetsBattle:
-    .string "小悠：怎样？\n想和我来场对战吗？$"
+	.ifndef Route104_EventScript_RestoreMusic
+Route104_EventScript_RestoreMusic::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanIntro:
-    .string "小悠：虽然你刚成为训练家，\n但我不会手下留情哦！$"
+	.ifndef Route104_EventScript_Rival
+Route104_EventScript_Rival::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanDefeat:
-    .string "嘿……\n挺能干的嘛。$"
+	.ifndef Route104_EventScript_RivalEncounter
+Route104_EventScript_RivalEncounter::
+	.byte 0
+	.endif
 
-Route104_Text_BrendanPostBattle:
-    .string "小悠：你在培育宝可梦方面\n很有天赋啊，\p但要知道，\n你不能只顾着让宝可梦战斗。\p像哈奇老人那样，\n和宝可梦做朋友也很重要。$"
+	.ifndef Route104_EventScript_RivalTrigger
+Route104_EventScript_RivalTrigger::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_RouteSignPetalburg
+Route104_EventScript_RouteSignPetalburg::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_RouteSignRustboro
+Route104_EventScript_RouteSignRustboro::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_SailToDewford
+Route104_EventScript_SailToDewford::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_SailToDewfordDadCalls
+Route104_EventScript_SailToDewfordDadCalls::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_SailToDewfordNoCall
+Route104_EventScript_SailToDewfordNoCall::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_ShowOrHideWhiteHerbFlorist
+Route104_EventScript_ShowOrHideWhiteHerbFlorist::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_StartSailToDewford
+Route104_EventScript_StartSailToDewford::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TrainerTipsDoubleBattles
+Route104_EventScript_TrainerTipsDoubleBattles::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TryRegisterCindy
+Route104_EventScript_TryRegisterCindy::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TryRegisterCindyAfterBattle
+Route104_EventScript_TryRegisterCindyAfterBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TryRegisterHaley
+Route104_EventScript_TryRegisterHaley::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TryRegisterHaleyAfterBattle
+Route104_EventScript_TryRegisterHaleyAfterBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TryRegisterWinston
+Route104_EventScript_TryRegisterWinston::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TryRegisterWinstonAfterBattle
+Route104_EventScript_TryRegisterWinstonAfterBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_TrySetRivalPos
+Route104_EventScript_TrySetRivalPos::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_WhiteHerbFlorist
+Route104_EventScript_WhiteHerbFlorist::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_Winston
+Route104_EventScript_Winston::
+	.byte 0
+	.endif
+
+	.ifndef Route104_EventScript_Woman
+Route104_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef Route104_MapScripts
+Route104_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_BrineyBoardBoat
+Route104_Movement_BrineyBoardBoat::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_BrineyExitBoat
+Route104_Movement_BrineyExitBoat::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_PlayerBackUp
+Route104_Movement_PlayerBackUp::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_PlayerBoardBoat
+Route104_Movement_PlayerBoardBoat::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_PlayerExitBoat
+Route104_Movement_PlayerExitBoat::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_PlayerFaceRival
+Route104_Movement_PlayerFaceRival::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_PlayerMoveForBriney
+Route104_Movement_PlayerMoveForBriney::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_RivalApproachPlayer
+Route104_Movement_RivalApproachPlayer::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_RivalExitBrineysCottage
+Route104_Movement_RivalExitBrineysCottage::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_RivalWalkSlowLeft
+Route104_Movement_RivalWalkSlowLeft::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_SailToDewford
+Route104_Movement_SailToDewford::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_SailToDewfordAfterDadCalls
+Route104_Movement_SailToDewfordAfterDadCalls::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Movement_SailToDewfordBeforeDadCalls
+Route104_Movement_SailToDewfordBeforeDadCalls::
+	.byte 0
+	.endif
+
+	.ifndef Route104_OnFrame
+Route104_OnFrame::
+	.byte 0
+	.endif
+
+	.ifndef Route104_OnTransition
+Route104_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanDefeat
+Route104_Text_BrendanDefeat::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanDoingGreatLetsBattle
+Route104_Text_BrendanDoingGreatLetsBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanHowsYourPokedex
+Route104_Text_BrendanHowsYourPokedex::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanIntro
+Route104_Text_BrendanIntro::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanLetsBattle
+Route104_Text_BrendanLetsBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanNoConfidence
+Route104_Text_BrendanNoConfidence::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanPostBattle
+Route104_Text_BrendanPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrendanWeShouldRegister
+Route104_Text_BrendanWeShouldRegister::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_BrineyLivesInSeasideCottage
+Route104_Text_BrineyLivesInSeasideCottage::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_DadPokenavCall
+Route104_Text_DadPokenavCall::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_DontNeedThisTakeIt
+Route104_Text_DontNeedThisTakeIt::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_FlowerShopSellingSaplings
+Route104_Text_FlowerShopSellingSaplings::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_ImNotATrainer
+Route104_Text_ImNotATrainer::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_LikeFillingMouthWithSeedsTakeThis
+Route104_Text_LikeFillingMouthWithSeedsTakeThis::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayDefeat
+Route104_Text_MayDefeat::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayHaventRaisedPokemon
+Route104_Text_MayHaventRaisedPokemon::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayHowsYourPokedex
+Route104_Text_MayHowsYourPokedex::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayIntro
+Route104_Text_MayIntro::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayLetsBattle
+Route104_Text_MayLetsBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayMinesDecentLetsBattle
+Route104_Text_MayMinesDecentLetsBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayPostBattle
+Route104_Text_MayPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MayWeShouldRegister
+Route104_Text_MayWeShouldRegister::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_MrBrineysCottage
+Route104_Text_MrBrineysCottage::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_OnlyThrowBallAtWildPokemon
+Route104_Text_OnlyThrowBallAtWildPokemon::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_PrettyPetalFlowShop
+Route104_Text_PrettyPetalFlowShop::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_RegisteredBrendan
+Route104_Text_RegisteredBrendan::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_RegisteredDadInPokenav
+Route104_Text_RegisteredDadInPokenav::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_RegisteredMay
+Route104_Text_RegisteredMay::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_RouteSignPetalburg
+Route104_Text_RouteSignPetalburg::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_RouteSignRustboro
+Route104_Text_RouteSignRustboro::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_ThrowBallAtWeakenedPokemon
+Route104_Text_ThrowBallAtWeakenedPokemon::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_TMsAreOneTimeUse
+Route104_Text_TMsAreOneTimeUse::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_TrainerTipsDoubleBattles
+Route104_Text_TrainerTipsDoubleBattles::
+	.byte 0
+	.endif
+
+	.ifndef Route104_Text_WhatsItLikeAtBottomOfSea
+Route104_Text_WhatsItLikeAtBottomOfSea::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Boy_EventScript
+Route204_South_Boy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Boy_EventScript_Text_0
+Route204_South_Boy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_ItemHpUp_EventScript
+Route204_South_ItemHpUp_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_ItemParalyzeHeal_EventScript
+Route204_South_ItemParalyzeHeal_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_ItemSeaIncense_EventScript
+Route204_South_ItemSeaIncense_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_RavagedPathSign_EventScript
+Route204_South_RavagedPathSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_RavagedPathSign_EventScript_Text_0
+Route204_South_RavagedPathSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_RouteSign_EventScript
+Route204_South_RouteSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_RouteSign_EventScript_Text_0
+Route204_South_RouteSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript
+Route204_South_Samantha_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_2
+Route204_South_Samantha_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_4
+Route204_South_Samantha_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_5
+Route204_South_Samantha_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_6
+Route204_South_Samantha_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_Register
+Route204_South_Samantha_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_Register_2
+Route204_South_Samantha_EventScript_Register_2::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_Text_0
+Route204_South_Samantha_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_EventScript_Text_1
+Route204_South_Samantha_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_Text_Defeat
+Route204_South_Samantha_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_Text_PostBattle
+Route204_South_Samantha_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_Text_Register
+Route204_South_Samantha_Text_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Samantha_Text_RematchPostBattle
+Route204_South_Samantha_Text_RematchPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Sarah_EventScript
+Route204_South_Sarah_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Sarah_EventScript_Text_0
+Route204_South_Sarah_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Sarah_EventScript_Text_1
+Route204_South_Sarah_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Sarah_EventScript_Text_2
+Route204_South_Sarah_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Tyler_EventScript
+Route204_South_Tyler_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Tyler_EventScript_Text_0
+Route204_South_Tyler_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Tyler_EventScript_Text_1
+Route204_South_Tyler_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route204_South_Tyler_EventScript_Text_2
+Route204_South_Tyler_EventScript_Text_2::
+	.byte 0
+	.endif

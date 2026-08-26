@@ -1,7 +1,11 @@
-Text_ThisIsATestSignpostMsg::
-	.string "测试用信息，\n"
-	.string "看板。$"
+@ Project-DP script stub; behavior intentionally disabled.
 
+	.ifndef EventScript_TestSignpostMsg
 EventScript_TestSignpostMsg::
-	msgbox Text_ThisIsATestSignpostMsg, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
+
+	.ifndef Text_ThisIsATestSignpostMsg
+Text_ThisIsATestSignpostMsg::
+	.byte 0
+	.endif

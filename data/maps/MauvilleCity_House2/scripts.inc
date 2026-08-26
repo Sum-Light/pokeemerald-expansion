@@ -1,58 +1,161 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef MauvilleCity_House2_EventScript_AcceptTrade
+MauvilleCity_House2_EventScript_AcceptTrade::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_House2_EventScript_AskToTradeForHarborMail
+MauvilleCity_House2_EventScript_AskToTradeForHarborMail::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_House2_EventScript_DeclineTrade
+MauvilleCity_House2_EventScript_DeclineTrade::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_House2_EventScript_ReceivedCoinCase
+MauvilleCity_House2_EventScript_ReceivedCoinCase::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_House2_EventScript_Woman
+MauvilleCity_House2_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_House2_MapScripts
 MauvilleCity_House2_MapScripts::
 	.byte 0
+	.endif
 
-MauvilleCity_House2_EventScript_Woman::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_COIN_CASE, MauvilleCity_House2_EventScript_ReceivedCoinCase
-	msgbox MauvilleCity_House2_Text_BuyHarborMailAtSlateport, MSGBOX_DEFAULT
-	checkitem ITEM_HARBOR_MAIL
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_House2_EventScript_AskToTradeForHarborMail
-	release
-	end
+	.ifndef MauvilleCity_House2_Text_BuyHarborMailAtSlateport
+MauvilleCity_House2_Text_BuyHarborMailAtSlateport::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_EventScript_AskToTradeForHarborMail::
-	playse SE_PIN
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement VAR_LAST_TALKED, Common_Movement_Delay48
-	waitmovement 0
-	msgbox MauvilleCity_House2_Text_TradeHarborMailForCoinCase, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, MauvilleCity_House2_EventScript_AcceptTrade
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_House2_EventScript_DeclineTrade
-	end
+	.ifndef MauvilleCity_House2_Text_IllTradeYouCoinCase
+MauvilleCity_House2_Text_IllTradeYouCoinCase::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_EventScript_AcceptTrade::
-	msgbox MauvilleCity_House2_Text_IllTradeYouCoinCase, MSGBOX_DEFAULT
-	giveitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	removeitem ITEM_HARBOR_MAIL
-	setflag FLAG_RECEIVED_COIN_CASE
-	goto MauvilleCity_House2_EventScript_ReceivedCoinCase
-	end
+	.ifndef MauvilleCity_House2_Text_ThatsDisappointing
+MauvilleCity_House2_Text_ThatsDisappointing::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_EventScript_ReceivedCoinCase::
-	msgbox MauvilleCity_House2_Text_UseCoinCaseAtGameCorner, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MauvilleCity_House2_Text_TradeHarborMailForCoinCase
+MauvilleCity_House2_Text_TradeHarborMailForCoinCase::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_EventScript_DeclineTrade::
-	msgbox MauvilleCity_House2_Text_ThatsDisappointing, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MauvilleCity_House2_Text_UseCoinCaseAtGameCorner
+MauvilleCity_House2_Text_UseCoinCaseAtGameCorner::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_Text_BuyHarborMailAtSlateport:
-    .string "要是我也有自行车，\n骑车去凯那市买东西就更方便了。\p这样我就能去凯那市的\n友好商店买港口邮件……$"
+	.ifndef VeilstoneCity_House2_BlackBelt_EventScript
+VeilstoneCity_House2_BlackBelt_EventScript::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_Text_TradeHarborMailForCoinCase:
-    .string "呀！你有港口邮件？\n愿意用它换个代币盒吗？$"
+	.ifndef VeilstoneCity_House2_BlackBelt_EventScript_Text_0
+VeilstoneCity_House2_BlackBelt_EventScript_Text_0::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_Text_IllTradeYouCoinCase:
-    .string "哈哈，太高兴了！\n好，我用代币盒跟你交换！$"
+	.ifndef VeilstoneCity_House2_Clown_EventScript
+VeilstoneCity_House2_Clown_EventScript::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_Text_UseCoinCaseAtGameCorner:
-    .string "你可以在游戏城里\n使用代币盒。$"
+	.ifndef VeilstoneCity_House2_Clown_EventScript_1
+VeilstoneCity_House2_Clown_EventScript_1::
+	.byte 0
+	.endif
 
-MauvilleCity_House2_Text_ThatsDisappointing:
-    .string "哎，真失望。\p要在游戏城玩游戏\n必须有代币盒。$"
+	.ifndef VeilstoneCity_House2_Clown_EventScript_10
+VeilstoneCity_House2_Clown_EventScript_10::
+	.byte 0
+	.endif
 
+	.ifndef VeilstoneCity_House2_Clown_EventScript_13
+VeilstoneCity_House2_Clown_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_14
+VeilstoneCity_House2_Clown_EventScript_14::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_4
+VeilstoneCity_House2_Clown_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_6
+VeilstoneCity_House2_Clown_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_7
+VeilstoneCity_House2_Clown_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_8
+VeilstoneCity_House2_Clown_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_9
+VeilstoneCity_House2_Clown_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_Text_0
+VeilstoneCity_House2_Clown_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_Text_1
+VeilstoneCity_House2_Clown_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_Text_2
+VeilstoneCity_House2_Clown_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_Text_3
+VeilstoneCity_House2_Clown_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Clown_EventScript_Text_4
+VeilstoneCity_House2_Clown_EventScript_Text_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Movement_Clown01
+VeilstoneCity_House2_Movement_Clown01::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Movement_Clown02
+VeilstoneCity_House2_Movement_Clown02::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Movement_Clown03
+VeilstoneCity_House2_Movement_Clown03::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House2_Movement_Clown04
+VeilstoneCity_House2_Movement_Clown04::
+	.byte 0
+	.endif

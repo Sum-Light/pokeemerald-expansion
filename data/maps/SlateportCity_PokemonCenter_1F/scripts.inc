@@ -1,32 +1,101 @@
-SlateportCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef OreburghCity_PokemonCenter_1F_AceTrainerF_EventScript
+OreburghCity_PokemonCenter_1F_AceTrainerF_EventScript::
 	.byte 0
+	.endif
 
-SlateportCity_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_SLATEPORT_CITY
-	call Common_EventScript_UpdateBrineyLocation
-	end
+	.ifndef OreburghCity_PokemonCenter_1F_AceTrainerF_EventScript_Text_0
+OreburghCity_PokemonCenter_1F_AceTrainerF_EventScript_Text_0::
+	.byte 0
+	.endif
 
+	.ifndef OreburghCity_PokemonCenter_1F_Gentleman_EventScript
+OreburghCity_PokemonCenter_1F_Gentleman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_Gentleman_EventScript_1
+OreburghCity_PokemonCenter_1F_Gentleman_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_Gentleman_EventScript_2
+OreburghCity_PokemonCenter_1F_Gentleman_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_Gentleman_Text1
+OreburghCity_PokemonCenter_1F_Gentleman_Text1::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_Gentleman_Text2
+OreburghCity_PokemonCenter_1F_Gentleman_Text2::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_LittleBoy_EventScript
+OreburghCity_PokemonCenter_1F_LittleBoy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_LittleBoy_EventScript_Text_0
+OreburghCity_PokemonCenter_1F_LittleBoy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_NdsKid_EventScript
+OreburghCity_PokemonCenter_1F_NdsKid_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_NdsKid_EventScript_Text_0
+OreburghCity_PokemonCenter_1F_NdsKid_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_Nurse_EventScript
+OreburghCity_PokemonCenter_1F_Nurse_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_PokemonCenter_1F_OnTransition
+OreburghCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef SlateportCity_PokemonCenter_1F_EventScript_Nurse
 SlateportCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_SLATEPORT_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef SlateportCity_PokemonCenter_1F_EventScript_Sailor
 SlateportCity_PokemonCenter_1F_EventScript_Sailor::
-	msgbox SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef SlateportCity_PokemonCenter_1F_EventScript_Woman
 SlateportCity_PokemonCenter_1F_EventScript_Woman::
-	msgbox SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon:
-    .string "想要我指点一下如何对战吗？\p你应该用较平衡的方式\n培育多种宝可梦。\p仅仅培育一只强大的\n宝可梦并不够，\p如果它的属性被克制，\n对战会处于相当被动的局面。$"
+	.ifndef SlateportCity_PokemonCenter_1F_MapScripts
+SlateportCity_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
 
-SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend:
-    .string "我和朋友交换宝可梦。\p如果交换来的宝可梦带有道具，\n我会更加兴奋的！$"
+	.ifndef SlateportCity_PokemonCenter_1F_OnTransition
+SlateportCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
 
+	.ifndef SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon
+SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon::
+	.byte 0
+	.endif
+
+	.ifndef SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend
+SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend::
+	.byte 0
+	.endif

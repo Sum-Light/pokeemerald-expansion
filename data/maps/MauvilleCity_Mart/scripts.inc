@@ -1,45 +1,51 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef MauvilleCity_Mart_Beauty_EventScript
+MauvilleCity_Mart_Beauty_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Mart_Beauty_Text
+MauvilleCity_Mart_Beauty_Text::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Mart_EventScript_ExpertM
+MauvilleCity_Mart_EventScript_ExpertM::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Mart_EventScript_Man
+MauvilleCity_Mart_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Mart_MapScripts
 MauvilleCity_Mart_MapScripts::
 	.byte 0
+	.endif
 
-MauvilleCity_Mart_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart MauvilleCity_Mart_Pokemart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MauvilleCity_Mart_MartClerkF_EventScript
+MauvilleCity_Mart_MartClerkF_EventScript::
+	.byte 0
+	.endif
 
-	.align 2
-MauvilleCity_Mart_Pokemart:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_X_SPEED
-	.2byte ITEM_X_ATTACK
-	.2byte ITEM_X_DEFENSE
-	.2byte ITEM_GUARD_SPEC
-	.2byte ITEM_DIRE_HIT
-	.2byte ITEM_X_ACCURACY
-	.2byte ITEM_NONE
-	release
-	end
+	.ifndef MauvilleCity_Mart_MartClerkM_EventScript
+MauvilleCity_Mart_MartClerkM_EventScript::
+	.byte 0
+	.endif
 
-MauvilleCity_Mart_EventScript_ExpertM::
-	msgbox MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats, MSGBOX_NPC
-	end
+	.ifndef MauvilleCity_Mart_Pokemart
+MauvilleCity_Mart_Pokemart::
+	.byte 0
+	.endif
 
-MauvilleCity_Mart_EventScript_Man::
-	msgbox MauvilleCity_Mart_Text_DecisionsDetermineBattle, MSGBOX_NPC
-	end
+	.ifndef MauvilleCity_Mart_Text_DecisionsDetermineBattle
+MauvilleCity_Mart_Text_DecisionsDetermineBattle::
+	.byte 0
+	.endif
 
-MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats:
-    .string "有些道具可以\n暂时提升宝可梦的能力，\p我所知道的可以在对战中使用的\n有攻击强化和防御强化……\p我肯定还有其它\n这样的道具。$"
-
-MauvilleCity_Mart_Text_DecisionsDetermineBattle:
-    .string "使用某种招式，\n或者改用道具……\p我想，是训练家的选择\n决定了对战的走向。$"
-
+	.ifndef MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats
+MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats::
+	.byte 0
+	.endif

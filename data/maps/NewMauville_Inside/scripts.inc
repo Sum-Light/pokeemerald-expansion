@@ -1,255 +1,391 @@
-NewMauville_Inside_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, NewMauville_Inside_OnResume
-	map_script MAP_SCRIPT_ON_TRANSITION, NewMauville_Inside_OnTransition
-	map_script MAP_SCRIPT_ON_LOAD, NewMauville_Inside_OnLoad
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-NewMauville_Inside_OnResume:
-	call_if_eq VAR_TEMP_1, 1, NewMauville_Inside_EventScript_SetBarrierStateBlueButton
-	call_if_eq VAR_TEMP_2, 1, NewMauville_Inside_EventScript_SetBarrierStateGreenButton
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, NewMauville_Inside_EventScript_TryRemoveVoltorb
-	end
-
-NewMauville_Inside_EventScript_TryRemoveVoltorb::
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
-	removeobject VAR_LAST_TALKED
-	return
-
-NewMauville_Inside_OnTransition:
-	setvar VAR_TEMP_1, 0
-	setvar VAR_TEMP_2, 0
-	call_if_unset FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb1
-	call_if_unset FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb2
-	call_if_unset FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb3
-	end
-
-NewMauville_Inside_EventScript_ShowVoltorb1::
-	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1
-	return
-
-NewMauville_Inside_EventScript_ShowVoltorb2::
-	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2
-	return
-
-NewMauville_Inside_EventScript_ShowVoltorb3::
-	clearflag FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3
-	return
-
-NewMauville_Inside_OnLoad:
-	call_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
-	end
-
+	.ifndef NewMauville_Inside_EventScript_BlueButton
 NewMauville_Inside_EventScript_BlueButton::
-	lockall
-	setvar VAR_TEMP_1, 1
-	setvar VAR_TEMP_2, 0
-	playse SE_PIN
-	call NewMauville_Inside_EventScript_SetBarrierStateBlueButton
-	special DrawWholeMapView
-	releaseall
-	end
+	.byte 0
+	.endif
 
-NewMauville_Inside_EventScript_GreenButton::
-	lockall
-	setvar VAR_TEMP_1, 0
-	setvar VAR_TEMP_2, 1
-	playse SE_PIN
-	call NewMauville_Inside_EventScript_SetBarrierStateGreenButton
-	special DrawWholeMapView
-	releaseall
-	end
-
-NewMauville_Inside_EventScript_SetBarrierStateBlueButton::
-	setmetatile 23, 34, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 23, 35, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 23, 36, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 23, 37, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 16, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 17, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 18, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 19, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 0, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 1, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 2, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 3, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 37, 33, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 37, 34, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 37, 35, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 37, 36, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 28, 22, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 28, 23, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 28, 24, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 28, 25, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 10, 24, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 10, 25, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 10, 26, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 10, 27, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 21, 2, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 21, 3, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 21, 4, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 21, 5, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 6, 11, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 13, 10, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 16, 22, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 4, 26, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 30, 38, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 2, 11, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 17, 10, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 25, 18, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 18, 36, METATILE_BikeShop_Button_Green, FALSE
-	return
-
-NewMauville_Inside_EventScript_SetBarrierStateGreenButton::
-	setmetatile 23, 34, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 23, 35, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 23, 36, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 23, 37, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 10, 16, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 10, 17, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 10, 18, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 10, 19, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 10, 0, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 10, 1, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 10, 2, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 10, 3, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 37, 33, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 37, 34, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 37, 35, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 37, 36, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 28, 22, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 28, 23, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 28, 24, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 28, 25, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 24, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 25, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 26, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 27, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 21, 2, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 21, 3, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 21, 4, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 21, 5, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 2, 11, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 17, 10, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 25, 18, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 18, 36, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 6, 11, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 13, 10, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 16, 22, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 4, 26, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 30, 38, METATILE_BikeShop_Button_Blue, FALSE
-	return
-
-NewMauville_Inside_EventScript_RedButton::
-	lockall
-	msgbox NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped, MSGBOX_DEFAULT
-	call NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
-	setvar VAR_NEW_MAUVILLE_STATE, 2
-	releaseall
-	end
-
-NewMauville_Inside_EventScript_SetGeneratorOffMetatiles::
-	setmetatile 33, 6, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 32, 2, METATILE_BikeShop_Generator_Off_Tile0, TRUE
-	setmetatile 33, 2, METATILE_BikeShop_Generator_Off_Tile1, TRUE
-	setmetatile 34, 2, METATILE_BikeShop_Generator_Off_Tile2, TRUE
-	setmetatile 35, 2, METATILE_BikeShop_Generator_Off_Tile3, TRUE
-	setmetatile 32, 3, METATILE_BikeShop_Generator_Off_Tile4, TRUE
-	setmetatile 33, 3, METATILE_BikeShop_Generator_Off_Tile5, TRUE
-	setmetatile 34, 3, METATILE_BikeShop_Generator_Off_Tile6, TRUE
-	setmetatile 35, 3, METATILE_BikeShop_Generator_Off_Tile7, TRUE
-	special DrawWholeMapView
-	return
-
-NewMauville_Inside_EventScript_Generator::
-	lockall
-	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_GeneratorOff
-	msgbox NewMauville_Inside_Text_GeneratorRadiatingHeat, MSGBOX_DEFAULT
-	releaseall
-	end
-
-NewMauville_Inside_EventScript_GeneratorOff::
-	msgbox NewMauville_Inside_Text_GeneratorQuietedDown, MSGBOX_DEFAULT
-	releaseall
-	end
-
-NewMauville_Inside_EventScript_Voltorb1::
-	lock
-	faceplayer
-	setwildbattle SPECIES_VOLTORB, 25
-	waitse
-	playmoncry SPECIES_VOLTORB, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	dowildbattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, NewMauville_Inside_EventScript_DefeatedVoltorb1
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, NewMauville_Inside_EventScript_DefeatedVoltorb1
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, NewMauville_Inside_EventScript_DefeatedVoltorb1
-	setflag FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE
-	release
-	end
-
+	.ifndef NewMauville_Inside_EventScript_DefeatedVoltorb1
 NewMauville_Inside_EventScript_DefeatedVoltorb1::
-	setflag FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE
-	goto Common_EventScript_RemoveStaticPokemon
-	end
+	.byte 0
+	.endif
 
-NewMauville_Inside_EventScript_Voltorb2::
-	lock
-	faceplayer
-	setwildbattle SPECIES_VOLTORB, 25
-	waitse
-	playmoncry SPECIES_VOLTORB, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	dowildbattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, NewMauville_Inside_EventScript_DefeatedVoltorb2
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, NewMauville_Inside_EventScript_DefeatedVoltorb2
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, NewMauville_Inside_EventScript_DefeatedVoltorb2
-	setflag FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE
-	release
-	end
-
+	.ifndef NewMauville_Inside_EventScript_DefeatedVoltorb2
 NewMauville_Inside_EventScript_DefeatedVoltorb2::
-	setflag FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE
-	goto Common_EventScript_RemoveStaticPokemon
-	end
+	.byte 0
+	.endif
 
-NewMauville_Inside_EventScript_Voltorb3::
-	lock
-	faceplayer
-	setwildbattle SPECIES_VOLTORB, 25
-	waitse
-	playmoncry SPECIES_VOLTORB, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	dowildbattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, NewMauville_Inside_EventScript_DefeatedVoltorb3
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, NewMauville_Inside_EventScript_DefeatedVoltorb3
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, NewMauville_Inside_EventScript_DefeatedVoltorb3
-	setflag FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE
-	release
-	end
-
+	.ifndef NewMauville_Inside_EventScript_DefeatedVoltorb3
 NewMauville_Inside_EventScript_DefeatedVoltorb3::
-	setflag FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE
-	goto Common_EventScript_RemoveStaticPokemon
-	end
+	.byte 0
+	.endif
 
-NewMauville_Inside_Text_GeneratorRadiatingHeat:
-    .string "在很远的地方就能感觉到\n发电机散发出的热量。\p看来必须赶紧\n关掉它。$"
+	.ifndef NewMauville_Inside_EventScript_Generator
+NewMauville_Inside_EventScript_Generator::
+	.byte 0
+	.endif
 
-NewMauville_Inside_Text_GeneratorQuietedDown:
-    .string "发电机停止了。$"
+	.ifndef NewMauville_Inside_EventScript_GeneratorOff
+NewMauville_Inside_EventScript_GeneratorOff::
+	.byte 0
+	.endif
 
-NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped:
-    .string "{PLAYER}踏上了开关。\p嘀……\p…… …… …… ……\n…… …… …… ……\p发电机似乎\n停止了……$"
+	.ifndef NewMauville_Inside_EventScript_GreenButton
+NewMauville_Inside_EventScript_GreenButton::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_RedButton
+NewMauville_Inside_EventScript_RedButton::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_SetBarrierStateBlueButton
+NewMauville_Inside_EventScript_SetBarrierStateBlueButton::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_SetBarrierStateGreenButton
+NewMauville_Inside_EventScript_SetBarrierStateGreenButton::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
+NewMauville_Inside_EventScript_SetGeneratorOffMetatiles::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_ShowVoltorb1
+NewMauville_Inside_EventScript_ShowVoltorb1::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_ShowVoltorb2
+NewMauville_Inside_EventScript_ShowVoltorb2::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_ShowVoltorb3
+NewMauville_Inside_EventScript_ShowVoltorb3::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_TryRemoveVoltorb
+NewMauville_Inside_EventScript_TryRemoveVoltorb::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_Voltorb1
+NewMauville_Inside_EventScript_Voltorb1::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_Voltorb2
+NewMauville_Inside_EventScript_Voltorb2::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_EventScript_Voltorb3
+NewMauville_Inside_EventScript_Voltorb3::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_MapScripts
+NewMauville_Inside_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
+NewMauville_Inside_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_OnLoad
+NewMauville_Inside_OnLoad::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_OnResume
+NewMauville_Inside_OnResume::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_OnTransition
+NewMauville_Inside_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_Text_GeneratorQuietedDown
+NewMauville_Inside_Text_GeneratorQuietedDown::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_Text_GeneratorRadiatingHeat
+NewMauville_Inside_Text_GeneratorRadiatingHeat::
+	.byte 0
+	.endif
+
+	.ifndef NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped
+NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntF_EventScript
+ValleyWindworks_Interior_GruntF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntF_EventScript_Text_0
+ValleyWindworks_Interior_GruntF_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntF_EventScript_Text_1
+ValleyWindworks_Interior_GruntF_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntF_EventScript_Text_2
+ValleyWindworks_Interior_GruntF_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntM1_EventScript
+ValleyWindworks_Interior_GruntM1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntM1_EventScript_Text_0
+ValleyWindworks_Interior_GruntM1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntM1_EventScript_Text_1
+ValleyWindworks_Interior_GruntM1_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntM1_EventScript_Text_2
+ValleyWindworks_Interior_GruntM1_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntM2_EventScript
+ValleyWindworks_Interior_GruntM2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_GruntM2_EventScript_Text_0
+ValleyWindworks_Interior_GruntM2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_LittleGirl_EventScript
+ValleyWindworks_Interior_LittleGirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_LittleGirl_EventScript_1
+ValleyWindworks_Interior_LittleGirl_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_LittleGirl_EventScript_Text_0
+ValleyWindworks_Interior_LittleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_LittleGirl_Text1
+ValleyWindworks_Interior_LittleGirl_Text1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_MapScript201_EventScript
+ValleyWindworks_Interior_MapScript201_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_MapScript201_Movement_GruntM
+ValleyWindworks_Interior_MapScript201_Movement_GruntM::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_MapScript201_Text_GruntM
+ValleyWindworks_Interior_MapScript201_Text_GruntM::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_PC_EventScript
+ValleyWindworks_Interior_PC_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_PC_Text
+ValleyWindworks_Interior_PC_Text::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_ScientistM_EventScript
+ValleyWindworks_Interior_ScientistM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_ScientistM_EventScript_1
+ValleyWindworks_Interior_ScientistM_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_ScientistM_Text1
+ValleyWindworks_Interior_ScientistM_Text1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_ScientistM_Text2
+ValleyWindworks_Interior_ScientistM_Text2::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript
+ValleyWindworks_Interior_Trap_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_1
+ValleyWindworks_Interior_Trap_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_11
+ValleyWindworks_Interior_Trap_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_12
+ValleyWindworks_Interior_Trap_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_13
+ValleyWindworks_Interior_Trap_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_15
+ValleyWindworks_Interior_Trap_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_16
+ValleyWindworks_Interior_Trap_EventScript_16::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_3
+ValleyWindworks_Interior_Trap_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_4
+ValleyWindworks_Interior_Trap_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_5
+ValleyWindworks_Interior_Trap_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_7
+ValleyWindworks_Interior_Trap_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_8
+ValleyWindworks_Interior_Trap_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_9
+ValleyWindworks_Interior_Trap_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_Text_0
+ValleyWindworks_Interior_Trap_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_Text_1
+ValleyWindworks_Interior_Trap_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_Text_2
+ValleyWindworks_Interior_Trap_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_Text_3
+ValleyWindworks_Interior_Trap_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_EventScript_Text_4
+ValleyWindworks_Interior_Trap_EventScript_Text_4::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Movement_LittleGirl1
+ValleyWindworks_Interior_Trap_Movement_LittleGirl1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Movement_LittleGirl2
+ValleyWindworks_Interior_Trap_Movement_LittleGirl2::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Movement_Mars
+ValleyWindworks_Interior_Trap_Movement_Mars::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Movement_ScientistM1
+ValleyWindworks_Interior_Trap_Movement_ScientistM1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Movement_ScientistM2
+ValleyWindworks_Interior_Trap_Movement_ScientistM2::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Text_Charon
+ValleyWindworks_Interior_Trap_Text_Charon::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Text_Mars1
+ValleyWindworks_Interior_Trap_Text_Mars1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Text_Mars2
+ValleyWindworks_Interior_Trap_Text_Mars2::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Text_ScientistM
+ValleyWindworks_Interior_Trap_Text_ScientistM::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Trigger1
+ValleyWindworks_Interior_Trap_Trigger1::
+	.byte 0
+	.endif
+
+	.ifndef ValleyWindworks_Interior_Trap_Trigger2
+ValleyWindworks_Interior_Trap_Trigger2::
+	.byte 0
+	.endif

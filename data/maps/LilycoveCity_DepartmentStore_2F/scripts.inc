@@ -1,73 +1,121 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef LilycoveCity_DepartmentStore_2F_EventScript_ClerkLeft
+LilycoveCity_DepartmentStore_2F_EventScript_ClerkLeft::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_2F_EventScript_ClerkRight
+LilycoveCity_DepartmentStore_2F_EventScript_ClerkRight::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_2F_EventScript_Cook
+LilycoveCity_DepartmentStore_2F_EventScript_Cook::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_2F_EventScript_PokefanF
+LilycoveCity_DepartmentStore_2F_EventScript_PokefanF::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_2F_EventScript_Sailor
+LilycoveCity_DepartmentStore_2F_EventScript_Sailor::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_2F_MapScripts
 LilycoveCity_DepartmentStore_2F_MapScripts::
 	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_EventScript_Cook::
-	msgbox LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly, MSGBOX_NPC
-	end
+	.ifndef LilycoveCity_DepartmentStore_2F_Pokemart1
+LilycoveCity_DepartmentStore_2F_Pokemart1::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_EventScript_PokefanF::
-	msgbox LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband, MSGBOX_NPC
-	end
+	.ifndef LilycoveCity_DepartmentStore_2F_Pokemart2
+LilycoveCity_DepartmentStore_2F_Pokemart2::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_EventScript_Sailor::
-	msgbox LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems, MSGBOX_NPC
-	end
+	.ifndef LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband
+LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_EventScript_ClerkLeft::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart LilycoveCity_DepartmentStore_2F_Pokemart1
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly
+LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly::
+	.byte 0
+	.endif
 
-	.align 2
-LilycoveCity_DepartmentStore_2F_Pokemart1:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_ULTRA_BALL
-	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_FULL_HEAL
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_BURN_HEAL
-	.2byte ITEM_ICE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_FLUFFY_TAIL
-	pokemartlistend
+	.ifndef LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems
+LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_EventScript_ClerkRight::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart LilycoveCity_DepartmentStore_2F_Pokemart2
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VeilstoneCity_DepartmentStore_2F_Beauty_EventScript
+VeilstoneCity_DepartmentStore_2F_Beauty_EventScript::
+	.byte 0
+	.endif
 
-	.align 2
-LilycoveCity_DepartmentStore_2F_Pokemart2:
-	.2byte ITEM_POTION
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_HYPER_POTION
-	.2byte ITEM_MAX_POTION
-	.2byte ITEM_REVIVE
-	.2byte ITEM_REPEL
-	.2byte ITEM_SUPER_REPEL
-	.2byte ITEM_MAX_REPEL
-	.2byte ITEM_WAVE_MAIL
-	.2byte ITEM_MECH_MAIL
-	pokemartlistend
+	.ifndef VeilstoneCity_DepartmentStore_2F_Beauty_EventScript_Text_0
+VeilstoneCity_DepartmentStore_2F_Beauty_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly:
-    .string "学会如何正确使用道具\n是最基本的能力。$"
+	.ifndef VeilstoneCity_DepartmentStore_2F_Boy_EventScript
+VeilstoneCity_DepartmentStore_2F_Boy_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband:
-    .string "丈夫还在家里等着，\n给他买什么礼物好呢？$"
+	.ifndef VeilstoneCity_DepartmentStore_2F_Boy_EventScript_Text_0
+VeilstoneCity_DepartmentStore_2F_Boy_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems:
-    .string "我很快就要出发去旅行了，\n得先备下些道具才是。$"
+	.ifndef VeilstoneCity_DepartmentStore_2F_LayoutBoard_EventScript
+VeilstoneCity_DepartmentStore_2F_LayoutBoard_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef VeilstoneCity_DepartmentStore_2F_LayoutBoard_Text
+VeilstoneCity_DepartmentStore_2F_LayoutBoard_Text::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_2F_MartClerkF_EventScript
+VeilstoneCity_DepartmentStore_2F_MartClerkF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_2F_MartClerkM_EventScript
+VeilstoneCity_DepartmentStore_2F_MartClerkM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_2F_Pokemart_Medicine
+VeilstoneCity_DepartmentStore_2F_Pokemart_Medicine::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_2F_Pokemart_Medicine_EightBadget
+VeilstoneCity_DepartmentStore_2F_Pokemart_Medicine_EightBadget::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_2F_Pokemart_Others
+VeilstoneCity_DepartmentStore_2F_Pokemart_Others::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_2F_Sailor_EventScript
+VeilstoneCity_DepartmentStore_2F_Sailor_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_2F_Sailor_EventScript_Text_0
+VeilstoneCity_DepartmentStore_2F_Sailor_EventScript_Text_0::
+	.byte 0
+	.endif

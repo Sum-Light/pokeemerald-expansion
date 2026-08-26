@@ -1,73 +1,161 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef LostTower_3F_ItemRevive_EventScript
+LostTower_3F_ItemRevive_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Kirby_EventScript
+LostTower_3F_Kirby_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Kirby_EventScript_Text_0
+LostTower_3F_Kirby_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Kirby_EventScript_Text_1
+LostTower_3F_Kirby_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Kirby_EventScript_Text_2
+LostTower_3F_Kirby_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Leonard_EventScript
+LostTower_3F_Leonard_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Leonard_EventScript_Text_0
+LostTower_3F_Leonard_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Leonard_EventScript_Text_1
+LostTower_3F_Leonard_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Leonard_EventScript_Text_2
+LostTower_3F_Leonard_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Rebekah_EventScript
+LostTower_3F_Rebekah_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Rebekah_EventScript_Text_0
+LostTower_3F_Rebekah_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Rebekah_EventScript_Text_1
+LostTower_3F_Rebekah_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_3F_Rebekah_EventScript_Text_2
+LostTower_3F_Rebekah_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef MtPyre_3F_EventScript_Gabrielle
+MtPyre_3F_EventScript_Gabrielle::
+	.byte 0
+	.endif
+
+	.ifndef MtPyre_3F_EventScript_Kayla
+MtPyre_3F_EventScript_Kayla::
+	.byte 0
+	.endif
+
+	.ifndef MtPyre_3F_EventScript_RegisterGabrielle
+MtPyre_3F_EventScript_RegisterGabrielle::
+	.byte 0
+	.endif
+
+	.ifndef MtPyre_3F_EventScript_RematchGabrielle
+MtPyre_3F_EventScript_RematchGabrielle::
+	.byte 0
+	.endif
+
+	.ifndef MtPyre_3F_EventScript_William
+MtPyre_3F_EventScript_William::
+	.byte 0
+	.endif
+
+	.ifndef MtPyre_3F_MapScripts
 MtPyre_3F_MapScripts::
 	.byte 0
+	.endif
 
-MtPyre_3F_EventScript_William::
-	trainerbattle_single TRAINER_WILLIAM, MtPyre_3F_Text_WilliamIntro, MtPyre_3F_Text_WilliamDefeat
-	msgbox MtPyre_3F_Text_WilliamPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef MtPyre_3F_Text_GabrielleDefeat
+MtPyre_3F_Text_GabrielleDefeat::
+	.byte 0
+	.endif
 
-MtPyre_3F_EventScript_Kayla::
-	trainerbattle_single TRAINER_KAYLA, MtPyre_3F_Text_KaylaIntro, MtPyre_3F_Text_KaylaDefeat
-	msgbox MtPyre_3F_Text_KaylaPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef MtPyre_3F_Text_GabrielleIntro
+MtPyre_3F_Text_GabrielleIntro::
+	.byte 0
+	.endif
 
-MtPyre_3F_EventScript_Gabrielle::
-	trainerbattle_single TRAINER_GABRIELLE_1, MtPyre_3F_Text_GabrielleIntro, MtPyre_3F_Text_GabrielleDefeat, MtPyre_3F_EventScript_RegisterGabrielle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MtPyre_3F_EventScript_RematchGabrielle
-	msgbox MtPyre_3F_Text_GabriellePostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MtPyre_3F_Text_GabriellePostBattle
+MtPyre_3F_Text_GabriellePostBattle::
+	.byte 0
+	.endif
 
-MtPyre_3F_EventScript_RegisterGabrielle::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox MtPyre_3F_Text_GabrielleRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_GABRIELLE_1
-	release
-	end
+	.ifndef MtPyre_3F_Text_GabriellePostRematch
+MtPyre_3F_Text_GabriellePostRematch::
+	.byte 0
+	.endif
 
-MtPyre_3F_EventScript_RematchGabrielle::
-	trainerbattle_rematch TRAINER_GABRIELLE_1, MtPyre_3F_Text_GabrielleRematchIntro, MtPyre_3F_Text_GabrielleRematchDefeat
-	msgbox MtPyre_3F_Text_GabriellePostRematch, MSGBOX_AUTOCLOSE
-	end
+	.ifndef MtPyre_3F_Text_GabrielleRegister
+MtPyre_3F_Text_GabrielleRegister::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_WilliamIntro:
-    .string "山里丰富的灵力\n提升了我的精神力！\p像你这样的小孩子……\n妄想赢我吗？$"
+	.ifndef MtPyre_3F_Text_GabrielleRematchDefeat
+MtPyre_3F_Text_GabrielleRematchDefeat::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_WilliamDefeat:
-    .string "我沉浸在自怨自艾中……$"
+	.ifndef MtPyre_3F_Text_GabrielleRematchIntro
+MtPyre_3F_Text_GabrielleRematchIntro::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_WilliamPostBattle:
-    .string "我的精神力量无疑\n上升了几倍，但是……$"
+	.ifndef MtPyre_3F_Text_KaylaDefeat
+MtPyre_3F_Text_KaylaDefeat::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_KaylaIntro:
-    .string "啊哈哈哈哈！\p这儿可不是小孩子玩的地方，\n对于你也一样！$"
+	.ifndef MtPyre_3F_Text_KaylaIntro
+MtPyre_3F_Text_KaylaIntro::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_KaylaDefeat:
-    .string "我这么干脆地输掉了……$"
+	.ifndef MtPyre_3F_Text_KaylaPostBattle
+MtPyre_3F_Text_KaylaPostBattle::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_KaylaPostBattle:
-    .string "这意味我的锻炼\n还是不够……\p我必须不断\n向高处攀登……\p前进！$"
+	.ifndef MtPyre_3F_Text_WilliamDefeat
+MtPyre_3F_Text_WilliamDefeat::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_GabrielleIntro:
-    .string "你来这儿做什么？$"
+	.ifndef MtPyre_3F_Text_WilliamIntro
+MtPyre_3F_Text_WilliamIntro::
+	.byte 0
+	.endif
 
-MtPyre_3F_Text_GabrielleDefeat:
-    .string "好厉害！你真是个\n不同寻常的训练家。$"
-
-MtPyre_3F_Text_GabriellePostBattle:
-    .string "已经不再属于这世界的宝可梦，\n现在正与你共度时光的宝可梦，\p还有未来将与你相会的\n宝可梦……\p它们都需要我们同等的珍爱。\n请记住这一点。$"
-
-MtPyre_3F_Text_GabrielleRegister:
-    .string "当你的宝可梦稍微成长时\n请让我看看……\p拿出你的宝可导航来吧。$"
-
-MtPyre_3F_Text_GabrielleRematchIntro:
-    .string "喔，是你……\p是来让我看看你长大的\n宝可梦吗？$"
-
-MtPyre_3F_Text_GabrielleRematchDefeat:
-    .string "真的好厉害！\n你真是个非同寻常的人。$"
-
-MtPyre_3F_Text_GabriellePostRematch:
-    .string "已经不再属于这世界的宝可梦，\n现在正与你共度时光的宝可梦，\p还有未来将与你相会的\n宝可梦……\p它们都需要我们同等的珍爱。\n看来你已经记住了这一点。$"
-
+	.ifndef MtPyre_3F_Text_WilliamPostBattle
+MtPyre_3F_Text_WilliamPostBattle::
+	.byte 0
+	.endif

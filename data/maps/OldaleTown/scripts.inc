@@ -1,371 +1,816 @@
-OldaleTown_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, OldaleTown_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-OldaleTown_OnTransition:
-	call Common_EventScript_SetupRivalGfxId
-	setflag FLAG_VISITED_OLDALE_TOWN
-	call_if_unset FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_BlockWestEntrance
-	call_if_unset FLAG_RECEIVED_POTION_OLDALE, OldaleTown_EventScript_MoveMartEmployee
-	call_if_set FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_SetOldaleState
-	end
-
-@ This script seems pointless because nothing uses VAR_OLDALE_TOWN_STATE
-OldaleTown_EventScript_SetOldaleState::
-	setvar VAR_OLDALE_TOWN_STATE, 1
-	return
-
-OldaleTown_EventScript_BlockWestEntrance::
-	setobjectxyperm LOCALID_FOOTPRINTS_MAN, 1, 11
-	setobjectmovementtype LOCALID_FOOTPRINTS_MAN, MOVEMENT_TYPE_FACE_LEFT
-	return
-
-OldaleTown_EventScript_MoveMartEmployee::
-	setobjectxyperm LOCALID_OLDALE_MART_EMPLOYEE, 13, 14
-	setobjectmovementtype LOCALID_OLDALE_MART_EMPLOYEE, MOVEMENT_TYPE_FACE_DOWN
-	return
-
-OldaleTown_EventScript_TownSign::
-	msgbox OldaleTown_Text_TownSign, MSGBOX_SIGN
-	end
-
-OldaleTown_EventScript_Girl::
-	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
-	end
-
-OldaleTown_EventScript_MartEmployee::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_POTION_OLDALE, OldaleTown_EventScript_ExplainPotion
-	goto_if_set FLAG_TEMP_1, OldaleTown_EventScript_ExplainPotion
-	setflag FLAG_TEMP_1
-	playbgm MUS_FOLLOW_ME, FALSE
-	msgbox OldaleTown_Text_IWorkAtPokemonMart, MSGBOX_DEFAULT
-	closemessage
-	switch VAR_FACING
-	case DIR_SOUTH, OldaleTown_EventScript_GoToMartSouth
-	case DIR_NORTH, OldaleTown_EventScript_GoToMartNorth
-	case DIR_EAST, OldaleTown_EventScript_GoToMartEast
-	end
-
-OldaleTown_EventScript_GoToMartSouth::
-	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeSouth
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerSouth
-	waitmovement 0
-	goto OldaleTown_EventScript_ExplainPokemonMart
-	end
-
-OldaleTown_EventScript_GoToMartNorth::
-	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeNorth
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerNorth
-	waitmovement 0
-	goto OldaleTown_EventScript_ExplainPokemonMart
-	end
-
-OldaleTown_EventScript_GoToMartEast::
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerEast
-	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeEast
-	waitmovement 0
-	goto OldaleTown_EventScript_ExplainPokemonMart
-	end
-
-OldaleTown_EventScript_ExplainPokemonMart::
-	msgbox OldaleTown_Text_ThisIsAPokemonMart, MSGBOX_DEFAULT
-	giveitem ITEM_POTION
-	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_BagIsFull
-	msgbox OldaleTown_Text_PotionExplanation, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_POTION_OLDALE
-	fadedefaultbgm
-	release
-	end
-
-OldaleTown_EventScript_ExplainPotion::
-	msgbox OldaleTown_Text_PotionExplanation, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef OldaleTown_EventScript_BagIsFull
 OldaleTown_EventScript_BagIsFull::
-	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
-	fadedefaultbgm
-	release
-	end
+	.byte 0
+	.endif
 
-OldaleTown_Movement_EmployeeEast:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_in_place_faster_down
-	step_end
-
-OldaleTown_Movement_EmployeeSouth:
-	walk_left
-	walk_up
-	walk_up
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_in_place_faster_down
-	step_end
-
-OldaleTown_Movement_EmployeeNorth:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_in_place_faster_down
-	step_end
-
-OldaleTown_Movement_Unknown1:
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	delay_8
-	walk_in_place_faster_down
-	step_end
-
-OldaleTown_Movement_PlayerEast:
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-OldaleTown_Movement_PlayerSouth:
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-OldaleTown_Movement_PlayerNorth:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-OldaleTown_Movement_Unknown2:
-	walk_left
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-OldaleTown_EventScript_FootprintsMan::
-	lock
-	faceplayer
-	goto_if_set FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_NotBlockingPath
-	msgbox OldaleTown_Text_DiscoveredFootprints, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FOOTPRINTS_MAN, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
+	.ifndef OldaleTown_EventScript_BlockedPath
 OldaleTown_EventScript_BlockedPath::
-	lockall
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerStepBack
-	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_BackUp
-	waitmovement 0
-	msgbox OldaleTown_Text_WaitDontComeInHere, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_ReturnToOriginalPosition
-	waitmovement 0
-	releaseall
-	end
+	.byte 0
+	.endif
 
-OldaleTown_EventScript_NotBlockingPath::
-	msgbox OldaleTown_Text_FinishedSketchingFootprints, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef OldaleTown_EventScript_BlockWestEntrance
+OldaleTown_EventScript_BlockWestEntrance::
+	.byte 0
+	.endif
 
-OldaleTown_EventScript_Rival::
-	lockall
-	applymovement LOCALID_OLDALE_RIVAL, Common_Movement_FacePlayer
-	waitmovement 0
-	setvar VAR_0x8009, 0
-	goto OldaleTown_EventScript_ShowRivalMessage
-	end
-
-OldaleTown_EventScript_RivalTrigger1::
-	lockall
-	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer1
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	setvar VAR_0x8009, 1
-	goto OldaleTown_EventScript_ShowRivalMessage
-	end
-
-OldaleTown_EventScript_RivalTrigger2::
-	lockall
-	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer2
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	setvar VAR_0x8009, 1
-	goto OldaleTown_EventScript_ShowRivalMessage
-	end
-
-OldaleTown_EventScript_RivalTrigger3::
-	lockall
-	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer3
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	setvar VAR_0x8009, 1
-	goto OldaleTown_EventScript_ShowRivalMessage
-	end
-
-OldaleTown_EventScript_ShowRivalMessage::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, OldaleTown_EventScript_ShowMayMessage
-	goto_if_eq VAR_RESULT, FEMALE, OldaleTown_EventScript_ShowBrendanMessage
-	end
-
-OldaleTown_EventScript_ShowMayMessage::
-	msgbox OldaleTown_Text_MayLetsGoBack, MSGBOX_DEFAULT
-	goto OldaleTown_EventScript_RivalFinish
-	end
-
-OldaleTown_EventScript_ShowBrendanMessage::
-	msgbox OldaleTown_Text_BrendanLetsGoBack, MSGBOX_DEFAULT
-	goto OldaleTown_EventScript_RivalFinish
-	end
-
-OldaleTown_EventScript_RivalFinish::
-	closemessage
-	call_if_eq VAR_0x8009, 0, OldaleTown_EventScript_DoExitMovement1
-	call_if_eq VAR_0x8009, 1, OldaleTown_EventScript_DoExitMovement2
-	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalExit
-	waitmovement 0
-	removeobject LOCALID_OLDALE_RIVAL
-	setvar VAR_OLDALE_RIVAL_STATE, 2
-	setflag FLAG_HIDE_OLDALE_TOWN_RIVAL
-	releaseall
-	end
-
+	.ifndef OldaleTown_EventScript_DoExitMovement1
 OldaleTown_EventScript_DoExitMovement1::
-	goto_if_ne VAR_FACING, DIR_SOUTH, OldaleTown_EventScript_DoExitMovement2
-	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalExit
-	waitmovement 0
-	return
+	.byte 0
+	.endif
 
+	.ifndef OldaleTown_EventScript_DoExitMovement2
 OldaleTown_EventScript_DoExitMovement2::
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_WatchRivalExit
-	applymovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalExit
-	waitmovement 0
-	return
+	.byte 0
+	.endif
 
-OldaleTown_Movement_RivalApproachPlayer1:
-	walk_left
-	walk_left
-	step_end
+	.ifndef OldaleTown_EventScript_ExplainPokemonMart
+OldaleTown_EventScript_ExplainPokemonMart::
+	.byte 0
+	.endif
 
-OldaleTown_Movement_RivalApproachPlayer2:
-	walk_left
-	step_end
+	.ifndef OldaleTown_EventScript_ExplainPotion
+OldaleTown_EventScript_ExplainPotion::
+	.byte 0
+	.endif
 
-OldaleTown_Movement_RivalApproachPlayer3:
-	face_left
-	step_end
+	.ifndef OldaleTown_EventScript_FootprintsMan
+OldaleTown_EventScript_FootprintsMan::
+	.byte 0
+	.endif
 
-OldaleTown_Movement_RivalExit:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef OldaleTown_EventScript_Girl
+OldaleTown_EventScript_Girl::
+	.byte 0
+	.endif
 
-OldaleTown_Movement_WatchRivalExit:
-	delay_8
-	delay_4
-	walk_in_place_faster_down
-	step_end
+	.ifndef OldaleTown_EventScript_GoToMartEast
+OldaleTown_EventScript_GoToMartEast::
+	.byte 0
+	.endif
 
-OldaleTown_Movement_PlayerStepBack:
-	delay_8
-	walk_right
-	step_end
+	.ifndef OldaleTown_EventScript_GoToMartNorth
+OldaleTown_EventScript_GoToMartNorth::
+	.byte 0
+	.endif
 
-OldaleTown_Movement_BackUp:
-	walk_fast_up
-	walk_in_place_faster_left
-	lock_facing_direction
-	walk_right
-	unlock_facing_direction
-	step_end
+	.ifndef OldaleTown_EventScript_GoToMartSouth
+OldaleTown_EventScript_GoToMartSouth::
+	.byte 0
+	.endif
 
-OldaleTown_Movement_ReturnToOriginalPosition:
-	walk_down
-	walk_left
-	step_end
+	.ifndef OldaleTown_EventScript_MartEmployee
+OldaleTown_EventScript_MartEmployee::
+	.byte 0
+	.endif
 
-OldaleTown_Text_SavingMyProgress:
-    .string "我想休息一下，\n所以正在写下记录。$"
+	.ifndef OldaleTown_EventScript_MoveMartEmployee
+OldaleTown_EventScript_MoveMartEmployee::
+	.byte 0
+	.endif
 
-OldaleTown_Text_IWorkAtPokemonMart:
-    .string "嗨！\n我在友好商店工作，\p可以跟我来吗？$"
+	.ifndef OldaleTown_EventScript_NotBlockingPath
+OldaleTown_EventScript_NotBlockingPath::
+	.byte 0
+	.endif
 
-OldaleTown_Text_ThisIsAPokemonMart:
-    .string "这里就是友好商店，\n蓝色的屋顶是我们的标志。\p我们这里出售很多东西，\n比如捕捉宝可梦的精灵球等等。\p这个给您，\n这是我们的宣传品。$"
+	.ifndef OldaleTown_EventScript_Rival
+OldaleTown_EventScript_Rival::
+	.byte 0
+	.endif
 
-OldaleTown_Text_PotionExplanation:
-    .string "您可以随时使用伤药，\n在某些情况下它比宝可梦中心\l更能派得上用场。$"
+	.ifndef OldaleTown_EventScript_RivalFinish
+OldaleTown_EventScript_RivalFinish::
+	.byte 0
+	.endif
 
-OldaleTown_Text_WaitDontComeInHere:
-    .string "啊啊啊啊！等等！\n别从这里走过去，\p这里有我刚刚发现的\n稀有宝可梦的足迹！\p等我描下它们来再说，\n好吗？$"
+	.ifndef OldaleTown_EventScript_RivalTrigger1
+OldaleTown_EventScript_RivalTrigger1::
+	.byte 0
+	.endif
 
-OldaleTown_Text_DiscoveredFootprints:
-    .string "我刚刚发现了\n稀有宝可梦的足迹！\p等我描下它们来再说，\n好吗？$"
+	.ifndef OldaleTown_EventScript_RivalTrigger2
+OldaleTown_EventScript_RivalTrigger2::
+	.byte 0
+	.endif
 
-OldaleTown_Text_FinishedSketchingFootprints:
-    .string "我描下了\n稀有宝可梦的足迹，\p但怎么看都是\n我自己的脚印……$"
+	.ifndef OldaleTown_EventScript_RivalTrigger3
+OldaleTown_EventScript_RivalTrigger3::
+	.byte 0
+	.endif
 
-OldaleTown_Text_MayLetsGoBack:
-    .string "小遥：{PLAYER}{KUN}！\n来这边！\l我们快回去吧！$"
+	.ifndef OldaleTown_EventScript_SetOldaleState
+OldaleTown_EventScript_SetOldaleState::
+	.byte 0
+	.endif
 
-OldaleTown_Text_BrendanLetsGoBack:
-    .string "小悠：我要先回爸爸的\n研究所了，\l{PLAYER}，你也快点来吧！$"
+	.ifndef OldaleTown_EventScript_ShowBrendanMessage
+OldaleTown_EventScript_ShowBrendanMessage::
+	.byte 0
+	.endif
 
-OldaleTown_Text_TownSign:
-    .string "这里是古玫镇。\n“积微成著之地。”$"
+	.ifndef OldaleTown_EventScript_ShowMayMessage
+OldaleTown_EventScript_ShowMayMessage::
+	.byte 0
+	.endif
 
+	.ifndef OldaleTown_EventScript_ShowRivalMessage
+OldaleTown_EventScript_ShowRivalMessage::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_EventScript_TownSign
+OldaleTown_EventScript_TownSign::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_MapScripts
+OldaleTown_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
+OldaleTown_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_MapScripts_MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE
+OldaleTown_MapScripts_MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_BackUp
+OldaleTown_Movement_BackUp::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_EmployeeEast
+OldaleTown_Movement_EmployeeEast::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_EmployeeNorth
+OldaleTown_Movement_EmployeeNorth::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_EmployeeSouth
+OldaleTown_Movement_EmployeeSouth::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_PlayerEast
+OldaleTown_Movement_PlayerEast::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_PlayerNorth
+OldaleTown_Movement_PlayerNorth::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_PlayerSouth
+OldaleTown_Movement_PlayerSouth::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_PlayerStepBack
+OldaleTown_Movement_PlayerStepBack::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_ReturnToOriginalPosition
+OldaleTown_Movement_ReturnToOriginalPosition::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_RivalApproachPlayer1
+OldaleTown_Movement_RivalApproachPlayer1::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_RivalApproachPlayer2
+OldaleTown_Movement_RivalApproachPlayer2::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_RivalApproachPlayer3
+OldaleTown_Movement_RivalApproachPlayer3::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_RivalExit
+OldaleTown_Movement_RivalExit::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_Unknown1
+OldaleTown_Movement_Unknown1::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_Unknown2
+OldaleTown_Movement_Unknown2::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Movement_WatchRivalExit
+OldaleTown_Movement_WatchRivalExit::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_OnTransition
+OldaleTown_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_BrendanLetsGoBack
+OldaleTown_Text_BrendanLetsGoBack::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_DiscoveredFootprints
+OldaleTown_Text_DiscoveredFootprints::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_FinishedSketchingFootprints
+OldaleTown_Text_FinishedSketchingFootprints::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_IWorkAtPokemonMart
+OldaleTown_Text_IWorkAtPokemonMart::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_MayLetsGoBack
+OldaleTown_Text_MayLetsGoBack::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_PotionExplanation
+OldaleTown_Text_PotionExplanation::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_SavingMyProgress
+OldaleTown_Text_SavingMyProgress::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_ThisIsAPokemonMart
+OldaleTown_Text_ThisIsAPokemonMart::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_TownSign
+OldaleTown_Text_TownSign::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Text_WaitDontComeInHere
+OldaleTown_Text_WaitDontComeInHere::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Beauty_EventScript
+SandgemTown_Beauty_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Beauty_Text
+SandgemTown_Beauty_Text::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Boy_EventScript
+SandgemTown_Boy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Boy_Text
+SandgemTown_Boy_Text::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_DawnLucasHouseSign_EventScript
+SandgemTown_DawnLucasHouseSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_DawnLucasHouseSign_EventScript_1
+SandgemTown_DawnLucasHouseSign_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_DawnLucasHouseSign_EventScript_2
+SandgemTown_DawnLucasHouseSign_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_DawnLucasHouseSign_EventScript_Text_0
+SandgemTown_DawnLucasHouseSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_DawnLucasHouseSign_EventScript_Text_1
+SandgemTown_DawnLucasHouseSign_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Man_EventScript
+SandgemTown_Man_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Man_Text
+SandgemTown_Man_Text::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript
+SandgemTown_MapScript201_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_1
+SandgemTown_MapScript201_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_11
+SandgemTown_MapScript201_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_12
+SandgemTown_MapScript201_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_13
+SandgemTown_MapScript201_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_15
+SandgemTown_MapScript201_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_16
+SandgemTown_MapScript201_EventScript_16::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_17
+SandgemTown_MapScript201_EventScript_17::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_19
+SandgemTown_MapScript201_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_20
+SandgemTown_MapScript201_EventScript_20::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_3
+SandgemTown_MapScript201_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_4
+SandgemTown_MapScript201_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_5
+SandgemTown_MapScript201_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_7
+SandgemTown_MapScript201_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_8
+SandgemTown_MapScript201_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_EventScript_9
+SandgemTown_MapScript201_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Movement_DawnLucas1
+SandgemTown_MapScript201_Movement_DawnLucas1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Movement_DawnLucas2
+SandgemTown_MapScript201_Movement_DawnLucas2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Movement_DawnLucas3
+SandgemTown_MapScript201_Movement_DawnLucas3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Movement_Player1
+SandgemTown_MapScript201_Movement_Player1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Movement_Player2
+SandgemTown_MapScript201_Movement_Player2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Dawn1
+SandgemTown_MapScript201_Text_Dawn1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Dawn2
+SandgemTown_MapScript201_Text_Dawn2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Dawn3
+SandgemTown_MapScript201_Text_Dawn3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Dawn4
+SandgemTown_MapScript201_Text_Dawn4::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Dawn5
+SandgemTown_MapScript201_Text_Dawn5::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Lucas1
+SandgemTown_MapScript201_Text_Lucas1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Lucas2
+SandgemTown_MapScript201_Text_Lucas2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Lucas3
+SandgemTown_MapScript201_Text_Lucas3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Lucas4
+SandgemTown_MapScript201_Text_Lucas4::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Lucas5
+SandgemTown_MapScript201_Text_Lucas5::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Rowan1
+SandgemTown_MapScript201_Text_Rowan1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Rowan2
+SandgemTown_MapScript201_Text_Rowan2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript201_Text_Rowan3
+SandgemTown_MapScript201_Text_Rowan3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_MapScript401_EventScript
+SandgemTown_MapScript401_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_OnTransition
+SandgemTown_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemartSign_EventScript
+SandgemTown_PokemartSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemartSign_EventScript_Text_0
+SandgemTown_PokemartSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenterSign_EventScript
+SandgemTown_PokemonCenterSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenterSign_EventScript_Text_0
+SandgemTown_PokemonCenterSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_RowansLabSign_EventScript
+SandgemTown_RowansLabSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_RowansLabSign_EventScript_Text_0
+SandgemTown_RowansLabSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_TownSign_EventScript
+SandgemTown_TownSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_TownSign_EventScript_Text_0
+SandgemTown_TownSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript
+SandgemTown_Trap_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_1
+SandgemTown_Trap_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_10
+SandgemTown_Trap_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_11
+SandgemTown_Trap_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_12
+SandgemTown_Trap_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_14
+SandgemTown_Trap_EventScript_14::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_15
+SandgemTown_Trap_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_16
+SandgemTown_Trap_EventScript_16::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_17
+SandgemTown_Trap_EventScript_17::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_18
+SandgemTown_Trap_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_19
+SandgemTown_Trap_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_21
+SandgemTown_Trap_EventScript_21::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_22
+SandgemTown_Trap_EventScript_22::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_23
+SandgemTown_Trap_EventScript_23::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_25
+SandgemTown_Trap_EventScript_25::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_26
+SandgemTown_Trap_EventScript_26::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_3
+SandgemTown_Trap_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_4
+SandgemTown_Trap_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_5
+SandgemTown_Trap_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_6
+SandgemTown_Trap_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_7
+SandgemTown_Trap_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_8
+SandgemTown_Trap_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_EventScript_Text_0
+SandgemTown_Trap_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_Barry1
+SandgemTown_Trap_Movement_Barry1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_Barry2
+SandgemTown_Trap_Movement_Barry2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas1
+SandgemTown_Trap_Movement_DawnLucas1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas10
+SandgemTown_Trap_Movement_DawnLucas10::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas11
+SandgemTown_Trap_Movement_DawnLucas11::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas2
+SandgemTown_Trap_Movement_DawnLucas2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas3
+SandgemTown_Trap_Movement_DawnLucas3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas4
+SandgemTown_Trap_Movement_DawnLucas4::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas5
+SandgemTown_Trap_Movement_DawnLucas5::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas6
+SandgemTown_Trap_Movement_DawnLucas6::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas7
+SandgemTown_Trap_Movement_DawnLucas7::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas8
+SandgemTown_Trap_Movement_DawnLucas8::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_DawnLucas9
+SandgemTown_Trap_Movement_DawnLucas9::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_Player1
+SandgemTown_Trap_Movement_Player1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_Player2
+SandgemTown_Trap_Movement_Player2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_Player3
+SandgemTown_Trap_Movement_Player3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_Player4
+SandgemTown_Trap_Movement_Player4::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Movement_Player5
+SandgemTown_Trap_Movement_Player5::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Text_Dawn1
+SandgemTown_Trap_Text_Dawn1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Text_Dawn2
+SandgemTown_Trap_Text_Dawn2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Text_Dawn3
+SandgemTown_Trap_Text_Dawn3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Text_Lucas1
+SandgemTown_Trap_Text_Lucas1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Text_Lucas2
+SandgemTown_Trap_Text_Lucas2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Text_Lucas3
+SandgemTown_Trap_Text_Lucas3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Text_Rival
+SandgemTown_Trap_Text_Rival::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Trigger1
+SandgemTown_Trap_Trigger1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Trigger2
+SandgemTown_Trap_Trigger2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Trigger3
+SandgemTown_Trap_Trigger3::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Trigger4
+SandgemTown_Trap_Trigger4::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Trap_Trigger5
+SandgemTown_Trap_Trigger5::
+	.byte 0
+	.endif

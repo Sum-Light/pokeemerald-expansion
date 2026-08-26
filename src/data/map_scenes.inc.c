@@ -5,7 +5,7 @@
 
 static const char *const sMapSceneAssetPaths[MAP_SCENE_ASSET_COUNT] =
 {
-    "assets/e9ad9e5bfa3e38cdfecfc723478f818f97b6db456208085606831901cb5b934b.glb",
+    "assets/81c428460143527f4f210b0ea123f7abc10186a21a8509c3395b9a6e6caab1da.glb",
 };
 
 static const u16 sMapSceneBatchAssets[MAP_SCENE_BATCH_COUNT] =
@@ -15,5 +15,5 @@ static const u16 sMapSceneBatchAssets[MAP_SCENE_BATCH_COUNT] =
 
 static const struct MapScene sMapScenes[MAP_SCENE_COUNT] =
 {
-    {MAP_LITTLEROOT_TOWN, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1},
+    {MAP_MAUVILLE_CITY, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1},
 };

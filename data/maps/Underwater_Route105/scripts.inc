@@ -1,8 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef Underwater_Route105_MapScripts
 Underwater_Route105_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, Underwater_Route105_OnResume
 	.byte 0
+	.endif
 
-Underwater_Route105_OnResume:
-	call AbnormalWeather_Underwater_SetupEscapeWarp
-	end
-
+	.ifndef Underwater_Route105_OnResume
+Underwater_Route105_OnResume::
+	.byte 0
+	.endif

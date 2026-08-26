@@ -209,38 +209,38 @@ void CompareLotadSize(void)
 
 void InitHeracrossSizeRecord(void)
 {
-    VarSet(VAR_HERACROSS_SIZE_RECORD, DEFAULT_MAX_SIZE);
+    VarSet(VAR_TEMP_0               , DEFAULT_MAX_SIZE);
 }
 
 void GetHeracrossSizeRecordInfo(void)
 {
-    u16 *sizeRecord = GetVarPointer(VAR_HERACROSS_SIZE_RECORD);
+    u16 *sizeRecord = GetVarPointer(VAR_TEMP_0               );
 
     GetMonSizeRecordInfo(SPECIES_HERACROSS, sizeRecord);
 }
 
 void CompareHeracrossSize(void)
 {
-    u16 *sizeRecord = GetVarPointer(VAR_HERACROSS_SIZE_RECORD);
+    u16 *sizeRecord = GetVarPointer(VAR_TEMP_0               );
 
     gSpecialVar_Result = CompareMonSize(SPECIES_HERACROSS, sizeRecord);
 }
 
 void InitMagikarpSizeRecord(void)
 {
-    VarSet(VAR_MAGIKARP_SIZE_RECORD, DEFAULT_MAX_SIZE_MAGIKARP);
+    VarSet(VAR_TEMP_0              , DEFAULT_MAX_SIZE_MAGIKARP);
 }
 
 void GetMagikarpSizeRecordInfo(void)
 {
-    u16 *sizeRecord = GetVarPointer(VAR_MAGIKARP_SIZE_RECORD);
+    u16 *sizeRecord = GetVarPointer(VAR_TEMP_0              );
 
     GetMonSizeRecordInfo(SPECIES_MAGIKARP, sizeRecord);
 }
 
 void CompareMagikarpSize(void)
 {
-    u16 *sizeRecord = GetVarPointer(VAR_MAGIKARP_SIZE_RECORD);
+    u16 *sizeRecord = GetVarPointer(VAR_TEMP_0              );
 
     gSpecialVar_Result = CompareMonSize(SPECIES_MAGIKARP, sizeRecord);
 }

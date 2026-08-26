@@ -3,7 +3,6 @@
   "name": "Route130",
   "layout": "LAYOUT_ROUTE130",
   "music": "MUS_ROUTE119",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_ROUTE_130",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -63,7 +62,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_130_LIECHI",
       "script": "BerryTreeScript",
-      "flag": "FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE"
+      "flag": "FLAG_TEMP_11"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",

@@ -1,126 +1,191 @@
-AquaHideout_B2F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, AquaHideout_B2F_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-AquaHideout_B2F_OnTransition:
-	call_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, AquaHideout_B2F_EventScript_PreventMattNoticing
-	end
-
-AquaHideout_B2F_EventScript_PreventMattNoticing::
-	setvar VAR_TEMP_1, 1
-	return
-
-AquaHideout_B2F_EventScript_MattNoticePlayer::
-	lockall
-	setvar VAR_0x8008, LOCALID_AQUA_HIDEOUT_MATT
-	playse SE_PIN
-	applymovement VAR_0x8008, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement VAR_0x8008, Common_Movement_FacePlayer
-	waitmovement 0
-	setvar VAR_TEMP_1, 1
-	releaseall
-	end
-
-AquaHideout_B2F_EventScript_Matt::
-	trainerbattle_single TRAINER_MATT, AquaHideout_B2F_Text_MattIntro, AquaHideout_B2F_Text_MattDefeat, AquaHideout_B2F_EventScript_SubmarineEscape
-	msgbox AquaHideout_B2F_Text_MattPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-AquaHideout_B2F_EventScript_SubmarineEscape::
-	setvar VAR_0x8008, LOCALID_AQUA_HIDEOUT_MATT
-	setvar VAR_0x8009, LOCALID_AQUA_HIDEOUT_SUBMARINE
-	applymovement VAR_0x8008, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	delay 20
-	applymovement VAR_0x8008, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox AquaHideout_B2F_Text_OurBossGotThroughHisPreparations, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_0x8008, Common_Movement_WalkInPlaceFasterLeft
-	applymovement VAR_0x8009, AquaHideout_B2F_Movement_SumbarineDepartLeft
-	waitmovement 0
-	removeobject VAR_0x8009
-	delay 20
-	applymovement VAR_0x8008, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox AquaHideout_B2F_Text_MattPostBattle, MSGBOX_DEFAULT
-	setflag FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE
-	setflag FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS
-	release
-	end
-
-AquaHideout_B2F_Movement_SumbarineDepartLeft:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-@ Unused
-AquaHideout_B2F_Movement_SumbarineDepartRight:
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	step_end
-
+	.ifndef AquaHideout_B2F_EventScript_Grunt4
 AquaHideout_B2F_EventScript_Grunt4::
-	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_4, AquaHideout_B2F_Text_Grunt4Intro, AquaHideout_B2F_Text_Grunt4Defeat, AquaHideout_B2F_EventScript_Grunt4Defeated
-	msgbox AquaHideout_B2F_Text_Grunt4PostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef AquaHideout_B2F_EventScript_Grunt4Defeated
 AquaHideout_B2F_EventScript_Grunt4Defeated::
-	msgbox AquaHideout_B2F_Text_Grunt4PostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef AquaHideout_B2F_EventScript_Grunt6
 AquaHideout_B2F_EventScript_Grunt6::
-	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_6, AquaHideout_B2F_Text_Grunt6Intro, AquaHideout_B2F_Text_Grunt6Defeat
-	msgbox AquaHideout_B2F_Text_Grunt6PostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef AquaHideout_B2F_EventScript_Grunt8
 AquaHideout_B2F_EventScript_Grunt8::
-	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_8, AquaHideout_B2F_Text_Grunt8Intro, AquaHideout_B2F_Text_Grunt8Defeat
-	msgbox AquaHideout_B2F_Text_Grunt8PostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_MattIntro:
-    .string "嘿嘿嘿……\p都已经到这儿了啊？\n真是小瞧你了！\p但是到此为止了！\p我可比前面那些杂兵们\n都要强得多。\p我可不是拖延时间的，\n我会将你捏成粉末的！$"
+	.ifndef AquaHideout_B2F_EventScript_Matt
+AquaHideout_B2F_EventScript_Matt::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_MattDefeat:
-    .string "嘿嘿嘿……\n看来我也输了……$"
+	.ifndef AquaHideout_B2F_EventScript_MattNoticePlayer
+AquaHideout_B2F_EventScript_MattNoticePlayer::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:
-    .string "嘿嘿嘿！\p我陪你玩的时候，我们的老大\n已经完成准备了！$"
+	.ifndef AquaHideout_B2F_EventScript_PreventMattNoticing
+AquaHideout_B2F_EventScript_PreventMattNoticing::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_MattPostBattle:
-    .string "嘿嘿嘿！\p我们的老大已经在去\n海底洞窟的路上了！\p要是你想追的话，\n就去水静市那边宽广的\l大海来慢慢找吧。\p不过你能找到吗？\n嘿嘿嘿！$"
+	.ifndef AquaHideout_B2F_EventScript_SubmarineEscape
+AquaHideout_B2F_EventScript_SubmarineEscape::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt4Intro:
-    .string "哇哈哈，我已经等烦了！\n你也欠我一场对战！$"
+	.ifndef AquaHideout_B2F_MapScripts
+AquaHideout_B2F_MapScripts::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt4Defeat:
-    .string "等烦了……\n也败得一塌糊涂……$"
+	.ifndef AquaHideout_B2F_Movement_SumbarineDepartLeft
+AquaHideout_B2F_Movement_SumbarineDepartLeft::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt4PostBattle:
-    .string "老大……\n这样算合格了吗？$"
+	.ifndef AquaHideout_B2F_Movement_SumbarineDepartRight
+AquaHideout_B2F_Movement_SumbarineDepartRight::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt6Intro:
-    .string "这里的传送地板可是\n基地的骄傲！\p你完全不知道自己\n身在何处了吧？\p先扰乱敌人再突袭——\n这就是我们的作战计划！$"
+	.ifndef AquaHideout_B2F_OnTransition
+AquaHideout_B2F_OnTransition::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt6Defeat:
-    .string "怎么回事？\n你居然一点都不累！$"
+	.ifndef AquaHideout_B2F_Text_Grunt4Defeat
+AquaHideout_B2F_Text_Grunt4Defeat::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt6PostBattle:
-    .string "说起来……\n我忘了把大师球放在哪里了。\p要是弄丢了，\n会被老大骂死的……$"
+	.ifndef AquaHideout_B2F_Text_Grunt4Intro
+AquaHideout_B2F_Text_Grunt4Intro::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt8Intro:
-    .string "我加入海洋队后，\n第一堂课就是记住这些\l传送地板都通向哪里。$"
+	.ifndef AquaHideout_B2F_Text_Grunt4PostBattle
+AquaHideout_B2F_Text_Grunt4PostBattle::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt8Defeat:
-    .string "脑子里全都是\n传送地板的事情了……$"
+	.ifndef AquaHideout_B2F_Text_Grunt6Defeat
+AquaHideout_B2F_Text_Grunt6Defeat::
+	.byte 0
+	.endif
 
-AquaHideout_B2F_Text_Grunt8PostBattle:
-    .string "我想我必须学学\n对战的要诀了……$"
+	.ifndef AquaHideout_B2F_Text_Grunt6Intro
+AquaHideout_B2F_Text_Grunt6Intro::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_Grunt6PostBattle
+AquaHideout_B2F_Text_Grunt6PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_Grunt8Defeat
+AquaHideout_B2F_Text_Grunt8Defeat::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_Grunt8Intro
+AquaHideout_B2F_Text_Grunt8Intro::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_Grunt8PostBattle
+AquaHideout_B2F_Text_Grunt8PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_MattDefeat
+AquaHideout_B2F_Text_MattDefeat::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_MattIntro
+AquaHideout_B2F_Text_MattIntro::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_MattPostBattle
+AquaHideout_B2F_Text_MattPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef AquaHideout_B2F_Text_OurBossGotThroughHisPreparations
+AquaHideout_B2F_Text_OurBossGotThroughHisPreparations::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_GruntF_EventScript
+TGEternaBuilding_3F_GruntF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_GruntF_EventScript_Text_0
+TGEternaBuilding_3F_GruntF_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_GruntF_EventScript_Text_1
+TGEternaBuilding_3F_GruntF_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_GruntF_EventScript_Text_2
+TGEternaBuilding_3F_GruntF_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_GruntM_EventScript
+TGEternaBuilding_3F_GruntM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_GruntM_EventScript_Text_0
+TGEternaBuilding_3F_GruntM_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_ItemXSpAtk_EventScript
+TGEternaBuilding_3F_ItemXSpAtk_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_ScientistM_EventScript
+TGEternaBuilding_3F_ScientistM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_ScientistM_EventScript_Text_0
+TGEternaBuilding_3F_ScientistM_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_ScientistM_EventScript_Text_1
+TGEternaBuilding_3F_ScientistM_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_ScientistM_EventScript_Text_2
+TGEternaBuilding_3F_ScientistM_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_Sign_EventScript
+TGEternaBuilding_3F_Sign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TGEternaBuilding_3F_Sign_EventScript_Text_0
+TGEternaBuilding_3F_Sign_EventScript_Text_0::
+	.byte 0
+	.endif

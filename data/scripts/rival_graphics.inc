@@ -1,42 +1,46 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef Common_EventScript_SetupRivalGfxId
 Common_EventScript_SetupRivalGfxId::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, EventScript_SetupRivalGfxIdFemale
-	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupRivalGfxIdMale
-	end
+	.byte 0
+	.endif
 
-EventScript_SetupRivalGfxIdFemale::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
-	return
-
-EventScript_SetupRivalGfxIdMale::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
-	return
-
-Common_EventScript_SetupRivalOnBikeGfxId::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, EventScript_SetupRivalOnBikeGfxIdFemale
-	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupRivalOnBikeGfxIdMale
-	end
-
-EventScript_SetupRivalOnBikeGfxIdFemale::
-	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE
-	return
-
-EventScript_SetupRivalOnBikeGfxIdMale::
-	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE
-	return
-
-@ Unused
+	.ifndef Common_EventScript_SetupRivalGfxIdSameGender
 Common_EventScript_SetupRivalGfxIdSameGender::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, EventScript_SetupRivalGfxIdMale2
-	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupRivalGfxIdFemale2
-	end
+	.byte 0
+	.endif
 
-EventScript_SetupRivalGfxIdMale2::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
-	return
+	.ifndef Common_EventScript_SetupRivalOnBikeGfxId
+Common_EventScript_SetupRivalOnBikeGfxId::
+	.byte 0
+	.endif
 
+	.ifndef EventScript_SetupRivalGfxIdFemale
+EventScript_SetupRivalGfxIdFemale::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_SetupRivalGfxIdFemale2
 EventScript_SetupRivalGfxIdFemale2::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
-	return
+	.byte 0
+	.endif
+
+	.ifndef EventScript_SetupRivalGfxIdMale
+EventScript_SetupRivalGfxIdMale::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_SetupRivalGfxIdMale2
+EventScript_SetupRivalGfxIdMale2::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_SetupRivalOnBikeGfxIdFemale
+EventScript_SetupRivalOnBikeGfxIdFemale::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_SetupRivalOnBikeGfxIdMale
+EventScript_SetupRivalOnBikeGfxIdMale::
+	.byte 0
+	.endif

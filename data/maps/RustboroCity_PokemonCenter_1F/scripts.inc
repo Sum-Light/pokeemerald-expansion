@@ -1,39 +1,161 @@
-RustboroCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef EternaCity_PokemonCenter_1F_BattleGirl_EventScript
+EternaCity_PokemonCenter_1F_BattleGirl_EventScript::
 	.byte 0
+	.endif
 
-RustboroCity_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_RUSTBORO_CITY
-	call Common_EventScript_UpdateBrineyLocation
-	end
+	.ifndef EternaCity_PokemonCenter_1F_BattleGirl_EventScript_Text_0
+EternaCity_PokemonCenter_1F_BattleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
 
-RustboroCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_RUSTBORO_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript::
+	.byte 0
+	.endif
 
-RustboroCity_PokemonCenter_1F_EventScript_Man::
-	msgbox RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities, MSGBOX_NPC
-	end
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_1
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_1::
+	.byte 0
+	.endif
 
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_2
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_6
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_7
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_8
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_0
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_1
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_2
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_3
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_4
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_4::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_5
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_5::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_6
+EternaCity_PokemonCenter_1F_FriendshipRater_EventScript_Text_6::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_Nurse_EventScript
+EternaCity_PokemonCenter_1F_Nurse_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_OnTransition
+EternaCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_SchoolKidM_EventScript
+EternaCity_PokemonCenter_1F_SchoolKidM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_SchoolKidM_EventScript_1
+EternaCity_PokemonCenter_1F_SchoolKidM_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_SchoolKidM_EventScript_Text_0
+EternaCity_PokemonCenter_1F_SchoolKidM_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_SchoolKidM_EventScript_Text_1
+EternaCity_PokemonCenter_1F_SchoolKidM_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_Sentret_EventScript
+EternaCity_PokemonCenter_1F_Sentret_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_PokemonCenter_1F_Sentret_EventScript_Text_0
+EternaCity_PokemonCenter_1F_Sentret_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_PokemonCenter_1F_EventScript_Boy
 RustboroCity_PokemonCenter_1F_EventScript_Boy::
-	msgbox RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef RustboroCity_PokemonCenter_1F_EventScript_Girl
 RustboroCity_PokemonCenter_1F_EventScript_Girl::
-	msgbox RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities:
-    .string "我的宝可梦是天真性格，\n而我朋友的是爽朗性格。\p宝可梦也有自己的性格，\n真有趣！$"
+	.ifndef RustboroCity_PokemonCenter_1F_EventScript_Man
+RustboroCity_PokemonCenter_1F_EventScript_Man::
+	.byte 0
+	.endif
 
-RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon:
-    .string "就像人类一样，\n宝可梦也有性别，\p但似乎没人知道\n它们的不同点在何处。$"
+	.ifndef RustboroCity_PokemonCenter_1F_EventScript_Nurse
+RustboroCity_PokemonCenter_1F_EventScript_Nurse::
+	.byte 0
+	.endif
 
-RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor:
-    .string "隔壁的人给了我一个\n秘传学习器！\p我用它教我的宝可梦\n怎样砍倒小树。$"
+	.ifndef RustboroCity_PokemonCenter_1F_MapScripts
+RustboroCity_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
 
+	.ifndef RustboroCity_PokemonCenter_1F_OnTransition
+RustboroCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor
+RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon
+RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities
+RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities::
+	.byte 0
+	.endif

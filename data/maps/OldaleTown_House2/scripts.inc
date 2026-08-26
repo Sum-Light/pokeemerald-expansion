@@ -1,17 +1,46 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef OldaleTown_House2_EventScript_Man
+OldaleTown_House2_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_House2_EventScript_Woman
+OldaleTown_House2_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_House2_MapScripts
 OldaleTown_House2_MapScripts::
 	.byte 0
+	.endif
 
-OldaleTown_House2_EventScript_Woman::
-	msgbox OldaleTown_House2_Text_PokemonLevelUp, MSGBOX_NPC
-	end
+	.ifndef OldaleTown_House2_Text_PokemonLevelUp
+OldaleTown_House2_Text_PokemonLevelUp::
+	.byte 0
+	.endif
 
-OldaleTown_House2_EventScript_Man::
-	msgbox OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon, MSGBOX_NPC
-	end
+	.ifndef OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon
+OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon::
+	.byte 0
+	.endif
 
-OldaleTown_House2_Text_PokemonLevelUp:
-    .string "宝可梦战斗时，\n会获得经验升级变强。$"
+	.ifndef SandgemTown_House_AromaLady_EventScript
+SandgemTown_House_AromaLady_EventScript::
+	.byte 0
+	.endif
 
-OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon:
-    .string "如果你的宝可梦变强了，\n你就可能走得更远。$"
+	.ifndef SandgemTown_House_AromaLady_Text
+SandgemTown_House_AromaLady_Text::
+	.byte 0
+	.endif
 
+	.ifndef SandgemTown_House_Man_EventScript
+SandgemTown_House_Man_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_House_Man_Text
+SandgemTown_House_Man_Text::
+	.byte 0
+	.endif

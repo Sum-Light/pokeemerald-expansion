@@ -1,10 +1,66 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef OldaleTown_House1_EventScript_Woman
+OldaleTown_House1_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_House1_MapScripts
 OldaleTown_House1_MapScripts::
 	.byte 0
+	.endif
 
-OldaleTown_House1_EventScript_Woman::
-	msgbox OldaleTown_House1_Text_LeftPokemonGoesOutFirst, MSGBOX_NPC
-	end
+	.ifndef OldaleTown_House1_Text_LeftPokemonGoesOutFirst
+OldaleTown_House1_Text_LeftPokemonGoesOutFirst::
+	.byte 0
+	.endif
 
-OldaleTown_House1_Text_LeftPokemonGoesOutFirst:
-    .string "当宝可梦对战开始时，\n列表左边的那只会先出战。\p所以当你有好几只宝可梦时，\n调整好你的宝可梦的排列顺序。\p这样你的对战就可能占优势。$"
+	.ifndef TwinleafTown_House1_LittleGirl_EventScript
+TwinleafTown_House1_LittleGirl_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef TwinleafTown_House1_LittleGirl_EventScript_1
+TwinleafTown_House1_LittleGirl_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_LittleGirl_EventScript_2
+TwinleafTown_House1_LittleGirl_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_LittleGirl_Text1
+TwinleafTown_House1_LittleGirl_Text1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_LittleGirl_Text2
+TwinleafTown_House1_LittleGirl_Text2::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_OldWoman_EventScript
+TwinleafTown_House1_OldWoman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_OldWoman_EventScript_1
+TwinleafTown_House1_OldWoman_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_OldWoman_EventScript_2
+TwinleafTown_House1_OldWoman_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_OldWoman_Text1
+TwinleafTown_House1_OldWoman_Text1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_House1_OldWoman_Text2
+TwinleafTown_House1_OldWoman_Text2::
+	.byte 0
+	.endif

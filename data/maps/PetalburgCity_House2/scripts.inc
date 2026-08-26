@@ -1,17 +1,56 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef JubilifeCity_Flat1_2F_AromaLady_EventScript
+JubilifeCity_Flat1_2F_AromaLady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_Flat1_2F_AromaLady_EventScript_Text_0
+JubilifeCity_Flat1_2F_AromaLady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_Flat1_2F_Boy_EventScript
+JubilifeCity_Flat1_2F_Boy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_Flat1_2F_Boy_EventScript_Text_0
+JubilifeCity_Flat1_2F_Boy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_Flat1_2F_MiddleWoman_EventScript
+JubilifeCity_Flat1_2F_MiddleWoman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_Flat1_2F_MiddleWoman_EventScript_Text_0
+JubilifeCity_Flat1_2F_MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_House2_EventScript_SchoolKid
+PetalburgCity_House2_EventScript_SchoolKid::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_House2_EventScript_Woman
+PetalburgCity_House2_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_House2_MapScripts
 PetalburgCity_House2_MapScripts::
 	.byte 0
+	.endif
 
-PetalburgCity_House2_EventScript_Woman::
-	msgbox PetalburgCity_House2_Text_NormanBecameGymLeader, MSGBOX_NPC
-	end
+	.ifndef PetalburgCity_House2_Text_BattledNormanOnce
+PetalburgCity_House2_Text_BattledNormanOnce::
+	.byte 0
+	.endif
 
-PetalburgCity_House2_EventScript_SchoolKid::
-	msgbox PetalburgCity_House2_Text_BattledNormanOnce, MSGBOX_NPC
-	end
-
-PetalburgCity_House2_Text_NormanBecameGymLeader:
-    .string "千里是城镇里新来的\n道馆馆主，\p他带着全家从很远的\n地方搬过来了。$"
-
-PetalburgCity_House2_Text_BattledNormanOnce:
-    .string "我曾经挑战过千里，\n但是，唉，他太强了。\p怎么说呢？\p我感觉他是\n为宝可梦而生的。$"
-
+	.ifndef PetalburgCity_House2_Text_NormanBecameGymLeader
+PetalburgCity_House2_Text_NormanBecameGymLeader::
+	.byte 0
+	.endif

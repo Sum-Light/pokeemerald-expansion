@@ -1,17 +1,41 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FortreeCity_House3_BugCatcher_EventScript
+FortreeCity_House3_BugCatcher_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House3_BugCatcher_Text
+FortreeCity_House3_BugCatcher_Text::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House3_MapScripts
 FortreeCity_House3_MapScripts::
 	.byte 0
+	.endif
 
-FortreeCity_House3_EventScript_Maniac::
-	msgbox FortreeCity_House3_Text_MetStevenHadAmazingPokemon, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_House3_MiddleWoman_EventScript
+FortreeCity_House3_MiddleWoman_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_House3_EventScript_SchoolKidM::
-	msgbox FortreeCity_House3_Text_OhYouHavePokedex, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_House3_MiddleWoman_EventScript_1
+FortreeCity_House3_MiddleWoman_EventScript_1::
+	.byte 0
+	.endif
 
-FortreeCity_House3_Text_MetStevenHadAmazingPokemon:
-    .string "说到宝可梦图鉴，\n我想起来了，\p我寻找稀有石头的时候\n遇到了那个叫大吾的训练家。\p哈，他带着一些\n奇妙的宝可梦，\p它们不止是强大，\n还在训练中发挥到了极致！\p他也许比这城镇的\n道馆馆主还要强……$"
+	.ifndef FortreeCity_House3_MiddleWoman_EventScript_Text_0
+FortreeCity_House3_MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_House3_Text_OhYouHavePokedex:
-    .string "你拿着的那是什么？\p…… …… ……\p哦？它叫宝可梦图鉴？\n真奇妙！$"
+	.ifndef FortreeCity_House3_MiddleWoman_EventScript_Text_1
+FortreeCity_House3_MiddleWoman_EventScript_Text_1::
+	.byte 0
+	.endif
 
+	.ifndef FortreeCity_House3_MiddleWoman_EventScript_Text_2
+FortreeCity_House3_MiddleWoman_EventScript_Text_2::
+	.byte 0
+	.endif

@@ -1,44 +1,101 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_EventScript_BikeCheck
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_BikeCheck::
+	.byte 0
+	.endif
+
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_EventScript_ClearCyclingRoad
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_ClearCyclingRoad::
+	.byte 0
+	.endif
+
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_EventScript_Clerk
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_Clerk::
+	.byte 0
+	.endif
+
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_EventScript_NoBike
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_NoBike::
+	.byte 0
+	.endif
+
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_EventScript_OnMachBike
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_OnMachBike::
+	.byte 0
+	.endif
+
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_EventScript_RestartChallenge
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_RestartChallenge::
+	.byte 0
+	.endif
+
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_MapScripts
 Route110_SeasideCyclingRoadSouthEntrance_MapScripts::
 	.byte 0
+	.endif
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_Clerk::
-	lock
-	faceplayer
-	msgbox Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_Movement_PushPlayerBackFromCounter
+Route110_SeasideCyclingRoadSouthEntrance_Movement_PushPlayerBackFromCounter::
+	.byte 0
+	.endif
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_BikeCheck::
-	lockall
-	specialvar VAR_RESULT, GetPlayerAvatarBike
-	goto_if_eq VAR_RESULT, 0, Route110_SeasideCyclingRoadSouthEntrance_EventScript_NoBike
-	setflag FLAG_SYS_CYCLING_ROAD
-	setvar VAR_TEMP_1, 1
-	releaseall
-	end
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_OnTransition
+Route110_SeasideCyclingRoadSouthEntrance_OnTransition::
+	.byte 0
+	.endif
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_NoBike::
-	msgbox Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Route110_SeasideCyclingRoadSouthEntrance_Movement_PushPlayerBackFromCounter
-	waitmovement 0
-	releaseall
-	end
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad
+Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad::
+	.byte 0
+	.endif
 
-Route110_SeasideCyclingRoadSouthEntrance_Movement_PushPlayerBackFromCounter:
-	walk_left
-	step_end
+	.ifndef Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk
+Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk::
+	.byte 0
+	.endif
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_ClearCyclingRoad::
-	lockall
-	clearflag FLAG_SYS_CYCLING_ROAD
-	setvar VAR_TEMP_1, 0
-	releaseall
-	end
+	.ifndef Route206_CyclingRoadSouthEntrance_BattleGirl_EventScript
+Route206_CyclingRoadSouthEntrance_BattleGirl_EventScript::
+	.byte 0
+	.endif
 
-Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad:
-    .string "在自行车道上，你可以全力以赴骑出\n你最快的速度，\p追风的感觉非常爽快，\n但千万不要撞到人！$"
+	.ifndef Route206_CyclingRoadSouthEntrance_BattleGirl_Text
+Route206_CyclingRoadSouthEntrance_BattleGirl_Text::
+	.byte 0
+	.endif
 
-Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk:
-    .string "对不起，自行车道上不能走路，\n太危险了。\p骑上自行车再回来吧。$"
+	.ifndef Route206_CyclingRoadSouthEntrance_BikeCheck_EventScript
+Route206_CyclingRoadSouthEntrance_BikeCheck_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef Route206_CyclingRoadSouthEntrance_BikeCheck_EventScript_2
+Route206_CyclingRoadSouthEntrance_BikeCheck_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route206_CyclingRoadSouthEntrance_BikeCheck_Text
+Route206_CyclingRoadSouthEntrance_BikeCheck_Text::
+	.byte 0
+	.endif
+
+	.ifndef Route206_CyclingRoadSouthEntrance_ClearCyclingRoad_EventScript
+Route206_CyclingRoadSouthEntrance_ClearCyclingRoad_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route206_CyclingRoadSouthEntrance_Clerk_EventScript
+Route206_CyclingRoadSouthEntrance_Clerk_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route206_CyclingRoadSouthEntrance_Clerk_EventScript_Text_0
+Route206_CyclingRoadSouthEntrance_Clerk_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route206_CyclingRoadSouthEntrance_Movement_PushPlayerBack
+Route206_CyclingRoadSouthEntrance_Movement_PushPlayerBack::
+	.byte 0
+	.endif

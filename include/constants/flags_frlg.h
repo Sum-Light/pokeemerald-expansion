@@ -2339,8 +2339,8 @@
 #define FLAG_ITEM_ROUTE_132_RARE_CANDY                              0
 #define FLAG_ITEM_ROUTE_133_BIG_PEARL                               0
 #define FLAG_ITEM_ROUTE_133_STAR_PIECE                              0
-#define FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE                         0
-#define FLAG_ITEM_PETALBURG_CITY_ETHER                              0
+#define FLAG_ITEM_ETERNA_FOREST_EXTERIOR_SILVER_POWDER              0
+#define FLAG_ITEM_ETERNA_FOREST_EXTERIOR_TM82                       0
 #define FLAG_ITEM_RUSTBORO_CITY_X_DEFEND                            0
 #define FLAG_ITEM_LILYCOVE_CITY_MAX_REPEL                           0
 #define FLAG_ITEM_MOSSDEEP_CITY_NET_BALL                            0
@@ -2355,7 +2355,7 @@
 #define FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE                            0
 #define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                            0
 #define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                       0
-#define FLAG_ITEM_PETALBURG_WOODS_X_ATTACK                          0
+#define FLAG_ITEM_ROUTE_211_WEST_TM12                              0
 #define FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL                        0
 #define FLAG_ITEM_ROUTE_104_POKE_BALL                               0
 #define FLAG_ITEM_PETALBURG_WOODS_ETHER                             0

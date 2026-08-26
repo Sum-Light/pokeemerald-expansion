@@ -1,93 +1,96 @@
-MtChimney_CableCarStation_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, MtChimney_CableCarStation_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, MtChimney_CableCarStation_OnFrame
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FloaromaMeadow_House_Hiker_EventScript
+FloaromaMeadow_House_Hiker_EventScript::
 	.byte 0
+	.endif
 
-MtChimney_CableCarStation_OnTransition:
-	call_if_eq VAR_CABLE_CAR_STATION_STATE, 1, MtChimney_CableCarStation_EventScript_MoveAttendantAside
-	end
+	.ifndef FloaromaMeadow_House_Hiker_EventScript_Text_0
+FloaromaMeadow_House_Hiker_EventScript_Text_0::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_EventScript_MoveAttendantAside::
-	setobjectxyperm LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, 5, 4
-	setobjectmovementtype LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, MOVEMENT_TYPE_FACE_RIGHT
-	return
+	.ifndef FloaromaMeadow_House_LittleBoy_EventScript
+FloaromaMeadow_House_LittleBoy_EventScript::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_OnFrame:
-	map_script_2 VAR_CABLE_CAR_STATION_STATE, 1, MtChimney_CableCarStation_EventScript_ExitCableCar
-	.2byte 0
+	.ifndef FloaromaMeadow_House_LittleBoy_EventScript_Text_0
+FloaromaMeadow_House_LittleBoy_EventScript_Text_0::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_EventScript_ExitCableCar::
-	lockall
-	applymovement LOCALID_PLAYER, MtChimney_CableCarStation_Movement_ExitCableCar
-	applymovement LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, MtChimney_CableCarStation_Movement_FollowPlayerOutFromCableCar
-	waitmovement 0
-	setvar VAR_CABLE_CAR_STATION_STATE, 0
-	setobjectxyperm LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, 6, 7
-	setobjectmovementtype LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, MOVEMENT_TYPE_FACE_DOWN
-	releaseall
-	end
-
+	.ifndef MtChimney_CableCarStation_EventScript_Attendant
 MtChimney_CableCarStation_EventScript_Attendant::
-	lock
-	faceplayer
-	msgbox MtChimney_CableCarStation_Text_CableCarReadyGetOn, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, MtChimney_CableCarStation_EventScript_RideCableCar
-	goto_if_eq VAR_RESULT, NO, MtChimney_CableCarStation_EventScript_DeclineRide
-	end
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_EventScript_RideCableCar::
-	msgbox MtChimney_CableCarStation_Text_StepThisWay, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MT_CHIMNEY_CABLE_CAR_ATTENDANT, MtChimney_CableCarStation_Movement_LeadPlayerToCableCar
-	applymovement LOCALID_PLAYER, MtChimney_CableCarStation_Movement_BoardCableCar
-	waitmovement 0
-	setvar VAR_0x8004, TRUE  @ Going down
-	setvar VAR_CABLE_CAR_STATION_STATE, 2
-	incrementgamestat GAME_STAT_RODE_CABLE_CAR
-	special CableCarWarp
-	special CableCar
-	release
-	end
-
+	.ifndef MtChimney_CableCarStation_EventScript_DeclineRide
 MtChimney_CableCarStation_EventScript_DeclineRide::
-	msgbox MtChimney_CableCarStation_Text_RideAnotherTime, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_Movement_LeadPlayerToCableCar:
-	walk_up
-	walk_up
-	walk_left
-	walk_in_place_faster_right
-	step_end
+	.ifndef MtChimney_CableCarStation_EventScript_ExitCableCar
+MtChimney_CableCarStation_EventScript_ExitCableCar::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_Movement_FollowPlayerOutFromCableCar:
-	delay_16
-	walk_right
-	walk_down
-	walk_down
-	step_end
+	.ifndef MtChimney_CableCarStation_EventScript_MoveAttendantAside
+MtChimney_CableCarStation_EventScript_MoveAttendantAside::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_Movement_BoardCableCar:
-	walk_up
-	walk_up
-	walk_up
-	delay_16
-	step_end
+	.ifndef MtChimney_CableCarStation_EventScript_RideCableCar
+MtChimney_CableCarStation_EventScript_RideCableCar::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_Movement_ExitCableCar:
-	walk_down
-	walk_down
-	walk_down
-	delay_16
-	step_end
+	.ifndef MtChimney_CableCarStation_MapScripts
+MtChimney_CableCarStation_MapScripts::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_Text_CableCarReadyGetOn:
-    .string "下行缆车即将发车。\n您要乘坐吗？$"
+	.ifndef MtChimney_CableCarStation_Movement_BoardCableCar
+MtChimney_CableCarStation_Movement_BoardCableCar::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_Text_StepThisWay:
-    .string "这边请。$"
+	.ifndef MtChimney_CableCarStation_Movement_ExitCableCar
+MtChimney_CableCarStation_Movement_ExitCableCar::
+	.byte 0
+	.endif
 
-MtChimney_CableCarStation_Text_RideAnotherTime:
-    .string "欢迎再次乘坐。$"
+	.ifndef MtChimney_CableCarStation_Movement_FollowPlayerOutFromCableCar
+MtChimney_CableCarStation_Movement_FollowPlayerOutFromCableCar::
+	.byte 0
+	.endif
 
+	.ifndef MtChimney_CableCarStation_Movement_LeadPlayerToCableCar
+MtChimney_CableCarStation_Movement_LeadPlayerToCableCar::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_CableCarStation_OnFrame
+MtChimney_CableCarStation_OnFrame::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_CableCarStation_OnTransition
+MtChimney_CableCarStation_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_CableCarStation_Text_CableCarReadyGetOn
+MtChimney_CableCarStation_Text_CableCarReadyGetOn::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_CableCarStation_Text_RideAnotherTime
+MtChimney_CableCarStation_Text_RideAnotherTime::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_CableCarStation_Text_StepThisWay
+MtChimney_CableCarStation_Text_StepThisWay::
+	.byte 0
+	.endif

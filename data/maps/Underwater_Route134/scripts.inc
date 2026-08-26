@@ -1,8 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef Underwater_Route134_MapScripts
 Underwater_Route134_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, Underwater_Route134_OnResume
 	.byte 0
+	.endif
 
-Underwater_Route134_OnResume:
-	setdivewarp MAP_ROUTE134, 60, 31
-	end
-
+	.ifndef Underwater_Route134_OnResume
+Underwater_Route134_OnResume::
+	.byte 0
+	.endif

@@ -1,6 +1,7 @@
 #ifdef PLATFORM_SDL2
 
 #include <stdbool.h>
+#include <string.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -48,9 +49,20 @@ static bool sKeyboardFocused;
 static bool sInitialized;
 static u32 sSpeedMultiplier = 1;
 static bool sFastForwardHeld;
+static bool sNoClipEnabled;
+static bool sMapWarpInputActive;
+static bool sMapWarpRequestPending;
+static u8 sMapWarpRequestGroup;
+static u8 sMapWarpRequestNum;
+static char sMapWarpInput[32];
+static size_t sMapWarpInputLength;
+static char sBaseWindowTitle[128];
 #ifdef _WIN32
+static bool sMapWarpConsoleInputComplete;
 static bool sWindowsSpeedCycleHeld;
 static bool sWindowsSpeedDecreaseHeld;
+static bool sWindowsDebugF1Held;
+static bool sWindowsDebugF2Held;
 #endif
 
 #define CONTROLLER_DEAD_ZONE 16000
@@ -148,6 +160,185 @@ static void DecreaseSpeedMultiplier(void)
 {
     if (sSpeedMultiplier > 1)
         sSpeedMultiplier--;
+}
+
+static void UpdateDebugWindowTitle(void)
+{
+    char title[192];
+
+    if (sWindow == NULL)
+        return;
+    if (sMapWarpInputActive)
+#ifdef _WIN32
+        snprintf(title, sizeof(title), "%s | F2 Warp: enter mapgroup mapnum in console", sBaseWindowTitle);
+#else
+        snprintf(title, sizeof(title), "%s | F2 Warp: %s_", sBaseWindowTitle, sMapWarpInput);
+#endif
+    else if (sNoClipEnabled)
+        snprintf(title, sizeof(title), "%s | F1 No-clip: ON", sBaseWindowTitle);
+    else
+        snprintf(title, sizeof(title), "%s | F1 No-clip: OFF", sBaseWindowTitle);
+    SDL_SetWindowTitle(sWindow, title);
+}
+
+static void ToggleNoClip(void)
+{
+    sNoClipEnabled = !sNoClipEnabled;
+    UpdateDebugWindowTitle();
+    fprintf(stderr, "[host] no-clip %s.\n", sNoClipEnabled ? "enabled" : "disabled");
+    fflush(stderr);
+}
+
+#ifdef _WIN32
+static int SDLCALL ReadMapWarpConsoleInput(void *unused)
+{
+    char input[sizeof(sMapWarpInput)];
+    unsigned int mapGroup, mapNum;
+    DWORD bytesRead;
+    HANDLE inputHandle = GetStdHandle(STD_INPUT_HANDLE);
+    size_t inputLength = 0;
+    bool readSucceeded = inputHandle != NULL && inputHandle != INVALID_HANDLE_VALUE;
+    bool lineComplete = false;
+    bool valid;
+
+    (void)unused;
+    while (readSucceeded && !lineComplete && inputLength < sizeof(input) - 1)
+    {
+        char chunk[sizeof(input)];
+        size_t i;
+
+        bytesRead = 0;
+        readSucceeded = ReadFile(inputHandle, chunk, sizeof(chunk), &bytesRead, NULL) != 0;
+        if (!readSucceeded || bytesRead == 0)
+            break;
+        for (i = 0; i < bytesRead && inputLength < sizeof(input) - 1; i++)
+        {
+            if (chunk[i] == '\r' || chunk[i] == '\n')
+            {
+                lineComplete = true;
+                break;
+            }
+            input[inputLength++] = chunk[i];
+        }
+    }
+    input[inputLength] = '\0';
+    valid = inputLength > 0
+         && sscanf(input, "%u %u", &mapGroup, &mapNum) == 2
+         && mapGroup <= UINT8_MAX && mapNum <= UINT8_MAX;
+
+    LockInputState();
+    if (sMapWarpInputActive)
+    {
+        if (valid)
+        {
+            sMapWarpRequestGroup = (u8)mapGroup;
+            sMapWarpRequestNum = (u8)mapNum;
+            sMapWarpRequestPending = true;
+        }
+        sMapWarpInputActive = false;
+        sMapWarpConsoleInputComplete = true;
+    }
+    UnlockInputState();
+
+    if (valid)
+        fprintf(stderr, "[host] F2 warp queued: %u %u.\n", mapGroup, mapNum);
+    else
+        fprintf(stderr, "[host] F2 warp: invalid input.\n");
+    fflush(stderr);
+    return 0;
+}
+#endif
+
+static void BeginMapWarpInput(void)
+{
+#ifdef _WIN32
+    SDL_Thread *thread;
+#endif
+
+    sMapWarpInputActive = true;
+    sMapWarpInputLength = 0;
+    sMapWarpInput[0] = '\0';
+#ifdef _WIN32
+    thread = SDL_CreateThread(ReadMapWarpConsoleInput, "map-warp-console", NULL);
+    if (thread == NULL)
+    {
+        sMapWarpInputActive = false;
+        fprintf(stderr, "[host] F2 warp input thread failed: %s\n", SDL_GetError());
+    }
+    else
+    {
+        SDL_DetachThread(thread);
+    }
+#else
+    SDL_StartTextInput();
+#endif
+    UpdateDebugWindowTitle();
+    fprintf(stderr, "[host] F2 warp: enter mapgroup mapnum in this console, then press Enter: ");
+    fflush(stderr);
+}
+
+#ifndef _WIN32
+static void FinishMapWarpInput(void)
+{
+    unsigned int mapGroup, mapNum;
+
+    sMapWarpInputActive = false;
+    SDL_StopTextInput();
+    if (sscanf(sMapWarpInput, "%u %u", &mapGroup, &mapNum) == 2
+     && mapGroup <= UINT8_MAX && mapNum <= UINT8_MAX)
+    {
+        sMapWarpRequestGroup = (u8)mapGroup;
+        sMapWarpRequestNum = (u8)mapNum;
+        sMapWarpRequestPending = true;
+        fprintf(stderr, " queued.\n");
+    }
+    else
+    {
+        fprintf(stderr, " invalid input.\n");
+    }
+    UpdateDebugWindowTitle();
+    fflush(stderr);
+}
+#endif
+
+static void HandleDebugKeyDown(const SDL_KeyboardEvent *event)
+{
+    if (event->repeat != 0)
+        return;
+    if (event->keysym.sym == SDLK_F1 || event->keysym.scancode == SDL_SCANCODE_F1)
+    {
+#ifndef _WIN32
+        ToggleNoClip();
+#endif
+    }
+    else if ((event->keysym.sym == SDLK_F2 || event->keysym.scancode == SDL_SCANCODE_F2)
+          && !sMapWarpInputActive)
+    {
+#ifndef _WIN32
+        BeginMapWarpInput();
+#endif
+    }
+#ifndef _WIN32
+    else if (sMapWarpInputActive
+          && (event->keysym.sym == SDLK_RETURN || event->keysym.sym == SDLK_KP_ENTER))
+    {
+        FinishMapWarpInput();
+    }
+    else if (sMapWarpInputActive && event->keysym.sym == SDLK_ESCAPE)
+    {
+        sMapWarpInputActive = false;
+        SDL_StopTextInput();
+        UpdateDebugWindowTitle();
+        fprintf(stderr, " canceled.\n");
+        fflush(stderr);
+    }
+    else if (sMapWarpInputActive && event->keysym.sym == SDLK_BACKSPACE
+          && sMapWarpInputLength > 0)
+    {
+        sMapWarpInput[--sMapWarpInputLength] = '\0';
+        UpdateDebugWindowTitle();
+    }
+#endif
 }
 
 static bool KeyboardFastForwardState(void)
@@ -521,6 +712,8 @@ bool Platform_Init(const char *title, int scale, bool hidden)
         return false;
     }
 
+    snprintf(sBaseWindowTitle, sizeof(sBaseWindowTitle), "%s", title != NULL ? title : "pokeemerald");
+
     sVBlankSemaphore = SDL_CreateSemaphore(0);
     if (sVBlankSemaphore == NULL)
     {
@@ -536,9 +729,18 @@ bool Platform_Init(const char *title, int scale, bool hidden)
     sKeyboardFocused = true;
     sSpeedMultiplier = 1;
     sFastForwardHeld = false;
+    sNoClipEnabled = false;
+    sMapWarpInputActive = false;
+    sMapWarpRequestPending = false;
+    sMapWarpInputLength = 0;
+    sMapWarpInput[0] = '\0';
+    UpdateDebugWindowTitle();
 #ifdef _WIN32
+    sMapWarpConsoleInputComplete = false;
     sWindowsSpeedCycleHeld = false;
     sWindowsSpeedDecreaseHeld = false;
+    sWindowsDebugF1Held = false;
+    sWindowsDebugF2Held = false;
 #endif
     OpenFirstController();
     SDL_AtomicSet(&sQuitRequested, 0);
@@ -696,6 +898,8 @@ bool Platform_PumpEvents(void)
 #ifdef _WIN32
                 sWindowsSpeedCycleHeld = false;
                 sWindowsSpeedDecreaseHeld = false;
+                sWindowsDebugF1Held = false;
+                sWindowsDebugF2Held = false;
 #endif
                 sKeyboardFocused = false;
             }
@@ -713,6 +917,10 @@ bool Platform_PumpEvents(void)
         }
         if (event.type == SDL_KEYDOWN || event.type == SDL_KEYUP)
         {
+            if (event.type == SDL_KEYDOWN)
+            {
+                HandleDebugKeyDown(&event.key);
+            }
             u16 button = ScancodeToButton(event.key.keysym.scancode);
             if (button == 0)
                 button = KeycodeToButton(event.key.keysym.sym);
@@ -742,6 +950,19 @@ bool Platform_PumpEvents(void)
 #ifdef _WIN32
                 speedDecreaseHandled = true;
 #endif
+            }
+        }
+        if (event.type == SDL_TEXTINPUT && sMapWarpInputActive)
+        {
+            size_t inputLength = strlen(event.text.text);
+            if (sMapWarpInputLength + inputLength < sizeof(sMapWarpInput))
+            {
+                memcpy(sMapWarpInput + sMapWarpInputLength, event.text.text, inputLength);
+                sMapWarpInputLength += inputLength;
+                sMapWarpInput[sMapWarpInputLength] = '\0';
+                UpdateDebugWindowTitle();
+                fprintf(stderr, "%s", event.text.text);
+                fflush(stderr);
             }
         }
         if (event.type == SDL_CONTROLLERDEVICEADDED)
@@ -795,6 +1016,14 @@ bool Platform_PumpEvents(void)
     {
         bool speedCycleHeld = sKeyboardFocused && WindowsSpeedCycleState();
         bool speedDecreaseHeld = sKeyboardFocused && WindowsSpeedDecreaseState();
+        bool debugF1Held = sKeyboardFocused && (GetAsyncKeyState(VK_F1) & 0x8000) != 0;
+        bool debugF2Held = sKeyboardFocused && (GetAsyncKeyState(VK_F2) & 0x8000) != 0;
+
+        if (sMapWarpConsoleInputComplete)
+        {
+            sMapWarpConsoleInputComplete = false;
+            UpdateDebugWindowTitle();
+        }
 
         if (speedCycleHeld && !sWindowsSpeedCycleHeld && !speedCycleHandled)
             CycleSpeedMultiplier();
@@ -802,8 +1031,14 @@ bool Platform_PumpEvents(void)
          && !sWindowsSpeedDecreaseHeld
          && !speedDecreaseHandled)
             DecreaseSpeedMultiplier();
+        if (debugF1Held && !sWindowsDebugF1Held)
+            ToggleNoClip();
+        if (debugF2Held && !sWindowsDebugF2Held && !sMapWarpInputActive)
+            BeginMapWarpInput();
         sWindowsSpeedCycleHeld = speedCycleHeld;
         sWindowsSpeedDecreaseHeld = speedDecreaseHeld;
+        sWindowsDebugF1Held = debugF1Held;
+        sWindowsDebugF2Held = debugF2Held;
     }
 #endif
     UnlockInputState();
@@ -908,6 +1143,34 @@ u16 Platform_GetKeyInput(void)
     keys = sKeyboardKeys | sControllerKeys | sControllerAxisKeys;
     UnlockInputState();
     return keys;
+}
+
+bool Platform_IsNoClipEnabled(void)
+{
+    bool enabled;
+
+    LockInputState();
+    enabled = sNoClipEnabled;
+    UnlockInputState();
+    return enabled;
+}
+
+bool Platform_TakeMapWarpRequest(u8 *mapGroup, u8 *mapNum)
+{
+    bool pending;
+
+    if (mapGroup == NULL || mapNum == NULL)
+        return false;
+    LockInputState();
+    pending = sMapWarpRequestPending;
+    if (pending)
+    {
+        *mapGroup = sMapWarpRequestGroup;
+        *mapNum = sMapWarpRequestNum;
+        sMapWarpRequestPending = false;
+    }
+    UnlockInputState();
+    return pending;
 }
 
 u32 Platform_GetSpeedMultiplier(void)

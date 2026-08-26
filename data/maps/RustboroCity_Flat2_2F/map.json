@@ -1,9 +1,8 @@
 {
   "id": "MAP_RUSTBORO_CITY_FLAT2_2F",
   "name": "RustboroCity_Flat2_2F",
-  "layout": "LAYOUT_RUSTBORO_CITY_FLAT2_2F",
-  "music": "MUS_RUSTBORO",
-  "region": "REGION_HOENN",
+  "layout": "LAYOUT_RUSTBORO_CITY_FLAT2_3F",
+  "music": "MUS_DP_ETERNA_DAY",
   "region_map_section": "MAPSEC_RUSTBORO_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -13,51 +12,81 @@
   "allow_running": false,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": 0,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 11,
-      "y": 4,
-      "elevation": 3,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LITTLE_GIRL",
+      "x": 3,
+      "y": 22,
+      "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RustboroCity_Flat2_2F_EventScript_OldMan",
+      "script": "EternaCity_Flat_2F_LittleGirl_EventScript",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
-      "x": 7,
-      "y": 3,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
-      "movement_range_x": 2,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_OLD_MAN_1",
+      "x": 3,
+      "y": 28,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RustboroCity_Flat2_2F_EventScript_NinjaBoy",
+      "script": "EternaCity_Flat_2F_OldMan_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_EXPERT_F",
+      "x": 14,
+      "y": 28,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EternaCity_Flat_2F_ExpertF_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_INDOOR_OBJECT_SHELF_3",
+      "x": 3,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 3,
-      "y": 1,
+      "x": 5,
+      "y": 21,
       "elevation": 0,
       "dest_map": "MAP_RUSTBORO_CITY_FLAT2_1F",
-      "dest_warp_id": "2"
+      "dest_warp_id": "1"
     },
     {
-      "x": 1,
-      "y": 1,
+      "x": 12,
+      "y": 21,
       "elevation": 0,
       "dest_map": "MAP_RUSTBORO_CITY_FLAT2_3F",
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+
+  ],
+  "bg_events": [
+
+  ]
 }

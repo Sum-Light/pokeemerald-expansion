@@ -1,83 +1,101 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
+FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg
+FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
+FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner
+FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon
+FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_MoveRelearnersHouse_MapScripts
 FallarborTown_MoveRelearnersHouse_MapScripts::
 	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner::
-	lockall
-	applymovement LOCALID_MOVE_RELEARNER, Common_Movement_FacePlayer
-	waitmovement 0
-	goto_if_set FLAG_TEMP_1, FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
-	msgbox FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor, MSGBOX_DEFAULT
-	setflag FLAG_TEMP_1
-	goto FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
-	end
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg
+FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove::
-	checkitem ITEM_HEART_SCALE
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	msgbox FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove, MSGBOX_YESNO
-	switch VAR_RESULT
-	case NO, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	end
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale
+FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon, MSGBOX_DEFAULT
-	setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES @ Specifically supposed to teach level up moves
-	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
-	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	special IsSelectedMonEgg
-	goto_if_eq VAR_RESULT, TRUE, FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg
-	special Special_HasMoveToRelearn
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove
-	end
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon
+FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove, MSGBOX_DEFAULT
-	special TeachMoveRelearnerMove
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	msgbox FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale, MSGBOX_DEFAULT
-	removeitem ITEM_HEART_SCALE
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	end
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale
+FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon, MSGBOX_DEFAULT
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	end
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor
+FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg, MSGBOX_DEFAULT
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	end
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove
+FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove
+FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor:
-    .string "大家都叫我\n宝可梦招式爱好者！\p宝可梦成长过程中能学会的\n所有招式我都一清二楚。\p我知道的那些招式\n甚至可以教给宝可梦！\p如果你给我心之鳞片，\n我就把知道的招式教给你的宝可梦！$"
+	.ifndef FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon
+FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove:
-    .string "哇哦！\n这是心之鳞片！\p要把招式教给你的宝可梦吗？$"
+	.ifndef FloaromaTown_House2_MiddleMan_EventScript
+FloaromaTown_House2_MiddleMan_EventScript::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon:
-    .string "要选择哪只宝可梦？$"
+	.ifndef FloaromaTown_House2_MiddleMan_EventScript_Text_0
+FloaromaTown_House2_MiddleMan_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove:
-    .string "要学习哪个招式？$"
+	.ifndef FloaromaTown_House2_MiddleWoman_EventScript
+FloaromaTown_House2_MiddleWoman_EventScript::
+	.byte 0
+	.endif
 
-FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon:
-    .string "抱歉……\p看来我没有招式能\n教给这只宝可梦。$"
-
-FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale:
-    .string "{PLAYER}将1个心之鳞片\n作为谢礼送给了对方！$"
-
-FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale:
-    .string "如果有想让宝可梦学习的招式，\n就把心之鳞片带过来吧！$"
-
-FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg:
-    .string "嗯……\p蛋应该没法学习招式吧？$"
-
+	.ifndef FloaromaTown_House2_MiddleWoman_EventScript_Text_0
+FloaromaTown_House2_MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif

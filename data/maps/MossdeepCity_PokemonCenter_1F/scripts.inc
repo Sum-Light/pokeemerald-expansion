@@ -1,31 +1,36 @@
-MossdeepCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-MossdeepCity_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_MOSSDEEP_CITY
-	end
-
-MossdeepCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_MOSSDEEP_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
-
-MossdeepCity_PokemonCenter_1F_EventScript_Woman::
-	msgbox MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable, MSGBOX_NPC
-	end
-
+	.ifndef MossdeepCity_PokemonCenter_1F_EventScript_Girl
 MossdeepCity_PokemonCenter_1F_EventScript_Girl::
-	msgbox MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable:
-    .string "城镇里的道馆馆主是\n一对很强大的双胞姐弟。\p他们的组合，嗯，\n让人拍手叫绝！$"
+	.ifndef MossdeepCity_PokemonCenter_1F_EventScript_Nurse
+MossdeepCity_PokemonCenter_1F_EventScript_Nurse::
+	.byte 0
+	.endif
 
-MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves:
-    .string "由于宝可梦特性的不同，\n有些招式会改变，\l甚至有些会根本无用。$"
+	.ifndef MossdeepCity_PokemonCenter_1F_EventScript_Woman
+MossdeepCity_PokemonCenter_1F_EventScript_Woman::
+	.byte 0
+	.endif
 
+	.ifndef MossdeepCity_PokemonCenter_1F_MapScripts
+MossdeepCity_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef MossdeepCity_PokemonCenter_1F_OnTransition
+MossdeepCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves
+MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves::
+	.byte 0
+	.endif
+
+	.ifndef MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable
+MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable::
+	.byte 0
+	.endif

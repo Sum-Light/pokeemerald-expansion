@@ -1,8 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef Route110_TrickHouseCorridor_MapScripts
 Route110_TrickHouseCorridor_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route110_TrickHouseCorridor_OnTransition
 	.byte 0
+	.endif
 
-Route110_TrickHouseCorridor_OnTransition:
-	setvar VAR_TRICK_HOUSE_ENTER_FROM_CORRIDOR, 1
-	end
-
+	.ifndef Route110_TrickHouseCorridor_OnTransition
+Route110_TrickHouseCorridor_OnTransition::
+	.byte 0
+	.endif

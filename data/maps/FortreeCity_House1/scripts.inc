@@ -1,63 +1,146 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FortreeCity_AromaLady_Text
+FortreeCity_AromaLady_Text::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_AromaLady_EventScript
+FortreeCity_House1_AromaLady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_EventScript_DeclineTrade
+FortreeCity_House1_EventScript_DeclineTrade::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_EventScript_ExpertF
+FortreeCity_House1_EventScript_ExpertF::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_EventScript_NotRequestedMon
+FortreeCity_House1_EventScript_NotRequestedMon::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_EventScript_TradeCompleted
+FortreeCity_House1_EventScript_TradeCompleted::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_EventScript_Trader
+FortreeCity_House1_EventScript_Trader::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_EventScript_Zigzagoon
+FortreeCity_House1_EventScript_Zigzagoon::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_KidF_EventScript
+FortreeCity_House1_KidF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_KidF_EventScript_1
+FortreeCity_House1_KidF_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_KidF_EventScript_4
+FortreeCity_House1_KidF_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_KidF_EventScript_Text_0
+FortreeCity_House1_KidF_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_KidF_EventScript_Text_1
+FortreeCity_House1_KidF_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_KidF_EventScript_Text_2
+FortreeCity_House1_KidF_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_KidF_EventScript_Text_3
+FortreeCity_House1_KidF_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House1_MapScripts
 FortreeCity_House1_MapScripts::
 	.byte 0
+	.endif
 
-FortreeCity_House1_EventScript_Trader::
-	lock
-	faceplayer
-	goto_if_set FLAG_FORTREE_NPC_TRADE_COMPLETED, FortreeCity_House1_EventScript_TradeCompleted
-	ingame_trade INGAME_TRADE_PLUSLE, FortreeCity_House1_Text_YouWillTradeWontYou, FortreeCity_House1_EventScript_DeclineTrade, FortreeCity_House1_EventScript_NotRequestedMon, FortreeCity_House1_Text_MonYouTakeCare
-	setflag FLAG_FORTREE_NPC_TRADE_COMPLETED
-	release
-	end
+	.ifndef FortreeCity_House1_MiddleMan_EventScript
+FortreeCity_House1_MiddleMan_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_House1_EventScript_DeclineTrade::
-	msgbox FortreeCity_House1_Text_YouWontTradeMe, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FortreeCity_House1_MiddleMan_EventScript_Text_0
+FortreeCity_House1_MiddleMan_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_House1_EventScript_NotRequestedMon::
-	bufferspeciesname STR_VAR_1, VAR_0x8009
-	msgbox FortreeCity_House1_Text_ThisIsntAMon, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FortreeCity_House1_MiddleWoman_EventScript
+FortreeCity_House1_MiddleWoman_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_House1_EventScript_TradeCompleted::
-	msgbox FortreeCity_House1_Text_GoingToMakeVolbeatStrong, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FortreeCity_House1_MiddleWoman_EventScript_Text_0
+FortreeCity_House1_MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_House1_EventScript_ExpertF::
-	msgbox FortreeCity_House1_Text_TradingMemoriesWithOthers, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_House1_Starly_EventScript
+FortreeCity_House1_Starly_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_House1_EventScript_Zigzagoon::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
-	msgbox FortreeCity_House1_Text_Zigzagoon, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
+	.ifndef FortreeCity_House1_Starly_EventScript_Text_0
+FortreeCity_House1_Starly_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_House1_Text_YouWillTradeWontYou:
-    .string "唔啊啊啊！我想要！\n我想要只{STR_VAR_1}！\l我会拼尽全力找到它的！\p……呃……被你听到了吗？\n被你听到了我那发自内心的呼喊？\p既然听见了，就用{STR_VAR_1}\n来换我的{STR_VAR_2}吧，\l好吗？$"
+	.ifndef FortreeCity_House1_Text_GoingToMakeVolbeatStrong
+FortreeCity_House1_Text_GoingToMakeVolbeatStrong::
+	.byte 0
+	.endif
 
-FortreeCity_House1_Text_MonYouTakeCare:
-    .string "哦，耶，对！\p欢迎，{STR_VAR_1}！\n你要照顾好{STR_VAR_2}！$"
+	.ifndef FortreeCity_House1_Text_MonYouTakeCare
+FortreeCity_House1_Text_MonYouTakeCare::
+	.byte 0
+	.endif
 
-FortreeCity_House1_Text_ThisIsntAMon:
-    .string "呃，不，\n我想这不是{STR_VAR_1}。$"
+	.ifndef FortreeCity_House1_Text_ThisIsntAMon
+FortreeCity_House1_Text_ThisIsntAMon::
+	.byte 0
+	.endif
 
-FortreeCity_House1_Text_YouWontTradeMe:
-    .string "不？你不跟我换？\n即使你看到了我的真心也不肯换？$"
+	.ifndef FortreeCity_House1_Text_TradingMemoriesWithOthers
+FortreeCity_House1_Text_TradingMemoriesWithOthers::
+	.byte 0
+	.endif
 
-FortreeCity_House1_Text_GoingToMakeVolbeatStrong:
-    .string "从现在开始，我要把甜甜萤\n养得壮壮的！\p你也要善待正电拍拍啊！$"
+	.ifndef FortreeCity_House1_Text_YouWillTradeWontYou
+FortreeCity_House1_Text_YouWillTradeWontYou::
+	.byte 0
+	.endif
 
-FortreeCity_House1_Text_TradingMemoriesWithOthers:
-    .string "和别人交换宝可梦……\p就像跟别人交换\n自己的记忆一样。$"
+	.ifndef FortreeCity_House1_Text_YouWontTradeMe
+FortreeCity_House1_Text_YouWontTradeMe::
+	.byte 0
+	.endif
 
-FortreeCity_House1_Text_Zigzagoon:
-    .string "蛇纹熊：咕莫莫？$"
-
+	.ifndef FortreeCity_House1_Text_Zigzagoon
+FortreeCity_House1_Text_Zigzagoon::
+	.byte 0
+	.endif

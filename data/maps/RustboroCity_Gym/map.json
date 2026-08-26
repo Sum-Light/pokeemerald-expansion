@@ -2,8 +2,7 @@
   "id": "MAP_RUSTBORO_CITY_GYM",
   "name": "RustboroCity_Gym",
   "layout": "LAYOUT_RUSTBORO_CITY_GYM",
-  "music": "MUS_GYM",
-  "region": "REGION_HOENN",
+  "music": "MUS_DP_GYM",
   "region_map_section": "MAPSEC_RUSTBORO_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -12,12 +11,12 @@
   "allow_escaping": false,
   "allow_running": false,
   "show_map_name": false,
-  "battle_scene": "MAP_BATTLE_SCENE_GYM",
-  "connections": null,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": 0,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_ROXANNE",
-      "x": 5,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GARDENIA",
+      "x": 7,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -25,95 +24,103 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RustboroCity_Gym_EventScript_Roxanne",
+      "script": "EternaCity_Gym_Gardenia_EventScript",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_AROMA_LADY",
       "x": 5,
-      "y": 13,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "RustboroCity_Gym_EventScript_Josh",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EternaCity_Gym_Jenna_EventScript",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 3,
-      "y": 9,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LASS",
+      "x": 2,
+      "y": 7,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "RustboroCity_Gym_EventScript_Tommy",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EternaCity_Gym_Caroline_EventScript",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 3,
-      "y": 18,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_AROMA_LADY",
+      "x": 9,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EternaCity_Gym_Angela_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_BEAUTY",
+      "x": 12,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EternaCity_Gym_Lindsay_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_SUNGLASSES_MAN",
+      "x": 8,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RustboroCity_Gym_EventScript_GymGuide",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 1,
-      "y": 6,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "RustboroCity_Gym_EventScript_Marc",
+      "script": "EternaCity_Gym_Guide_EventScript",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 5,
-      "y": 19,
+      "x": 7,
+      "y": 11,
       "elevation": 0,
       "dest_map": "MAP_RUSTBORO_CITY",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 6,
-      "y": 19,
-      "elevation": 0,
-      "dest_map": "MAP_RUSTBORO_CITY",
-      "dest_warp_id": "0"
+      "dest_warp_id": "9"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+
+  ],
   "bg_events": [
     {
       "type": "sign",
-      "x": 2,
-      "y": 18,
+      "x": 5,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "RustboroCity_Gym_EventScript_LeftGymStatue"
+      "script": "EternaCity_Gym_GymStatue_EventScript"
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 18,
+      "x": 9,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "RustboroCity_Gym_EventScript_RightGymStatue"
+      "script": "EternaCity_Gym_GymStatue_EventScript"
     }
   ]
 }

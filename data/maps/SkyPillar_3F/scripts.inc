@@ -1,12 +1,16 @@
-SkyPillar_3F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, SkyPillar_3F_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-SkyPillar_3F_OnTransition:
-	call_if_lt VAR_SKY_PILLAR_STATE, 2, SkyPillar_3F_EventScript_CleanFloor
-	end
-
+	.ifndef SkyPillar_3F_EventScript_CleanFloor
 SkyPillar_3F_EventScript_CleanFloor::
-	setmaplayoutindex LAYOUT_SKY_PILLAR_3F_CLEAN
-	return
+	.byte 0
+	.endif
 
+	.ifndef SkyPillar_3F_MapScripts
+SkyPillar_3F_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef SkyPillar_3F_OnTransition
+SkyPillar_3F_OnTransition::
+	.byte 0
+	.endif

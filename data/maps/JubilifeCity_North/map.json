@@ -1,0 +1,670 @@
+{
+  "id": "MAP_JUBILIFE_CITY_NORTH",
+  "name": "JubilifeCity_North",
+  "layout": "LAYOUT_JUBILIFE_CITY_NORTH",
+  "music": "MUS_DP_JUBILIFE_DAY",
+  "region_map_section": "MAPSEC_PETALBURG_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_PETALBURG_CITY",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LOOKER",
+      "x": 68,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_Looker_EventScript",
+      "flag": "FLAG_BADGE01_GET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_CLOWN",
+      "x": 46,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_Clown3_EventScript",
+      "flag": "FLAG_UNUSED_0x27E"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_CLOWN",
+      "x": 24,
+      "y": 25,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_Clown2_EventScript",
+      "flag": "FLAG_UNUSED_0x273"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_ACETRAINER_M",
+      "x": 56,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 3,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_AceTrainerM_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LITTLE_GIRL",
+      "x": 42,
+      "y": 25,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_LiiteGirl_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_ACETRAINER_F",
+      "x": 31,
+      "y": 30,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 4,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_AceTrainerF_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_PROF_ROWAN",
+      "x": 56,
+      "y": 13,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_UNUSED_0x275"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GRUNT_M",
+      "x": 55,
+      "y": 13,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_UNUSED_0x275"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GRUNT_M",
+      "x": 55,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_UNUSED_0x275"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 57,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_UNUSED_0x275"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LOOKER",
+      "x": 68,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OBJECT_SIGN_SITE",
+      "x": 23,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_PoketchCompanySign_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OBJECT_SIGN_SITE",
+      "x": 49,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_JubilifeTVSign_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OBJECT_SIGN_SITE",
+      "x": 59,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_North_CondominiumSign_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OBJECT_SIGN_TOWN_CITY",
+      "x": 69,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_CitySign_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OBJECT_SIGN_TOWN_CITY",
+      "x": 58,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_CitySign_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OBJECT_SIGN_TOWN_CITY",
+      "x": 14,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "JubilifeCity_CitySign_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_VERTICAL_1",
+      "x": 54,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_VERTICAL_2",
+      "x": 58,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_VERTICAL_3",
+      "x": 54,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_VERTICAL_4",
+      "x": 58,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_JUBILIFE_POKETCH_COMP_BASE_1",
+      "x": 22,
+      "y": 22,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_JUBILIFE_POKETCH_COMP_BASE_2",
+      "x": 26,
+      "y": 22,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_JUBILIFE_POKETCH_COMP_BASE_3",
+      "x": 29,
+      "y": 22,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_1",
+      "x": 1,
+      "y": 29,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_2",
+      "x": 5,
+      "y": 29,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_3",
+      "x": 1,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_4",
+      "x": 5,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_1",
+      "x": 78,
+      "y": 29,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_2",
+      "x": 82,
+      "y": 29,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_3",
+      "x": 78,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GATE_HORIZONTAL_4",
+      "x": 82,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 55,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 56,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FALLARBOR_TOWN_BATTLE_TENT_CORRIDOR",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 7,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_FALLARBOR_TOWN_BATTLE_TENT_CORRIDOR",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 76,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 76,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 23,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 46,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_JUBILIFE_CITY_JUBILIFE_TV_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 62,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_JUBILIFE_CITY_FLAT2_1F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 31,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "4",
+      "script": "JubilifeCity_North_Trap1_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 30,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "4",
+      "script": "JubilifeCity_North_Trap1_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 29,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "4",
+      "script": "JubilifeCity_North_Trap1_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 28,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "4",
+      "script": "JubilifeCity_North_Trap1_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 31,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "5",
+      "script": "JubilifeCity_North_Trap2_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 30,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "5",
+      "script": "JubilifeCity_North_Trap2_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 29,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "5",
+      "script": "JubilifeCity_North_Trap2_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 28,
+      "elevation": 0,
+      "var": "VAR_LAVARIDGE_TOWN_STATE",
+      "var_value": "5",
+      "script": "JubilifeCity_North_Trap2_EventScript"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "23",
+      "script": "JubilifeCity_North_Trap3_Trigger1"
+    },
+    {
+      "type": "trigger",
+      "x": 55,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "23",
+      "script": "JubilifeCity_North_Trap3_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 56,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "23",
+      "script": "JubilifeCity_North_Trap3_Trigger3"
+    },
+    {
+      "type": "trigger",
+      "x": 57,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "23",
+      "script": "JubilifeCity_North_Trap3_Trigger4"
+    },
+    {
+      "type": "trigger",
+      "x": 58,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "23",
+      "script": "JubilifeCity_North_Trap3_Trigger5"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 31,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "22",
+      "script": "JubilifeCity_North_Trap4_Trigger4"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 30,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "22",
+      "script": "JubilifeCity_North_Trap4_Trigger3"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 29,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "22",
+      "script": "JubilifeCity_North_Trap4_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 28,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "22",
+      "script": "JubilifeCity_North_Trap4_Trigger1"
+    }
+  ],
+  "bg_events": [
+
+  ]
+}

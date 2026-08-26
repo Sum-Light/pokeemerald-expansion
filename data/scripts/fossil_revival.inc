@@ -1,0 +1,211 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef OreburghCity_MiningMuseum_2F_EventScript_ReceivedFanfare
+OreburghCity_MiningMuseum_2F_EventScript_ReceivedFanfare::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_1
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_10
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_12
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_13
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_14
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_14::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_15
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_16
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_16::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_17
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_17::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_18
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_19
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_2
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_20
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_20::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_21
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_21::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_22
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_22::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_24
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_24::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_27
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_27::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_28
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_28::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_29
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_29::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_3
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_30
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_30::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_31
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_31::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_32
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_32::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_33
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_33::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_34
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_34::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_35
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_35::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_37
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_37::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_41
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_41::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_42
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_42::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_44
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_44::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_45
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_45::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_8
+OreburghCity_MiningMuseum_2F_FossilScientist_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_FossilIsIncomplete
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_FossilIsIncomplete::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_IStudyPokemonFossils
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_IStudyPokemonFossils::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_ItsNotFossil
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_ItsNotFossil::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_IWillDoThat
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_IWillDoThat::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_ReceivedMon
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_ReceivedMon::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_ShallITurnFossilIntoPokemon
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_ShallITurnFossilIntoPokemon::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_TimeAloneIsWhatINeed
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_TimeAloneIsWhatINeed::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_YouDontWish
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_YouDontWish::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_MiningMuseum_2F_FossilScientist_Text_YouKeptUsWaiting
+OreburghCity_MiningMuseum_2F_FossilScientist_Text_YouKeptUsWaiting::
+	.byte 0
+	.endif

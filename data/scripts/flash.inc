@@ -1,5 +1,6 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef EventScript_UseFlash
 EventScript_UseFlash::
-	animateflash 1
-	setflashlevel 1
-	releaseall
-	end
+	.byte 0
+	.endif

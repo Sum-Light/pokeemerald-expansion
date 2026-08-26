@@ -1,35 +1,3 @@
-#include "fieldmap.h"
-
-// Whether a palette has a night version, located at ((x + 9) % 16).pal
-#define SWAP_PAL(x) ((x) < NUM_PALS_IN_PRIMARY ? 1 << (x) : 1 << ((x) - NUM_PALS_IN_PRIMARY))
-
-const struct Tileset gTileset_SecretBase =
-{
-    .isCompressed = FALSE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_SecretBase,
-    .palettes = gTilesetPalettes_SecretBase,
-    .metatiles = gMetatiles_SecretBasePrimary,
-    .metatileAttributes = gMetatileAttributes_SecretBasePrimary,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_SecretBaseRedCave =
-{
-    .isCompressed = FALSE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SecretBaseRedCave,
-    .palettes = gTilesetPalettes_SecretBaseRedCave,
-    .metatiles = gMetatiles_SecretBaseSecondary,
-    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
-    .callback = NULL,
-};
-
-const struct Tileset *const gTilesetPointer_SecretBase = &gTileset_SecretBase;
-const struct Tileset *const gTilesetPointer_SecretBaseRedCave = &gTileset_SecretBaseRedCave;
-
-#if !IS_FRLG
-
 const struct Tileset gTileset_General =
 {
     .isCompressed = TRUE,
@@ -92,8 +60,9 @@ const struct Tileset gTileset_Mauville =
     .tiles = gTilesetTiles_Mauville,
     .palettes = gTilesetPalettes_Mauville,
     .metatiles = gMetatiles_Mauville,
-    .metatileAttributes = gMetatileAttributes_Mauville,
-    .callback = InitTilesetAnim_Mauville,
+    .metatileAttributes =gMetatileAttributes_Mauville,
+    // .callback = InitTilesetAnim_Mauville,
+    .callback = NULL,
 };
 
 const struct Tileset gTileset_Lavaridge =
@@ -181,7 +150,8 @@ const struct Tileset gTileset_Sootopolis =
     .palettes = gTilesetPalettes_Sootopolis,
     .metatiles = gMetatiles_Sootopolis,
     .metatileAttributes = gMetatileAttributes_Sootopolis,
-    .callback = InitTilesetAnim_Sootopolis,
+    // .callback = InitTilesetAnim_Sootopolis,
+    .callback = NULL,
 };
 
 const struct Tileset gTileset_BattleFrontierOutsideWest =
@@ -437,6 +407,17 @@ const struct Tileset gTileset_SecretBaseYellowCave =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SecretBaseRedCave =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SecretBaseRedCave,
+    .palettes = gTilesetPalettes_SecretBaseRedCave,
+    .metatiles = gMetatiles_SecretBaseSecondary,
+    .metatileAttributes = gMetatileAttributes_SecretBaseSecondary,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_InsideOfTruck =
 {
     .isCompressed = TRUE,
@@ -646,6 +627,20 @@ const struct Tileset gTileset_InsideShip =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SecretBase =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SecretBase,
+    .palettes = gTilesetPalettes_SecretBase,
+    .metatiles = gMetatiles_SecretBasePrimary,
+    .metatileAttributes = gMetatileAttributes_SecretBasePrimary,
+    .callback = NULL,
+};
+
+const struct Tileset * const gTilesetPointer_SecretBase = &gTileset_SecretBase;
+const struct Tileset * const gTilesetPointer_SecretBaseRedCave = &gTileset_SecretBaseRedCave;
+
 const struct Tileset gTileset_EliteFour =
 {
     .isCompressed = TRUE,
@@ -833,204 +828,587 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
-#else
-
-// FRLG tilesets
-const struct Tileset gTileset_BuildingFrlg =
+// 神奥编年史新增-结构体-t0地图块
+// 宝可梦中心
+const struct Tileset gTileset_PokemonCenter_t0 =
 {
     .isCompressed = TRUE,
     .isSecondary = FALSE,
-    .tiles = gTilesetTiles_Building_Frlg,
-    .palettes = gTilesetPalettes_Building_Frlg,
-    .metatiles = gMetatiles_Building_Frlg,
-    .metatileAttributes = gMetatileAttributes_Building_Frlg,
+    .tiles = gTilesetTiles_PokemonCenter_t0,
+    .palettes = gTilesetPalettes_PokemonCenter_t0,
+    .metatiles = gMetatiles_PokemonCenter_t0,
+    .metatileAttributes = gMetatileAttributes_PokemonCenter_t0,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_General_Frlg =
+// 神奥编年史新增-结构体-t1地图块
+// 宝可表公司
+const struct Tileset gTileset_PoketchCompany =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PoketchCompany,
+    .palettes = gTilesetPalettes_PoketchCompany,
+    .metatiles = gMetatiles_PoketchCompany,
+    .metatileAttributes = gMetatileAttributes_PoketchCompany,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t0地图块
+// 花花世界花店
+const struct Tileset gTileset_FlowerShop =
 {
     .isCompressed = TRUE,
     .isSecondary = FALSE,
-    .tiles = gTilesetTiles_General_Frlg,
-    .palettes = gTilesetPalettes_General_Frlg,
-    .metatiles = gMetatiles_General_Frlg,
-    .metatileAttributes = gMetatileAttributes_General_Frlg,
-    .callback = InitTilesetAnim_General_Frlg,
-};
-
-const struct Tileset gTileset_PalletTown =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PalletTown,
-    .palettes = gTilesetPalettes_PalletTown,
-    .metatiles = gMetatiles_PalletTown,
-    .metatileAttributes = gMetatileAttributes_PalletTown,
+    .tiles = gTilesetTiles_FlowerShop,
+    .palettes = gTilesetPalettes_FlowerShop,
+    .metatiles = gMetatiles_FlowerShop,
+    .metatileAttributes = gMetatileAttributes_FlowerShop,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_ViridianCity =
+// 神奥编年史新增-结构体-t1地图块
+// 黑金炭坑(外部)
+const struct Tileset gTileset_RustboroMineOutside_t1 =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ViridianCity,
-    .palettes = gTilesetPalettes_ViridianCity,
-    .metatiles = gMetatiles_ViridianCity,
-    .metatileAttributes = gMetatileAttributes_ViridianCity,
+    .tiles = gTilesetTiles_RustboroMineOutside_t1,
+    .palettes = gTilesetPalettes_MauvilleMineOutside_t1,
+    .metatiles = gMetatiles_MauvilleMineOutside_t1,
+    .metatileAttributes = gMetatileAttributes_MauvilleMineOutside_t1,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_PewterCity =
+// 神奥编年史新增-结构体-t0地图块
+// 黑金炭坑(外部)
+const struct Tileset gTileset_RustboroMineOutside_t0 =
 {
     .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PewterCity,
-    .palettes = gTilesetPalettes_PewterCity,
-    .metatiles = gMetatiles_PewterCity,
-    .metatileAttributes = gMetatileAttributes_PewterCity,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RustboroMineOutside_t0,
+    .palettes = gTilesetPalettes_MauvilleMineOutside_t0,
+    .metatiles = gMetatiles_MauvilleMineOutside_t0,
+    .metatileAttributes = gMetatileAttributes_MauvilleMineOutside_t0,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_CeruleanCity =
+// 神奥编年史新增-结构体-t1地图块
+// 山谷发电厂
+const struct Tileset gTileset_Windworks_Outside =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CeruleanCity,
-    .palettes = gTilesetPalettes_CeruleanCity,
-    .metatiles = gMetatiles_CeruleanCity,
-    .metatileAttributes = gMetatileAttributes_CeruleanCity,
+    .tiles = gTilesetTiles_IronworksWindworks_Outside,
+    .palettes = gTilesetPalettes_IronworksWindworks_Outside,
+    .metatiles = gMetatiles_IronworksWindworks_Outside,
+    .metatileAttributes = gMetatileAttributes_IronworksWindworks_Outside,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_LavenderTown =
+// 神奥编年史新增-结构体-t0地图块
+// 祝庆市
+const struct Tileset gTileset_General_Petalburg =
 {
     .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_LavenderTown,
-    .palettes = gTilesetPalettes_LavenderTown,
-    .metatiles = gMetatiles_LavenderTown,
-    .metatileAttributes = gMetatileAttributes_LavenderTown,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Petalburg,
+    .palettes = gTilesetPalettes_General_Petalburg,
+    .metatiles = gMetatiles_General_Petalburg,
+    .metatileAttributes = gMetatileAttributes_General_Petalburg,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_VermilionCity =
+// 神奥编年史新增-结构体-t1地图块
+// 祝庆市(北)
+const struct Tileset gTileset_Petalburg_North =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_VermilionCity,
-    .palettes = gTilesetPalettes_VermilionCity,
-    .metatiles = gMetatiles_VermilionCity,
-    .metatileAttributes = gMetatileAttributes_VermilionCity,
+    .tiles = gTilesetTiles_Petalburg_North,
+    .palettes = gTilesetPalettes_Petalburg_North,
+    .metatiles = gMetatiles_Petalburg_North,
+    .metatileAttributes = gMetatileAttributes_Petalburg_North,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_CeladonCity =
+// 神奥编年史新增-结构体-t1地图块
+// 民房2
+const struct Tileset gTileset_GenericBuilding2 =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CeladonCity,
-    .palettes = gTilesetPalettes_CeladonCity,
-    .metatiles = gMetatiles_CeladonCity,
-    .metatileAttributes = gMetatileAttributes_CeladonCity,
-    .callback = InitTilesetAnim_CeladonCity,
-};
-
-const struct Tileset gTileset_FuchsiaCity =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_FuchsiaCity,
-    .palettes = gTilesetPalettes_FuchsiaCity,
-    .metatiles = gMetatiles_FuchsiaCity,
-    .metatileAttributes = gMetatileAttributes_FuchsiaCity,
+    .tiles = gTilesetTiles_GenericBuilding2,
+    .palettes = gTilesetPalettes_GenericBuilding2,
+    .metatiles = gMetatiles_GenericBuilding2,
+    .metatileAttributes = gMetatileAttributes_GenericBuilding2,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_CinnabarIsland =
+// 神奥编年史新增-结构体-t0地图块
+// 黑金炭坑(B2F)-大块煤炭
+const struct Tileset gTileset_BigCoal =
 {
     .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CinnabarIsland,
-    .palettes = gTilesetPalettes_CinnabarIsland,
-    .metatiles = gMetatiles_CinnabarIsland,
-    .metatileAttributes = gMetatileAttributes_CinnabarIsland,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BigCoal,
+    .palettes = gTilesetPalettes_BigCoal,
+    .metatiles = gMetatiles_BigCoal,
+    .metatileAttributes = gMetatileAttributes_BigCoal,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_IndigoPlateau =
+// 神奥编年史新增-结构体-t0地图块
+// 道馆
+const struct Tileset gTileset_Gym =
 {
     .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_IndigoPlateau,
-    .palettes = gTilesetPalettes_IndigoPlateau,
-    .metatiles = gMetatiles_IndigoPlateau,
-    .metatileAttributes = gMetatileAttributes_IndigoPlateau,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Gym,
+    .palettes = gTilesetPalettes_Gym,
+    .metatiles = gMetatiles_Gym,
+    .metatileAttributes = gMetatileAttributes_Gym,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_SaffronCity =
+// 神奥编年史新增-结构体-t1地图块
+// 百代森林
+const struct Tileset gTileset_PetalburgWood =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SaffronCity,
-    .palettes = gTilesetPalettes_SaffronCity,
-    .metatiles = gMetatiles_SaffronCity,
-    .metatileAttributes = gMetatileAttributes_SaffronCity,
+    .tiles = gTilesetTiles_PetalburgWood,
+    .palettes = gTilesetPalettes_PetalburgWood,
+    .metatiles = gMetatiles_PetalburgWood,
+    .metatileAttributes = gMetatileAttributes_PetalburgWood,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_Mart =
+// 神奥编年史新增-结构体-t0地图块
+// 洞窟
+const struct Tileset gTileset_General_Cave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Cave,
+    .palettes = gTilesetPalettes_General_Cave,
+    .metatiles = gMetatiles_General_Cave,
+    .metatileAttributes = gMetatileAttributes_General_Cave,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 205号道路
+const struct Tileset gTileset_Route205 =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_Mart,
-    .palettes = gTilesetPalettes_Mart,
-    .metatiles = gMetatiles_Mart,
-    .metatileAttributes = gMetatileAttributes_Mart,
+    .tiles = gTilesetTiles_Route205,
+    .palettes = gTilesetPalettes_Route205,
+    .metatiles = gMetatiles_Route205,
+    .metatileAttributes = gMetatileAttributes_Route205,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_PokemonCenterFrlg =
+// 神奥编年史新增-结构体-t1地图块
+// 206号道路
+const struct Tileset gTileset_Route206 =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PokemonCenter_Frlg,
-    .palettes = gTilesetPalettes_PokemonCenter_Frlg,
-    .metatiles = gMetatiles_PokemonCenter_Frlg,
-    .metatileAttributes = gMetatileAttributes_PokemonCenter_Frlg,
+    .tiles = gTilesetTiles_Route206,
+    .palettes = gTilesetPalettes_Route206,
+    .metatiles = gMetatiles_Route206,
+    .metatileAttributes = gMetatileAttributes_Route206,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_Cave_Frlg =
+// 神奥编年史新增-结构体-t0地图块
+// 家缘市
+const struct Tileset gTileset_General_Lilycove =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Lilycove,
+    .palettes = gTilesetPalettes_General_Lilycove,
+    .metatiles = gMetatiles_General_Lilycove,
+    .metatileAttributes = gMetatileAttributes_General_Lilycove,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t0地图块
+// 室外(神奥东部)
+const struct Tileset gTileset_General_East =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_East,
+    .palettes = gTilesetPalettes_General_East,
+    .metatiles = gMetatiles_General_East,
+    .metatileAttributes = gMetatileAttributes_General_East,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 双叶镇
+const struct Tileset gTileset_Littleroot =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_Cave_Frlg,
-    .palettes = gTilesetPalettes_Cave_Frlg,
-    .metatiles = gMetatiles_Cave_Frlg,
-    .metatileAttributes = gMetatileAttributes_Cave_Frlg,
+    .tiles = gTilesetTiles_Littleroot,
+    .palettes = gTilesetPalettes_Littleroot,
+    .metatiles = gMetatiles_Littleroot,
+    .metatileAttributes = gMetatileAttributes_Littleroot,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_Museum =
+// 神奥编年史新增-结构体-t1地图块
+// 209号道路
+const struct Tileset gTileset_Route209 =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_Museum,
-    .palettes = gTilesetPalettes_Museum,
-    .metatiles = gMetatiles_Museum,
-    .metatileAttributes = gMetatileAttributes_Museum,
+    .tiles = gTilesetTiles_Route209,
+    .palettes = gTilesetPalettes_Route209,
+    .metatiles = gMetatiles_Route209,
+    .metatileAttributes = gMetatileAttributes_Route209,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_CableClub_Frlg =
+// 神奥编年史新增-结构体-t1地图块
+// 210号道路
+const struct Tileset gTileset_Route210 =
 {
-    .isCompressed = FALSE,
+    .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CableClub_Frlg,
-    .palettes = gTilesetPalettes_CableClub_Frlg,
-    .metatiles = gMetatiles_CableClub_Frlg,
-    .metatileAttributes = gMetatileAttributes_CableClub_Frlg,
+    .tiles = gTilesetTiles_Route210,
+    .palettes = gTilesetPalettes_Route210,
+    .metatiles = gMetatiles_Route210,
+    .metatileAttributes = gMetatileAttributes_Route210,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t0地图块
+// 帷幕市
+const struct Tileset gTileset_General_Mauville =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Mauville,
+    .palettes = gTilesetPalettes_General_Mauville,
+    .metatiles = gMetatiles_General_Mauville,
+    .metatileAttributes = gMetatileAttributes_General_Mauville,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 民房3-多层公寓
+const struct Tileset gTileset_GenericBuilding3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GenericBuilding3,
+    .palettes = gTilesetPalettes_GenericBuilding3,
+    .metatiles = gMetatiles_GenericBuilding3,
+    .metatileAttributes = gMetatileAttributes_GenericBuilding3,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 主角的家
+const struct Tileset gTileset_PlayersHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PlayersHouse,
+    .palettes = gTilesetPalettes_PlayersHouse,
+    .metatiles = gMetatiles_PlayersHouse,
+    .metatileAttributes = gMetatileAttributes_PlayersHouse,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 迷失塔
+const struct Tileset gTileset_LostTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LostTower,
+    .palettes = gTilesetPalettes_LostTower,
+    .metatiles = gMetatiles_LostTower,
+    .metatileAttributes = gMetatileAttributes_LostTower,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 地下大叔的家
+const struct Tileset gTileset_UndergroundManHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_UndergroundManHouse,
+    .palettes = gTilesetPalettes_UndergroundManHouse,
+    .metatiles = gMetatiles_UndergroundManHouse,
+    .metatileAttributes = gMetatileAttributes_UndergroundManHouse,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 水木的家
+const struct Tileset gTileset_BebeHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BebeHouse,
+    .palettes = gTilesetPalettes_BebeHouse,
+    .metatiles = gMetatiles_BebeHouse,
+    .metatileAttributes = gMetatileAttributes_BebeHouse,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 宝芬厨房
+const struct Tileset gTileset_PoffinHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PoffinHouse,
+    .palettes = gTilesetPalettes_PoffinHouse,
+    .metatiles = gMetatiles_PoffinHouse,
+    .metatileAttributes = gMetatileAttributes_PoffinHouse,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t0地图块
+// 商店
+const struct Tileset gTileset_Building_Shop =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Building_Shop,
+    .palettes = gTilesetPalettes_Building_Shop,
+    .metatiles = gMetatiles_Building_Shop,
+    .metatileAttributes = gMetatileAttributes_Building_Shop,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 帷幕百货
+const struct Tileset gTileset_DepartmentStore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DepartmentStore,
+    .palettes = gTilesetPalettes_DepartmentStore,
+    .metatiles = gMetatiles_DepartmentStore,
+    .metatileAttributes = gMetatileAttributes_DepartmentStore,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t0地图块
+// 银河队建筑
+const struct Tileset gTileset_Building_Galactic =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Building_Galactic,
+    .palettes = gTilesetPalettes_Building_Galactic,
+    .metatiles = gMetatiles_Building_Galactic,
+    .metatileAttributes = gMetatileAttributes_Building_Galactic,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 银河队建筑1
+const struct Tileset gTileset_GalacticBuilding1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GalacticBuilding1,
+    .palettes = gTilesetPalettes_GalacticBuilding1,
+    .metatiles = gMetatiles_GalacticBuilding1,
+    .metatileAttributes = gMetatileAttributes_GalacticBuilding1,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 银河队建筑2
+const struct Tileset gTileset_GalacticBuilding2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GalacticBuilding2,
+    .palettes = gTilesetPalettes_GalacticBuilding2,
+    .metatiles = gMetatiles_GalacticBuilding2,
+    .metatileAttributes = gMetatileAttributes_GalacticBuilding2,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 银河队建筑3-银河仓库
+const struct Tileset gTileset_GalacticBuilding3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GalacticBuilding3,
+    .palettes = gTilesetPalettes_GalacticBuilding3,
+    .metatiles = gMetatiles_GalacticBuilding3,
+    .metatileAttributes = gMetatileAttributes_GalacticBuilding3,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 银河队建筑4
+const struct Tileset gTileset_GalacticBuilding4 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GalacticBuilding4,
+    .palettes = gTilesetPalettes_GalacticBuilding4,
+    .metatiles = gMetatiles_GalacticBuilding4,
+    .metatileAttributes = gMetatileAttributes_GalacticBuilding4,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t0地图块
+// 森之洋馆
+const struct Tileset gTileset_Building_OldChateau =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Building_OldChateau,
+    .palettes = gTilesetPalettes_Building_OldChateau,
+    .metatiles = gMetatiles_Building_OldChateau,
+    .metatileAttributes = gMetatileAttributes_Building_OldChateau,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 森之洋馆物品1
+const struct Tileset gTileset_OldChateauItems1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OldChateauItems1,
+    .palettes = gTilesetPalettes_OldChateauItems1,
+    .metatiles = gMetatiles_OldChateauItems1,
+    .metatileAttributes = gMetatileAttributes_OldChateauItems1,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 森之洋馆物品2
+const struct Tileset gTileset_OldChateauItems2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OldChateauItems2,
+    .palettes = gTilesetPalettes_OldChateauItems2,
+    .metatiles = gMetatiles_OldChateauItems2,
+    .metatileAttributes = gMetatileAttributes_OldChateauItems2,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 森之洋馆物品3
+const struct Tileset gTileset_OldChateauItems3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OldChateauItems3,
+    .palettes = gTilesetPalettes_OldChateauItems3,
+    .metatiles = gMetatiles_OldChateauItems3,
+    .metatileAttributes = gMetatileAttributes_OldChateauItems3,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 华丽大赛会场
+const struct Tileset gTileset_ContestHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ContestHall,
+    .palettes = gTilesetPalettes_ContestHall,
+    .metatiles = gMetatiles_ContestHall,
+    .metatileAttributes = gMetatileAttributes_ContestHall,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 随意遗迹
+const struct Tileset gTileset_SolaceonRuins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SolaceonRuins,
+    .palettes = gTilesetPalettes_SolaceonRuins,
+    .metatiles = gMetatiles_SolaceonRuins,
+    .metatileAttributes = gMetatileAttributes_SolaceonRuins,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 互动广场
+const struct Tileset gTileset_AmitySquare =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AmitySquare,
+    .palettes = gTilesetPalettes_AmitySquare,
+    .metatiles = gMetatiles_AmitySquare,
+    .metatileAttributes = gMetatileAttributes_AmitySquare,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 真砂镇
+const struct Tileset gTileset_Oldale =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Oldale,
+    .palettes = gTilesetPalettes_Oldale,
+    .metatiles = gMetatiles_Oldale,
+    .metatileAttributes = gMetatileAttributes_Oldale,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 随意镇
+const struct Tileset gTileset_Verdanturf =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Verdanturf,
+    .palettes = gTilesetPalettes_Verdanturf,
+    .metatiles = gMetatiles_Verdanturf,
+    .metatileAttributes = gMetatileAttributes_Verdanturf,
+    .callback = NULL,
+};
+
+// 神奥编年史新增-结构体-t1地图块
+// 树果爷爷的家
+const struct Tileset gTileset_BerryMasterHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BerryMasterHouse,
+    .palettes = gTilesetPalettes_BerryMasterHouse,
+    .metatiles = gMetatiles_BerryMasterHouse,
+    .metatileAttributes = gMetatileAttributes_BerryMasterHouse,
+    .callback = NULL,
+};
+
+/* Compatibility definitions retained from the Expansion base tree. */
+const struct Tileset gTileset_BerryForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BerryForest,
+    .palettes = gTilesetPalettes_BerryForest,
+    .metatiles = gMetatiles_BerryForest,
+    .metatileAttributes = gMetatileAttributes_BerryForest,
     .callback = NULL,
 };
 
@@ -1045,366 +1423,14 @@ const struct Tileset gTileset_BikeShop_Frlg =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_GenericBuilding1 =
+const struct Tileset gTileset_BuildingFrlg =
 {
     .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_GenericBuilding1,
-    .palettes = gTilesetPalettes_GenericBuilding1,
-    .metatiles = gMetatiles_GenericBuilding1,
-    .metatileAttributes = gMetatileAttributes_GenericBuilding1,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_Lab_Frlg =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_Lab_Frlg,
-    .palettes = gTilesetPalettes_Lab_Frlg,
-    .metatiles = gMetatiles_Lab_Frlg,
-    .metatileAttributes = gMetatileAttributes_Lab_Frlg,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_FuchsiaGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_FuchsiaGym,
-    .palettes = gTilesetPalettes_FuchsiaGym,
-    .metatiles = gMetatiles_FuchsiaGym,
-    .metatileAttributes = gMetatileAttributes_FuchsiaGym,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_ViridianGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ViridianGym,
-    .palettes = gTilesetPalettes_ViridianGym,
-    .metatiles = gMetatiles_ViridianGym,
-    .metatileAttributes = gMetatileAttributes_ViridianGym,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_HoennBuilding =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_HoennBuilding,
-    .palettes = gTilesetPalettes_HoennBuilding,
-    .metatiles = gMetatiles_HoennBuilding,
-    .metatileAttributes = gMetatileAttributes_HoennBuilding,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_GameCorner =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_GameCorner,
-    .palettes = gTilesetPalettes_GameCorner,
-    .metatiles = gMetatiles_GameCorner,
-    .metatileAttributes = gMetatileAttributes_GameCorner,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_PewterGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PewterGym,
-    .palettes = gTilesetPalettes_PewterGym,
-    .metatiles = gMetatiles_PewterGym,
-    .metatileAttributes = gMetatileAttributes_PewterGym,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_CeruleanGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CeruleanGym,
-    .palettes = gTilesetPalettes_CeruleanGym,
-    .metatiles = gMetatiles_CeruleanGym,
-    .metatileAttributes = gMetatileAttributes_CeruleanGym,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_VermilionGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_VermilionGym,
-    .palettes = gTilesetPalettes_VermilionGym,
-    .metatiles = gMetatiles_VermilionGym,
-    .metatileAttributes = gMetatileAttributes_VermilionGym,
-    .callback = InitTilesetAnim_VermilionGym,
-};
-
-const struct Tileset gTileset_CeladonGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CeladonGym,
-    .palettes = gTilesetPalettes_CeladonGym,
-    .metatiles = gMetatiles_CeladonGym,
-    .metatileAttributes = gMetatileAttributes_CeladonGym,
-    .callback = InitTilesetAnim_CeladonGym,
-};
-
-const struct Tileset gTileset_SaffronGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SaffronGym,
-    .palettes = gTilesetPalettes_SaffronGym,
-    .metatiles = gMetatiles_SaffronGym,
-    .metatileAttributes = gMetatileAttributes_SaffronGym,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_CinnabarGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CinnabarGym,
-    .palettes = gTilesetPalettes_CinnabarGym,
-    .metatiles = gMetatiles_CinnabarGym,
-    .metatileAttributes = gMetatileAttributes_CinnabarGym,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_SSAnne =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SSAnne,
-    .palettes = gTilesetPalettes_SSAnne,
-    .metatiles = gMetatiles_SSAnne,
-    .metatileAttributes = gMetatileAttributes_SSAnne,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_ViridianForest =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ViridianForest,
-    .palettes = gTilesetPalettes_ViridianForest,
-    .metatiles = gMetatiles_ViridianForest,
-    .metatileAttributes = gMetatileAttributes_ViridianForest,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_UnusedGatehouse1 =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_UnusedGatehouse1,
-    .palettes = gTilesetPalettes_UnusedGatehouse1,
-    .metatiles = gMetatiles_UnusedGatehouse1,
-    .metatileAttributes = gMetatileAttributes_UnusedGatehouse1,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_RockTunnel =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RockTunnel,
-    .palettes = gTilesetPalettes_RockTunnel,
-    .metatiles = gMetatiles_RockTunnel,
-    .metatileAttributes = gMetatileAttributes_RockTunnel,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_DiglettsCave =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_DiglettsCave,
-    .palettes = gTilesetPalettes_DiglettsCave,
-    .metatiles = gMetatiles_DiglettsCave,
-    .metatileAttributes = gMetatileAttributes_DiglettsCave,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_SeafoamIslands =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SeafoamIslands,
-    .palettes = gTilesetPalettes_SeafoamIslands,
-    .metatiles = gMetatiles_SeafoamIslands,
-    .metatileAttributes = gMetatileAttributes_SeafoamIslands,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_UnusedGatehouse2 =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_UnusedGatehouse2,
-    .palettes = gTilesetPalettes_UnusedGatehouse2,
-    .metatiles = gMetatiles_UnusedGatehouse2,
-    .metatileAttributes = gMetatileAttributes_UnusedGatehouse2,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_CeruleanCave =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_CeruleanCave,
-    .palettes = gTilesetPalettes_CeruleanCave,
-    .metatiles = gMetatiles_CeruleanCave,
-    .metatileAttributes = gMetatileAttributes_CeruleanCave,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_DepartmentStore =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_DepartmentStore,
-    .palettes = gTilesetPalettes_DepartmentStore,
-    .metatiles = gMetatiles_DepartmentStore,
-    .metatileAttributes = gMetatileAttributes_DepartmentStore,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_GenericBuilding2 =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_GenericBuilding2,
-    .palettes = gTilesetPalettes_GenericBuilding2,
-    .metatiles = gMetatiles_GenericBuilding2,
-    .metatileAttributes = gMetatileAttributes_GenericBuilding2,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_PowerPlant =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PowerPlant,
-    .palettes = gTilesetPalettes_PowerPlant,
-    .metatiles = gMetatiles_PowerPlant,
-    .metatileAttributes = gMetatileAttributes_PowerPlant,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_SeaCottage =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SeaCottage,
-    .palettes = gTilesetPalettes_SeaCottage,
-    .metatiles = gMetatiles_SeaCottage,
-    .metatileAttributes = gMetatileAttributes_SeaCottage,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_SilphCo =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_Condominiums,
-    .palettes = gTilesetPalettes_Condominiums,
-    .metatiles = gMetatiles_SilphCo,
-    .metatileAttributes = gMetatileAttributes_SilphCo,
-    .callback = InitTilesetAnim_SilphCo,
-};
-
-const struct Tileset gTileset_UndergroundPath =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_UndergroundPath,
-    .palettes = gTilesetPalettes_UndergroundPath,
-    .metatiles = gMetatiles_UndergroundPath,
-    .metatileAttributes = gMetatileAttributes_UndergroundPath,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_PokemonTower =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PokemonTower,
-    .palettes = gTilesetPalettes_PokemonTower,
-    .metatiles = gMetatiles_PokemonTower,
-    .metatileAttributes = gMetatileAttributes_PokemonTower,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_SafariZoneBuilding =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SafariZoneBuilding,
-    .palettes = gTilesetPalettes_SafariZoneBuilding,
-    .metatiles = gMetatiles_SafariZoneBuilding,
-    .metatileAttributes = gMetatileAttributes_SafariZoneBuilding,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_PokemonMansion =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PokemonMansion,
-    .palettes = gTilesetPalettes_PokemonMansion,
-    .metatiles = gMetatiles_PokemonMansion,
-    .metatileAttributes = gMetatileAttributes_PokemonMansion,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_RestaurantHotel =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RestaurantHotel,
-    .palettes = gTilesetPalettes_RestaurantHotel,
-    .metatiles = gMetatiles_RestaurantHotel,
-    .metatileAttributes = gMetatileAttributes_RestaurantHotel,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_School =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_School,
-    .palettes = gTilesetPalettes_School,
-    .metatiles = gMetatiles_School,
-    .metatileAttributes = gMetatileAttributes_School,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_FanClubDaycare =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_FanClubDaycare,
-    .palettes = gTilesetPalettes_FanClubDaycare,
-    .metatiles = gMetatiles_FanClubDaycare,
-    .metatileAttributes = gMetatileAttributes_FanClubDaycare,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_Condominiums =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_Condominiums,
-    .palettes = gTilesetPalettes_Condominiums,
-    .metatiles = gMetatiles_Condominiums,
-    .metatileAttributes = gMetatileAttributes_Condominiums,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Building_Frlg,
+    .palettes = gTilesetPalettes_Building_Frlg,
+    .metatiles = gMetatiles_Building_Frlg,
+    .metatileAttributes = gMetatileAttributes_Building_Frlg,
     .callback = NULL,
 };
 
@@ -1419,6 +1445,270 @@ const struct Tileset gTileset_BurgledHouse =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_CableClub_Frlg =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CableClub_Frlg,
+    .palettes = gTilesetPalettes_CableClub_Frlg,
+    .metatiles = gMetatiles_CableClub_Frlg,
+    .metatileAttributes = gMetatileAttributes_CableClub_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Cave_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Frlg,
+    .palettes = gTilesetPalettes_Cave_Frlg,
+    .metatiles = gMetatiles_Cave_Frlg,
+    .metatileAttributes = gMetatileAttributes_Cave_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CeladonCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeladonCity,
+    .palettes = gTilesetPalettes_CeladonCity,
+    .metatiles = gMetatiles_CeladonCity,
+    .metatileAttributes = gMetatileAttributes_CeladonCity,
+    .callback = InitTilesetAnim_CeladonCity,
+};
+
+const struct Tileset gTileset_CeladonGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeladonGym,
+    .palettes = gTilesetPalettes_CeladonGym,
+    .metatiles = gMetatiles_CeladonGym,
+    .metatileAttributes = gMetatileAttributes_CeladonGym,
+    .callback = InitTilesetAnim_CeladonGym,
+};
+
+const struct Tileset gTileset_CeruleanCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeruleanCave,
+    .palettes = gTilesetPalettes_CeruleanCave,
+    .metatiles = gMetatiles_CeruleanCave,
+    .metatileAttributes = gMetatileAttributes_CeruleanCave,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CeruleanCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeruleanCity,
+    .palettes = gTilesetPalettes_CeruleanCity,
+    .metatiles = gMetatiles_CeruleanCity,
+    .metatileAttributes = gMetatileAttributes_CeruleanCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CeruleanGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CeruleanGym,
+    .palettes = gTilesetPalettes_CeruleanGym,
+    .metatiles = gMetatiles_CeruleanGym,
+    .metatileAttributes = gMetatileAttributes_CeruleanGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CinnabarGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CinnabarGym,
+    .palettes = gTilesetPalettes_CinnabarGym,
+    .metatiles = gMetatiles_CinnabarGym,
+    .metatileAttributes = gMetatileAttributes_CinnabarGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CinnabarIsland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CinnabarIsland,
+    .palettes = gTilesetPalettes_CinnabarIsland,
+    .metatiles = gMetatiles_CinnabarIsland,
+    .metatileAttributes = gMetatileAttributes_CinnabarIsland,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Condominiums =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Condominiums,
+    .palettes = gTilesetPalettes_Condominiums,
+    .metatiles = gMetatiles_Condominiums,
+    .metatileAttributes = gMetatileAttributes_Condominiums,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DiglettsCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DiglettsCave,
+    .palettes = gTilesetPalettes_DiglettsCave,
+    .metatiles = gMetatiles_DiglettsCave,
+    .metatileAttributes = gMetatileAttributes_DiglettsCave,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_FanClubDaycare =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FanClubDaycare,
+    .palettes = gTilesetPalettes_FanClubDaycare,
+    .metatiles = gMetatiles_FanClubDaycare,
+    .metatileAttributes = gMetatileAttributes_FanClubDaycare,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_FuchsiaCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FuchsiaCity,
+    .palettes = gTilesetPalettes_FuchsiaCity,
+    .metatiles = gMetatiles_FuchsiaCity,
+    .metatileAttributes = gMetatileAttributes_FuchsiaCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_FuchsiaGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FuchsiaGym,
+    .palettes = gTilesetPalettes_FuchsiaGym,
+    .metatiles = gMetatiles_FuchsiaGym,
+    .metatileAttributes = gMetatileAttributes_FuchsiaGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GameCorner =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GameCorner,
+    .palettes = gTilesetPalettes_GameCorner,
+    .metatiles = gMetatiles_GameCorner,
+    .metatileAttributes = gMetatileAttributes_GameCorner,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_General_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Frlg,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_GenericBuilding1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GenericBuilding1,
+    .palettes = gTilesetPalettes_GenericBuilding1,
+    .metatiles = gMetatiles_GenericBuilding1,
+    .metatileAttributes = gMetatileAttributes_GenericBuilding1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HallOfFame =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HallOfFame,
+    .palettes = gTilesetPalettes_HallOfFame,
+    .metatiles = gMetatiles_HallOfFame,
+    .metatileAttributes = gMetatileAttributes_HallOfFame,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennBuilding,
+    .palettes = gTilesetPalettes_HoennBuilding,
+    .metatiles = gMetatiles_HoennBuilding,
+    .metatileAttributes = gMetatileAttributes_HoennBuilding,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_IndigoPlateau =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndigoPlateau,
+    .palettes = gTilesetPalettes_IndigoPlateau,
+    .metatiles = gMetatiles_IndigoPlateau,
+    .metatileAttributes = gMetatileAttributes_IndigoPlateau,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_IslandHarbor_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IslandHarbor_Frlg,
+    .palettes = gTilesetPalettes_IslandHarbor_Frlg,
+    .metatiles = gMetatiles_IslandHarbor_Frlg,
+    .metatileAttributes = gMetatileAttributes_IslandHarbor_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Lab_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lab_Frlg,
+    .palettes = gTilesetPalettes_Lab_Frlg,
+    .metatiles = gMetatiles_Lab_Frlg,
+    .metatileAttributes = gMetatileAttributes_Lab_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_LavenderTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LavenderTown,
+    .palettes = gTilesetPalettes_LavenderTown,
+    .metatiles = gMetatiles_LavenderTown,
+    .metatileAttributes = gMetatileAttributes_LavenderTown,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Mart =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Mart,
+    .palettes = gTilesetPalettes_Mart,
+    .metatiles = gMetatiles_Mart,
+    .metatileAttributes = gMetatileAttributes_Mart,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_MtEmber =
 {
     .isCompressed = TRUE,
@@ -1430,14 +1720,14 @@ const struct Tileset gTileset_MtEmber =
     .callback = InitTilesetAnim_MtEmber,
 };
 
-const struct Tileset gTileset_BerryForest =
+const struct Tileset gTileset_Museum =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_BerryForest,
-    .palettes = gTilesetPalettes_BerryForest,
-    .metatiles = gMetatiles_BerryForest,
-    .metatileAttributes = gMetatileAttributes_BerryForest,
+    .tiles = gTilesetTiles_Museum,
+    .palettes = gTilesetPalettes_Museum,
+    .metatiles = gMetatiles_Museum,
+    .metatileAttributes = gMetatileAttributes_Museum,
     .callback = NULL,
 };
 
@@ -1452,14 +1742,179 @@ const struct Tileset gTileset_NavelRock_Frlg =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_TanobyRuins =
+const struct Tileset gTileset_PalletTown =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_TanobyRuins,
-    .palettes = gTilesetPalettes_TanobyRuins,
-    .metatiles = gMetatiles_TanobyRuins,
-    .metatileAttributes = gMetatileAttributes_TanobyRuins,
+    .tiles = gTilesetTiles_PalletTown,
+    .palettes = gTilesetPalettes_PalletTown,
+    .metatiles = gMetatiles_PalletTown,
+    .metatileAttributes = gMetatileAttributes_PalletTown,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PewterCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PewterCity,
+    .palettes = gTilesetPalettes_PewterCity,
+    .metatiles = gMetatiles_PewterCity,
+    .metatileAttributes = gMetatileAttributes_PewterCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PewterGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PewterGym,
+    .palettes = gTilesetPalettes_PewterGym,
+    .metatiles = gMetatiles_PewterGym,
+    .metatileAttributes = gMetatileAttributes_PewterGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PokemonCenterFrlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonCenter_Frlg,
+    .palettes = gTilesetPalettes_PokemonCenter_Frlg,
+    .metatiles = gMetatiles_PokemonCenter_Frlg,
+    .metatileAttributes = gMetatileAttributes_PokemonCenter_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PokemonLeague =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonLeague,
+    .palettes = gTilesetPalettes_PokemonLeague,
+    .metatiles = gMetatiles_PokemonLeague,
+    .metatileAttributes = gMetatileAttributes_PokemonLeague,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PokemonMansion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonMansion,
+    .palettes = gTilesetPalettes_PokemonMansion,
+    .metatiles = gMetatiles_PokemonMansion,
+    .metatileAttributes = gMetatileAttributes_PokemonMansion,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PokemonTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonTower,
+    .palettes = gTilesetPalettes_PokemonTower,
+    .metatiles = gMetatiles_PokemonTower,
+    .metatileAttributes = gMetatileAttributes_PokemonTower,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PowerPlant =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlant,
+    .palettes = gTilesetPalettes_PowerPlant,
+    .metatiles = gMetatiles_PowerPlant,
+    .metatileAttributes = gMetatileAttributes_PowerPlant,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RestaurantHotel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RestaurantHotel,
+    .palettes = gTilesetPalettes_RestaurantHotel,
+    .metatiles = gMetatiles_RestaurantHotel,
+    .metatileAttributes = gMetatileAttributes_RestaurantHotel,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RockTunnel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RockTunnel,
+    .palettes = gTilesetPalettes_RockTunnel,
+    .metatiles = gMetatiles_RockTunnel,
+    .metatileAttributes = gMetatileAttributes_RockTunnel,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SafariZoneBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SafariZoneBuilding,
+    .palettes = gTilesetPalettes_SafariZoneBuilding,
+    .metatiles = gMetatiles_SafariZoneBuilding,
+    .metatileAttributes = gMetatileAttributes_SafariZoneBuilding,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SaffronCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SaffronCity,
+    .palettes = gTilesetPalettes_SaffronCity,
+    .metatiles = gMetatiles_SaffronCity,
+    .metatileAttributes = gMetatileAttributes_SaffronCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SaffronGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SaffronGym,
+    .palettes = gTilesetPalettes_SaffronGym,
+    .metatiles = gMetatiles_SaffronGym,
+    .metatileAttributes = gMetatileAttributes_SaffronGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_School =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_School,
+    .palettes = gTilesetPalettes_School,
+    .metatiles = gMetatiles_School,
+    .metatileAttributes = gMetatileAttributes_School,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SeaCottage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeaCottage,
+    .palettes = gTilesetPalettes_SeaCottage,
+    .metatiles = gMetatiles_SeaCottage,
+    .metatileAttributes = gMetatileAttributes_SeaCottage,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SeafoamIslands =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeafoamIslands,
+    .palettes = gTilesetPalettes_SeafoamIslands,
+    .metatiles = gMetatiles_SeafoamIslands,
+    .metatileAttributes = gMetatileAttributes_SeafoamIslands,
     .callback = NULL,
 };
 
@@ -1496,6 +1951,39 @@ const struct Tileset gTileset_SeviiIslands67 =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SilphCo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Condominiums,
+    .palettes = gTilesetPalettes_Condominiums,
+    .metatiles = gMetatiles_SilphCo,
+    .metatileAttributes = gMetatileAttributes_SilphCo,
+    .callback = InitTilesetAnim_SilphCo,
+};
+
+const struct Tileset gTileset_SSAnne =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SSAnne,
+    .palettes = gTilesetPalettes_SSAnne,
+    .metatiles = gMetatiles_SSAnne,
+    .metatileAttributes = gMetatileAttributes_SSAnne,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TanobyRuins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TanobyRuins,
+    .palettes = gTilesetPalettes_TanobyRuins,
+    .metatiles = gMetatiles_TanobyRuins,
+    .metatileAttributes = gMetatileAttributes_TanobyRuins,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_TrainerTower =
 {
     .isCompressed = TRUE,
@@ -1507,37 +1995,90 @@ const struct Tileset gTileset_TrainerTower =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_IslandHarbor_Frlg =
+const struct Tileset gTileset_UndergroundPath =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_IslandHarbor_Frlg,
-    .palettes = gTilesetPalettes_IslandHarbor_Frlg,
-    .metatiles = gMetatiles_IslandHarbor_Frlg,
-    .metatileAttributes = gMetatileAttributes_IslandHarbor_Frlg,
+    .tiles = gTilesetTiles_UndergroundPath,
+    .palettes = gTilesetPalettes_UndergroundPath,
+    .metatiles = gMetatiles_UndergroundPath,
+    .metatileAttributes = gMetatileAttributes_UndergroundPath,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_PokemonLeague =
+const struct Tileset gTileset_UnusedGatehouse1 =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PokemonLeague,
-    .palettes = gTilesetPalettes_PokemonLeague,
-    .metatiles = gMetatiles_PokemonLeague,
-    .metatileAttributes = gMetatileAttributes_PokemonLeague,
+    .tiles = gTilesetTiles_UnusedGatehouse1,
+    .palettes = gTilesetPalettes_UnusedGatehouse1,
+    .metatiles = gMetatiles_UnusedGatehouse1,
+    .metatileAttributes = gMetatileAttributes_UnusedGatehouse1,
     .callback = NULL,
 };
 
-const struct Tileset gTileset_HallOfFame =
+const struct Tileset gTileset_UnusedGatehouse2 =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_HallOfFame,
-    .palettes = gTilesetPalettes_HallOfFame,
-    .metatiles = gMetatiles_HallOfFame,
-    .metatileAttributes = gMetatileAttributes_HallOfFame,
+    .tiles = gTilesetTiles_UnusedGatehouse2,
+    .palettes = gTilesetPalettes_UnusedGatehouse2,
+    .metatiles = gMetatiles_UnusedGatehouse2,
+    .metatileAttributes = gMetatileAttributes_UnusedGatehouse2,
     .callback = NULL,
 };
 
-#endif // IS_FRLG
+const struct Tileset gTileset_VermilionCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VermilionCity,
+    .palettes = gTilesetPalettes_VermilionCity,
+    .metatiles = gMetatiles_VermilionCity,
+    .metatileAttributes = gMetatileAttributes_VermilionCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VermilionGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VermilionGym,
+    .palettes = gTilesetPalettes_VermilionGym,
+    .metatiles = gMetatiles_VermilionGym,
+    .metatileAttributes = gMetatileAttributes_VermilionGym,
+    .callback = InitTilesetAnim_VermilionGym,
+};
+
+const struct Tileset gTileset_ViridianCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianCity,
+    .palettes = gTilesetPalettes_ViridianCity,
+    .metatiles = gMetatiles_ViridianCity,
+    .metatileAttributes = gMetatileAttributes_ViridianCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ViridianForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianForest,
+    .palettes = gTilesetPalettes_ViridianForest,
+    .metatiles = gMetatiles_ViridianForest,
+    .metatileAttributes = gMetatileAttributes_ViridianForest,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ViridianGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianGym,
+    .palettes = gTilesetPalettes_ViridianGym,
+    .metatiles = gMetatiles_ViridianGym,
+    .metatileAttributes = gMetatileAttributes_ViridianGym,
+    .callback = NULL,
+};

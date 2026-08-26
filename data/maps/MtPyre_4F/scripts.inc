@@ -1,19 +1,141 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef LostTower_4F_Beth_EventScript
+LostTower_4F_Beth_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Beth_EventScript_Text_0
+LostTower_4F_Beth_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Beth_EventScript_Text_1
+LostTower_4F_Beth_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Beth_EventScript_Text_2
+LostTower_4F_Beth_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Beth_EventScript_Text_3
+LostTower_4F_Beth_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Bob_EventScript
+LostTower_4F_Bob_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Bob_EventScript_Text_0
+LostTower_4F_Bob_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Bob_EventScript_Text_1
+LostTower_4F_Bob_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Bob_EventScript_Text_2
+LostTower_4F_Bob_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Bob_EventScript_Text_3
+LostTower_4F_Bob_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_ItemLaxIncense_EventScript
+LostTower_4F_ItemLaxIncense_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Mike_EventScript
+LostTower_4F_Mike_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Mike_EventScript_Text_0
+LostTower_4F_Mike_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Mike_EventScript_Text_1
+LostTower_4F_Mike_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Mike_EventScript_Text_2
+LostTower_4F_Mike_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Mike_EventScript_Text_3
+LostTower_4F_Mike_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Nat_EventScript
+LostTower_4F_Nat_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Nat_EventScript_Text_0
+LostTower_4F_Nat_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Nat_EventScript_Text_1
+LostTower_4F_Nat_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Valerie_EventScript
+LostTower_4F_Valerie_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Valerie_EventScript_Text_0
+LostTower_4F_Valerie_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Valerie_EventScript_Text_1
+LostTower_4F_Valerie_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LostTower_4F_Valerie_EventScript_Text_2
+LostTower_4F_Valerie_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef MtPyre_4F_MapScripts
 MtPyre_4F_MapScripts::
 	.byte 0
+	.endif
 
-@ Seems like the scripts for the 4F and 5F were swapped
-
+	.ifndef MtPyre_5F_EventScript_Atsushi
 MtPyre_5F_EventScript_Atsushi::
-	trainerbattle_single TRAINER_ATSUSHI, MtPyre_5F_Text_AtsushiIntro, MtPyre_5F_Text_AtsushiDefeat
-	msgbox MtPyre_5F_Text_AtsushiPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-MtPyre_5F_Text_AtsushiIntro:
-    .string "老师……\n请看看我的进步吧！$"
+	.ifndef MtPyre_5F_Text_AtsushiDefeat
+MtPyre_5F_Text_AtsushiDefeat::
+	.byte 0
+	.endif
 
-MtPyre_5F_Text_AtsushiDefeat:
-    .string "老师……\n请原谅我！$"
+	.ifndef MtPyre_5F_Text_AtsushiIntro
+MtPyre_5F_Text_AtsushiIntro::
+	.byte 0
+	.endif
 
-MtPyre_5F_Text_AtsushiPostBattle:
-    .string "只有当我变强了，沉睡于此的\n老师才能得到真正的安眠……$"
-
+	.ifndef MtPyre_5F_Text_AtsushiPostBattle
+MtPyre_5F_Text_AtsushiPostBattle::
+	.byte 0
+	.endif

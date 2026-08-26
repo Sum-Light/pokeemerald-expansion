@@ -1,10 +1,7 @@
 #ifndef GUARD_CONSTANTS_FLAGS_H
 #define GUARD_CONSTANTS_FLAGS_H
 
-#include "constants/trainers.h"
 #include "constants/opponents.h"
-#include "constants/rematches.h"
-
 
 // Temporary Flags
 // These temporary flags are are cleared every time a map is loaded. They are used
@@ -24,7 +21,7 @@
 #define FLAG_TEMP_B      (TEMP_FLAGS_START + 0xB)  // Unused Flag
 #define FLAG_TEMP_C      (TEMP_FLAGS_START + 0xC)  // Unused Flag
 #define FLAG_TEMP_D      (TEMP_FLAGS_START + 0xD)  // Unused Flag
-#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower Pokémon won't be spawned
+#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // Unused Flag
 #define FLAG_TEMP_F      (TEMP_FLAGS_START + 0xF)  // Unused Flag
 #define FLAG_TEMP_10     (TEMP_FLAGS_START + 0x10) // Unused Flag
 #define FLAG_TEMP_11     (TEMP_FLAGS_START + 0x11)
@@ -43,41 +40,37 @@
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
-#define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
-
-#if IS_FRLG
-
-#include "constants/flags_frlg.h"
-
-#else
 
 #define FLAG_UNUSED_0x020    0x20 // Unused Flag
 #define FLAG_UNUSED_0x021    0x21 // Unused Flag
 #define FLAG_UNUSED_0x022    0x22 // Unused Flag
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
+
+// 神奥编年史NPC赠送物品、宝可梦的相关flag(部分)
+#define FLAG_RECEIVED_COUPON_1        0x25 // 祝庆市，赠送兑换券1
+#define FLAG_RECEIVED_COUPON_2        0x26 // 祝庆市，赠送兑换券2
+#define FLAG_RECEIVED_COUPON_3        0x27 // 祝庆市，赠送兑换券3
+#define FLAG_RECEIVED_5_DUSK_BALLS    0x28 // 黑金市，赠送5个黑暗球
+#define FLAG_RECEIVED_HARD_STONE      0x29 // 黑金市，赠送硬石头
+#define FLAG_RECEIVED_3_GREAT_BALLS   0x2A // 黑金市，赠送3个超级球
+#define FLAG_RECEIVED_3_SUPER_POTIONS 0x2B // 黑金炭坑(入口)，赠送3个好伤药
+#define FLAG_RECEIVED_TM88            0x2C // 花苑镇，赠送TM88"啄食"
+#define FLAG_RECEIVED_GRACIDEA        0x2D // 花苑镇，赠送葛拉西蒂亚花
+#define FLAG_RECEIVED_EXPLORER_KIT    0x2E // 百代市(自行车店)，赠送探险套装
+#define FLAG_RECEIVED_RED_CARD        0x2F // 208号道路，赠送红牌
+#define FLAG_RECEIVED_SHELL_BELL      0x30 // 家缘市(宝可梦宾馆2F)，赠送贝壳之铃
+#define FLAG_RECEIVED_EEVEE           0x31 // 家缘市(水木的家)，赠送伊布
+#define FLAG_RECEIVED_MILD_POFFIN     0x32 // 家缘市(华丽大赛会场)，赠送香醇宝芬
+#define FLAG_RECEIVED_SPELL_TAG       0x33 // 迷失塔(5F)，赠送诅咒之符
+#define FLAG_RECEIVED_NUGGET          0x34 // 随意遗迹(第2房间)，赠送金珠
+#define FLAG_RECEIVED_TM51            0x35 // 210号道路(南)，赠送TM51"羽栖"
+#define FLAG_RECEIVED_TM66            0x36 // 215号道路，赠送TM60"以牙还牙"
+#define FLAG_RECEIVED_TM63            0x37 // 帷幕市，赠送TM63"诡计"
+#define FLAG_RECEIVED_50_COINS        0x38 // 帷幕游戏城，赠送50枚代币
+#define FLAG_RECEIVED_STICKY_BARB     0x39 // 帷幕市(帷幕百货5F)，赠送附着针
+#define FLAG_RECEIVED_PORYGON         0x3A // 帷幕市(民房)，赠送多边兽
+
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
@@ -106,19 +99,20 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
+#define FLAG_UNUSED_0x054                    0x54 // Unused Flag
+#define FLAG_UNUSED_0x055                    0x55 // 事件Flag，第一次进行挖矿
+                                                  // 【暂时这么设置，以后可能会改】
 
-#define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
+#define FLAG_HIDE_CONTEST_POKE_BALL          0x56 // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
 #define FLAG_BIRCH_AIDE_MET                  0x58
 #define FLAG_DECLINED_BIKE                   0x59
-#define FLAG_RECEIVED_BIKE                   0x5A
+#define FLAG_RECEIVED_BIKE                   0x5A // 百代市(自行车店)，赠送自行车
 #define FLAG_WATTSON_REMATCH_AVAILABLE       0x5B
 #define FLAG_COLLECTED_ALL_SILVER_SYMBOLS    0x5C
 #define FLAG_GOOD_LUCK_SAFARI_ZONE           0x5D // Set after talking to NPC blocking Safari Zone entrance/exit once.
-#define FLAG_RECEIVED_WAILMER_PAIL           0x5E
-#define FLAG_RECEIVED_POKEBLOCK_CASE         0x5F
+#define FLAG_RECEIVED_WAILMER_PAIL           0x5E // 花苑镇(花花世界花店)，赠送可达鸭喷壶
+#define FLAG_RECEIVED_POKEBLOCK_CASE         0x5F // 家缘市(宝可梦发烧友俱乐)，赠送宝芬盒
 #define FLAG_RECEIVED_SECRET_POWER           0x60
 #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
 #define FLAG_TV_EXPLAINED                    0x62
@@ -128,14 +122,14 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_UNUSED_0x068                    0x68 // Unused Flag
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
-#define FLAG_RECEIVED_HM_STRENGTH            0x6A
-#define FLAG_RECEIVED_HM_ROCK_SMASH          0x6B
-#define FLAG_WHITEOUT_TO_LAVARIDGE           0x6C // Set after defeating Flannery, so the player can't white out from poison before receiving Go Goggles
-#define FLAG_RECEIVED_HM_FLASH               0x6D
-#define FLAG_RECEIVED_HM_FLY                 0x6E
+#define FLAG_RECEIVED_HM04                   0x6A
+#define FLAG_RECEIVED_HM06                   0x6B
+#define FLAG_WHITEOUT_TO_LAVARIDGE           0x6C // Set after defeating Flannery, so the player cant white out from poison before receiving Go Goggles
+#define FLAG_RECEIVED_HM05                   0x6D // 随意遗迹(第7个大房间)，HM05"清除浓雾"
+#define FLAG_RECEIVED_HM02                   0x6E // 帷幕市(银河仓库)，HM02"飞翔"
 #define FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT  0x6F
 #define FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE  0x70
 #define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
@@ -148,9 +142,9 @@
 #define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE    0x77
 
 #define FLAG_LANDMARK_MIRAGE_TOWER           0x78
-#define FLAG_RECEIVED_TM_BRICK_BREAK         0x79
-#define FLAG_RECEIVED_HM_SURF                0x7A
-#define FLAG_RECEIVED_HM_DIVE                0x7B
+#define FLAG_RECEIVED_TM31                   0x79
+#define FLAG_RECEIVED_HM03                   0x7A
+#define FLAG_RECEIVED_HM08                   0x7B
 #define FLAG_REGISTER_RIVAL_POKENAV          0x7C
 #define FLAG_DEFEATED_RIVAL_ROUTE_104        0x7D
 #define FLAG_DEFEATED_WALLY_VICTORY_ROAD     0x7E
@@ -159,12 +153,12 @@
 #define FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN  0x81
 #define FLAG_DEFEATED_RIVAL_ROUTE103         0x82
 #define FLAG_RECEIVED_DOLL_LANETTE           0x83
-#define FLAG_RECEIVED_POTION_OLDALE          0x84
+#define FLAG_RECEIVED_3_POTION               0x84 // 201号道路，赠送3个伤药
 #define FLAG_RECEIVED_AMULET_COIN            0x85
 #define FLAG_PENDING_DAYCARE_EGG             0x86
 #define FLAG_THANKED_FOR_PLAYING_WITH_WALLY  0x87
 #define FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL 0x88 // Set after defeating Wally outside Mauville Gym. Will activate a call later to register Wally.
-#define FLAG_RECEIVED_HM_CUT                 0x89
+#define FLAG_RECEIVED_HM01                   0x89
 #define FLAG_SCOTT_CALL_FORTREE_GYM          0x8A // Triggers call from Scott after defeating Winona
 #define FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY   0x8B
 #define FLAG_RECEIVED_6_SODA_POP             0x8C
@@ -192,14 +186,18 @@
 #define FLAG_CUTE_PAINTING_MADE              0xA2
 #define FLAG_SMART_PAINTING_MADE             0xA3
 #define FLAG_TOUGH_PAINTING_MADE             0xA4
-#define FLAG_RECEIVED_TM_ROCK_TOMB           0xA5
-#define FLAG_RECEIVED_TM_BULK_UP             0xA6
-#define FLAG_RECEIVED_TM_SHOCK_WAVE          0xA7
-#define FLAG_RECEIVED_TM_OVERHEAT            0xA8
-#define FLAG_RECEIVED_TM_FACADE              0xA9
-#define FLAG_RECEIVED_TM_AERIAL_ACE          0xAA
-#define FLAG_RECEIVED_TM_CALM_MIND           0xAB
-#define FLAG_RECEIVED_TM_WATER_PULSE         0xAC
+#define FLAG_RECEIVED_TM76                   0xA5 // 黑金道馆，赠送TM76"隐形岩"
+                                                  // flag原用于标记赠送TM39"岩石封锁"，但现在TM39变成野外道具，故变更用途
+#define FLAG_RECEIVED_TM86                   0xA6 // 百代道馆，赠送TM86"打草结"
+                                                  // flag原用于标记赠送TM08"健美"，但现在TM08在对战开拓区获取，故变更用途
+#define FLAG_RECEIVED_TM60                   0xA7 // 帷幕道馆，赠送TM60"吸取拳"
+                                                  // flag原用于标记赠送TM34"电击波"，但现在TM08变成野外道具，故变更用途
+#define FLAG_RECEIVED_TM50                   0xA8
+#define FLAG_RECEIVED_TM42                   0xA9
+#define FLAG_RECEIVED_TM40                   0xAA
+#define FLAG_RECEIVED_TM04                   0xAB
+#define FLAG_RECEIVED_TM03                   0xAC // [???]，赠送TM??[预留]
+                                                  // flag原用于标记赠送TM03"水之波动"，但现在TM03变成野外道具，故变更用途
 #define FLAG_HIDE_SECRET_BASE_TRAINER        0xAD
 #define FLAG_DECORATION_1                    0xAE
 #define FLAG_DECORATION_2                    0xAF
@@ -236,7 +234,8 @@
 #define FLAG_ENCOUNTERED_LATIAS_OR_LATIOS    0xCE
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0xCF
 #define FLAG_GOT_BASEMENT_KEY_FROM_WATTSON   0xD0
-#define FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON 0xD1
+#define FLAG_GOT_TM24_FROM_WATTSON           0xD1 // [???]，赠送TM??[预留]
+                                                  // flag原用于标记赠送TM24"种子机关枪"，但现在TM24变成野外道具，故变更用途
 #define FLAG_FAN_CLUB_STRENGTH_SHARED        0xD2 // Set when you rate the strength of another trainer in Lilycove's Trainer Fan Club.
 #define FLAG_DEFEATED_RIVAL_RUSTBORO         0xD3
 #define FLAG_RECEIVED_RED_OR_BLUE_ORB        0xD4
@@ -254,19 +253,20 @@
 #define FLAG_WINGULL_SENT_ON_ERRAND          0xDE
 #define FLAG_RECEIVED_MENTAL_HERB            0xDF
 #define FLAG_WINGULL_DELIVERED_MAIL          0xE0
-#define FLAG_RECEIVED_20_COINS               0xE1
+#define FLAG_RECEIVED_20_COINS               0xE1 // 帷幕游戏城，赠送20枚代币
 #define FLAG_RECEIVED_STARTER_DOLL           0xE2
 #define FLAG_RECEIVED_GOOD_ROD               0xE3
 #define FLAG_REGI_DOORS_OPENED               0xE4
-#define FLAG_RECEIVED_TM_RETURN              0xE5
-#define FLAG_RECEIVED_TM_SLUDGE_BOMB         0xE6
-#define FLAG_RECEIVED_TM_ROAR                0xE7
-#define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
+#define FLAG_RECEIVED_TM27                   0xE5
+#define FLAG_RECEIVED_TM36                   0xE6
+#define FLAG_RECEIVED_TM05                   0xE7
+#define FLAG_RECEIVED_TM19                   0xE8
 
 #define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
 
-#define FLAG_RECEIVED_TM_REST                0xEA
-#define FLAG_RECEIVED_TM_ATTRACT             0xEB
+#define FLAG_RECEIVED_TM44                   0xEA
+#define FLAG_RECEIVED_TM45                   0xEB // [???]，赠送TM??[预留]
+                                                  // flag原用于标记赠送TM45"迷人"，但现在TM45变成野外道具，故变更用途
 #define FLAG_RECEIVED_GLASS_ORNAMENT         0xEC
 #define FLAG_RECEIVED_SILVER_SHIELD          0xED
 #define FLAG_RECEIVED_GOLD_SHIELD            0xEE
@@ -289,31 +289,33 @@
 #define FLAG_LATIOS_OR_LATIAS_ROAMING        0xFF
 #define FLAG_RECEIVED_REPEAT_BALL            0x100
 #define FLAG_RECEIVED_OLD_ROD                0x101
-#define FLAG_RECEIVED_COIN_CASE              0x102
+#define FLAG_RECEIVED_COIN_CASE              0x102 // 帷幕市，赠送代币盒
 #define FLAG_RETURNED_RED_OR_BLUE_ORB        0x103
-#define FLAG_RECEIVED_TM_SNATCH              0x104
-#define FLAG_RECEIVED_TM_DIG                 0x105
-#define FLAG_RECEIVED_TM_BULLET_SEED         0x106
+#define FLAG_RECEIVED_TM49                   0x104
+#define FLAG_RECEIVED_TM28                   0x105
+#define FLAG_RECEIVED_TM78                   0x106 // 204号道路(北)，赠送TM78"大声咆哮"
+                                                   // flag原用于标记赠送TM09"种子机关枪"，但现在TM09变成野外道具，故变更用途
 #define FLAG_ENTERED_ELITE_FOUR              0x107
-#define FLAG_RECEIVED_TM_HIDDEN_POWER        0x108
-#define FLAG_RECEIVED_TM_TORMENT             0x109
+#define FLAG_RECEIVED_TM10                   0x108 // 祝庆市(训练家学校)，赠送TM10"自我激励"
+#define FLAG_RECEIVED_TM41                   0x109
 #define FLAG_RECEIVED_LAVARIDGE_EGG          0x10A
 #define FLAG_RECEIVED_REVIVED_FOSSIL_MON     0x10B
 #define FLAG_SECRET_BASE_REGISTRY_ENABLED    0x10C
-#define FLAG_RECEIVED_TM_THIEF               0x10D
-#define FLAG_CONTEST_SKETCH_CREATED          0x10E  // Set but never read
+#define FLAG_RECEIVED_TM67                   0x10D // 百代市(百代公寓2F)，赠送TM67"回收利用"
+                                                   // flag原用于标记赠送TM46"种子机关枪"，但现在TM46变成野外道具，故变更用途
+#define FLAG_CONTEST_SKETCH_CREATED          0x10E // Set but never read
 #define FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE   0x10F
 #define FLAG_RECEIVED_EXP_SHARE              0x110
 #define FLAG_POKERUS_EXPLAINED               0x111
 #define FLAG_RECEIVED_RUNNING_SHOES          0x112
-#define FLAG_RECEIVED_QUICK_CLAW             0x113
+#define FLAG_RECEIVED_QUICK_CLAW             0x113 // 祝庆市(祝庆公寓1F)，赠送先制之爪
 #define FLAG_RECEIVED_KINGS_ROCK             0x114
 #define FLAG_RECEIVED_MACHO_BRACE            0x115
 #define FLAG_RECEIVED_SOOTHE_BELL            0x116
 #define FLAG_RECEIVED_WHITE_HERB             0x117
 #define FLAG_RECEIVED_SOFT_SAND              0x118
 #define FLAG_ENABLE_PROF_BIRCH_MATCH_CALL    0x119
-#define FLAG_RECEIVED_CLEANSE_TAG            0x11A
+#define FLAG_RECEIVED_CLEANSE_TAG            0x11A // 迷失塔(5F)，赠送洁净之符
 #define FLAG_RECEIVED_FOCUS_BAND             0x11B
 #define FLAG_DECLINED_WALLY_BATTLE_MAUVILLE  0x11C
 #define FLAG_RECEIVED_DEVON_SCOPE            0x11D
@@ -343,7 +345,7 @@
 #define FLAG_MET_MAXIE_SOOTOPOLIS            0x135
 #define FLAG_MET_SCOTT_RUSTBORO              0x136
 #define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // Set after speaking to Wallace within the Cave of Origin.
-#define FLAG_RECEIVED_HM_WATERFALL           0x138
+#define FLAG_RECEIVED_HM07                   0x138
 #define FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS    0x139
 #define FLAG_RECEIVED_AURORA_TICKET          0x13A
 #define FLAG_RECEIVED_MYSTIC_TICKET          0x13B
@@ -384,89 +386,88 @@
 #define FLAG_MET_FRONTIER_BEAUTY_MOVE_TUTOR  0x15A
 #define FLAG_MET_FRONTIER_SWIMMER_MOVE_TUTOR 0x15B
 
-// Flags for whether a rematchable trainer has been registered in the player's Match Call.
-// Most are used implicitly by adding their REMATCH_* id to TRAINER_REGISTERED_FLAGS_START.
-// Some Match Call entries (like those for gym leaders, Wally, and all non-trainer NPCs like Prof. Birch)
-// have their own separate flag that needs to be set to be enabled; see src/pokenav_match_call_data.c
-#define TRAINER_REGISTERED_FLAGS_START       0x15C
-#define FLAG_REGISTERED_ROSE                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROSE)
-#define FLAG_REGISTERED_ANDRES               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ANDRES)
-#define FLAG_REGISTERED_DUSTY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DUSTY)
-#define FLAG_REGISTERED_LOLA                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_LOLA)
-#define FLAG_REGISTERED_RICKY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_RICKY)
-#define FLAG_REGISTERED_LILA_AND_ROY         (TRAINER_REGISTERED_FLAGS_START + REMATCH_LILA_AND_ROY)
-#define FLAG_REGISTERED_CRISTIN              (TRAINER_REGISTERED_FLAGS_START + REMATCH_CRISTIN)
-#define FLAG_REGISTERED_BROOKE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BROOKE)
-#define FLAG_REGISTERED_WILTON               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WILTON)
-#define FLAG_REGISTERED_VALERIE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_VALERIE)
-#define FLAG_REGISTERED_CINDY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_CINDY)
-#define FLAG_REGISTERED_THALIA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_THALIA)
-#define FLAG_REGISTERED_JESSICA              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JESSICA)
-#define FLAG_REGISTERED_WINSTON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WINSTON)
-#define FLAG_REGISTERED_STEVE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_STEVE)
-#define FLAG_REGISTERED_TONY                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_TONY)
-#define FLAG_REGISTERED_NOB                  (TRAINER_REGISTERED_FLAGS_START + REMATCH_NOB)
-#define FLAG_REGISTERED_KOJI                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_KOJI)
-#define FLAG_REGISTERED_FERNANDO             (TRAINER_REGISTERED_FLAGS_START + REMATCH_FERNANDO)
-#define FLAG_REGISTERED_DALTON               (TRAINER_REGISTERED_FLAGS_START + REMATCH_DALTON)
-#define FLAG_REGISTERED_BERNIE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BERNIE)
-#define FLAG_REGISTERED_ETHAN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_ETHAN)
-#define FLAG_REGISTERED_JOHN_AND_JAY         (TRAINER_REGISTERED_FLAGS_START + REMATCH_JOHN_AND_JAY)
-#define FLAG_REGISTERED_JEFFREY              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JEFFREY)
-#define FLAG_REGISTERED_CAMERON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_CAMERON)
-#define FLAG_REGISTERED_JACKI                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JACKI)
-#define FLAG_REGISTERED_WALTER               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALTER)
-#define FLAG_REGISTERED_KAREN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_KAREN)
-#define FLAG_REGISTERED_JERRY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JERRY)
-#define FLAG_REGISTERED_ANNA_AND_MEG         (TRAINER_REGISTERED_FLAGS_START + REMATCH_ANNA_AND_MEG)
-#define FLAG_REGISTERED_ISABEL               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISABEL)
-#define FLAG_REGISTERED_MIGUEL               (TRAINER_REGISTERED_FLAGS_START + REMATCH_MIGUEL)
-#define FLAG_REGISTERED_TIMOTHY              (TRAINER_REGISTERED_FLAGS_START + REMATCH_TIMOTHY)
-#define FLAG_REGISTERED_SHELBY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SHELBY)
-#define FLAG_REGISTERED_CALVIN               (TRAINER_REGISTERED_FLAGS_START + REMATCH_CALVIN)
-#define FLAG_REGISTERED_ELLIOT               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ELLIOT)
-#define FLAG_REGISTERED_ISAIAH               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISAIAH)
-#define FLAG_REGISTERED_MARIA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_MARIA)
-#define FLAG_REGISTERED_ABIGAIL              (TRAINER_REGISTERED_FLAGS_START + REMATCH_ABIGAIL)
-#define FLAG_REGISTERED_DYLAN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DYLAN)
-#define FLAG_REGISTERED_KATELYN              (TRAINER_REGISTERED_FLAGS_START + REMATCH_KATELYN)
-#define FLAG_REGISTERED_BENJAMIN             (TRAINER_REGISTERED_FLAGS_START + REMATCH_BENJAMIN)
-#define FLAG_REGISTERED_PABLO                (TRAINER_REGISTERED_FLAGS_START + REMATCH_PABLO)
-#define FLAG_REGISTERED_NICOLAS              (TRAINER_REGISTERED_FLAGS_START + REMATCH_NICOLAS)
-#define FLAG_REGISTERED_ROBERT               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROBERT)
-#define FLAG_REGISTERED_LAO                  (TRAINER_REGISTERED_FLAGS_START + REMATCH_LAO)
-#define FLAG_REGISTERED_CYNDY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_CYNDY)
-#define FLAG_REGISTERED_MADELINE             (TRAINER_REGISTERED_FLAGS_START + REMATCH_MADELINE)
-#define FLAG_REGISTERED_JENNY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JENNY)
-#define FLAG_REGISTERED_DIANA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DIANA)
-#define FLAG_REGISTERED_AMY_AND_LIV          (TRAINER_REGISTERED_FLAGS_START + REMATCH_AMY_AND_LIV)
-#define FLAG_REGISTERED_ERNEST               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ERNEST)
-#define FLAG_REGISTERED_CORY                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_CORY)
-#define FLAG_REGISTERED_EDWIN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_EDWIN)
-#define FLAG_REGISTERED_LYDIA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_LYDIA)
-#define FLAG_REGISTERED_ISAAC                (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISAAC)
-#define FLAG_REGISTERED_GABRIELLE            (TRAINER_REGISTERED_FLAGS_START + REMATCH_GABRIELLE)
-#define FLAG_REGISTERED_CATHERINE            (TRAINER_REGISTERED_FLAGS_START + REMATCH_CATHERINE)
-#define FLAG_REGISTERED_JACKSON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JACKSON)
-#define FLAG_REGISTERED_HALEY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_HALEY)
-#define FLAG_REGISTERED_JAMES                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JAMES)
-#define FLAG_REGISTERED_TRENT                (TRAINER_REGISTERED_FLAGS_START + REMATCH_TRENT)
-#define FLAG_REGISTERED_SAWYER               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SAWYER)
-#define FLAG_REGISTERED_KIRA_AND_DAN         (TRAINER_REGISTERED_FLAGS_START + REMATCH_KIRA_AND_DAN)
-#define FLAG_REGISTERED_WALLY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLY_VR)
-#define FLAG_REGISTERED_ROXANNE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROXANNE)
-#define FLAG_REGISTERED_BRAWLY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BRAWLY)
-#define FLAG_REGISTERED_WATTSON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WATTSON)
-#define FLAG_REGISTERED_FLANNERY             (TRAINER_REGISTERED_FLAGS_START + REMATCH_FLANNERY)
-#define FLAG_REGISTERED_NORMAN               (TRAINER_REGISTERED_FLAGS_START + REMATCH_NORMAN)
-#define FLAG_REGISTERED_WINONA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WINONA)
-#define FLAG_REGISTERED_TATE_AND_LIZA        (TRAINER_REGISTERED_FLAGS_START + REMATCH_TATE_AND_LIZA)
-#define FLAG_REGISTERED_JUAN                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_JUAN)
-#define FLAG_REGISTERED_SIDNEY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SIDNEY)
-#define FLAG_REGISTERED_PHOEBE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_PHOEBE)
-#define FLAG_REGISTERED_GLACIA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_GLACIA)
-#define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
-#define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
+// Trainer Rematch Flags
+// 共计77个再战训练家(算上满充、馆主、四天王、冠军)
+// 已用29个
+#define FLAG_MATCH_CALL_REGISTERED           0x15C
+#define FLAG_REMATCH_ROSE                    0x15D // 203号道路，迷你裙-琦娜
+#define FLAG_REMATCH_ANDRES                  0x15E
+#define FLAG_REMATCH_DUSTY                   0x15F // 204号道路(南)，迷你裙-五月
+#define FLAG_REMATCH_LOLA                    0x160 // 204号道路(北)，捕虫少年-大辅
+#define FLAG_REMATCH_RICKY                   0x161 // 205号道路(南)，香氛姐姐-千惠
+#define FLAG_REMATCH_LILA_AND_ROY            0x162
+#define FLAG_REMATCH_CRISTIN                 0x163
+#define FLAG_REMATCH_BROOKE                  0x164 // 205号道路(南)，野餐女孩-纱耶
+#define FLAG_REMATCH_WILTON                  0x165 // 205号道路(南)，露营少年-光河
+#define FLAG_REMATCH_VALERIE                 0x166 // 205号道路(北)，垂钓者-隆正
+#define FLAG_REMATCH_CINDY                   0x167 // 百代森林(外部)，捕虫少年-艾纪
+#define FLAG_REMATCH_THALIA                  0x168 // 206号道路，登山男-道济
+#define FLAG_REMATCH_JESSICA                 0x169 // 211号道路(西)，忍者小子-虎太郎
+#define FLAG_REMATCH_WINSTON                 0x16A // 206号道路，自行车手-灵芝(男)
+#define FLAG_REMATCH_STEVE                   0x16B // 206号道路，自行车手-千穗美(女)
+#define FLAG_REMATCH_TONY                    0x16C // 207号道路，对战少女-莎梨娜
+#define FLAG_REMATCH_NOB                     0x16D // 208号道路，艺术家-基文
+#define FLAG_REMATCH_KOJI                    0x16E
+#define FLAG_REMATCH_FERNANDO                0x16F // 209号道路，宝可梦培育家-春树(男)
+#define FLAG_REMATCH_DALTON                  0x170 // 209号道路，宝可梦培育家-真冬(女)
+#define FLAG_REMATCH_BERNIE                  0x171 // 209号道路，宝可梦小朋友-千寻
+#define FLAG_REMATCH_ETHAN                   0x172 // 209号道路，牛仔女孩-艾妮
+#define FLAG_REMATCH_JOHN_AND_JAY            0x173
+#define FLAG_REMATCH_JEFFREY                 0x174 // 迷失塔(2F)，灵异迷-萤子
+#define FLAG_REMATCH_CAMERON                 0x175 // 210号道路(南)，牧场大叔-札克
+#define FLAG_REMATCH_JACKI                   0x176 // 210号道路(南)，双胞胎-茉儿和泪儿
+#define FLAG_REMATCH_WALTER                  0x177 // 215号道路，慢跑者-昂流
+#define FLAG_REMATCH_KAREN                   0x178 // 215号道路，空手道王-谦作
+#define FLAG_REMATCH_JERRY                   0x179 // 215号道路，精英训练家-惠奈(女)
+#define FLAG_REMATCH_ANNA_AND_MEG            0x17A // 214号道路，超能力者-加娜美(女)
+#define FLAG_REMATCH_ISABEL                  0x17B // 214号道路，赌徒-牧特
+#define FLAG_REMATCH_MIGUEL                  0x17C // 214号道路，超能力者-阿守(男)
+#define FLAG_REMATCH_TIMOTHY                 0x17D
+#define FLAG_REMATCH_SHELBY                  0x17E
+#define FLAG_REMATCH_CALVIN                  0x17F
+#define FLAG_REMATCH_ELLIOT                  0x180
+#define FLAG_REMATCH_ISAIAH                  0x181
+#define FLAG_REMATCH_MARIA                   0x182
+#define FLAG_REMATCH_ABIGAIL                 0x183
+#define FLAG_REMATCH_DYLAN                   0x184
+#define FLAG_REMATCH_KATELYN                 0x185
+#define FLAG_REMATCH_BENJAMIN                0x186
+#define FLAG_REMATCH_PABLO                   0x187
+#define FLAG_REMATCH_NICOLAS                 0x188
+#define FLAG_REMATCH_ROBERT                  0x189
+#define FLAG_REMATCH_LAO                     0x18A
+#define FLAG_REMATCH_CYNDY                   0x18B
+#define FLAG_REMATCH_MADELINE                0x18C
+#define FLAG_REMATCH_JENNY                   0x18D
+#define FLAG_REMATCH_DIANA                   0x18E
+#define FLAG_REMATCH_AMY_AND_LIV             0x18F
+#define FLAG_REMATCH_ERNEST                  0x190
+#define FLAG_REMATCH_CORY                    0x191
+#define FLAG_REMATCH_EDWIN                   0x192
+#define FLAG_REMATCH_LYDIA                   0x193
+#define FLAG_REMATCH_ISAAC                   0x194
+#define FLAG_REMATCH_GABRIELLE               0x195 // 203号道路，短裤小子-小骏
+#define FLAG_REMATCH_CATHERINE               0x196
+#define FLAG_REMATCH_JACKSON                 0x197
+#define FLAG_REMATCH_HALEY                   0x198
+#define FLAG_REMATCH_JAMES                   0x199
+#define FLAG_REMATCH_TRENT                   0x19A
+#define FLAG_REMATCH_SAWYER                  0x19B // 202号道路，短裤小子-裕太
+#define FLAG_REMATCH_KIRA_AND_DAN            0x19C
+#define FLAG_REMATCH_WALLY                   0x19D
+#define FLAG_REMATCH_ROXANNE                 0x19E
+#define FLAG_REMATCH_BRAWLY                  0x19F
+#define FLAG_REMATCH_WATTSON                 0x1A0
+#define FLAG_REMATCH_FLANNERY                0x1A1
+#define FLAG_REMATCH_NORMAN                  0x1A2
+#define FLAG_REMATCH_WINONA                  0x1A3
+#define FLAG_REMATCH_TATE_AND_LIZA           0x1A4
+// Note: FLAG_REMATCH_JUAN is handled by FLAG_ENABLE_JUAN_MATCH_CALL instead.
+#define FLAG_REMATCH_SIDNEY                  0x1A5
+#define FLAG_REMATCH_PHOEBE                  0x1A6
+#define FLAG_REMATCH_GLACIA                  0x1A7
+#define FLAG_REMATCH_DRAKE                   0x1A8
+#define FLAG_REMATCH_WALLACE                 0x1A9
 
 #define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
 #define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
@@ -476,7 +477,8 @@
 #define FLAG_SHOWN_EON_TICKET                0x1AE
 #define FLAG_SHOWN_AURORA_TICKET             0x1AF
 #define FLAG_SHOWN_OLD_SEA_MAP               0x1B0
-#define FLAG_MOVE_TUTOR_TAUGHT_SWAGGER       0x1B1
+#define FLAG_MET_HIDDEN_POWER_TUTOR          0x1B1 // 事件Flag
+                                                   // 帷幕市(帷幕游戏城)，标记玩家是否和觉醒力量教学NPC进行第1次对话
 #define FLAG_MOVE_TUTOR_TAUGHT_ROLLOUT       0x1B2
 #define FLAG_MOVE_TUTOR_TAUGHT_FURY_CUTTER   0x1B3
 #define FLAG_MOVE_TUTOR_TAUGHT_MIMIC         0x1B4
@@ -524,9 +526,10 @@
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+// Debug用
+#define FLAG_UNUSED_0x1DE                    0x1DE // 穿墙flag
+#define FLAG_UNUSED_0x1DF                    0x1DF // 不遇敌flag
+#define FLAG_UNUSED_0x1E0                    0x1E0 // 不与训练家对战flag
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
@@ -581,7 +584,7 @@
 #define FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE           (FLAG_HIDDEN_ITEMS_START + 0x1B)
 #define FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET               (FLAG_HIDDEN_ITEMS_START + 0x1C)
 #define FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL         (FLAG_HIDDEN_ITEMS_START + 0x1D)
-#define FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM            (FLAG_HIDDEN_ITEMS_START + 0x1E)
+#define FLAG_HIDDEN_ITEM_ROUTE_113_TM32                      (FLAG_HIDDEN_ITEMS_START + 0x1E)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY             (FLAG_HIDDEN_ITEMS_START + 0x1F)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY             (FLAG_HIDDEN_ITEMS_START + 0x20)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_4_KEY             (FLAG_HIDDEN_ITEMS_START + 0x21)
@@ -593,7 +596,7 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_121_HP_UP                     (FLAG_HIDDEN_ITEMS_START + 0x27)
 #define FLAG_HIDDEN_ITEM_ROUTE_121_NUGGET                    (FLAG_HIDDEN_ITEMS_START + 0x28)
 #define FLAG_HIDDEN_ITEM_ROUTE_123_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x29)
-#define FLAG_HIDDEN_ITEM_ROUTE_114_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x2A)
+#define FLAG_HIDDEN_ITEM_ROUTE_113_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x2A)
 #define FLAG_HIDDEN_ITEM_LILYCOVE_CITY_PP_UP                 (FLAG_HIDDEN_ITEMS_START + 0x2B)
 #define FLAG_HIDDEN_ITEM_ROUTE_104_SUPER_POTION              (FLAG_HIDDEN_ITEMS_START + 0x2C)
 #define FLAG_HIDDEN_ITEM_ROUTE_116_SUPER_POTION              (FLAG_HIDDEN_ITEMS_START + 0x2D)
@@ -664,62 +667,153 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
+// 神奥编年史事件、行走图flag
+#define FLAG_UNUSED_0x264  0x264 // 行走图Flag
+                                 // 可以作为万用行走图Flag？
+                                 // 双叶镇(劲敌家2F)，劲敌的行走图
+#define FLAG_UNUSED_0x265  0x265 // 行走图Flag
+                                 // 201号道路，劲敌的行走图
+                                 // 心齐湖，劲敌的行走图、赤日的行走图
+#define FLAG_UNUSED_0x266  0x266 // 行走图Flag
+                                 // 201号道路，第一块草丛中的男性NPC行走图。FLAG一开始设置，在"心齐湖主角和劲敌碰见赤日"剧情后清除
+                                 // 【暂时这么设置，以后可能会改，比如放进地图头脚本setobjectxy使之暂时不可见】
+#define FLAG_UNUSED_0x267  0x267 // 行走图Flag
+                                 // 真砂镇(山梨研究所)，小光/明辉的行走图(山梨博士旁边)
+                                 // 【暂时这么设置，以后可能会改，比如放进地图头脚本setobjectxy使之暂时不可见】
+#define FLAG_UNUSED_0x268  0x268 // 行走图Flag
+                                 // 真砂镇(山梨研究所)，小光/明辉的行走图(进门处)
+#define FLAG_UNUSED_0x269  0x269 // 行走图Flag
+                                 // 真砂镇，小光/明辉的行走图
+#define FLAG_UNUSED_0x26A  0x26A // 行走图Flag
+                                 // 双叶镇(主角家)，妈妈的行走图
+#define FLAG_UNUSED_0x26B  0x26B // 事件Flag
+                                 // 双叶镇，标记主角是否可以通过妈妈回复队伍
+                                 // FLAG在"心齐湖主角和劲敌碰见赤日"剧情后就会设置，在"山梨博士赠送图鉴"剧情后会清除，劲敌妈妈赠送包裹后再次设置
+                                 // 【暂时这么设置，以后可能会改，改成用于标记妈妈的其他对话状态】
+#define FLAG_UNUSED_0x26C  0x26C // 事件Flag
+                                 // 双叶镇，标记主角是否已经回复队伍
+                                 // 在室内和妈妈对话回复一次队伍后，去室外一次再回来才能重新回复队伍
+#define FLAG_UNUSED_0x26D  0x26D // 行走图Flag
+                                 // 真砂镇(山梨研究所)，山梨博士的行走图
+#define FLAG_UNUSED_0x26E  0x26E // 行走图Flag
+                                 // 真砂镇(山梨研究所)，小光/明辉爸爸的行走图
+#define FLAG_UNUSED_0x26F  0x26F // 事件Flag
+                                 // 202号道路，标记"小光/明辉教主角如何收服宝可梦"剧情是否触发；该剧情触发后，山梨博士可以评定图鉴
+                                 // 行走图Flag
+                                 // 202号道路，小光/明辉的行走图
+#define FLAG_UNUSED_0x270  0x270 // 行走图Flag
+                                 // 祝庆市，小光/明辉的行走图、帅哥的行走图
+#define FLAG_UNUSED_0x271  0x271 // 事件Flag
+                                 // 祝庆市训练家学校，标记"主角给劲敌送包裹"剧情是否触发；该剧情触发后，小丑开始进行问答活动
+                                 // 行走图Flag
+                                 // 祝庆市训练家学校，劲敌的行走图
+#define FLAG_UNUSED_0x272  0x272 // 行走图Flag
+                                 // 祝庆市，宝可表公司社长的行走图
+#define FLAG_UNUSED_0x273  0x273 // 行走图Flag
+                                 // 祝庆市，友好商店门口的小丑行走图、宝可表公司门口的小丑行走图
+#define FLAG_UNUSED_0x274  0x274 // 行走图Flag
+                                 // 祝庆市宝可表公司，宝可表公司社长的行走图
+#define FLAG_UNUSED_0x275  0x275 // 行走图Flag
+                                 // 祝庆市，小光/明辉的行走图，山梨博士的行走图，银河队手下的行走图，帅哥的行走图
+                                 // 这些是"与银河队手下进行多人对战"剧情中需要的行走图
+#define FLAG_UNUSED_0x276  0x276 // 行走图Flag
+                                 // 203号道路，劲敌的行走图
+#define FLAG_UNUSED_0x277  0x277 // 行走图Flag
+                                 // 黑金市(黑金道馆门口)，劲敌的行走图
+                                 // 黑金炭坑，瓢太的行走图
+#define FLAG_UNUSED_0x278  0x278 // 行走图Flag
+                                 // 花苑镇，银河队手下的行走图(堵在花苑花田门口)
+                                 // 行走图Flag
+                                 // 山谷发电厂门口，银河队手下的行走图
+#define FLAG_UNUSED_0x279  0x279 // 行走图Flag
+                                 // 花苑花田，银河队手下的行走图
+#define FLAG_UNUSED_0x27A  0x27A // 事件Flag
+                                 // 花苑镇，标记"银河队抢占山谷发电厂"剧情是否已经完成
+                                 // 行走图Flag
+                                 // 205号道路，员工女儿的行走图，银河队手下的行走图
+                                 // 山谷发电厂，全体银河队成员的行走图
+#define FLAG_UNUSED_0x27B  0x27B // 行走图Flag
+                                 // 山谷发电厂，银河队手下的行走图(门口处)
+#define FLAG_UNUSED_0x27C  0x27C // 行走图Flag
+                                 // 山谷发电厂，小女孩的行走图，研究员的行走图(一般时候)
+                                 // 205号道路(南)，短裤小子的行走图(一般时候)，露营少年的行走图(一般时候)
+#define FLAG_UNUSED_0x27D  0x27D // 行走图Flag
+                                 // 山谷发电厂门口，帅哥的行走图
+#define FLAG_UNUSED_0x27E  0x27E // 行走图Flag
+                                 // 祝庆市(电视台门口)，小丑的行走图
+#define FLAG_UNUSED_0x27F  0x27F // 行走图Flag
+                                 // 黑金市(靠黑金门闸入口处)，劲敌的行走图
+                                 // 【换用FLAG_UNUSED_0x28C？】
+#define FLAG_UNUSED_0x280  0x280 // 行走图Flag
+                                 // 山谷发电厂，小女孩的行走图(银河队剧情)
+#define FLAG_UNUSED_0x281  0x281 // 行走图Flag
+                                 // 山谷发电厂，研究员的行走图(银河队剧情)
+                                 // 【暂时这么设置，以后可能会改，比如放进地图头脚本setobjectxy使之变位置】
+#define FLAG_UNUSED_0x282  0x282 // 行走图Flag
+                                 // 百代森林，芽米的行走图
+#define FLAG_UNUSED_0x283  0x283 // 事件Flag
+                                 // 百代森林，记录玩家是否和芽米第1次组队(即走到出口前，玩家曾离开过百代森林)
+#define FLAG_UNUSED_0x284  0x284 // 行走图Flag
+                                 // 百代市，劲敌的行走图，赤日的行走图
+                                 // 银河百代大楼(1F)，帅哥的行走图(临时出现)
+#define FLAG_UNUSED_0x285  0x285 // 事件Flag
+                                 // 百代市，标记"银河百代大楼"剧情是否已经完成
+                                 // 行走图Flag
+                                 // 百代市，全部银河队手下的行走图
+                                 // 银河百代大楼，全部NPC的行走图
+#define FLAG_UNUSED_0x286  0x286 // 行走图Flag
+                                 // 百代市宝可梦中心，尾立行走图
+                                 // 百代市自行车店，自行车店主行走图，皮皮行走图
+#define FLAG_UNUSED_0x287  0x287 // 行走图Flag
+                                 // 百代市，竹兰行走图
+#define FLAG_UNUSED_0x288  0x288 // 行走图Flag
+                                 // 百代市(百代道馆门口)，菜种的行走图
+#define FLAG_UNUSED_0x289  0x289 // 行走图Flag
+                                 // 百代森林(森之洋馆前)，菜种的行走图
+#define FLAG_UNUSED_0x28A  0x28A // 行走图Flag
+                                 // 百代市(大木博士的家)，大木博士的行走图
+#define FLAG_UNUSED_0x28B  0x28B // 事件Flag
+                                 // 百代市(地下大叔的家)，标记玩家是否和研究员进行第1次对话
+#define FLAG_UNUSED_0x28C  0x28C // 万用行走图Flag
+                                 // 【只要屏幕外走来、剧情结束就消失，且剧情中不会对战的NPC都可以使用】
+                                 // 207号道路，小光/明辉的行走图
+                                 // 家缘市，蜜蜜的行走图，卷卷耳的行走图
+                                 // 帷幕市(帷幕道馆门口)，吉宪的行走图
+                                 // 帷幕市(银河仓库门口)，帅哥的行走图
+#define FLAG_UNUSED_0x28D  0x28D // 行走图Flag
+                                 // 迷幻洞窟(1F)，麦儿的行走图
+#define FLAG_UNUSED_0x28E  0x28E // 行走图Flag
+                                 // 天冠山(207号道路侧)(1F)，赤日的行走图
+                                 // 【换用FLAG_UNUSED_0x28C？】
+                                 // 家缘市，蜜蜜的精灵球
+#define FLAG_UNUSED_0x28F  0x28F // 行走图Flag
+                                 // 家缘市(华丽大赛会场)，蜜蜜的行走图，妈妈的行走图
+#define FLAG_UNUSED_0x290  0x290 // 行走图Flag
+                                 // 家缘市(华丽大赛会场)，梅丽莎的行走图
+#define FLAG_UNUSED_0x291  0x291 // 事件Flag
+                                 // 家缘市(华丽大赛会场)，标记玩家是否和佐助进行第1次对话
+#define FLAG_UNUSED_0x292  0x292 // 行走图Flag
+                                 // 家缘市(水木的家)，标记玩家获得全国图鉴后是否和水木进行第1次对话
+#define FLAG_UNUSED_0x293  0x293 // 行走图Flag
+                                 // 家缘市(家缘道馆门口)，竹兰的行走图
+#define FLAG_UNUSED_0x294  0x294 // 行走图Flag
+                                 // 家缘市(东闸口)，劲敌的行走图
+#define FLAG_UNUSED_0x295  0x295 // 事件Flag
+                                 // 随意镇(宝可梦报社)，标记玩家是否和主编进行第1次对话
+#define FLAG_UNUSED_0x296  0x296 // 事件Flag
+                                 // 210号道路(南)，标记可达鸭拦路的剧情
+                                 // 行走图Flag
+                                 // 210号道路(南)，可达鸭的行走图
+#define FLAG_UNUSED_0x297  0x297 // 行走图Flag
+                                 // 帷幕市(帷幕道馆门口)，小光/明辉的行走图
+#define FLAG_UNUSED_0x298  0x298 // 行走图Flag
+                                 // 帷幕市(帷幕游戏城)，帅哥的行走图
+#define FLAG_UNUSED_0x299  0x299 // 行走图Flag
+                                 // 帷幕市(银河仓库门口)，银河队手下的行走图
+#define FLAG_UNUSED_0x29A  0x29A // 行走图Flag
+                                 // 帷幕市(银河仓库)，帅哥的行走图(可能会与其他后续行走图合并)
+#define FLAG_UNUSED_0x29B  0x29B // 事件Flag
+                                 // 遗迹迷洞穴，标记玩家是否和遗迹迷进行第1次对话
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
@@ -744,19 +838,43 @@
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
 #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_UNUSED_0x2B4  0x2B4 // 事件Flag
+                                 // 黑金市，展示了小拳石或石丸子后但没收下硬石头(比如包包满了)
+                                 // 【暂时这么设置，以后可能会改成其他flag或var】
+#define FLAG_UNUSED_0x2B5  0x2B5 // 行走图Flag
+                                 // 随意镇，牛仔女孩的行走图
+                                 // 【暂时这么设置，以后可能会改成其他flag】
+#define FLAG_UNUSED_0x2B6  0x2B6 // 行走图Flag
+                                 // 迷失塔(5F)，牛仔女孩的行走图
+                                 // 【暂时这么设置，以后可能会改成其他flag】
+#define FLAG_UNUSED_0x2B7  0x2B7 // 事件Flag
+                                 // 迷失塔(5F)，是否在地图内使用了"清除浓雾"
+                                 // 【暂时这么设置，以后可能会改成其他flag】
+#define FLAG_UNUSED_0x2B8  0x2B8 // 事件Flag
+                                 // 花岩怪的捕捉
+                                 // 【暂时这么设置，以后可能会改成其他flag】
+#define FLAG_UNUSED_0x2B9  0x2B9 // 事件Flag
+                                 // 森之洋馆的洛托姆
+                                 // 【暂时这么设置，以后可能会改成其他flag】
+#define FLAG_DOUBLE_WILD   0x2BA // 系统FLAG
+                                 // 野生宝可梦全部变成双打
+                                 // 【暂时这么设置，以后可能会改成其他flag】
+#define FLAG_TAG_BATTLE    0x2BB // 系统FLAG
+                                 // 野生宝可梦全部变成双打
+                                 // 【暂时这么设置，以后可能会改成其他flag】
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
 #define FLAG_HIDE_APPRENTICE                                        0x2BD
 #define FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN                0x2BE
+#define FLAG_HIDE_UNION_ROOM_PLAYER_1                               0x2BF
+#define FLAG_HIDE_UNION_ROOM_PLAYER_2                               0x2C0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_3                               0x2C1
+#define FLAG_HIDE_UNION_ROOM_PLAYER_4                               0x2C2
+#define FLAG_HIDE_UNION_ROOM_PLAYER_5                               0x2C3
+#define FLAG_HIDE_UNION_ROOM_PLAYER_6                               0x2C4
+#define FLAG_HIDE_UNION_ROOM_PLAYER_7                               0x2C5
+#define FLAG_HIDE_UNION_ROOM_PLAYER_8                               0x2C6
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_1               0x2C7
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_2               0x2C8
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_3               0x2C9
@@ -847,7 +965,7 @@
 #define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1                          0x31C
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1                          0x31D
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1                          0x31E
-#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0x31F
+#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3                          0x31F
 #define FLAG_HIDE_LUGIA                                             0x320
 #define FLAG_HIDE_HO_OH                                             0x321
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER                    0x322
@@ -919,7 +1037,7 @@
 #define FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN                           0x364
 #define FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY          0x365
 #define FLAG_HIDE_LANETTES_HOUSE_LANETTE                            0x366
-#define FLAG_HIDE_FALLARBOR_POKEMON_CENTER_LANETTE                  0x367
+#define FLAG_HIDE_FALLORBOR_POKEMON_CENTER_LANETTE                  0x367
 #define FLAG_HIDE_TRICK_HOUSE_ENTRANCE_MAN                          0x368
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER_REPLACEMENT    0x369
 #define FLAG_HIDE_DESERT_UNDERPASS_FOSSIL                           0x36A
@@ -951,7 +1069,7 @@
 #define FLAG_HIDE_ROUTE_110_TEAM_AQUA                               0x384
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_2                          0x385
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_2                          0x386
-#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3                          0x387
+#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0x387
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_3                          0x388
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS                     0x389
 #define FLAG_HIDE_ROUTE_104_WHITE_HERB_FLORIST                      0x38A
@@ -1049,145 +1167,150 @@
 #define FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON                           0x3E6
 #define FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT                0x3E7
 
-// Item Ball Flags
-#define FLAG_ITEM_ROUTE_102_POTION                                  0x3E8
-#define FLAG_ITEM_ROUTE_116_X_SPECIAL                               0x3E9
-#define FLAG_ITEM_ROUTE_104_PP_UP                                   0x3EA
-#define FLAG_ITEM_ROUTE_105_IRON                                    0x3EB
-#define FLAG_ITEM_ROUTE_106_PROTEIN                                 0x3EC
-#define FLAG_ITEM_ROUTE_109_PP_UP                                   0x3ED
-#define FLAG_ITEM_ROUTE_110_RARE_CANDY                              0x3EE
-#define FLAG_ITEM_ROUTE_110_DIRE_HIT                                0x3EF
-#define FLAG_ITEM_ROUTE_111_TM_SANDSTORM                            0x3F0
-#define FLAG_ITEM_ROUTE_111_STARDUST                                0x3F1
-#define FLAG_ITEM_ROUTE_111_HP_UP                                   0x3F2
-#define FLAG_ITEM_ROUTE_112_NUGGET                                  0x3F3
-#define FLAG_ITEM_ROUTE_113_MAX_ETHER                               0x3F4
-#define FLAG_ITEM_ROUTE_113_SUPER_REPEL                             0x3F5
-#define FLAG_ITEM_ROUTE_114_RARE_CANDY                              0x3F6
-#define FLAG_ITEM_ROUTE_114_PROTEIN                                 0x3F7
-#define FLAG_ITEM_ROUTE_115_SUPER_POTION                            0x3F8
-#define FLAG_ITEM_ROUTE_115_TM_FOCUS_PUNCH                          0x3F9
-#define FLAG_ITEM_ROUTE_115_IRON                                    0x3FA
-#define FLAG_ITEM_ROUTE_116_ETHER                                   0x3FB
-#define FLAG_ITEM_ROUTE_116_REPEL                                   0x3FC
-#define FLAG_ITEM_ROUTE_116_HP_UP                                   0x3FD
-#define FLAG_ITEM_ROUTE_117_GREAT_BALL                              0x3FE
-#define FLAG_ITEM_ROUTE_117_REVIVE                                  0x3FF
-#define FLAG_ITEM_ROUTE_119_SUPER_REPEL                             0x400
-#define FLAG_ITEM_ROUTE_119_ZINC                                    0x401
-#define FLAG_ITEM_ROUTE_119_ELIXIR_1                                0x402
-#define FLAG_ITEM_ROUTE_119_LEAF_STONE                              0x403
-#define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x404
-#define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405
-#define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406
-#define FLAG_ITEM_ROUTE_120_FULL_HEAL                               0x407
-#define FLAG_ITEM_ROUTE_123_CALCIUM                                 0x408
-#define FLAG_ITEM_ROUTE_123_RARE_CANDY                              0x409 // Unused Flag, leftover from R/S. In Emerald this is a hidden item and uses a different flag
-#define FLAG_ITEM_ROUTE_127_ZINC                                    0x40A
-#define FLAG_ITEM_ROUTE_127_CARBOS                                  0x40B
-#define FLAG_ITEM_ROUTE_132_RARE_CANDY                              0x40C
-#define FLAG_ITEM_ROUTE_133_BIG_PEARL                               0x40D
-#define FLAG_ITEM_ROUTE_133_STAR_PIECE                              0x40E
-#define FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE                         0x40F
-#define FLAG_ITEM_PETALBURG_CITY_ETHER                              0x410
-#define FLAG_ITEM_RUSTBORO_CITY_X_DEFEND                            0x411
-#define FLAG_ITEM_LILYCOVE_CITY_MAX_REPEL                           0x412
-#define FLAG_ITEM_MOSSDEEP_CITY_NET_BALL                            0x413
-#define FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL                   0x414
-#define FLAG_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL                      0x415
-#define FLAG_ITEM_METEOR_FALLS_1F_1R_MOON_STONE                     0x416
-#define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417
-#define FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL                          0x418
-#define FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER                          0x419
-#define FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE                       0x41A
-#define FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL                        0x41B
-#define FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE                            0x41C
-#define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                            0x41D
-#define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                       0x41E
-#define FLAG_ITEM_PETALBURG_WOODS_X_ATTACK                          0x41F
-#define FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL                        0x420
-#define FLAG_ITEM_ROUTE_104_POKE_BALL                               0x421
-#define FLAG_ITEM_PETALBURG_WOODS_ETHER                             0x422
-#define FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE                    0x423
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL                  0x424
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL                  0x425
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL                    0x426
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL                  0x427
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL                    0x428
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL                    0x429
-#define FLAG_ITEM_ROUTE_124_YELLOW_SHARD                            0x42A
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL                 0x42B
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL                  0x42C
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL                    0x42D
-#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                             0x42E
-#define FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR                       0x42F
-#define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0x430
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0x431
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0x432
-#define FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL                           0x433
-#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0x434
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0x435
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0x436
-#define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0x437
-#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW                0x438
-#define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439
-#define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A
-#define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B
-#define FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR                        0x43C
-#define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D
-#define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E
-#define FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE                     0x43F
-#define FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL                        0x440
-#define FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL                         0x441
-#define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE              0x442
-#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                               0x443
-#define FLAG_ITEM_ROUTE_124_RED_SHARD                               0x444
-#define FLAG_ITEM_ROUTE_124_BLUE_SHARD                              0x445
-#define FLAG_ITEM_SAFARI_ZONE_NORTH_WEST_TM_SOLAR_BEAM              0x446
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL               0x447
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE              0x448
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL              0x449
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM              0x44A
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE                  0x44B
-#define FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY        0x44C
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE    0x44D
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE  0x44E
-#define FLAG_ITEM_ROUTE_121_CARBOS                                  0x44F
-#define FLAG_ITEM_ROUTE_123_ULTRA_BALL                              0x450
-#define FLAG_ITEM_ROUTE_126_GREEN_SHARD                             0x451
-#define FLAG_ITEM_ROUTE_119_HYPER_POTION_2                          0x452
-#define FLAG_ITEM_ROUTE_120_HYPER_POTION                            0x453
-#define FLAG_ITEM_ROUTE_120_NEST_BALL                               0x454
-#define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455
-#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456
-#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0x458
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0x459
-#define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0x45A
-#define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0x45B
-#define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                             0x45C
-#define FLAG_ITEM_PETALBURG_WOODS_PARALYZE_HEAL                     0x45D
-#define FLAG_ITEM_ROUTE_115_GREAT_BALL                              0x45E
-#define FLAG_ITEM_SAFARI_ZONE_NORTH_CALCIUM                         0x45F
-#define FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL                            0x460
-#define FLAG_ITEM_ROUTE_118_HYPER_POTION                            0x461
-#define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                            0x462
-#define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                        0x463
-#define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0x464
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
-#define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
-#define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
-#define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
-#define FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET                           0x46C
-#define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
-#define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
-#define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
+// 野外道具flag
+#define FLAG_ITEM_ROUTE_202_POTION                                  0x3E8 // 202号道路，伤药
+#define FLAG_ITEM_ROUTE_219_ANTIDOTE                                0x3E9 // 219号道路，解毒药
+#define FLAG_ITEM_JUBILIFE_CITY_SCHOOL_X_ATTCK                      0x3EA // 祝庆市(训练家学校)，力量强化
+#define FLAG_ITEM_ROUTE_203_POKE_BALL                               0x3EB // 203号道路，精灵球
+#define FLAG_ITEM_ROUTE_203_REPEL                                   0x3EC // 203号道路，除虫喷雾
+#define FLAG_ITEM_ROUTE_203_X_DEFENSE                               0x3ED // 203号道路，防御强化
+#define FLAG_ITEM_OREBURGH_MINE_1F_X_DEFENSE                        0x3EE // 黑金炭坑(1F)，防御强化
+#define FLAG_ITEM_OREBURGH_MINE_B1F_ESCAPE_ROPE                     0x3EF // 黑金炭坑(B1F)，离洞绳
+#define FLAG_ITEM_OREBURGH_MINE_B1F_POTION                          0x3F0 // 黑金炭坑(B1F)，伤药
+#define FLAG_ITEM_OREBURGH_MINE_OUTSIDE_DIRE_HIT                    0x3F1 // 黑金炭坑(入口)，要害攻击
+#define FLAG_ITEM_OREBURGH_MINE_OUTSIDE_YELLOW_SHARD                0x3F2 // 黑金炭坑(入口)，黄色碎片
+#define FLAG_ITEM_ROUTE_204_HP_UP                                   0x3F3 // 204号道路(南)，HP增强剂
+#define FLAG_ITEM_ROUTE_204_SEA_INCENSE                             0x3F4 // 204号道路(南)，海潮薰香
+#define FLAG_ITEM_ROUTE_204_PARALYZE_HEAL                           0x3F5 // 204号道路(南)，解麻药
+#define FLAG_ITEM_ROUTE_204_AWAKENING                               0x3F6 // 204号道路(北)，解眠药
+#define FLAG_ITEM_ROUTE_204_TM09                                    0x3F7 // 204号道路(北)，TM09"种子机关枪"
+#define FLAG_ITEM_WIND_WORKS_POTION                                 0x3F8 // 山谷发电厂，好伤药
+#define FLAG_ITEM_WIND_WORKS_ELECTIRIZER                            0x3F9 // 山谷发电厂，电力增幅器
+#define FLAG_ITEM_WIND_WORKS_TM24                                   0x3FA // 山谷发电厂，TM24"十万伏特"
+#define FLAG_ITEM_ROUTE_218_X_ACCURACY                              0x3FB // 218号道路，命中强化
+#define FLAG_ITEM_RAVAGED_PATH_POTION                               0x3FC // 荒芜小道，伤药
+#define FLAG_ITEM_RAVAGED_PATH_TM39                                 0x3FD // 荒芜小道，TM39"岩石封锁"
+#define FLAG_ITEM_RAVAGED_PATH_LUCK_INCENSE                         0x3FE // 荒芜小道，幸运薰香
+#define FLAG_ITEM_RAVAGED_PATH_TM03                                 0x4FF // 荒芜小道，TM03"水之波动"
+
+#define FLAG_ITEM_ROUTE_119_ZINC                                    0x400 // 花苑花田，
+#define FLAG_ITEM_ROUTE_119_ELIXIR_1                                0x401 // 花苑花田，
+#define FLAG_ITEM_ROUTE_119_LEAF_STONE                              0x402 // 花苑花田，
+#define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x403 // 花苑花田，
+
+#define FLAG_ITEM_ROUTE_205_X_SP_DEF                                0x404 // 205号道路(南)，特防强化
+#define FLAG_ITEM_ROUTE_205_HEAL_BALL                               0x405 // 205号道路(南)，治愈球
+#define FLAG_ITEM_ROUTE_205_REPEL                                   0x406 // 205号道路(南)，除虫喷雾剂
+#define FLAG_ITEM_ROUTE_205_SUPER_POTION                            0x407 // 205号道路(南)，好伤药
+#define FLAG_ITEM_ROUTE_205_GUARD_SPEC                              0x408 // 205号道路(北)，能力防守
+#define FLAG_ITEM_ETERNA_FOREST_ANTIDOTE                            0x409 // 百代森林(内部)，解毒药
+#define FLAG_ITEM_ETERNA_FOREST_PARALYZE_HEAL                       0x40A // 百代森林(内部)，解麻药
+#define FLAG_ITEM_ETERNA_FOREST_NET_BALL                            0x40B // 百代森林(内部)，捕网球
+#define FLAG_ITEM_ETERNA_FOREST_ETHER                               0x40C // 百代森林(内部)，PP回复
+#define FLAG_ITEM_ETERNA_FOREST_GREEN_SHARD                         0x40D // 百代森林(内部)，绿色碎片
+#define FLAG_ITEM_ETERNA_FOREST_INSECT_PLATE                        0x40E // 百代森林(内部)，玉虫石板
+#define FLAG_ITEM_ETERNA_FOREST_EXTERIOR_SILVER_POWDER              0x40F // 百代森林(外部)，银粉
+#define FLAG_ITEM_ETERNA_FOREST_EXTERIOR_TM82                       0x410 // 百代森林(外部)，TM82"梦话"
+
+#define FLAG_ITEM_OLD_CHATEAU_1F_DINNING_AREA_RARE_CANDY            0x411 // 森之洋馆(1F)(餐厅)，神奇糖果
+#define FLAG_ITEM_OLD_CHATEAU_1F_DINNING_AREA_BIG_PEARL             0x412 // 森之洋馆(1F)(餐厅)，大珍珠
+#define FLAG_ITEM_OLD_CHATEAU_2F_SIDEROOM_OLD_GATEAU                0x413 // 森之洋馆(2F)(书房)，森之羊羹
+#define FLAG_ITEM_OLD_CHATEAU_2F_ROOM_2_DREAD_PLATE                 0x414 // 森之洋馆(2F)(客房2)，恶颜石板
+#define FLAG_ITEM_OLD_CHATEAU_2F_ROOM_5_TM90                        0x415 // 森之洋馆(2F)(客房5)，TM90"替身"
+#define FLAG_ITEM_ETERNA_CITY_SUPER_POTION                          0x416 // 百代市，好伤药
+#define FLAG_ITEM_ETERNA_CITY_TM46                                  0x417 // 百代市，TM46"小偷"
+#define FLAG_ITEM_ETERNA_CITY_DRACO_PLATE                           0x418 // 百代市，龙之石板
+#define FLAG_ITEM_ETERNA_CITY_MOON_STONE                            0x419 // 百代市，月之石
+#define FLAG_ITEM_GALACTIC_ETERNA_BUILDING_2F_X_SPEED               0x41A // 银河百代大楼(2F)，速度强化
+#define FLAG_ITEM_GALACTIC_ETERNA_BUILDING_3F_X_SP_ATK              0x41B // 银河百代大楼(3F)，特攻强化
+#define FLAG_ITEM_GALACTIC_ETERNA_BUILDING_4F_BLUE_SHARD            0x41C // 银河百代大楼(4F)，蓝色碎片
+#define FLAG_ITEM_GALACTIC_ETERNA_BUILDING_4F_REVIVE                0x41D // 银河百代大楼(4F)，活力碎片
+#define FLAG_ITEM_GALACTIC_ETERNA_BUILDING_4F_UPGRADE               0x41E // 银河百代大楼(4F)，升级数据
+#define FLAG_ITEM_ROUTE_211_WEST_TM12                               0x41F // 211号道路(西)，TM12"挑衅"
+#define FLAG_ITEM_ROUTE_206_PP_UP                                   0x420 // 206号道路，PP提升剂
+#define FLAG_ITEM_ROUTE_206_BURN_HEAL                               0x421 // 206号道路，灼伤药
+#define FLAG_ITEM_ROUTE_206_SUPER_REPEL                             0x422 // 206号道路，白银喷雾
+#define FLAG_ITEM_ROUTE_206_POISON_BARB                             0x423 // 206号道路，毒针
+#define FLAG_ITEM_ROUTE_207_POKE_BALL                               0x424 // 207号道路，精灵球[可能去掉]
+#define FLAG_ITEM_ROUTE_207_SUPER_POTION                            0x425 // 207号道路，好伤药
+#define FLAG_ITEM_ROUTE_207_REVIVE                                  0x426 // 207号道路，活力碎片
+#define FLAG_ITEM_ROUTE_207_IRON                                    0x427 // 207号道路，防御增强剂
+#define FLAG_ITEM_ROUTE_207_TIMER_BALL                              0x428 // 207号道路，计时球
+#define FLAG_ITEM_WAYWARD_CAVE_1F_ESCAPE_ROPE                       0x429 // 迷幻洞窟(1F)，离洞绳
+#define FLAG_ITEM_WAYWARD_CAVE_1F_TM32                              0x42A // 迷幻洞窟(1F)，TM32"影子分身"
+#define FLAG_ITEM_WAYWARD_CAVE_1F_RARE_CANDY                        0x42B // 迷幻洞窟(1F)，神奇糖果
+#define FLAG_ITEM_WAYWARD_CAVE_B1F_MAX_ETHER                        0x42C // 迷幻洞窟(B1F)，PP单项全补剂[预留]
+#define FLAG_ITEM_WAYWARD_CAVE_B1F_GRIP_CLAW                        0x42D // 迷幻洞窟(B1F)，紧缠钩爪[预留]
+#define FLAG_ITEM_WAYWARD_CAVE_B1F_MAX_REVIVE                       0x42E // 迷幻洞窟(B1F)，活力块[预留]
+#define FLAG_ITEM_WAYWARD_CAVE_1F_TM26                              0x42F // 迷幻洞窟(1F)，TM26"地震"[预留]
+#define FLAG_ITEM_MT_CORONET_ROUTE_211_1F_ICE_HEAL                  0x430 // 天冠山(211号道路侧)(1F)，解冻药
+#define FLAG_ITEM_MT_CORONET_ROUTE_211_1F_ESCAPE_ROPE               0x431 // 天冠山(211号道路侧)(1F)，离洞绳
+#define FLAG_ITEM_MT_CORONET_ROUTE_211_1F_TM69                      0x432 // 天冠山(211号道路侧)(1F)，TM69"岩石打磨"
+#define FLAG_ITEM_MT_CORONET_ROUTE_211_1F_RARE_CANDY                0x433 // 天冠山(211号道路侧)(1F)，神奇糖果
+#define FLAG_ITEM_MT_CORONET_ROUTE_211_1F_TM02                      0x434 // 天冠山(211号道路侧)(1F)，TM02"龙爪"
+#define FLAG_ITEM_MT_CORONET_B1F_ULTRA_BALL                         0x435 // 天冠山(B1F)，高级球[预留](改成一般宝石？)
+#define FLAG_ITEM_MT_CORONET_B1F_SOFT_SAND                          0x436 // 天冠山(B1F)，柔软沙子[预留]
+#define FLAG_ITEM_MT_CORONET_B1F_LIGHT_CLAY                         0x437 // 天冠山(B1F)，光之黏土[预留]
+#define FLAG_ITEM_MT_CORONET_B1F_MAX_ELIXIR                         0x438 // 天冠山(B1F)，PP多项全补剂[预留]
+#define FLAG_ITEM_MT_CORONET_B1F_REVIVE                             0x439 // 天冠山(B1F)，活力碎片[预留][可能去掉]
+#define FLAG_ITEM_MT_CORONET_B1F_FULL_STORE                         0x43A // 天冠山(B1F)，全复药[预留]
+#define FLAG_ITEM_MT_CORONET_ROUTE_216_1F_NEVER_MELT_ICE            0x43B // 天冠山(216号道路侧)(1F)，不融冰[预留]
+#define FLAG_ITEM_MT_CORONET_ROUTE_207_1F_DAWN_STONE                0x43C // 天冠山(207号道路侧)(1F)，觉醒之石
+#define FLAG_ITEM_MT_CORONET_ROUTE_207_1F_PROTEIN                   0x43D // 天冠山(207号道路侧)(1F)，攻击增强器
+#define FLAG_ITEM_MT_CORONET_2F_MAX_REPEL                           0x43E // 天冠山(2F)，黄金喷雾[预留]
+#define FLAG_ITEM_MT_CORONET_2F_ESCAPE_ROPE                         0x43F // 天冠山(2F)，离洞绳[预留]
+#define FLAG_ITEM_MT_CORONET_2F_TM80                                0x440 // 天冠山(2F)，TM80"岩崩"[预留]
+#define FLAG_ITEM_MT_CORONET_2F_MAX_REVIVE                          0x441 // 天冠山(2F)，活力块[预留]
+#define FLAG_ITEM_MT_CORONET_4F_SUN_STONE                           0x442 // 天冠山(4F)，日之石[预留]
+#define FLAG_ITEM_MT_CORONET_4F_STONE_PLATE                         0x443 // 天冠山(4F)，岩石石板[预留]
+#define FLAG_ITEM_MT_CORONET_4F_PP_UP                               0x444 // 天冠山(4F)，PP提升剂[预留][暂定]
+#define FLAG_ITEM_MT_CORONET_4F_NUGGET                              0x445 // 天冠山(4F)，金珠[预留]
+#define FLAG_ITEM_MT_CORONET_MOUNTAINSIDE_ICE_STONE                 0x446 // 天冠山(山腰)，冰之石[预留]
+#define FLAG_ITEM_MT_CORONET_MOUNTAINSIDE_MOON_STONE                0x447 // 天冠山(山腰)，月之石[预留]
+#define FLAG_ITEM_MT_CORONET_MOUNTAINSIDE_STAR_PIECE                0x448 // 天冠山(山腰)，星星碎片[预留]
+#define FLAG_ITEM_MT_CORONET_5F_STARDUST                            0x449 // 天冠山(5F)，星星沙子[预留]
+#define FLAG_ITEM_ROUTE_208_GREAT_BALL                              0x44A // 208号道路，超级球[可能去掉]
+#define FLAG_ITEM_ROUTE_208_ETHER                                   0x44B // 208号道路，PP单项小补剂
+#define FLAG_ITEM_ROUTE_208_CARBOS                                  0x44C // 208号道路，速度增强剂
+#define FLAG_ITEM_AMITY_SQUARE_ITEM_TM43                            0x44D // 互动广场，TM43"伏特替换"
+#define FLAG_ITEM_AMITY_SQUARE_ITEM_TM45                            0x44E // 互动广场，TM45"迷人"
+#define FLAG_ITEM_AMITY_SQUARE_ITEM_AMULET_COIN                     0x44F // 互动广场，护符金币
+#define FLAG_ITEM_AMITY_SQUARE_ITEM_SPOOKY_PLATE                    0x450 // 互动广场，妖怪石板
+#define FLAG_ITEM_ROUTE_209_TM19                                    0x451 // 209号道路，TM19"终极吸取"
+#define FLAG_ITEM_ROUTE_209_TM47                                    0x452 // 209号道路，TM47"钢翼"
+#define FLAG_ITEM_ROUTE_209_CALCIUM                                 0x453 // 209号道路，特攻增强剂
+#define FLAG_ITEM_ROUTE_209_GREAT_BALL                              0x454 // 209号道路，超级球
+#define FLAG_ITEM_ROUTE_209_HYPER_POTION                            0x455 // 209号道路，厉害伤药
+#define FLAG_ITEM_ROUTE_209_ETHER                                   0x456 // 209号道路，PP单项小补剂[可能去掉，换隐藏道具]
+#define FLAG_LOST_TOWER_2F_OVAL_STONE                               0x457 // 迷失塔(2F)，浑圆之石
+#define FLAG_LOST_TOWER_3F_REVIVE                                   0x458 // 迷失塔(3F)，活力碎片
+#define FLAG_LOST_TOWER_4F_LAX_INCENSE                              0x459 // 迷失塔(4F)，悠闲薰香
+#define FLAG_ITEM_SOLACEON_TOWN_PP_UP                               0x45A // 随意镇，PP提升剂
+#define FLAG_ITEM_SOLACEON_TOWN_RARE_CANDY                          0x45B // 随意镇，神奇糖果
+#define FLAG_ITEM_SOLACEON_RUINS_7TH_BIG_ROOM_GREEN_SHARD           0x45C // 随意遗迹(第7个大房间)，绿色碎片
+#define FLAG_ITEM_SOLACEON_RUINS_7TH_MIND_PLATE                     0x45D // 随意遗迹(第7个大房间)，神奇石板
+#define FLAG_ITEM_SOLACEON_RUINS_7TH_ODD_INCENSE                    0x45E // 随意遗迹(第7个大房间)，奇异薰香
+#define FLAG_ITEM_ROUTE_210_SOUTH_SUPER_REPEL                       0x45F // 210号道路(南)，白银喷雾
+#define FLAG_ITEM_ROUTE_215_MAX_ETHER                               0x460 // 215号道路，PP单项全补剂
+#define FLAG_ITEM_ROUTE_215_FIST_PLATE                              0x461 // 215号道路，拳头石板
+#define FLAG_ITEM_ROUTE_215_BLUE_SHARD                              0x462 // 215号道路，蓝色碎片
+#define FLAG_ITEM_ROUTE_215_HP_UP                                   0x463 // 215号道路，HP增强剂
+#define FLAG_ITEM_ROUTE_215_TM34                                    0x464 // 215号道路，TM34"电击波"
+#define FLAG_ITEM_ROUTE_215_FULL_HEAL                               0x465 // 215号道路，万灵药
+#define FLAG_ITEM_VEILSTONE_CITY_STAR_PIECE                         0x466 // 帷幕市，星星碎片
+#define FLAG_ITEM_VEILSTONE_CITY_FULL_INCENSE                       0x467 // 帷幕市，饱腹薰香(需要攀岩)
+#define FLAG_ITEM_VEILSTONE_CITY_RARE_CANDY                         0x468 // 帷幕市(银河帷幕大楼)，神奇糖果[预留]
+#define FLAG_ITEM_ROUTE_214_RED_SHARD                               0x469 // 214号道路，红色碎片
+#define FLAG_ITEM_ROUTE_214_BIG_ROOT                                0x46A // 214号道路，大根茎
+#define FLAG_ITEM_ROUTE_214_MAX_REPEL                               0x46B // 214号道路，黄金喷雾
+#define FLAG_ITEM_ROUTE_214_MAGMARIZER                              0x46C // 214号道路，熔岩增幅器
+#define FLAG_ITEM_ROUTE_214_RARE_CANDY                              0x46D // 214号道路，神奇糖果
+#define FLAG_ITEM_GALACTIC_WAREHOUSE_1F_DUSK_STONE                  0x46E // 银河仓库(1F)，暗之石
+#define FLAG_ITEM_VALOR_LAKEFRONT_ULTRA_BALL                        0x46F // 立志湖畔，高级球
+
+// 还剩128个名额
 #define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
-#define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
+#define FLAG_UNUSED_0x471                                           0x471 // Unused Flag
 #define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
 #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
@@ -1222,7 +1345,7 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
+#define FLAG_EXP_SHARE                                              0x493 // 学习装置打开flag
 #define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
 #define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
 #define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
@@ -1353,18 +1476,18 @@
 #define FLAG_UNUSED_0x863                            (SYSTEM_FLAGS + 0x3) // Unused Flag
 #define FLAG_SYS_GAME_CLEAR                          (SYSTEM_FLAGS + 0x4)
 #define FLAG_SYS_CHAT_USED                           (SYSTEM_FLAGS + 0x5)
-#define FLAG_UNLOCKED_TRENDY_SAYINGS                 (SYSTEM_FLAGS + 0x6)
+#define FLAG_SYS_HIPSTER_MEET                        (SYSTEM_FLAGS + 0x6)
 
 // Badges
-#define FLAG_BADGE01_GET                      (SYSTEM_FLAGS + 0x7)
-#define FLAG_BADGE02_GET                      (SYSTEM_FLAGS + 0x8)
-#define FLAG_BADGE03_GET                      (SYSTEM_FLAGS + 0x9)
-#define FLAG_BADGE04_GET                      (SYSTEM_FLAGS + 0xA)
-#define FLAG_BADGE05_GET                      (SYSTEM_FLAGS + 0xB)
-#define FLAG_BADGE06_GET                      (SYSTEM_FLAGS + 0xC)
-#define FLAG_BADGE07_GET                      (SYSTEM_FLAGS + 0xD)
-#define FLAG_BADGE08_GET                      (SYSTEM_FLAGS + 0xE)
-#define NUM_BADGES                            (1 + FLAG_BADGE08_GET - FLAG_BADGE01_GET)
+#define FLAG_BADGE01_GET                             (SYSTEM_FLAGS + 0x7)
+#define FLAG_BADGE02_GET                             (SYSTEM_FLAGS + 0x8)
+#define FLAG_BADGE03_GET                             (SYSTEM_FLAGS + 0x9)
+#define FLAG_BADGE04_GET                             (SYSTEM_FLAGS + 0xA)
+#define FLAG_BADGE05_GET                             (SYSTEM_FLAGS + 0xB)
+#define FLAG_BADGE06_GET                             (SYSTEM_FLAGS + 0xC)
+#define FLAG_BADGE07_GET                             (SYSTEM_FLAGS + 0xD)
+#define FLAG_BADGE08_GET                             (SYSTEM_FLAGS + 0xE)
+#define NUM_BADGES                                   (1 + FLAG_BADGE08_GET - FLAG_BADGE01_GET)
 
 // Towns and Cities
 #define FLAG_VISITED_LITTLEROOT_TOWN                (SYSTEM_FLAGS + 0xF)
@@ -1397,7 +1520,6 @@
 
 #define FLAG_SYS_USE_FLASH                          (SYSTEM_FLAGS + 0x28)
 #define FLAG_SYS_USE_STRENGTH                       (SYSTEM_FLAGS + 0x29)
-// Sets abnormal weather on maps that check for it
 #define FLAG_SYS_WEATHER_CTRL                       (SYSTEM_FLAGS + 0x2A)
 #define FLAG_SYS_CYCLING_ROAD                       (SYSTEM_FLAGS + 0x2B)
 #define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C)
@@ -1538,67 +1660,77 @@
 #define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
 #define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
 #define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
-#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
-#define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
-#define FLAG_UNUSED_0x906                           (SYSTEM_FLAGS + 0xA6) // Unused Flag
-#define FLAG_UNUSED_0x907                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
-#define FLAG_UNUSED_0x908                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
-#define FLAG_UNUSED_0x909                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
-#define FLAG_UNUSED_0x90A                           (SYSTEM_FLAGS + 0xAA) // Unused Flag
-#define FLAG_UNUSED_0x90B                           (SYSTEM_FLAGS + 0xAB) // Unused Flag
-#define FLAG_UNUSED_0x90C                           (SYSTEM_FLAGS + 0xAC) // Unused Flag
-#define FLAG_UNUSED_0x90D                           (SYSTEM_FLAGS + 0xAD) // Unused Flag
-#define FLAG_UNUSED_0x90E                           (SYSTEM_FLAGS + 0xAE) // Unused Flag
-#define FLAG_UNUSED_0x90F                           (SYSTEM_FLAGS + 0xAF) // Unused Flag
-#define FLAG_UNUSED_0x910                           (SYSTEM_FLAGS + 0xB0) // Unused Flag
-#define FLAG_UNUSED_0x911                           (SYSTEM_FLAGS + 0xB1) // Unused Flag
-#define FLAG_UNUSED_0x912                           (SYSTEM_FLAGS + 0xB2) // Unused Flag
-#define FLAG_UNUSED_0x913                           (SYSTEM_FLAGS + 0xB3) // Unused Flag
-#define FLAG_UNUSED_0x914                           (SYSTEM_FLAGS + 0xB4) // Unused Flag
-#define FLAG_UNUSED_0x915                           (SYSTEM_FLAGS + 0xB5) // Unused Flag
-#define FLAG_UNUSED_0x916                           (SYSTEM_FLAGS + 0xB6) // Unused Flag
-#define FLAG_UNUSED_0x917                           (SYSTEM_FLAGS + 0xB7) // Unused Flag
-#define FLAG_UNUSED_0x918                           (SYSTEM_FLAGS + 0xB8) // Unused Flag
-#define FLAG_UNUSED_0x919                           (SYSTEM_FLAGS + 0xB9) // Unused Flag
-#define FLAG_UNUSED_0x91A                           (SYSTEM_FLAGS + 0xBA) // Unused Flag
-#define FLAG_UNUSED_0x91B                           (SYSTEM_FLAGS + 0xBB) // Unused Flag
-#define FLAG_UNUSED_0x91C                           (SYSTEM_FLAGS + 0xBC) // Unused Flag
-#define FLAG_UNUSED_0x91D                           (SYSTEM_FLAGS + 0xBD) // Unused Flag
-#define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
-#define FLAG_UNUSED_0x91F                           (SYSTEM_FLAGS + 0xBF) // Unused Flag
+
+// 未知图腾Flag
+// 记录每种未知图腾的捕捉情况
+// 【暂时这么设置，以后可能会改成其他Flag。这一块原来是Unused Flag】
+#define UNOWN_CAUGHT_FLAGS_START                    FLAG_UNUSED_0x903 + 1
+#define FLAG_CAUGHT_UNOWN_A                         (UNOWN_CAUGHT_FLAGS_START + 0) // 0x904
+#define FLAG_CAUGHT_UNOWN_B                         (UNOWN_CAUGHT_FLAGS_START + 1) // 0x905
+#define FLAG_CAUGHT_UNOWN_C                         (UNOWN_CAUGHT_FLAGS_START + 2) // 0x906
+#define FLAG_CAUGHT_UNOWN_D                         (UNOWN_CAUGHT_FLAGS_START + 3) // 0x907
+#define FLAG_CAUGHT_UNOWN_E                         (UNOWN_CAUGHT_FLAGS_START + 4) // 0x908
+#define FLAG_CAUGHT_UNOWN_F                         (UNOWN_CAUGHT_FLAGS_START + 5) // 0x909
+#define FLAG_CAUGHT_UNOWN_G                         (UNOWN_CAUGHT_FLAGS_START + 6) // 0x90A
+#define FLAG_CAUGHT_UNOWN_H                         (UNOWN_CAUGHT_FLAGS_START + 7) // 0x90B
+#define FLAG_CAUGHT_UNOWN_I                         (UNOWN_CAUGHT_FLAGS_START + 8) // 0x90C
+#define FLAG_CAUGHT_UNOWN_J                         (UNOWN_CAUGHT_FLAGS_START + 9) // 0x90D
+#define FLAG_CAUGHT_UNOWN_K                         (UNOWN_CAUGHT_FLAGS_START + 10) // 0x90E
+#define FLAG_CAUGHT_UNOWN_L                         (UNOWN_CAUGHT_FLAGS_START + 11) // 0x90F
+#define FLAG_CAUGHT_UNOWN_M                         (UNOWN_CAUGHT_FLAGS_START + 12) // 0x910
+#define FLAG_CAUGHT_UNOWN_N                         (UNOWN_CAUGHT_FLAGS_START + 13) // 0x911
+#define FLAG_CAUGHT_UNOWN_O                         (UNOWN_CAUGHT_FLAGS_START + 14) // 0x912
+#define FLAG_CAUGHT_UNOWN_P                         (UNOWN_CAUGHT_FLAGS_START + 15) // 0x913
+#define FLAG_CAUGHT_UNOWN_Q                         (UNOWN_CAUGHT_FLAGS_START + 16) // 0x914
+#define FLAG_CAUGHT_UNOWN_R                         (UNOWN_CAUGHT_FLAGS_START + 17) // 0x915
+#define FLAG_CAUGHT_UNOWN_S                         (UNOWN_CAUGHT_FLAGS_START + 18) // 0x916
+#define FLAG_CAUGHT_UNOWN_T                         (UNOWN_CAUGHT_FLAGS_START + 19) // 0x917
+#define FLAG_CAUGHT_UNOWN_U                         (UNOWN_CAUGHT_FLAGS_START + 20) // 0x918
+#define FLAG_CAUGHT_UNOWN_V                         (UNOWN_CAUGHT_FLAGS_START + 21) // 0x919
+#define FLAG_CAUGHT_UNOWN_W                         (UNOWN_CAUGHT_FLAGS_START + 22) // 0x91A
+#define FLAG_CAUGHT_UNOWN_X                         (UNOWN_CAUGHT_FLAGS_START + 23) // 0x91B
+#define FLAG_CAUGHT_UNOWN_Y                         (UNOWN_CAUGHT_FLAGS_START + 24) // 0x91C
+#define FLAG_CAUGHT_UNOWN_Z                         (UNOWN_CAUGHT_FLAGS_START + 25) // 0x91D
+#define FLAG_CAUGHT_UNOWN_EMARK                     (UNOWN_CAUGHT_FLAGS_START + 26) // 0x91E
+#define FLAG_CAUGHT_UNOWN_QMARK                     (UNOWN_CAUGHT_FLAGS_START + 27) // 0x91F
+#define FLAG_UNUSED_0x91F                           (UNOWN_CAUGHT_FLAGS_START + 27) // 0x91F
 
 // Daily Flags
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
 #define DAILY_FLAGS_START                           (FLAG_UNUSED_0x91F + (8 - FLAG_UNUSED_0x91F % 8))
-#define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
-#define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
+#define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0) // Unused Flag
+#define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1) // 华丽大赛会场，每天赠送一个桃桃果(仅身上没树果时)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
-#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
-#define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
-#define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
-#define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag
-#define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7)  // Unused Flag
-#define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8)  // Unused Flag
-#define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9)  // Unused Flag
+#define FLAG_FRIDAY_VALLY_WINDWORKS_DRIFLOON        (DAILY_FLAGS_START + 0x3) // 山谷发电厂，每周五能定点捕捉飘飘球(FLAG_UNUSED_0x923)
+#define FLAG_MONDAY_TROPHY_GARDEN_FURFROU           (DAILY_FLAGS_START + 0x4) // 自豪的后院，每周一能定点捕捉多丽米亚(FLAG_UNUSED_0x924)
+#define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5) // Unused Flag
+#define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6) // Unused Flag
+#define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7) // Unused Flag
+#define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8) // Unused Flag
+#define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9) // Unused Flag
 #define FLAG_DAILY_PICKED_LOTO_TICKET               (DAILY_FLAGS_START + 0xA)
-#define FLAG_DAILY_ROUTE_114_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xB)
-#define FLAG_DAILY_ROUTE_111_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xC)
-#define FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY      (DAILY_FLAGS_START + 0xD)
-#define FLAG_DAILY_ROUTE_120_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xE)
-#define FLAG_DAILY_LILYCOVE_RECEIVED_BERRY          (DAILY_FLAGS_START + 0xF)
-#define FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY       (DAILY_FLAGS_START + 0x10)
-#define FLAG_DAILY_BERRY_MASTERS_WIFE               (DAILY_FLAGS_START + 0x11)
-#define FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY        (DAILY_FLAGS_START + 0x12)
-#define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
+#define FLAG_DAILY_ROUTE_114_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xB) // 114号道路：每天随机赠送一种树果(No.16蔓莓果~No.20西梨果)(原版宝石)
+#define FLAG_DAILY_ROUTE_111_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xC) // 111号道路：每天随机赠送一个蔓莓果(原版宝石)
+#define FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY      (DAILY_FLAGS_START + 0xD) // 208号道路(树果爷爷)：每天随机赠送赠送一种树果(No.16蔓莓果~No.26茄番果)
+#define FLAG_DAILY_ROUTE_120_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xE) // 120号道路：每天根据训练家ID，随机赠送一种树果(No.11勿花果~No.15芭亚果)(原版宝石)
+#define FLAG_DAILY_LILYCOVE_RECEIVED_BERRY          (DAILY_FLAGS_START + 0xF) // 水静市：每天随机赠送一种树果(No.1樱子果~No.10文柚果)(原版宝石)
+#define FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY       (DAILY_FLAGS_START + 0x10) // 花花世界花店：随机赠送一种树果(No.1樱子果~No.8柿仔果)
+#define FLAG_DAILY_BERRY_MASTERS_WIFE               (DAILY_FLAGS_START + 0x11) // 123号道路(树果爷爷的太太)：每天根据主角说出的词语，赠送对应的树果(原版宝石)
+                                                                               // 说出5种特定词语：根据内容赠送一种树果(No.31刺角果~No.35靛莓果)
+                                                                               // 说出其他词语：随机赠送一种树果(No.1樱子果~No.10文柚果)
+#define FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY        (DAILY_FLAGS_START + 0x12) // 琉璃市(小桐)：每天随机赠送两种树果(原版宝石)
+                                                                               // 先从"No.21榴石果~No.30檬柠果"中随机赠送一种
+                                                                               // 再从"No.11勿花果、No.15芭亚果"中随机赠送一种
+#define FLAG_DAILY_AMITY_SQUARE_RECEIVED_BERRY      (DAILY_FLAGS_START + 0x13) // 互动广场：每天随机赠送一种的树果(No.27玉黍果~No.35柿仔果，赠送5个)(FLAG_UNUSED_0x933)
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
+#define FLAG_DAILY_CAFE_CABIN_RECEVIED_TREAT        (DAILY_FLAGS_START + 0x15) // 山间小屋咖啡馆：每天可以和女服务生对战一次，战胜后能随机获得一种甜品(FLAG_UNUSED_0x935)
+#define FLAG_DAILY_CAFE_CABIN_DRINK_WITH_POKEMON    (DAILY_FLAGS_START + 0x16) // 山间小屋咖啡馆：每天首次与宝可梦共享饮品时，能提升所有宝可梦的亲密度(FLAG_UNUSED_0x936)
+#define FLAG_DAILY_NEWS_PAPER_APPECT_MISSION        (DAILY_FLAGS_START + 0x17) // 随意镇(宝可梦报社)：主编每天会指派一次"出示指定宝可梦"的任务(FLAG_UNUSED_0x937)
+#define FLAG_DAILY_NEWS_PAPER_COMPLETE_MISSION      (DAILY_FLAGS_START + 0x18) // 随意镇(宝可梦报社)：每天能完成一次"出示指定宝可梦"的任务(FLAG_UNUSED_0x937)
+#define FLAG_DAILY_VEILSTONE_MASSAGE                (DAILY_FLAGS_START + 0x19) // 帷幕市：每天能给一只宝可梦按摩一次
+#define FLAG_DAILY_RIBBON_SYN_MASSAGE               (DAILY_FLAGS_START + 0x1A) // 名胜区(奖章尊享会)：每天能给所有宝可梦按摩一次
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
 #define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
 #define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
 #define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
@@ -1637,7 +1769,6 @@
 #define FLAG_UNUSED_0x95E                           (DAILY_FLAGS_START + 0x3E) // Unused Flag
 #define FLAG_UNUSED_0x95F                           (DAILY_FLAGS_START + 0x3F) // Unused Flag
 #define DAILY_FLAGS_END                             (FLAG_UNUSED_0x95F + (7 - FLAG_UNUSED_0x95F % 8))
-#define NUM_DAILY_FLAGS                             (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
 
 #define FLAGS_COUNT (DAILY_FLAGS_END + 1)
 
@@ -1648,21 +1779,329 @@
 #define FLAG_ENABLE_MULTI_CORRIDOR_DOOR         (SPECIAL_FLAGS_START + 0x2)
 #define FLAG_SPECIAL_FLAG_UNUSED_0x4003         (SPECIAL_FLAGS_START + 0x3) // Unused Flag
 #define FLAG_STORING_ITEMS_IN_PYRAMID_BAG       (SPECIAL_FLAGS_START + 0x4)
-#define FLAG_SAFE_FOLLOWER_MOVEMENT             (SPECIAL_FLAGS_START + 0x5) // When set, applymovement does not put the follower inside a pokeball
-                                                                            // Also, scripted movements on the player will move follower(s), too
 // FLAG_SPECIAL_FLAG_0x4005 - 0x407F also exist and are unused
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
-#define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
 
-// Temp flag aliases
+
+// Expansion-only flag names appended after Project-DP.
+#define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
+#define FLAG_UNUSED_0x025    0x25 // Unused Flag
+#define FLAG_UNUSED_0x026    0x26 // Unused Flag
+#define FLAG_UNUSED_0x027    0x27 // Unused Flag
+#define FLAG_UNUSED_0x028    0x28 // Unused Flag
+#define FLAG_UNUSED_0x029    0x29 // Unused Flag
+#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
+#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
+#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
+#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
+#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
+#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
+#define FLAG_UNUSED_0x030    0x30 // Unused Flag
+#define FLAG_UNUSED_0x031    0x31 // Unused Flag
+#define FLAG_UNUSED_0x032    0x32 // Unused Flag
+#define FLAG_UNUSED_0x033    0x33 // Unused Flag
+#define FLAG_UNUSED_0x034    0x34 // Unused Flag
+#define FLAG_UNUSED_0x035    0x35 // Unused Flag
+#define FLAG_UNUSED_0x036    0x36 // Unused Flag
+#define FLAG_UNUSED_0x037    0x37 // Unused Flag
+#define FLAG_UNUSED_0x038    0x38 // Unused Flag
+#define FLAG_UNUSED_0x039    0x39 // Unused Flag
+#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
+#define FLAG_RECEIVED_HM_STRENGTH            0x6A
+#define FLAG_RECEIVED_HM_ROCK_SMASH          0x6B
+#define FLAG_RECEIVED_HM_FLASH               0x6D
+#define FLAG_RECEIVED_HM_FLY                 0x6E
+#define FLAG_RECEIVED_TM_BRICK_BREAK         0x79
+#define FLAG_RECEIVED_HM_SURF                0x7A
+#define FLAG_RECEIVED_HM_DIVE                0x7B
+#define FLAG_RECEIVED_POTION_OLDALE          0x84
+#define FLAG_RECEIVED_HM_CUT                 0x89
+#define FLAG_RECEIVED_TM_ROCK_TOMB           0xA5
+#define FLAG_RECEIVED_TM_BULK_UP             0xA6
+#define FLAG_RECEIVED_TM_SHOCK_WAVE          0xA7
+#define FLAG_RECEIVED_TM_OVERHEAT            0xA8
+#define FLAG_RECEIVED_TM_FACADE              0xA9
+#define FLAG_RECEIVED_TM_AERIAL_ACE          0xAA
+#define FLAG_RECEIVED_TM_CALM_MIND           0xAB
+#define FLAG_RECEIVED_TM_WATER_PULSE         0xAC
+#define FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON 0xD1
+#define FLAG_RECEIVED_TM_RETURN              0xE5
+#define FLAG_RECEIVED_TM_SLUDGE_BOMB         0xE6
+#define FLAG_RECEIVED_TM_ROAR                0xE7
+#define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
+#define FLAG_RECEIVED_TM_REST                0xEA
+#define FLAG_RECEIVED_TM_ATTRACT             0xEB
+#define FLAG_RECEIVED_TM_SNATCH              0x104
+#define FLAG_RECEIVED_TM_DIG                 0x105
+#define FLAG_RECEIVED_TM_BULLET_SEED         0x106
+#define FLAG_RECEIVED_TM_HIDDEN_POWER        0x108
+#define FLAG_RECEIVED_TM_TORMENT             0x109
+#define FLAG_RECEIVED_TM_THIEF               0x10D
+#define FLAG_RECEIVED_HM_WATERFALL           0x138
+#define TRAINER_REGISTERED_FLAGS_START       0x15C
+#define FLAG_REGISTERED_ROSE                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROSE)
+#define FLAG_REGISTERED_ANDRES               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ANDRES)
+#define FLAG_REGISTERED_DUSTY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DUSTY)
+#define FLAG_REGISTERED_LOLA                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_LOLA)
+#define FLAG_REGISTERED_RICKY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_RICKY)
+#define FLAG_REGISTERED_LILA_AND_ROY         (TRAINER_REGISTERED_FLAGS_START + REMATCH_LILA_AND_ROY)
+#define FLAG_REGISTERED_CRISTIN              (TRAINER_REGISTERED_FLAGS_START + REMATCH_CRISTIN)
+#define FLAG_REGISTERED_BROOKE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BROOKE)
+#define FLAG_REGISTERED_WILTON               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WILTON)
+#define FLAG_REGISTERED_VALERIE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_VALERIE)
+#define FLAG_REGISTERED_CINDY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_CINDY)
+#define FLAG_REGISTERED_THALIA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_THALIA)
+#define FLAG_REGISTERED_JESSICA              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JESSICA)
+#define FLAG_REGISTERED_WINSTON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WINSTON)
+#define FLAG_REGISTERED_STEVE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_STEVE)
+#define FLAG_REGISTERED_TONY                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_TONY)
+#define FLAG_REGISTERED_NOB                  (TRAINER_REGISTERED_FLAGS_START + REMATCH_NOB)
+#define FLAG_REGISTERED_KOJI                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_KOJI)
+#define FLAG_REGISTERED_FERNANDO             (TRAINER_REGISTERED_FLAGS_START + REMATCH_FERNANDO)
+#define FLAG_REGISTERED_DALTON               (TRAINER_REGISTERED_FLAGS_START + REMATCH_DALTON)
+#define FLAG_REGISTERED_BERNIE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BERNIE)
+#define FLAG_REGISTERED_ETHAN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_ETHAN)
+#define FLAG_REGISTERED_JOHN_AND_JAY         (TRAINER_REGISTERED_FLAGS_START + REMATCH_JOHN_AND_JAY)
+#define FLAG_REGISTERED_JEFFREY              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JEFFREY)
+#define FLAG_REGISTERED_CAMERON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_CAMERON)
+#define FLAG_REGISTERED_JACKI                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JACKI)
+#define FLAG_REGISTERED_WALTER               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALTER)
+#define FLAG_REGISTERED_KAREN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_KAREN)
+#define FLAG_REGISTERED_JERRY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JERRY)
+#define FLAG_REGISTERED_ANNA_AND_MEG         (TRAINER_REGISTERED_FLAGS_START + REMATCH_ANNA_AND_MEG)
+#define FLAG_REGISTERED_ISABEL               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISABEL)
+#define FLAG_REGISTERED_MIGUEL               (TRAINER_REGISTERED_FLAGS_START + REMATCH_MIGUEL)
+#define FLAG_REGISTERED_TIMOTHY              (TRAINER_REGISTERED_FLAGS_START + REMATCH_TIMOTHY)
+#define FLAG_REGISTERED_SHELBY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SHELBY)
+#define FLAG_REGISTERED_CALVIN               (TRAINER_REGISTERED_FLAGS_START + REMATCH_CALVIN)
+#define FLAG_REGISTERED_ELLIOT               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ELLIOT)
+#define FLAG_REGISTERED_ISAIAH               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISAIAH)
+#define FLAG_REGISTERED_MARIA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_MARIA)
+#define FLAG_REGISTERED_ABIGAIL              (TRAINER_REGISTERED_FLAGS_START + REMATCH_ABIGAIL)
+#define FLAG_REGISTERED_DYLAN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DYLAN)
+#define FLAG_REGISTERED_KATELYN              (TRAINER_REGISTERED_FLAGS_START + REMATCH_KATELYN)
+#define FLAG_REGISTERED_BENJAMIN             (TRAINER_REGISTERED_FLAGS_START + REMATCH_BENJAMIN)
+#define FLAG_REGISTERED_PABLO                (TRAINER_REGISTERED_FLAGS_START + REMATCH_PABLO)
+#define FLAG_REGISTERED_NICOLAS              (TRAINER_REGISTERED_FLAGS_START + REMATCH_NICOLAS)
+#define FLAG_REGISTERED_ROBERT               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROBERT)
+#define FLAG_REGISTERED_LAO                  (TRAINER_REGISTERED_FLAGS_START + REMATCH_LAO)
+#define FLAG_REGISTERED_CYNDY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_CYNDY)
+#define FLAG_REGISTERED_MADELINE             (TRAINER_REGISTERED_FLAGS_START + REMATCH_MADELINE)
+#define FLAG_REGISTERED_JENNY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JENNY)
+#define FLAG_REGISTERED_DIANA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DIANA)
+#define FLAG_REGISTERED_AMY_AND_LIV          (TRAINER_REGISTERED_FLAGS_START + REMATCH_AMY_AND_LIV)
+#define FLAG_REGISTERED_ERNEST               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ERNEST)
+#define FLAG_REGISTERED_CORY                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_CORY)
+#define FLAG_REGISTERED_EDWIN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_EDWIN)
+#define FLAG_REGISTERED_LYDIA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_LYDIA)
+#define FLAG_REGISTERED_ISAAC                (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISAAC)
+#define FLAG_REGISTERED_GABRIELLE            (TRAINER_REGISTERED_FLAGS_START + REMATCH_GABRIELLE)
+#define FLAG_REGISTERED_CATHERINE            (TRAINER_REGISTERED_FLAGS_START + REMATCH_CATHERINE)
+#define FLAG_REGISTERED_JACKSON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JACKSON)
+#define FLAG_REGISTERED_HALEY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_HALEY)
+#define FLAG_REGISTERED_JAMES                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JAMES)
+#define FLAG_REGISTERED_TRENT                (TRAINER_REGISTERED_FLAGS_START + REMATCH_TRENT)
+#define FLAG_REGISTERED_SAWYER               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SAWYER)
+#define FLAG_REGISTERED_KIRA_AND_DAN         (TRAINER_REGISTERED_FLAGS_START + REMATCH_KIRA_AND_DAN)
+#define FLAG_REGISTERED_WALLY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLY_VR)
+#define FLAG_REGISTERED_ROXANNE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROXANNE)
+#define FLAG_REGISTERED_BRAWLY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BRAWLY)
+#define FLAG_REGISTERED_WATTSON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WATTSON)
+#define FLAG_REGISTERED_FLANNERY             (TRAINER_REGISTERED_FLAGS_START + REMATCH_FLANNERY)
+#define FLAG_REGISTERED_NORMAN               (TRAINER_REGISTERED_FLAGS_START + REMATCH_NORMAN)
+#define FLAG_REGISTERED_WINONA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WINONA)
+#define FLAG_REGISTERED_TATE_AND_LIZA        (TRAINER_REGISTERED_FLAGS_START + REMATCH_TATE_AND_LIZA)
+#define FLAG_REGISTERED_JUAN                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_JUAN)
+#define FLAG_REGISTERED_SIDNEY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SIDNEY)
+#define FLAG_REGISTERED_PHOEBE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_PHOEBE)
+#define FLAG_REGISTERED_GLACIA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_GLACIA)
+#define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
+#define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
+#define FLAG_MOVE_TUTOR_TAUGHT_SWAGGER       0x1B1
+#define FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM            (FLAG_HIDDEN_ITEMS_START + 0x1E)
+#define FLAG_HIDDEN_ITEM_ROUTE_114_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x2A)
+#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
+#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_HIDE_FALLARBOR_POKEMON_CENTER_LANETTE                  0x367
+#define FLAG_ITEM_ROUTE_102_POTION                                  0x3E8
+#define FLAG_ITEM_ROUTE_116_X_SPECIAL                               0x3E9
+#define FLAG_ITEM_ROUTE_104_PP_UP                                   0x3EA
+#define FLAG_ITEM_ROUTE_105_IRON                                    0x3EB
+#define FLAG_ITEM_ROUTE_106_PROTEIN                                 0x3EC
+#define FLAG_ITEM_ROUTE_109_PP_UP                                   0x3ED
+#define FLAG_ITEM_ROUTE_110_RARE_CANDY                              0x3EE
+#define FLAG_ITEM_ROUTE_110_DIRE_HIT                                0x3EF
+#define FLAG_ITEM_ROUTE_111_TM_SANDSTORM                            0x3F0
+#define FLAG_ITEM_ROUTE_111_STARDUST                                0x3F1
+#define FLAG_ITEM_ROUTE_111_HP_UP                                   0x3F2
+#define FLAG_ITEM_ROUTE_112_NUGGET                                  0x3F3
+#define FLAG_ITEM_ROUTE_113_MAX_ETHER                               0x3F4
+#define FLAG_ITEM_ROUTE_113_SUPER_REPEL                             0x3F5
+#define FLAG_ITEM_ROUTE_114_RARE_CANDY                              0x3F6
+#define FLAG_ITEM_ROUTE_114_PROTEIN                                 0x3F7
+#define FLAG_ITEM_ROUTE_115_SUPER_POTION                            0x3F8
+#define FLAG_ITEM_ROUTE_115_TM_FOCUS_PUNCH                          0x3F9
+#define FLAG_ITEM_ROUTE_115_IRON                                    0x3FA
+#define FLAG_ITEM_ROUTE_116_ETHER                                   0x3FB
+#define FLAG_ITEM_ROUTE_116_REPEL                                   0x3FC
+#define FLAG_ITEM_ROUTE_116_HP_UP                                   0x3FD
+#define FLAG_ITEM_ROUTE_117_GREAT_BALL                              0x3FE
+#define FLAG_ITEM_ROUTE_117_REVIVE                                  0x3FF
+#define FLAG_ITEM_ROUTE_119_SUPER_REPEL                             0x400
+#define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405
+#define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406
+#define FLAG_ITEM_ROUTE_120_FULL_HEAL                               0x407
+#define FLAG_ITEM_ROUTE_123_CALCIUM                                 0x408
+#define FLAG_ITEM_ROUTE_123_RARE_CANDY                              0x409 // Unused Flag, leftover from R/S. In Emerald this is a hidden item and uses a different flag
+#define FLAG_ITEM_ROUTE_127_ZINC                                    0x40A
+#define FLAG_ITEM_ROUTE_127_CARBOS                                  0x40B
+#define FLAG_ITEM_ROUTE_132_RARE_CANDY                              0x40C
+#define FLAG_ITEM_ROUTE_133_BIG_PEARL                               0x40D
+#define FLAG_ITEM_ROUTE_133_STAR_PIECE                              0x40E
+#define FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE                         0x40F
+#define FLAG_ITEM_PETALBURG_CITY_ETHER                              0x410
+#define FLAG_ITEM_RUSTBORO_CITY_X_DEFEND                            0x411
+#define FLAG_ITEM_LILYCOVE_CITY_MAX_REPEL                           0x412
+#define FLAG_ITEM_MOSSDEEP_CITY_NET_BALL                            0x413
+#define FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL                   0x414
+#define FLAG_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL                      0x415
+#define FLAG_ITEM_METEOR_FALLS_1F_1R_MOON_STONE                     0x416
+#define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417
+#define FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL                          0x418
+#define FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER                          0x419
+#define FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE                       0x41A
+#define FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL                        0x41B
+#define FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE                            0x41C
+#define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                            0x41D
+#define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                       0x41E
+#define FLAG_ITEM_PETALBURG_WOODS_X_ATTACK                          0x41F
+#define FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL                        0x420
+#define FLAG_ITEM_ROUTE_104_POKE_BALL                               0x421
+#define FLAG_ITEM_PETALBURG_WOODS_ETHER                             0x422
+#define FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE                    0x423
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL                  0x424
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL                  0x425
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL                    0x426
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL                  0x427
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL                    0x428
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL                    0x429
+#define FLAG_ITEM_ROUTE_124_YELLOW_SHARD                            0x42A
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL                 0x42B
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL                  0x42C
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL                    0x42D
+#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                             0x42E
+#define FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR                       0x42F
+#define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0x430
+#define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0x431
+#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0x432
+#define FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL                           0x433
+#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0x434
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0x435
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0x436
+#define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0x437
+#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW                0x438
+#define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439
+#define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A
+#define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B
+#define FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR                        0x43C
+#define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D
+#define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E
+#define FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE                     0x43F
+#define FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL                        0x440
+#define FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL                         0x441
+#define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE              0x442
+#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                               0x443
+#define FLAG_ITEM_ROUTE_124_RED_SHARD                               0x444
+#define FLAG_ITEM_ROUTE_124_BLUE_SHARD                              0x445
+#define FLAG_ITEM_SAFARI_ZONE_NORTH_WEST_TM_SOLAR_BEAM              0x446
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL               0x447
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE              0x448
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL              0x449
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM              0x44A
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE                  0x44B
+#define FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY        0x44C
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE    0x44D
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE  0x44E
+#define FLAG_ITEM_ROUTE_121_CARBOS                                  0x44F
+#define FLAG_ITEM_ROUTE_123_ULTRA_BALL                              0x450
+#define FLAG_ITEM_ROUTE_126_GREEN_SHARD                             0x451
+#define FLAG_ITEM_ROUTE_119_HYPER_POTION_2                          0x452
+#define FLAG_ITEM_ROUTE_120_HYPER_POTION                            0x453
+#define FLAG_ITEM_ROUTE_120_NEST_BALL                               0x454
+#define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455
+#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456
+#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457
+#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0x458
+#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0x459
+#define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0x45A
+#define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0x45B
+#define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                             0x45C
+#define FLAG_ITEM_PETALBURG_WOODS_PARALYZE_HEAL                     0x45D
+#define FLAG_ITEM_ROUTE_115_GREAT_BALL                              0x45E
+#define FLAG_ITEM_SAFARI_ZONE_NORTH_CALCIUM                         0x45F
+#define FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL                            0x460
+#define FLAG_ITEM_ROUTE_118_HYPER_POTION                            0x461
+#define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                            0x462
+#define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                        0x463
+#define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0x464
+#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
+#define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
+#define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
+#define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
+#define FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET                           0x46C
+#define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
+#define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
+#define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
+#define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
+#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
+#define FLAG_UNLOCKED_TRENDY_SAYINGS                 (SYSTEM_FLAGS + 0x6)
+#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
+#define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
+#define FLAG_UNUSED_0x906                           (SYSTEM_FLAGS + 0xA6) // Unused Flag
+#define FLAG_UNUSED_0x907                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
+#define FLAG_UNUSED_0x908                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
+#define FLAG_UNUSED_0x909                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
+#define FLAG_UNUSED_0x90A                           (SYSTEM_FLAGS + 0xAA) // Unused Flag
+#define FLAG_UNUSED_0x90B                           (SYSTEM_FLAGS + 0xAB) // Unused Flag
+#define FLAG_UNUSED_0x90C                           (SYSTEM_FLAGS + 0xAC) // Unused Flag
+#define FLAG_UNUSED_0x90D                           (SYSTEM_FLAGS + 0xAD) // Unused Flag
+#define FLAG_UNUSED_0x90E                           (SYSTEM_FLAGS + 0xAE) // Unused Flag
+#define FLAG_UNUSED_0x90F                           (SYSTEM_FLAGS + 0xAF) // Unused Flag
+#define FLAG_UNUSED_0x910                           (SYSTEM_FLAGS + 0xB0) // Unused Flag
+#define FLAG_UNUSED_0x911                           (SYSTEM_FLAGS + 0xB1) // Unused Flag
+#define FLAG_UNUSED_0x912                           (SYSTEM_FLAGS + 0xB2) // Unused Flag
+#define FLAG_UNUSED_0x913                           (SYSTEM_FLAGS + 0xB3) // Unused Flag
+#define FLAG_UNUSED_0x914                           (SYSTEM_FLAGS + 0xB4) // Unused Flag
+#define FLAG_UNUSED_0x915                           (SYSTEM_FLAGS + 0xB5) // Unused Flag
+#define FLAG_UNUSED_0x916                           (SYSTEM_FLAGS + 0xB6) // Unused Flag
+#define FLAG_UNUSED_0x917                           (SYSTEM_FLAGS + 0xB7) // Unused Flag
+#define FLAG_UNUSED_0x918                           (SYSTEM_FLAGS + 0xB8) // Unused Flag
+#define FLAG_UNUSED_0x919                           (SYSTEM_FLAGS + 0xB9) // Unused Flag
+#define FLAG_UNUSED_0x91A                           (SYSTEM_FLAGS + 0xBA) // Unused Flag
+#define FLAG_UNUSED_0x91B                           (SYSTEM_FLAGS + 0xBB) // Unused Flag
+#define FLAG_UNUSED_0x91C                           (SYSTEM_FLAGS + 0xBC) // Unused Flag
+#define FLAG_UNUSED_0x91D                           (SYSTEM_FLAGS + 0xBD) // Unused Flag
+#define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
+#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
+#define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
+#define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
+#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
+#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
+#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
+#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
+#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
+#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
+#define NUM_DAILY_FLAGS                             (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
+#define FLAG_SAFE_FOLLOWER_MOVEMENT             (SPECIAL_FLAGS_START + 0x5) // When set, applymovement does not put the follower inside a pokeball
+#define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
 #define FLAG_TEMP_SKIP_GABBY_INTERVIEW          FLAG_TEMP_1
 #define FLAG_TEMP_REGICE_PUZZLE_STARTED         FLAG_TEMP_2
 #define FLAG_TEMP_REGICE_PUZZLE_FAILED          FLAG_TEMP_3
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
-
-// FRLG flags
-
 #define FLAG_HIDE_BULBASAUR_BALL                           0
 #define FLAG_HIDE_SQUIRTLE_BALL                            0
 #define FLAG_HIDE_CHARMANDER_BALL                          0
@@ -1722,14 +2161,6 @@
 #define FLAG_HIDE_DOJO_HITMONLEE_BALL                      0
 #define FLAG_HIDE_DOJO_HITMONCHAN_BALL                     0
 #define FLAG_HIDE_CINNABAR_BILL                            0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_1                      0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_2                      0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_3                      0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_4                      0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_5                      0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_6                      0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_7                      0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_8                      0
 #define FLAG_HIDE_CINNABAR_SEAGALLOP                       0
 #define FLAG_HIDE_SAFFRON_FAN_CLUB_BLACKBELT               0
 #define FLAG_HIDE_SAFFRON_FAN_CLUB_ROCKER                  0
@@ -1795,7 +2226,6 @@
 #define FLAG_HIDE_LORELEIS_HOUSE_LAPRAS_DOLL               0
 #define FLAG_HIDE_MISC_KANTO_ROCKETS                       0
 #define FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS 0
-
 #define FLAG_HIDE_ROUTE2_ETHER                                  0
 #define FLAG_HIDE_ROUTE2_PARALYZE_HEAL                          0
 #define FLAG_HIDE_VIRIDIAN_FOREST_POKE_BALL                     0
@@ -1967,7 +2397,6 @@
 #define FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM14_RARE_CANDY       0
 #define FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE_LUCKY_PUNCH 0
 #define FLAG_HIDE_SILPH_CO_4F_TM41                              0
-
 #define STORY_FLAGS_START                                0
 #define FLAG_GOT_POTION_ON_ROUTE_1                       0
 #define FLAG_GOT_TM34_FROM_SURGE                         0
@@ -2154,7 +2583,6 @@
 #define FLAG_GOT_AMULET_COIN_FROM_OAKS_AIDE              0
 #define FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE   0
 #define FLAG_OAKS_RATING_IS_VIA_PC                       0
-
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_POTION                            0
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_ANTIDOTE                          0
 #define FLAG_HIDDEN_ITEM_MT_MOON_B2F_MOON_STONE                            0
@@ -2345,7 +2773,6 @@
 #define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_RAWST_BERRY  0
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_CITY_GYM_MACHO_BRACE                     0
 #define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       0
-
 #define FLAG_DEFEATED_BROCK           0
 #define FLAG_DEFEATED_MISTY           0
 #define FLAG_DEFEATED_LT_SURGE        0
@@ -2359,7 +2786,6 @@
 #define FLAG_DEFEATED_AGATHA          0
 #define FLAG_DEFEATED_LANCE           0
 #define FLAG_DEFEATED_CHAMP           0
-
 #define FLAG_0x82A                                                  0
 #define FLAG_0x82B                                                  0
 #define FLAG_SYS_SET_TRAINER_CARD_PROFILE                           0
@@ -2380,8 +2806,6 @@
 #define FLAG_SYS_SEVII_MAP_4567                                     0
 #define FLAG_SYS_GOT_BERRY_POUCH                                    0
 #define FLAG_SYS_UNLOCKED_TANOBY_RUINS                              0
-
-// World Map Flags
 #define FLAG_WORLD_MAP_PALLET_TOWN                                  0
 #define FLAG_WORLD_MAP_VIRIDIAN_CITY                                0
 #define FLAG_WORLD_MAP_PEWTER_CITY                                  0
@@ -2433,10 +2857,6 @@
 #define FLAG_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL                0
 #define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       0
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        0
-
-#endif
-
-#if TESTING
 #define TESTING_FLAGS_START                     0x5000
 #define TESTING_FLAG_SLEEP_CLAUSE               (TESTING_FLAGS_START + 0x0)
 #define TESTING_FLAG_INVERSE_BATTLE             (TESTING_FLAGS_START + 0x1)
@@ -2446,7 +2866,4 @@
 #define TESTING_FLAG_UNUSED_5                   (TESTING_FLAGS_START + 0x5)
 #define TESTING_FLAG_UNUSED_6                   (TESTING_FLAGS_START + 0x6)
 #define TESTING_FLAG_UNUSED_7                   (TESTING_FLAGS_START + 0x7)
-#endif // TESTING
-
-
 #endif // GUARD_CONSTANTS_FLAGS_H

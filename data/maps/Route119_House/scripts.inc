@@ -1,23 +1,26 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef Route119_House_EventScript_Wingull
+Route119_House_EventScript_Wingull::
+	.byte 0
+	.endif
+
+	.ifndef Route119_House_EventScript_Woman
+Route119_House_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef Route119_House_MapScripts
 Route119_House_MapScripts::
 	.byte 0
+	.endif
 
-Route119_House_EventScript_Woman::
-	msgbox Route119_House_Text_RumorAboutCaveOfOrigin, MSGBOX_NPC
-	end
+	.ifndef Route119_House_Text_RumorAboutCaveOfOrigin
+Route119_House_Text_RumorAboutCaveOfOrigin::
+	.byte 0
+	.endif
 
-Route119_House_EventScript_Wingull::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
-	msgbox Route119_House_Text_Wingull, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-Route119_House_Text_RumorAboutCaveOfOrigin:
-    .string "我听说有一个洞窟叫做\n觉醒神殿，\p传说宝可梦的灵魂会\n在那里复生。这样的事情\l真的有可能发生吗？$"
-
-Route119_House_Text_Wingull:
-    .string "长翅鸥：欧雷！$"
-
+	.ifndef Route119_House_Text_Wingull
+Route119_House_Text_Wingull::
+	.byte 0
+	.endif

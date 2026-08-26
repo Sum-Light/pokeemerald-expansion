@@ -1,466 +1,606 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_BagFull
+BattleFrontier_ExchangeServiceCorner_EventScript_BagFull::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_BlastoiseDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_BlastoiseDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Brightpowder
+BattleFrontier_ExchangeServiceCorner_EventScript_Brightpowder::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Calcium
+BattleFrontier_ExchangeServiceCorner_EventScript_Calcium::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Carbos
+BattleFrontier_ExchangeServiceCorner_EventScript_Carbos::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_CharizardDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_CharizardDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ChikoritaDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_ChikoritaDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceBand
+BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceBand::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ClefairyDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_ClefairyDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
+BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_CyndaquilDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_CyndaquilDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_DecorClerk1
+BattleFrontier_ExchangeServiceCorner_EventScript_DecorClerk1::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_DecorClerk2
+BattleFrontier_ExchangeServiceCorner_EventScript_DecorClerk2::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_DittoDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_DittoDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand
+BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Girl
+BattleFrontier_ExchangeServiceCorner_EventScript_Girl::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_HoldItemClerk
+BattleFrontier_ExchangeServiceCorner_EventScript_HoldItemClerk::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_HPUp
+BattleFrontier_ExchangeServiceCorner_EventScript_HPUp::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Iron
+BattleFrontier_ExchangeServiceCorner_EventScript_Iron::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock
+BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_KissCushion
+BattleFrontier_ExchangeServiceCorner_EventScript_KissCushion::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_KissPoster
+BattleFrontier_ExchangeServiceCorner_EventScript_KissPoster::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_LaprasDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_LaprasDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Leftovers
+BattleFrontier_ExchangeServiceCorner_EventScript_Leftovers::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Man
+BattleFrontier_ExchangeServiceCorner_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_MentalHerb
+BattleFrontier_ExchangeServiceCorner_EventScript_MentalHerb::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_MeowthDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_MeowthDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_NoRoomForDecor
+BattleFrontier_ExchangeServiceCorner_EventScript_NoRoomForDecor::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_PokefanF
+BattleFrontier_ExchangeServiceCorner_EventScript_PokefanF::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Protein
+BattleFrontier_ExchangeServiceCorner_EventScript_Protein::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_QuickClaw
+BattleFrontier_ExchangeServiceCorner_EventScript_QuickClaw::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_RichBoy
+BattleFrontier_ExchangeServiceCorner_EventScript_RichBoy::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Sailor
+BattleFrontier_ExchangeServiceCorner_EventScript_Sailor::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens
+BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_SmoochumDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_SmoochumDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_SnorlaxDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_SnorlaxDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_TogepiDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_TogepiDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_TotodileDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_TotodileDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveDecor
+BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveDecor::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveItem
+BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveItem::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_TryGivePrize
+BattleFrontier_ExchangeServiceCorner_EventScript_TryGivePrize::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_VenusaurDoll
+BattleFrontier_ExchangeServiceCorner_EventScript_VenusaurDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_VitaminClerk
+BattleFrontier_ExchangeServiceCorner_EventScript_VitaminClerk::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_WhiteHerb
+BattleFrontier_ExchangeServiceCorner_EventScript_WhiteHerb::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_EventScript_Zinc
+BattleFrontier_ExchangeServiceCorner_EventScript_Zinc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_MapScripts
 BattleFrontier_ExchangeServiceCorner_MapScripts::
 	.byte 0
+	.endif
 
-.macro setitemandprice item:req, price:req
-	setvar VAR_0x8009, \item
-	setvar VAR_0x8008, \price
-.endm
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize, MSGBOX_DEFAULT
-	special ShowBattlePointsWindow
-	return
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints, MSGBOX_DEFAULT
-	special CloseBattlePointsWindow
-	release
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize::
-	specialvar VAR_TEMP_1, GetFrontierBattlePoints
-	goto_if_ge VAR_TEMP_1, VAR_0x8008, BattleFrontier_ExchangeServiceCorner_EventScript_TryGivePrize
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints, MSGBOX_DEFAULT
-	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_DECOR1_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1
-	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_DECOR2_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2
-	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_TryGivePrize::
-	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_DECOR1_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveDecor
-	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_DECOR2_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveDecor
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveItem
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveDecor::
-	checkdecorspace VAR_0x8009
-	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_ExchangeServiceCorner_EventScript_NoRoomForDecor
-	copyvar VAR_0x8004, VAR_0x8008
-	special TakeFrontierBattlePoints
-	adddecoration VAR_0x8009
-	special UpdateBattlePointsWindow
-	playse SE_SHOP
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC, MSGBOX_DEFAULT
-	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_DECOR1_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_NoRoomForDecor::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_PCIsFull, MSGBOX_DEFAULT
-	special CloseBattlePointsWindow
-	release
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_TryGiveItem::
-	checkitemspace VAR_0x8009
-	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_ExchangeServiceCorner_EventScript_BagFull
-	copyvar VAR_0x8004, VAR_0x8008
-	special TakeFrontierBattlePoints
-	additem VAR_0x8009
-	special UpdateBattlePointsWindow
-	playse SE_SHOP
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize, MSGBOX_DEFAULT
-	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_BagFull::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt, MSGBOX_DEFAULT
-	special CloseBattlePointsWindow
-	release
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_DecorClerk1::
-	lock
-	faceplayer
-	setvar VAR_TEMP_2, EXCHANGE_CORNER_DECOR1_CLERK
-	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1::
-	setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1
-	special ShowFrontierExchangeCornerItemIconWindow
-	special ShowScrollableMultichoice
-	special CloseFrontierExchangeCornerItemIconWindow
-	switch VAR_RESULT
-	case 0, BattleFrontier_ExchangeServiceCorner_EventScript_KissPoster
-	case 1, BattleFrontier_ExchangeServiceCorner_EventScript_KissCushion
-	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_SmoochumDoll
-	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_TogepiDoll
-	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_MeowthDoll
-	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_ClefairyDoll
-	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_DittoDoll
-	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_CyndaquilDoll
-	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ChikoritaDoll
-	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_TotodileDoll
-	case 10, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1::
-	bufferdecorationname STR_VAR_1, VAR_0x8009
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_KissPoster::
-	setitemandprice DECOR_KISS_POSTER, 16
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_KissCushion::
-	setitemandprice DECOR_KISS_CUSHION, 32
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_SmoochumDoll::
-	setitemandprice DECOR_SMOOCHUM_DOLL, 32
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_TogepiDoll::
-	setitemandprice DECOR_TOGEPI_DOLL, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_MeowthDoll::
-	setitemandprice DECOR_MEOWTH_DOLL, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ClefairyDoll::
-	setitemandprice DECOR_CLEFAIRY_DOLL, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_DittoDoll::
-	setitemandprice DECOR_DITTO_DOLL, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_CyndaquilDoll::
-	setitemandprice DECOR_CYNDAQUIL_DOLL, 80
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ChikoritaDoll::
-	setitemandprice DECOR_CHIKORITA_DOLL, 80
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_TotodileDoll::
-	setitemandprice DECOR_TOTODILE_DOLL, 80
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor1
-
-BattleFrontier_ExchangeServiceCorner_EventScript_DecorClerk2::
-	lock
-	faceplayer
-	setvar VAR_TEMP_2, EXCHANGE_CORNER_DECOR2_CLERK
-	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2::
-	setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_2
-	special ShowFrontierExchangeCornerItemIconWindow
-	special ShowScrollableMultichoice
-	special CloseFrontierExchangeCornerItemIconWindow
-	switch VAR_RESULT
-	case 0, BattleFrontier_ExchangeServiceCorner_EventScript_LaprasDoll
-	case 1, BattleFrontier_ExchangeServiceCorner_EventScript_SnorlaxDoll
-	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_VenusaurDoll
-	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_CharizardDoll
-	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_BlastoiseDoll
-	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2::
-	bufferdecorationname STR_VAR_1, VAR_0x8009
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseDecor2
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_LaprasDoll::
-	setitemandprice DECOR_LAPRAS_DOLL, 128
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
-
-BattleFrontier_ExchangeServiceCorner_EventScript_SnorlaxDoll::
-	setitemandprice DECOR_SNORLAX_DOLL, 128
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
-
-BattleFrontier_ExchangeServiceCorner_EventScript_VenusaurDoll::
-	setitemandprice DECOR_VENUSAUR_DOLL, 256
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
-
-BattleFrontier_ExchangeServiceCorner_EventScript_CharizardDoll::
-	setitemandprice DECOR_CHARIZARD_DOLL, 256
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
-
-BattleFrontier_ExchangeServiceCorner_EventScript_BlastoiseDoll::
-	setitemandprice DECOR_BLASTOISE_DOLL, 256
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseDecor2
-
-BattleFrontier_ExchangeServiceCorner_EventScript_VitaminClerk::
-	lock
-	faceplayer
-	setvar VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK
-	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin::
-	setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR
-	special ShowFrontierExchangeCornerItemIconWindow
-	special ShowScrollableMultichoice
-	special CloseFrontierExchangeCornerItemIconWindow
-	switch VAR_RESULT
-	case 0, BattleFrontier_ExchangeServiceCorner_EventScript_Protein
-	case 1, BattleFrontier_ExchangeServiceCorner_EventScript_Calcium
-	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_Iron
-	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_Zinc
-	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_Carbos
-	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_HPUp
-	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin::
-	bufferitemname STR_VAR_1, VAR_0x8009
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Protein::
-	setitemandprice ITEM_PROTEIN, 1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Calcium::
-	setitemandprice ITEM_CALCIUM, 1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Iron::
-	setitemandprice ITEM_IRON, 1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Zinc::
-	setitemandprice ITEM_ZINC, 1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Carbos::
-	setitemandprice ITEM_CARBOS, 1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
-
-BattleFrontier_ExchangeServiceCorner_EventScript_HPUp::
-	setitemandprice ITEM_HP_UP, 1
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseVitamin
-
-
-BattleFrontier_ExchangeServiceCorner_EventScript_HoldItemClerk::
-	lock
-	faceplayer
-	setvar VAR_TEMP_2, EXCHANGE_CORNER_HOLD_ITEM_CLERK
-	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem::
-	setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR
-	special ShowFrontierExchangeCornerItemIconWindow
-	special ShowScrollableMultichoice
-	special CloseFrontierExchangeCornerItemIconWindow
-	switch VAR_RESULT
-	case 0, BattleFrontier_ExchangeServiceCorner_EventScript_Leftovers
-	case 1, BattleFrontier_ExchangeServiceCorner_EventScript_WhiteHerb
-	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_QuickClaw
-	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_MentalHerb
-	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_Brightpowder
-	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceBand
-	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock
-	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand
-	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens
-	case 9, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	case MULTI_B_PRESSED, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem::
-	bufferitemname STR_VAR_1, VAR_0x8009
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Leftovers::
-	setitemandprice ITEM_LEFTOVERS, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_WhiteHerb::
-	setitemandprice ITEM_WHITE_HERB, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_QuickClaw::
-	setitemandprice ITEM_QUICK_CLAW, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_MentalHerb::
-	setitemandprice ITEM_MENTAL_HERB, 48
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Brightpowder::
-	setitemandprice ITEM_BRIGHT_POWDER, 64
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceBand::
-	setitemandprice ITEM_CHOICE_BAND, 64
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock::
-	setitemandprice ITEM_KINGS_ROCK, 64
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand::
-	setitemandprice ITEM_FOCUS_BAND, 64
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens::
-	setitemandprice ITEM_SCOPE_LENS, 64
-	goto BattleFrontier_ExchangeServiceCorner_EventScript_PurchaseHoldItem
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Man::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll, MSGBOX_NPC
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Sailor::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_ItemsWillGetMonTougher, MSGBOX_NPC
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_PokefanF::
-	lock
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_GetYouAnythingYouWant, MSGBOX_DEFAULT
-	release
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_RichBoy::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_WishIHadAllDolls, MSGBOX_NPC
-	end
-
-BattleFrontier_ExchangeServiceCorner_EventScript_Girl::
-	msgbox BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord, MSGBOX_NPC
-	end
-
-BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize::
-    .string "您好，这里是兑换服务区。\p我们用精美的奖品同您收集到的\n对战点数进行兑换。\p请在列表中选择一个奖品。$"
-
-@ Unused
-BattleFrontier_ExchangeServiceCorner_Text_PleaseChoosePrize::
-    .string "请选择一个奖品。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase:
-	.string "您选择了{STR_VAR_1}。\n可以吗？$"
-
-BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC::
-    .string "谢谢！\n我们会把它送到您家的电脑上的。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize::
-    .string "这里是您的奖品！$"
-
-BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints::
-    .string "很抱歉……\n您没有足够的对战点数……$"
-
-BattleFrontier_ExchangeServiceCorner_Text_PCIsFull::
-    .string "很抱歉……\n您的电脑好像满了……$"
-
-BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt::
-    .string "很抱歉……\n您的包包已经放不下了……$"
-
-BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints::
-    .string "非常感谢。\p存够了对战点数的话，\n欢迎再来光顾。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_WishIHadAllDolls::
-    .string "哦，它们真棒！\n我想要它们！\l漂亮的垫子！\l大号豪华的玩偶！\l小号豪华的玩偶！\l我希望能全部得到！$"
-
-BattleFrontier_ExchangeServiceCorner_Text_GetYouAnythingYouWant::
-    .string "交给你的妈妈吧！\p无论你想要什么，我都会尽我所能\n为你得到的，我的小宝贝！$"
-
-BattleFrontier_ExchangeServiceCorner_Text_ItemsWillGetMonTougher::
-    .string "如果我能获得这里的道具，\n我的宝可梦会变得更强。\p你要相信它们肯定会的！\n毫无疑问！$"
-
-BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll::
-    .string "啊？\n你在看什么呢？\p我不喜欢你那样盯着\n我的漂亮娃娃看。\p如果你想要，自己去弄一只！\n对不对，迷唇娃？$"
-
-BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord::
-    .string "你知道吗？\p如果你能在任何对战设施\n创造新纪录，他们会开始给你\l越来越多的对战点数。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_KissPosterDesc::
-    .string "一幅有迷唇娃\n图案的大海报。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_KissCushionDesc::
-    .string "一个迷唇娃垫子。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_SmoochumDollDesc::
-    .string "一个迷唇娃玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_TogepiDollDesc::
-    .string "一个波克比玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_MeowthDollDesc::
-    .string "一个喵喵玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_ClefairyDollDesc::
-    .string "一个皮皮玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_DittoDollDesc::
-    .string "一个百变怪玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_CyndaquilDollDesc::
-    .string "一个火球鼠玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_ChikoritaDollDesc::
-    .string "一个菊草叶玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_TotodileDollDesc::
-    .string "一个小锯鳄玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_LargeDollDesc::
-    .string "一个巨大的玩偶。\n要放置在地毯或桌子上。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_ProteinDesc::
-    .string "提升宝可梦的攻击\n能力。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_CalciumDesc::
-    .string "提升宝可梦的特攻\n能力。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_IronDesc::
-    .string "提升宝可梦的防御\n能力。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_ZincDesc::
-    .string "提升宝可梦的特防\n能力。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_CarbosDesc::
-    .string "提升宝可梦的速度\n能力。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_HPUpDesc::
-    .string "提升宝可梦的体力。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_LeftoversDesc::
-    .string "一件能在对战中逐渐\n回复体力的道具。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_WhiteHerbDesc::
-    .string "一件能回复所有能力\n的道具。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_QuickClawDesc::
-    .string "一件有概率能先制\n攻击的道具。$"
-
-BattleFrontier_ExchangeServiceCorner_Text_MentalHerbDesc::
-    .string "一件能解除宝可梦着迷\n的道具。$"
-
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_BrightpowderDesc
 BattleFrontier_ExchangeServiceCorner_Text_BrightpowderDesc::
-    .string "一件能射出眩目的光降低\n命中率的道具。$"
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_CalciumDesc
+BattleFrontier_ExchangeServiceCorner_Text_CalciumDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_CarbosDesc
+BattleFrontier_ExchangeServiceCorner_Text_CarbosDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ChikoritaDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_ChikoritaDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ChoiceBandDesc
 BattleFrontier_ExchangeServiceCorner_Text_ChoiceBandDesc::
-    .string "提升物理招式的威力，但无法\n使用其他招式。$"
+	.byte 0
+	.endif
 
-BattleFrontier_ExchangeServiceCorner_Text_KingsRockDesc::
-    .string "一件在接触攻击时能使对手\n畏缩的道具。$"
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ClefairyDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_ClefairyDollDesc::
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_CyndaquilDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_CyndaquilDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_DittoDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_DittoDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints
+BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt
+BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc
 BattleFrontier_ExchangeServiceCorner_Text_FocusBandDesc::
-    .string "一件能偶尔防止昏厥\n的道具。$"
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_GetYouAnythingYouWant
+BattleFrontier_ExchangeServiceCorner_Text_GetYouAnythingYouWant::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll
+BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize
+BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_HPUpDesc
+BattleFrontier_ExchangeServiceCorner_Text_HPUpDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_IronDesc
+BattleFrontier_ExchangeServiceCorner_Text_IronDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ItemsWillGetMonTougher
+BattleFrontier_ExchangeServiceCorner_Text_ItemsWillGetMonTougher::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_KingsRockDesc
+BattleFrontier_ExchangeServiceCorner_Text_KingsRockDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_KissCushionDesc
+BattleFrontier_ExchangeServiceCorner_Text_KissCushionDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_KissPosterDesc
+BattleFrontier_ExchangeServiceCorner_Text_KissPosterDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_LargeDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_LargeDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_LeftoversDesc
+BattleFrontier_ExchangeServiceCorner_Text_LeftoversDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_MentalHerbDesc
+BattleFrontier_ExchangeServiceCorner_Text_MentalHerbDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_MeowthDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_MeowthDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord
+BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_PCIsFull
+BattleFrontier_ExchangeServiceCorner_Text_PCIsFull::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_PleaseChoosePrize
+BattleFrontier_ExchangeServiceCorner_Text_PleaseChoosePrize::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ProteinDesc
+BattleFrontier_ExchangeServiceCorner_Text_ProteinDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_QuickClawDesc
+BattleFrontier_ExchangeServiceCorner_Text_QuickClawDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc
 BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDesc::
-    .string "一件能提高击中要害率的\n道具。$"
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_SmoochumDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_SmoochumDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints
+BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_TogepiDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_TogepiDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_TotodileDollDesc
+BattleFrontier_ExchangeServiceCorner_Text_TotodileDollDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize
+BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC
+BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_WhiteHerbDesc
+BattleFrontier_ExchangeServiceCorner_Text_WhiteHerbDesc::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_WishIHadAllDolls
+BattleFrontier_ExchangeServiceCorner_Text_WishIHadAllDolls::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_ExchangeServiceCorner_Text_ZincDesc
+BattleFrontier_ExchangeServiceCorner_Text_ZincDesc::
+	.byte 0
+	.endif

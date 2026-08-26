@@ -1,88 +1,176 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef BattleFrontier_Lounge5_EventScript_BlackBelt
+BattleFrontier_Lounge5_EventScript_BlackBelt::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_EventScript_Gentleman
+BattleFrontier_Lounge5_EventScript_Gentleman::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_EventScript_LittleBoy
+BattleFrontier_Lounge5_EventScript_LittleBoy::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_EventScript_NatureGirl
+BattleFrontier_Lounge5_EventScript_NatureGirl::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_EventScript_NatureGirlEgg
+BattleFrontier_Lounge5_EventScript_NatureGirlEgg::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_EventScript_NatureGirlNoneShown
+BattleFrontier_Lounge5_EventScript_NatureGirlNoneShown::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_MapScripts
 BattleFrontier_Lounge5_MapScripts::
 	.byte 0
+	.endif
 
-BattleFrontier_Lounge5_EventScript_NatureGirl::
-	lock
-	faceplayer
-	msgbox BattleFrontier_Lounge5_Text_NatureGirlGreeting, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, BattleFrontier_Lounge5_EventScript_NatureGirlNoneShown
-	chooseboxmon
-	waitstate
-	lock
-	faceplayer
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, BattleFrontier_Lounge5_EventScript_NatureGirlNoneShown
-	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
-	goto_if_eq VAR_RESULT, SPECIES_EGG, BattleFrontier_Lounge5_EventScript_NatureGirlEgg
-	special ShowNatureGirlMessage
-	waitmessage
-	waitbuttonpress
-	release
-	end
-
-BattleFrontier_Lounge5_EventScript_NatureGirlEgg::
-	msgbox BattleFrontier_Lounge5_Text_NatureGirlEgg, MSGBOX_DEFAULT
-	release
-	end
-
-BattleFrontier_Lounge5_EventScript_NatureGirlNoneShown::
-	msgbox BattleFrontier_Lounge5_Text_NatureGirlNoneShown, MSGBOX_DEFAULT
-	release
-	end
-
-BattleFrontier_Lounge5_EventScript_Gentleman::
-	msgbox BattleFrontier_Lounge5_Text_LadyClaimsSheUnderstandsPokemon, MSGBOX_NPC
-	end
-
-BattleFrontier_Lounge5_EventScript_BlackBelt::
-	msgbox BattleFrontier_Lounge5_Text_GirlSayingSomethingProfound, MSGBOX_NPC
-	end
-
-BattleFrontier_Lounge5_EventScript_LittleBoy::
-	msgbox BattleFrontier_Lounge5_Text_GirlPlaysAtRedHouseALot, MSGBOX_NPC
-	end
-
-BattleFrontier_Lounge5_Text_NatureGirlGreeting::
-	.string "呵呵！\n我能看出宝可梦在想什么哦！\p来吧！\n让我看看你的宝可梦！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlNoneShown::
-    .string "砰！\n咔嚓！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow::
-    .string "嗯嗯……\p它说它想去战斗！\n它说无论会受什么伤，\l它都想去战斗！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighDefenseLow::
-    .string "嗯嗯……\p它说它想去战斗！\n但如果它受伤太重，\l它会更多照顾自己的！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlAttackHighSupportLow::
-    .string "嗯嗯……\p它说它想去战斗！\n但如果它受伤太重，\l它会避开战斗的！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighAttackLow::
-    .string "嗯嗯……\p它说它会照顾自己更多一些！\n但如果它受伤太重，\l它还是会报复！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighDefenseLow::
-	.string "嗯嗯……\p它说它会照顾自己更多一些！\n它说就算受伤很重，\l它还是会更多照顾自己！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlDefenseHighSupportLow::
-	.string "嗯嗯……\p它说它会照顾自己更多一些！\n但如果它受伤太重，\l它会避开战斗的！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighAttackLow::
-	.string "嗯嗯……\p它说它会小心躲开战斗的！\n但如果它受伤太重，\l它还是会报复！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighDefenseLow::
-	.string "嗯嗯……\p它说它会小心躲开战斗的！\n但如果它受伤太重，\l它会更多照顾自己！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlSupportHighSupportLow::
-	.string "嗯嗯……\p它说它会小心躲开战斗的！\n它说就算受伤很重，\l它还是想避开战斗！$"
-
-BattleFrontier_Lounge5_Text_NatureGirlEgg::
-    .string "你在说什么傻话！蛋可在沉睡啊！\n我怎么跟它交谈呢！$"
-
-BattleFrontier_Lounge5_Text_LadyClaimsSheUnderstandsPokemon::
-    .string "好像魔法一样啊！\n那边那位小女孩说她能\l懂得宝可梦在说什么！$"
-
-BattleFrontier_Lounge5_Text_GirlSayingSomethingProfound::
-    .string "我感觉那个小女孩好像在\n说什么很晦涩难懂的话。$"
-
+	.ifndef BattleFrontier_Lounge5_Text_GirlPlaysAtRedHouseALot
 BattleFrontier_Lounge5_Text_GirlPlaysAtRedHouseALot::
-    .string "我知道我知道！\p那个小女孩经常在\n红色的房子里玩！$"
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_Lounge5_Text_GirlSayingSomethingProfound
+BattleFrontier_Lounge5_Text_GirlSayingSomethingProfound::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_LadyClaimsSheUnderstandsPokemon
+BattleFrontier_Lounge5_Text_LadyClaimsSheUnderstandsPokemon::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlAdamant
+BattleFrontier_Lounge5_Text_NatureGirlAdamant::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlBashful
+BattleFrontier_Lounge5_Text_NatureGirlBashful::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlBold
+BattleFrontier_Lounge5_Text_NatureGirlBold::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlBrave
+BattleFrontier_Lounge5_Text_NatureGirlBrave::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlCalm
+BattleFrontier_Lounge5_Text_NatureGirlCalm::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlCareful
+BattleFrontier_Lounge5_Text_NatureGirlCareful::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlDocileNaiveQuietQuirky
+BattleFrontier_Lounge5_Text_NatureGirlDocileNaiveQuietQuirky::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlEgg
+BattleFrontier_Lounge5_Text_NatureGirlEgg::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlGentle
+BattleFrontier_Lounge5_Text_NatureGirlGentle::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlGreeting
+BattleFrontier_Lounge5_Text_NatureGirlGreeting::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlHardy
+BattleFrontier_Lounge5_Text_NatureGirlHardy::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlHasty
+BattleFrontier_Lounge5_Text_NatureGirlHasty::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlImpish
+BattleFrontier_Lounge5_Text_NatureGirlImpish::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlJolly
+BattleFrontier_Lounge5_Text_NatureGirlJolly::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlLax
+BattleFrontier_Lounge5_Text_NatureGirlLax::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlLonely
+BattleFrontier_Lounge5_Text_NatureGirlLonely::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlMild
+BattleFrontier_Lounge5_Text_NatureGirlMild::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlModest
+BattleFrontier_Lounge5_Text_NatureGirlModest::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlNaughty
+BattleFrontier_Lounge5_Text_NatureGirlNaughty::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlNoneShown
+BattleFrontier_Lounge5_Text_NatureGirlNoneShown::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlRash
+BattleFrontier_Lounge5_Text_NatureGirlRash::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlRelaxed
+BattleFrontier_Lounge5_Text_NatureGirlRelaxed::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlSassy
+BattleFrontier_Lounge5_Text_NatureGirlSassy::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlSerious
+BattleFrontier_Lounge5_Text_NatureGirlSerious::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge5_Text_NatureGirlTimid
+BattleFrontier_Lounge5_Text_NatureGirlTimid::
+	.byte 0
+	.endif

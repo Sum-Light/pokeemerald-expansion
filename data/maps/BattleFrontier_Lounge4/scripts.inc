@@ -1,24 +1,36 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef BattleFrontier_Lounge4_EventScript_Cook
+BattleFrontier_Lounge4_EventScript_Cook::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge4_EventScript_Man
+BattleFrontier_Lounge4_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge4_EventScript_Woman
+BattleFrontier_Lounge4_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_Lounge4_MapScripts
 BattleFrontier_Lounge4_MapScripts::
 	.byte 0
+	.endif
 
-BattleFrontier_Lounge4_EventScript_Woman::
-	msgbox BattleFrontier_Lounge4_Text_WonderIfInterviewsAiring, MSGBOX_NPC
-	end
+	.ifndef BattleFrontier_Lounge4_Text_IfIOpenedRestaurantHere
+BattleFrontier_Lounge4_Text_IfIOpenedRestaurantHere::
+	.byte 0
+	.endif
 
-BattleFrontier_Lounge4_EventScript_Cook::
-	msgbox BattleFrontier_Lounge4_Text_IfIOpenedRestaurantHere, MSGBOX_NPC
-	end
+	.ifndef BattleFrontier_Lounge4_Text_NeedBreatherAfterBattles
+BattleFrontier_Lounge4_Text_NeedBreatherAfterBattles::
+	.byte 0
+	.endif
 
-BattleFrontier_Lounge4_EventScript_Man::
-	msgbox BattleFrontier_Lounge4_Text_NeedBreatherAfterBattles, MSGBOX_NPC
-	end
-
-BattleFrontier_Lounge4_Text_WonderIfInterviewsAiring:
-    .string "不知道今天会不会有关于强大训练家\n的电视采访？$"
-
-BattleFrontier_Lounge4_Text_IfIOpenedRestaurantHere:
-    .string "在这儿开个饭馆的话\n肯定能挣大钱吧。$"
-
-BattleFrontier_Lounge4_Text_NeedBreatherAfterBattles:
-    .string "呼……\p那么紧张的对战之后，\n我得稍微休息一下了……\p但即使是现在，我脑子里也会\n一直设计着对战策略。$"
-
+	.ifndef BattleFrontier_Lounge4_Text_WonderIfInterviewsAiring
+BattleFrontier_Lounge4_Text_WonderIfInterviewsAiring::
+	.byte 0
+	.endif

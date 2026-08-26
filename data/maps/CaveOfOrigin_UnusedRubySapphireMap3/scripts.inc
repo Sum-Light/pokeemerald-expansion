@@ -1,8 +1,26 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef CaveOfOrigin_UnusedRubySapphireMap3_MapScripts
 CaveOfOrigin_UnusedRubySapphireMap3_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, CaveOfOrigin_UnusedRubySapphireMap3_OnTransition
 	.byte 0
+	.endif
 
-CaveOfOrigin_UnusedRubySapphireMap3_OnTransition:
-	call_if_set FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE, CaveOfOrigin_EventScript_DisableTriggers
-	end
+	.ifndef CaveOfOrigin_UnusedRubySapphireMap3_OnTransition
+CaveOfOrigin_UnusedRubySapphireMap3_OnTransition::
+	.byte 0
+	.endif
 
+	.ifndef ManiacTunnel_RuinManiac_EventScript
+ManiacTunnel_RuinManiac_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef ManiacTunnel_RuinManiac_EventScript_1
+ManiacTunnel_RuinManiac_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef ManiacTunnel_RuinManiac_Text_MyDiggingPunchedMeToThisPlace
+ManiacTunnel_RuinManiac_Text_MyDiggingPunchedMeToThisPlace::
+	.byte 0
+	.endif

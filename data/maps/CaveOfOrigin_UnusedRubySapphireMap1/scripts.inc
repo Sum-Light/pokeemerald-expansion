@@ -1,7 +1,31 @@
-CaveOfOrigin_UnusedRubySapphireMap1_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, CaveOfOrigin_UnusedRubySapphireMap1_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-CaveOfOrigin_UnusedRubySapphireMap1_OnTransition:
-	call_if_set FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE, CaveOfOrigin_EventScript_DisableTriggers
-	end
+	.ifndef CaveOfOrigin_UnusedRubySapphireMap1_MapScripts
+CaveOfOrigin_UnusedRubySapphireMap1_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef CaveOfOrigin_UnusedRubySapphireMap1_OnTransition
+CaveOfOrigin_UnusedRubySapphireMap1_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef RuinManiacCave_1stStage_RuinManiac_EventScript
+RuinManiacCave_1stStage_RuinManiac_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef RuinManiacCave_1stStage_RuinManiac_EventScript_1
+RuinManiacCave_1stStage_RuinManiac_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef RuinManiacCave_1stStage_RuinManiac_Text_EveryoneCallsMeRuinManiac
+RuinManiacCave_1stStage_RuinManiac_Text_EveryoneCallsMeRuinManiac::
+	.byte 0
+	.endif
+
+	.ifndef RuinManiacCave_1stStage_RuinManiac_Text_SearchOutRareUnown
+RuinManiacCave_1stStage_RuinManiac_Text_SearchOutRareUnown::
+	.byte 0
+	.endif

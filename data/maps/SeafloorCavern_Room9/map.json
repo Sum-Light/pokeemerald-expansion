@@ -3,7 +3,6 @@
   "name": "SeafloorCavern_Room9",
   "layout": "LAYOUT_SEAFLOOR_CAVERN_ROOM9",
   "music": "MUS_MT_CHIMNEY",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SEAFLOOR_CAVERN",
   "requires_flash": false,
   "weather": "WEATHER_FOG_HORIZONTAL",
@@ -16,7 +15,6 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_KYOGRE",
       "graphics_id": "OBJ_EVENT_GFX_KYOGRE_FRONT",
       "x": 17,
       "y": 38,
@@ -30,7 +28,6 @@
       "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE"
     },
     {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_ARCHIE",
       "graphics_id": "OBJ_EVENT_GFX_ARCHIE",
       "x": 9,
       "y": 42,
@@ -44,7 +41,6 @@
       "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_ARCHIE"
     },
     {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_MAXIE",
       "graphics_id": "OBJ_EVENT_GFX_MAXIE",
       "x": 9,
       "y": 42,
@@ -58,7 +54,6 @@
       "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAXIE"
     },
     {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_GRUNT_1",
       "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_M",
       "x": 8,
       "y": 41,
@@ -72,7 +67,6 @@
       "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAGMA_GRUNTS"
     },
     {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_GRUNT_2",
       "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_F",
       "x": 8,
       "y": 42,
@@ -94,12 +88,11 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_EARTHQUAKE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE"
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SeafloorCavern_Room9_EventScript_ItemTM26",
+      "flag": "FLAG_ITEM_MT_CORONET_2F_MAX_REVIVE"
     },
     {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_KYOGRE_SLEEPING",
       "graphics_id": "OBJ_EVENT_GFX_KYOGRE_ASLEEP",
       "x": 17,
       "y": 38,

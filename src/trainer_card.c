@@ -757,18 +757,18 @@ static void SetPlayerCardData(struct TrainerCard *trainerCard, u8 cardType)
         trainerCard->linkPoints.berryCrush = GetCappedGameStat(GAME_STAT_PLAYED_BERRY_CRUSH, 0xFFFF);
         trainerCard->unionRoomNum = GetCappedGameStat(GAME_STAT_NUM_UNION_ROOM_BATTLES, 0xFFFF);
         trainerCard->shouldDrawStickers = TRUE;
-        trainerCard->stickers[0] = VarGet(VAR_HOF_BRAG_STATE);
-        trainerCard->stickers[1] = VarGet(VAR_EGG_BRAG_STATE);
-        trainerCard->stickers[2] = VarGet(VAR_LINK_WIN_BRAG_STATE);
+        trainerCard->stickers[0] = VarGet(VAR_TEMP_0        );
+        trainerCard->stickers[1] = VarGet(VAR_TEMP_0        );
+        trainerCard->stickers[2] = VarGet(VAR_TEMP_0             );
 
-        trainerCard->monIconTint = VarGet(VAR_TRAINER_CARD_MON_ICON_TINT_IDX);
+        trainerCard->monIconTint = VarGet(VAR_TEMP_6                        );
 
-        trainerCard->monSpecies[0] = VarGet(VAR_TRAINER_CARD_MON_ICON_1);
-        trainerCard->monSpecies[1] = VarGet(VAR_TRAINER_CARD_MON_ICON_2);
-        trainerCard->monSpecies[2] = VarGet(VAR_TRAINER_CARD_MON_ICON_3);
-        trainerCard->monSpecies[3] = VarGet(VAR_TRAINER_CARD_MON_ICON_4);
-        trainerCard->monSpecies[4] = VarGet(VAR_TRAINER_CARD_MON_ICON_5);
-        trainerCard->monSpecies[5] = VarGet(VAR_TRAINER_CARD_MON_ICON_6);
+        trainerCard->monSpecies[0] = VarGet(VAR_TEMP_0                 );
+        trainerCard->monSpecies[1] = VarGet(VAR_TEMP_1                 );
+        trainerCard->monSpecies[2] = VarGet(VAR_TEMP_2                 );
+        trainerCard->monSpecies[3] = VarGet(VAR_TEMP_3                 );
+        trainerCard->monSpecies[4] = VarGet(VAR_TEMP_4                 );
+        trainerCard->monSpecies[5] = VarGet(VAR_TEMP_5                 );
         break;
     }
 }

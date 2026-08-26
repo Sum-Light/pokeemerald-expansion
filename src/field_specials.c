@@ -3691,7 +3691,7 @@ bool32 IsTrainerRegistered(void)
     int index = GetRematchIdxByTrainerIdx(gSpecialVar_0x8004);
     if (index >= 0)
     {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + index) == TRUE)
+        if (FlagGet(FLAG_MATCH_CALL_REGISTERED     + index) == TRUE)
             return TRUE;
     }
     return FALSE;
@@ -4603,7 +4603,7 @@ void SetAbility(void)
 void DaisyMassageServices(void)
 {
     AdjustFriendship(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], FRIENDSHIP_EVENT_MASSAGE);
-    VarSet(VAR_MASSAGE_COOLDOWN_STEP_COUNTER, 0);
+    VarSet(VAR_TEMP_0                       , 0);
 }
 
 u8 GetLeadMonFriendship(void)
@@ -4640,6 +4640,7 @@ enum Move GetFirstPartnerMove(enum Species species)
     }
 }
 
+#if 0
 bool8 CapeBrinkGetMoveToTeachLeadPokemon(void)
 {
     // Returns:
@@ -4708,6 +4709,7 @@ bool8 HasLearnedAllMovesFromCapeBrinkTutor(void)
         && (FlagGet(FLAG_TUTOR_HYDRO_CANNON) == TRUE);
 }
 
+#endif
 void SetSeenMon(void)
 {
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(gSpecialVar_0x8004), 2);
@@ -5162,7 +5164,7 @@ void GetElevatorFloor(void)
             break;
         }
     }
-    VarSet(VAR_ELEVATOR_FLOOR, floor);
+    VarSet(VAR_TEMP_0        , floor);
 }
 
 u16 InitElevatorFloorSelectMenuPos(void)
@@ -5560,6 +5562,7 @@ void StopPokemonLeagueLightingEffectTask(void)
  * Determines which of Lorelei's doll collection to show
  * based on how many times you've entered the Hall of Fame.
  */
+#if 0
 void UpdateLoreleiDollCollection(void)
 {
     u32 numHofClears = GetGameStat(GAME_STAT_ENTERED_HOF);
@@ -5583,16 +5586,17 @@ void UpdateLoreleiDollCollection(void)
     }
 }
 
+#endif
 void SampleResortGorgeousMonAndReward(void)
 {
-    enum Species requestedSpecies = VarGet(VAR_RESORT_GORGEOUS_REQUESTED_MON);
+    enum Species requestedSpecies = VarGet(VAR_TEMP_0                       );
     if (requestedSpecies == SPECIES_NONE || requestedSpecies == 0xFFFF)
     {
-        VarSet(VAR_RESORT_GORGEOUS_REQUESTED_MON, SampleResortGorgeousMon());
-        VarSet(VAR_RESORT_GORGEOUS_REWARD, SampleResortGorgeousReward());
-        VarSet(VAR_RESORT_GOREGEOUS_STEP_COUNTER, 0);
+        VarSet(VAR_TEMP_0                       , SampleResortGorgeousMon());
+        VarSet(VAR_TEMP_0                , SampleResortGorgeousReward());
+        VarSet(VAR_TEMP_0                       , 0);
     }
-    StringCopy(gStringVar1, gSpeciesInfo[VarGet(VAR_RESORT_GORGEOUS_REQUESTED_MON)].speciesName);
+    StringCopy(gStringVar1, gSpeciesInfo[VarGet(VAR_TEMP_0                       )].speciesName);
 }
 
 static enum Species SampleResortGorgeousMon(void)
@@ -5701,6 +5705,7 @@ static void Task_EndScreenShake(u8 taskId)
 #undef tTimer
 #undef tXtrans
 
+#if 0
 bool8 CutMoveRuinValleyCheck(void)
 {
     if (FlagGet(FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE) != TRUE
@@ -5724,6 +5729,7 @@ void CutMoveOpenDottedHoleDoor(void)
     UnlockPlayerFieldControls();
 }
 
+#endif
 void ForcePlayerToStartSurfing(void)
 {
     SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_SURFING);
@@ -5743,13 +5749,13 @@ void UpdateTrainerCardPhotoIcons(void)
         species[i] = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG, NULL);
         personality[i] = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_PERSONALITY, NULL);
     }
-    VarSet(VAR_TRAINER_CARD_MON_ICON_1, SpeciesToMailSpecies(species[0], personality[0]));
-    VarSet(VAR_TRAINER_CARD_MON_ICON_2, SpeciesToMailSpecies(species[1], personality[1]));
-    VarSet(VAR_TRAINER_CARD_MON_ICON_3, SpeciesToMailSpecies(species[2], personality[2]));
-    VarSet(VAR_TRAINER_CARD_MON_ICON_4, SpeciesToMailSpecies(species[3], personality[3]));
-    VarSet(VAR_TRAINER_CARD_MON_ICON_5, SpeciesToMailSpecies(species[4], personality[4]));
-    VarSet(VAR_TRAINER_CARD_MON_ICON_6, SpeciesToMailSpecies(species[5], personality[5]));
-    VarSet(VAR_TRAINER_CARD_MON_ICON_TINT_IDX, gSpecialVar_0x8004);
+    VarSet(VAR_TEMP_0                 , SpeciesToMailSpecies(species[0], personality[0]));
+    VarSet(VAR_TEMP_1                 , SpeciesToMailSpecies(species[1], personality[1]));
+    VarSet(VAR_TEMP_2                 , SpeciesToMailSpecies(species[2], personality[2]));
+    VarSet(VAR_TEMP_3                 , SpeciesToMailSpecies(species[3], personality[3]));
+    VarSet(VAR_TEMP_4                 , SpeciesToMailSpecies(species[4], personality[4]));
+    VarSet(VAR_TEMP_5                 , SpeciesToMailSpecies(species[5], personality[5]));
+    VarSet(VAR_TEMP_6                        , gSpecialVar_0x8004);
 }
 
 u16 StickerManGetBragFlags(void)

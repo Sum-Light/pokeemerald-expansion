@@ -1,486 +1,361 @@
-@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
-@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_TOWER_MULTI_BATTLE_PLAYER).
-@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_F.
-@ The graphics of the partner are represented with VAR_OBJ_GFX_ID_E, which will ultimately be set by tower_setpartnergfx.
-@ The graphics of the opponents are represented with VAR_OBJ_GFX_ID_0 and OBJ_EVENT_GFX_VAR_1, which will ultimately be set by tower_setopponent.
+@ Project-DP script stub; behavior intentionally disabled.
 
-BattleFrontier_BattleTowerMultiBattleRoom_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleTowerMultiBattleRoom_OnTransition
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerMultiBattleRoom_OnWarp
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerMultiBattleRoom_OnFrame
-	.byte 0
-
-BattleFrontier_BattleTowerMultiBattleRoom_OnTransition:
-	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetObjGfx
-	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetLinkPlayerGfx
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetObjGfx::
-	tower_setpartnergfx
-	checkplayergender
-	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale
-	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_BRENDAN_NORMAL
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale::
-	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_MAY_NORMAL
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetLinkPlayerGfx::
-	special SetBattleTowerLinkPlayerGfx
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_OnWarp:
-	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_HidePlayerObj
-	.2byte 0
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_HidePlayerObj::
-	hideobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_OnFrame:
-	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_EnterRoom
-	.2byte 0
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_EnterRoom::
-	setvar VAR_TEMP_0, 1
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PLAYER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_PlayerEnterRoom
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PARTNER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_PartnerEnterRoom
-	waitmovement 0
-	frontier_get FRONTIER_DATA_BATTLE_NUM
-	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter
-	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproachPlayer
-	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproachPlayer
-	waitmovement 0
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PLAYER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PARTNER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant
-	waitmovement 0
-	frontier_set FRONTIER_DATA_RECORD_DISABLED, TRUE
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter::
-	tower_setopponent
-	addobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1
-	addobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Enter
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Enter
-	waitmovement 0
-	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink
-	tower_getopponentintro 0
-	delay 15
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
-	waitmovement 0
-	msgbox gStringVar4, MSGBOX_DEFAULT
-	waitmessage
-	tower_getopponentintro 1
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
-	waitmovement 0
-	msgbox gStringVar4, MSGBOX_DEFAULT
-	waitmessage
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoTowerBattle
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink::
-	tower_getopponentintro 0
-	delay 15
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
-	waitmovement 0
-	messageautoscroll gStringVar4
-	waitmessage
-	delay 48
-	tower_getopponentintro 1
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
-	waitmovement 0
-	messageautoscroll gStringVar4
-	waitmessage
-	delay 48
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoTowerBattle::
-	call BattleFrontier_BattleTowerBattleRoom_EventScript_DoTowerBattle
-	switch VAR_RESULT
-	case B_OUTCOME_WON, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DefeatedOpponents
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyLost::
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
-	tower_set TOWER_DATA_LVL_MODE
-	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
-	special Script_TryGainNewFanFromCounter
-	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobby
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DefeatedOpponents::
-	call BattleFrontier_EventScript_IncrementWinStreak
-	tower_setbattlewon
-	switch VAR_RESULT
-	case 7, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyWon
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Exit
-	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Exit
-	waitmovement 0
-	removeobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1
-	removeobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2
-	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproachPlayer
-	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproachPlayer
-	waitmovement 0
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PLAYER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PARTNER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant
-	waitmovement 0
-	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetorePartyMsgLink
-	msgbox BattleFrontier_BattleTowerBattleRoom_Text_RestoreMonsToFullHealth, MSGBOX_DEFAULT
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RestoreParty
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetorePartyMsgLink::
-	messageautoscroll BattleFrontier_BattleTowerBattleRoom_Text_RestoreMonsToFullHealth
-	waitmessage
-	delay 48
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RestoreParty::
-	special LoadPlayerParty
-	frontier_setpartyorder FRONTIER_MULTI_PARTY_SIZE
-	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReconnectLink
-	playfanfare MUS_HEAL
-	waitfanfare
-	special HealPlayerParty
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents::
-	frontier_get FRONTIER_DATA_BATTLE_NUM
-	call BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSet
-	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge
-	call BattleFrontier_EventScript_GetCantRecordBattle
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsNoRecord
-	multichoice 19, 4, MULTI_GO_ON_RECORD_REST_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattle
-	case 2, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskPauseChallenge
-	case 3, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsNoRecord::
-	multichoice 20, 6, MULTI_GO_ON_REST_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskPauseChallenge
-	case 2, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattle::
-	message BattleFrontier_BattleTowerBattleRoom_Text_RecordYourBattle
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-	case 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RecordBattle
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RecordBattle::
-	call BattleFrontier_EventScript_SaveBattle
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskPauseChallenge
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskPauseChallenge::
-	msgbox BattleFrontier_BattleTowerBattleRoom_Text_SaveAndQuitGame, MSGBOX_YESNO
-	switch VAR_RESULT
-	case NO, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-	case YES, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_PauseChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallenge::
-	message BattleFrontier_BattleTowerBattleRoom_Text_CancelYourChallenge
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-	case 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyLost
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge::
-	closemessage
-	clearflag FLAG_TEMP_2
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PLAYER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle
-	applymovement LOCALID_TOWER_MULTI_BATTLE_PARTNER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle
-	waitmovement 0
-	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos
-	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos
-	waitmovement 0
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyWon::
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_WON
-	tower_set TOWER_DATA_LVL_MODE
-	setvar VAR_0x8004, FANCOUNTER_USED_BATTLE_TOWER
-	special Script_TryGainNewFanFromCounter
-	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobby
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_PauseChallenge::
-	message BattleFrontier_BattleTowerBattleRoom_Text_SavingPleaseWait
-	waitmessage
-	tower_save CHALLENGE_STATUS_PAUSED
-	playse SE_SAVE
-	waitse
-	fadescreen 1
-	frontier_reset
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSet::
-	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSetLink
-	copyvar VAR_TEMP_F, VAR_RESULT
-	switch VAR_TEMP_F
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSet
-	case 2, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSet
-	case 3, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSet
-	case 4, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSet
-	case 5, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSet
-	case 6, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSet
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSet::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor2ndOpponentSet
-	waitmessage
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSet::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor3rdOpponentSet
-	waitmessage
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSet::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor4thOpponentSet
-	waitmessage
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSet::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor5thOpponentSet
-	waitmessage
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSet::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor6thOpponentSet
-	waitmessage
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSet::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor7thOpponentSet
-	waitmessage
-	return
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSetLink::
-	copyvar VAR_TEMP_F, VAR_RESULT
-	switch VAR_TEMP_F
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSetLink
-	case 2, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSetLink
-	case 3, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSetLink
-	case 4, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSetLink
-	case 5, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSetLink
-	case 6, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSetLink
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSetLink::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor2ndOpponentSet
-	waitmessage
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSetLink::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor3rdOpponentSet
-	waitmessage
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSetLink::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor4thOpponentSet
-	waitmessage
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSetLink::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor5thOpponentSet
-	waitmessage
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSetLink::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor6thOpponentSet
-	waitmessage
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSetLink::
-	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor7thOpponentSet
-	waitmessage
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
-	end
-
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_LinkDelayForMsg::
-	waitmessage
-	delay 48
-	return
-
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLink::
-	goto_if_set FLAG_TEMP_2, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLinkNoRecord
-	multichoice 19, 6, MULTI_GO_ON_RECORD_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallengeLink
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattleLink
-	case 2, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallengeLink
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallengeLink
-	end
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLinkNoRecord
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsLinkNoRecord::
-	multichoice 20, 8, MULTI_GO_ON_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallengeLink
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallengeLink
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallengeLink
-	end
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallengeLink::
-	setvar VAR_0x8004, BATTLE_TOWER_LINK_CONTINUE
-	setvar VAR_0x8005, 0
-	message gText_LinkStandby3
-	waitmessage
-	special LinkRetireStatusWithBattleTowerPartner
-	goto_if_ne VAR_RESULT, BATTLE_TOWER_LINKSTAT_CONTINUE, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyLost
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_LinkDelayForMsg
-	end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsNoRecord
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponentsNoRecord::
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattle
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattle::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattleLink
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRecordBattleLink::
-	message BattleFrontier_BattleTowerBattleRoom_Text_RecordYourBattle
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-	case MULTI_B_PRESSED, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-	call BattleFrontier_EventScript_SaveBattle
-	setflag FLAG_TEMP_2
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-	end
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallenge
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallenge::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallengeLink
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallengeLink::
-	message BattleFrontier_BattleTowerBattleRoom_Text_CancelYourChallenge
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetireChallengeLink
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
-	end
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetireChallengeLink::
-	setvar VAR_0x8004, BATTLE_TOWER_LINK_RETIRE
-	setvar VAR_0x8005, 0
-	message gText_LinkStandby3
-	waitmessage
-	special LinkRetireStatusWithBattleTowerPartner
-	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyLost
-	end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge::
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallengeLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallengeLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DefeatedOpponents
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DefeatedOpponents::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoTowerBattle
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoTowerBattle::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_EnterRoom
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_EnterRoom::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_HidePlayerObj
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_HidePlayerObj::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_LinkDelayForMsg
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_LinkDelayForMsg::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_PauseChallenge
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_PauseChallenge::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSetLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor2ndOpponentSetLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSetLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor3rdOpponentSetLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSetLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor4thOpponentSetLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSetLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor5thOpponentSetLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSetLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor6thOpponentSetLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSetLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyFor7thOpponentSetLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSetLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReadyForNextOpponentSetLink::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReconnectLink
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ReconnectLink::
-	special BattleTowerReconnectLink
-	return
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_PlayerEnterRoom:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	face_right
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RecordBattle
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RecordBattle::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_PartnerEnterRoom:
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	face_right
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RestoreParty
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RestoreParty::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant:
-	face_left
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetireChallengeLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetireChallengeLink::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle:
-	walk_in_place_faster_right
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetorePartyMsgLink
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_RetorePartyMsgLink::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Enter:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	face_left
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetLinkPlayerGfx
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetLinkPlayerGfx::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Enter:
-	walk_right
-	walk_down
-	walk_down
-	walk_down
-	face_left
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetObjGfx
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetObjGfx::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Exit:
-	walk_up
-	walk_up
-	walk_up
-	set_invisible
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Exit:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyLost
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyLost::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproachPlayer:
-	walk_right
-	walk_right
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyWon
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_WarpToLobbyWon::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos:
-	walk_left
-	walk_left
-	walk_in_place_faster_right
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_MapScripts
+BattleFrontier_BattleTowerMultiBattleRoom_MapScripts::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft:
-	walk_in_place_left
-	step_end
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproachPlayer
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproachPlayer::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor2ndOpponentSet:
-    .string "接下来是第2对对手。\n准备好了吗？$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor3rdOpponentSet:
-    .string "接下来是第3对对手。\n准备好了吗？$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor4thOpponentSet:
-    .string "接下来是第4对对手。\n准备好了吗？$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor5thOpponentSet:
-    .string "接下来是第5对对手。\n准备好了吗？$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Enter
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Enter::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor6thOpponentSet:
-    .string "接下来是第6对对手。\n准备好了吗？$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Exit
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Exit::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor7thOpponentSet:
-    .string "接下来是第7对对手。\n准备好了吗？$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Enter
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Enter::
+	.byte 0
+	.endif
 
-@ Unused
-BattleFrontier_BattleTowerMultiBattleRoom_Text_2ndOpponentSetNext:
-    .string "接下来是第2对手。\n加油！$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Exit
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Exit::
+	.byte 0
+	.endif
 
-@ Unused
-BattleFrontier_BattleTowerMultiBattleRoom_Text_3rdOpponentSetNext:
-    .string "接下来是第3对手。\n加油！$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_PartnerEnterRoom
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_PartnerEnterRoom::
+	.byte 0
+	.endif
 
-@ Unused
-BattleFrontier_BattleTowerMultiBattleRoom_Text_4thOpponentSetNext:
-    .string "接下来是第4对手。\n加油！$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_PlayerEnterRoom
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_PlayerEnterRoom::
+	.byte 0
+	.endif
 
-@ Unused
-BattleFrontier_BattleTowerMultiBattleRoom_Text_5thOpponentSetNext:
-    .string "接下来是第5对手。\n加油！$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft::
+	.byte 0
+	.endif
 
-@ Unused
-BattleFrontier_BattleTowerMultiBattleRoom_Text_6thOpponentSetNext:
-    .string "接下来是第6对手。\n加油！$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_OnFrame
+BattleFrontier_BattleTowerMultiBattleRoom_OnFrame::
+	.byte 0
+	.endif
 
-@ Unused
-BattleFrontier_BattleTowerMultiBattleRoom_Text_7thOpponentSetNext:
-    .string "接下来是第7对手。\n加油！$"
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_OnTransition
+BattleFrontier_BattleTowerMultiBattleRoom_OnTransition::
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_OnWarp
+BattleFrontier_BattleTowerMultiBattleRoom_OnWarp::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_2ndOpponentSetNext
+BattleFrontier_BattleTowerMultiBattleRoom_Text_2ndOpponentSetNext::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_3rdOpponentSetNext
+BattleFrontier_BattleTowerMultiBattleRoom_Text_3rdOpponentSetNext::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_4thOpponentSetNext
+BattleFrontier_BattleTowerMultiBattleRoom_Text_4thOpponentSetNext::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_5thOpponentSetNext
+BattleFrontier_BattleTowerMultiBattleRoom_Text_5thOpponentSetNext::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_6thOpponentSetNext
+BattleFrontier_BattleTowerMultiBattleRoom_Text_6thOpponentSetNext::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_7thOpponentSetNext
+BattleFrontier_BattleTowerMultiBattleRoom_Text_7thOpponentSetNext::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor2ndOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor2ndOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor3rdOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor3rdOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor4thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor4thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor5thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor5thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor6thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor6thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor7thOpponentSet
+BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor7thOpponentSet::
+	.byte 0
+	.endif
+
+	.ifndef gText_LinkStandby3
 gText_LinkStandby3::
-    .string "正在等待连接……$"
+	.byte 0
+	.endif
 
+	.ifndef gText_YourPartnerHasRetired
 gText_YourPartnerHasRetired::
-    .string "您的搭档已退出。\p对战间挑战\n将取消。$"
+	.byte 0
+	.endif

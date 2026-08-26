@@ -2,8 +2,7 @@
   "id": "MAP_LILYCOVE_CITY_POKEMON_TRAINER_FAN_CLUB",
   "name": "LilycoveCity_PokemonTrainerFanClub",
   "layout": "LAYOUT_LILYCOVE_CITY_POKEMON_TRAINER_FAN_CLUB",
-  "music": "MUS_LILYCOVE",
-  "region": "REGION_HOENN",
+  "music": "MUS_DP_HEARTHOME_DAY",
   "region_map_section": "MAPSEC_LILYCOVE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -13,11 +12,10 @@
   "allow_running": false,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": 0,
   "object_events": [
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_LASS",
-      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LASS",
       "x": 3,
       "y": 11,
       "elevation": 3,
@@ -30,8 +28,7 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_MAN",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_MAN",
       "x": 8,
       "y": 10,
       "elevation": 3,
@@ -44,8 +41,7 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_POKEFAN_M",
-      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_MIDDLE_MAN",
       "x": 6,
       "y": 11,
       "elevation": 3,
@@ -58,8 +54,7 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_LITTLE_GIRL",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LITTLE_GIRL",
       "x": 5,
       "y": 8,
       "elevation": 3,
@@ -72,8 +67,7 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_NINJA_BOY",
-      "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LITTLE_BOY",
       "x": 7,
       "y": 11,
       "elevation": 3,
@@ -86,8 +80,7 @@
       "flag": "FLAG_HIDE_FANCLUB_LITTLE_BOY"
     },
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_BOY",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_YOUNGSTER",
       "x": 1,
       "y": 9,
       "elevation": 3,
@@ -100,8 +93,7 @@
       "flag": "FLAG_HIDE_FANCLUB_BOY"
     },
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_WOMAN",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_ACETRAINER_F",
       "x": 3,
       "y": 10,
       "elevation": 3,
@@ -114,8 +106,7 @@
       "flag": "FLAG_HIDE_FANCLUB_LADY"
     },
     {
-      "local_id": "LOCALID_TRAINER_FAN_CLUB_EXPERT_F",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_OLD_WOMAN_1",
       "x": 10,
       "y": 10,
       "elevation": 3,
@@ -128,7 +119,7 @@
       "flag": "FLAG_HIDE_FANCLUB_OLD_LADY"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GUITARIST",
       "x": 11,
       "y": 5,
       "elevation": 3,
@@ -143,20 +134,17 @@
   ],
   "warp_events": [
     {
-      "x": 6,
-      "y": 13,
-      "elevation": 0,
-      "dest_map": "MAP_LILYCOVE_CITY",
-      "dest_warp_id": "5"
-    },
-    {
       "x": 5,
       "y": 13,
       "elevation": 0,
       "dest_map": "MAP_LILYCOVE_CITY",
-      "dest_warp_id": "5"
+      "dest_warp_id": "12"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+
+  ],
+  "bg_events": [
+
+  ]
 }

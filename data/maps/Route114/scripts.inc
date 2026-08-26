@@ -1,193 +1,506 @@
-Route114_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route114_OnTransition
-	map_script MAP_SCRIPT_ON_LOAD, Route114_OnLoad
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route114_OnFrame
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route114_OnTransition:
-	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
-	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_114_NORTH, AbnormalWeather_StartGroudonWeather
-	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_114_SOUTH, AbnormalWeather_StartGroudonWeather
-	end
-
-Route114_OnLoad:
-	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_114_NORTH, AbnormalWeather_EventScript_PlaceTilesRoute114North
-	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_114_SOUTH, AbnormalWeather_EventScript_PlaceTilesRoute114South
-	end
-
-Route114_OnFrame:
-	map_script_2 VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_EndEventAndCleanup_1
-	.2byte 0
-
-Route114_EventScript_Man::
-	lock
-	faceplayer
-	dotimebasedevents
-	goto_if_set FLAG_DAILY_ROUTE_114_RECEIVED_BERRY, Route114_EventScript_ReceivedBerry
-	msgbox Route114_Text_LoveUsingBerryCrushShareBerry, MSGBOX_DEFAULT
-	giverandomberry BERRY_ID_RAZZ, BERRY_ID_PINAP
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_DAILY_ROUTE_114_RECEIVED_BERRY
-	msgbox Route114_Text_TryBerryCrushWithFriends, MSGBOX_DEFAULT
-	release
-	end
-
-Route114_EventScript_ReceivedBerry::
-	msgbox Route114_Text_FunToThinkAboutBerries, MSGBOX_DEFAULT
-	release
-	end
-
-Route114_EventScript_RoarGentleman::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_TM_ROAR, Route114_EventScript_ReceivedRoar
-	msgbox Route114_Text_AllMyMonDoesIsRoarTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_TM_ROAR
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_TM_ROAR
-	msgbox Route114_Text_ExplainRoar, MSGBOX_DEFAULT
-	release
-	end
-
-Route114_EventScript_ReceivedRoar::
-	msgbox Route114_Text_ExplainRoar, MSGBOX_DEFAULT
-	release
-	end
-
-Route114_EventScript_Poochyena::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_POOCHYENA, CRY_MODE_ENCOUNTER
-	msgbox Route114_Text_Poochyena, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-Route114_EventScript_MeteorFallsSign::
-	msgbox Route114_Text_MeteorFallsSign, MSGBOX_SIGN
-	end
-
-Route114_EventScript_FossilManiacsHouseSign::
-	msgbox Route114_Text_FossilManiacsHouseSign, MSGBOX_SIGN
-	end
-
-Route114_EventScript_LanettesHouseSign::
-	msgbox Route114_Text_LanettesHouse, MSGBOX_SIGN
-	end
-
-Route114_EventScript_Lenny::
-	trainerbattle_single TRAINER_LENNY, Route114_Text_LennyIntro, Route114_Text_LennyDefeat
-	msgbox Route114_Text_LennyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Lucas::
-	trainerbattle_single TRAINER_LUCAS_1, Route114_Text_LucasIntro, Route114_Text_LucasDefeat
-	msgbox Route114_Text_LucasPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Shane::
-	trainerbattle_single TRAINER_SHANE, Route114_Text_ShaneIntro, Route114_Text_ShaneDefeat
-	msgbox Route114_Text_ShanePostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Nancy::
-	trainerbattle_single TRAINER_NANCY, Route114_Text_NancyIntro, Route114_Text_NancyDefeat
-	msgbox Route114_Text_NancyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Steve::
-	trainerbattle_single TRAINER_STEVE_1, Route114_Text_SteveIntro, Route114_Text_SteveDefeat, Route114_EventScript_RegisterSteve
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route114_EventScript_RematchSteve
-	msgbox Route114_Text_StevePostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route114_EventScript_RegisterSteve::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route114_Text_SteveRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_STEVE_1
-	release
-	end
-
-Route114_EventScript_RematchSteve::
-	trainerbattle_rematch TRAINER_STEVE_1, Route114_Text_SteveRematchIntro, Route114_Text_SteveRematchDefeat
-	msgbox Route114_Text_StevePostRematch, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Bernie::
-	trainerbattle_single TRAINER_BERNIE_1, Route114_Text_BernieIntro, Route114_Text_BernieDefeat, Route114_EventScript_RegisterBernie
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route114_EventScript_RematchBernie
-	msgbox Route114_Text_BerniePostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route114_EventScript_RegisterBernie::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route114_Text_BernieRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_BERNIE_1
-	release
-	end
-
-Route114_EventScript_RematchBernie::
-	trainerbattle_rematch TRAINER_BERNIE_1, Route114_Text_BernieRematchIntro, Route114_Text_BernieRematchDefeat
-	msgbox Route114_Text_BerniePostRematch, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Claude::
-	trainerbattle_single TRAINER_CLAUDE, Route114_Text_ClaudeIntro, Route114_Text_ClaudeDefeat
-	msgbox Route114_Text_ClaudePostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Nolan::
-	trainerbattle_single TRAINER_NOLAN, Route114_Text_NolanIntro, Route114_Text_NolanDefeat
-	msgbox Route114_Text_NolanPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Tyra::
-	trainerbattle_double TRAINER_TYRA_AND_IVY, Route114_Text_TyraIntro, Route114_Text_TyraDefeat, Route114_Text_TyraNotEnoughMons
-	msgbox Route114_Text_TyraPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route114_EventScript_Ivy::
-	trainerbattle_double TRAINER_TYRA_AND_IVY, Route114_Text_IvyIntro, Route114_Text_IvyDefeat, Route114_Text_IvyNotEnoughMons
-	msgbox Route114_Text_IvyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route114_EventScript_Angelina
 Route114_EventScript_Angelina::
-	trainerbattle_single TRAINER_ANGELINA, Route114_Text_AngelinaIntro, Route114_Text_AngelinaDefeat
-	msgbox Route114_Text_AngelinaPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route114_EventScript_Bernie
+Route114_EventScript_Bernie::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_Charlotte
 Route114_EventScript_Charlotte::
-	trainerbattle_single TRAINER_CHARLOTTE, Route114_Text_CharlotteIntro, Route114_Text_CharlotteDefeat
-	msgbox Route114_Text_CharlottePostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route114_EventScript_Claude
+Route114_EventScript_Claude::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_FossilManiacsHouseSign
+Route114_EventScript_FossilManiacsHouseSign::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_Ivy
+Route114_EventScript_Ivy::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_Kai
 Route114_EventScript_Kai::
-	trainerbattle_single TRAINER_KAI, Route114_Text_KaiIntro, Route114_Text_KaiDefeat
-	msgbox Route114_Text_KaiPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route114_Text_AllMyMonDoesIsRoarTakeThis:
-    .string "我的宝可梦总是吼叫……\n没什么敢接近我……\p唉……喜欢的话，\n就把这招式学习器拿走吧……$"
+	.ifndef Route114_EventScript_LanettesHouseSign
+Route114_EventScript_LanettesHouseSign::
+	.byte 0
+	.endif
 
-Route114_Text_ExplainRoar:
-    .string "招式学习器05的内容是吼叫。\n用吼叫可以吓跑宝可梦。$"
+	.ifndef Route114_EventScript_Lenny
+Route114_EventScript_Lenny::
+	.byte 0
+	.endif
 
-Route114_Text_Poochyena:
-    .string "吼！哦吼吼！$"
+	.ifndef Route114_EventScript_Lucas
+Route114_EventScript_Lucas::
+	.byte 0
+	.endif
 
-Route114_Text_MeteorFallsSign:
-    .string "流星瀑布\n通往卡那兹市$"
+	.ifndef Route114_EventScript_Man
+Route114_EventScript_Man::
+	.byte 0
+	.endif
 
-Route114_Text_FossilManiacsHouseSign:
-    .string "化石迷的家\n“欢迎带化石来！”$"
+	.ifndef Route114_EventScript_MeteorFallsSign
+Route114_EventScript_MeteorFallsSign::
+	.byte 0
+	.endif
 
-Route114_Text_LanettesHouse:
-    .string "真由美的家$"
+	.ifndef Route114_EventScript_Nancy
+Route114_EventScript_Nancy::
+	.byte 0
+	.endif
 
+	.ifndef Route114_EventScript_Nolan
+Route114_EventScript_Nolan::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_Poochyena
+Route114_EventScript_Poochyena::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_ReceivedBerry
+Route114_EventScript_ReceivedBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_ReceivedRoar
+Route114_EventScript_ReceivedRoar::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_RegisterBernie
+Route114_EventScript_RegisterBernie::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_RegisterSteve
+Route114_EventScript_RegisterSteve::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_RematchBernie
+Route114_EventScript_RematchBernie::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_RematchSteve
+Route114_EventScript_RematchSteve::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_RoarGentleman
+Route114_EventScript_RoarGentleman::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_Shane
+Route114_EventScript_Shane::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_Steve
+Route114_EventScript_Steve::
+	.byte 0
+	.endif
+
+	.ifndef Route114_EventScript_Tyra
+Route114_EventScript_Tyra::
+	.byte 0
+	.endif
+
+	.ifndef Route114_MapScripts
+Route114_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef Route114_OnFrame
+Route114_OnFrame::
+	.byte 0
+	.endif
+
+	.ifndef Route114_OnLoad
+Route114_OnLoad::
+	.byte 0
+	.endif
+
+	.ifndef Route114_OnTransition
+Route114_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef Route114_Text_AllMyMonDoesIsRoarTakeThis
+Route114_Text_AllMyMonDoesIsRoarTakeThis::
+	.byte 0
+	.endif
+
+	.ifndef Route114_Text_ExplainRoar
+Route114_Text_ExplainRoar::
+	.byte 0
+	.endif
+
+	.ifndef Route114_Text_FossilManiacsHouseSign
+Route114_Text_FossilManiacsHouseSign::
+	.byte 0
+	.endif
+
+	.ifndef Route114_Text_LanettesHouse
+Route114_Text_LanettesHouse::
+	.byte 0
+	.endif
+
+	.ifndef Route114_Text_MeteorFallsSign
+Route114_Text_MeteorFallsSign::
+	.byte 0
+	.endif
+
+	.ifndef Route114_Text_Poochyena
+Route114_Text_Poochyena::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_EventScript
+Route214_Abigail_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_EventScript_2
+Route214_Abigail_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_EventScript_Register
+Route214_Abigail_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_EventScript_Register_Text_0
+Route214_Abigail_EventScript_Register_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_EventScript_Text_0
+Route214_Abigail_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_EventScript_Text_1
+Route214_Abigail_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_Text_Defeat
+Route214_Abigail_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Abigail_Text_PostBattle
+Route214_Abigail_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bernie_EventScript
+Route214_Bernie_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bernie_EventScript_Text_0
+Route214_Bernie_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bernie_EventScript_Text_1
+Route214_Bernie_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bernie_EventScript_Text_2
+Route214_Bernie_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Brady_EventScript
+Route214_Brady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Brady_EventScript_Text_0
+Route214_Brady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Brady_EventScript_Text_1
+Route214_Brady_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Brady_EventScript_Text_2
+Route214_Brady_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bryan_EventScript
+Route214_Bryan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bryan_EventScript_Text_0
+Route214_Bryan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bryan_EventScript_Text_1
+Route214_Bryan_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Bryan_EventScript_Text_2
+Route214_Bryan_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_EventScript
+Route214_Carlos_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_EventScript_2
+Route214_Carlos_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_EventScript_Register
+Route214_Carlos_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_EventScript_Register_Text_0
+Route214_Carlos_EventScript_Register_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_EventScript_Text_0
+Route214_Carlos_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_EventScript_Text_1
+Route214_Carlos_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_Text_Defeat
+Route214_Carlos_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Carlos_Text_PostBattle
+Route214_Carlos_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Devon_EventScript
+Route214_Devon_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Devon_EventScript_Text_0
+Route214_Devon_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Devon_EventScript_Text_1
+Route214_Devon_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Devon_EventScript_Text_2
+Route214_Devon_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Douglas_EventScript
+Route214_Douglas_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Douglas_EventScript_Text_0
+Route214_Douglas_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Douglas_EventScript_Text_1
+Route214_Douglas_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Douglas_EventScript_Text_2
+Route214_Douglas_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_ItemBigRoot_EventScript
+Route214_ItemBigRoot_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_ItemMagmarizer_EventScript
+Route214_ItemMagmarizer_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_ItemMaxRepel_EventScript
+Route214_ItemMaxRepel_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_ItemRareCandy_EventScript
+Route214_ItemRareCandy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_ItemRedShard_EventScript
+Route214_ItemRedShard_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Jamal_EventScript
+Route214_Jamal_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Jamal_EventScript_Text_0
+Route214_Jamal_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Jamal_EventScript_Text_1
+Route214_Jamal_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Jamal_EventScript_Text_2
+Route214_Jamal_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_EventScript
+Route214_Mitchell_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_EventScript_2
+Route214_Mitchell_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_EventScript_Register
+Route214_Mitchell_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_EventScript_Register_Text_0
+Route214_Mitchell_EventScript_Register_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_EventScript_Text_0
+Route214_Mitchell_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_EventScript_Text_1
+Route214_Mitchell_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_Text_Defeat
+Route214_Mitchell_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Mitchell_Text_PostBattle
+Route214_Mitchell_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route214_OnTransition
+Route214_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef Route214_OnTransition_1
+Route214_OnTransition_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_OnTransition_2
+Route214_OnTransition_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_OnTransition_3
+Route214_OnTransition_3::
+	.byte 0
+	.endif
+
+	.ifndef Route214_OnTransition_4
+Route214_OnTransition_4::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Ronald_EventScript
+Route214_Ronald_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Ronald_EventScript_Text_0
+Route214_Ronald_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Ronald_EventScript_Text_1
+Route214_Ronald_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route214_Ronald_EventScript_Text_2
+Route214_Ronald_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route214_RouteSignNorth_EventScript
+Route214_RouteSignNorth_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_RouteSignNorth_EventScript_Text_0
+Route214_RouteSignNorth_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route214_RouteSignSouth_EventScript
+Route214_RouteSignSouth_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route214_RouteSignSouth_EventScript_Text_0
+Route214_RouteSignSouth_EventScript_Text_0::
+	.byte 0
+	.endif

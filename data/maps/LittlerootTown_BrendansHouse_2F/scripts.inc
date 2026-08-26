@@ -1,286 +1,551 @@
-LittlerootTown_BrendansHouse_2F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_OnTransition
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_BrendansHouse_2F_OnWarp
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef ClearFlagMan1
+ClearFlagMan1::
 	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_OnTransition:
-	call_if_lt VAR_LITTLEROOT_RIVAL_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan
-	call_if_ge VAR_LITTLEROOT_RIVAL_STATE, 3, LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos
-	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 4, PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet
-	call SecretBase_EventScript_SetDecorationFlags
-	setvar VAR_SECRET_BASE_INITIALIZED, 0
-	end
+	.ifndef ClearFlagMan1_Text_0
+ClearFlagMan1_Text_0::
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos::
-	goto_if_set FLAG_MET_RIVAL_LILYCOVE, LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos
-	goto_if_ge VAR_BIRCH_LAB_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_Ret
-	goto LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos
+	.ifndef ClearFlagMan2
+ClearFlagMan2::
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_Ret
-	@ Odd that the MaysHouse equivalent was used below instead
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_MaysHouse_2F_EventScript_Ret
-	setobjectxyperm LOCALID_RIVALS_HOUSE_2F_RIVAL, 0, 2
-	setobjectmovementtype LOCALID_RIVALS_HOUSE_2F_RIVAL, MOVEMENT_TYPE_FACE_UP
-	return
+	.ifndef ClearFlagMan2_Text_0
+ClearFlagMan2_Text_0::
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_EventScript_Ret::
-	return
+	.ifndef Common_Text_LookCloserAtMap
+Common_Text_LookCloserAtMap::
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan::
-	checkplayergender
-	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_BrendansHouse_2F_EventScript_SetReadyToMeetBrendan
-	return
+	.ifndef Debug_PostBattle_1
+Debug_PostBattle_1::
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_EventScript_SetReadyToMeetBrendan::
-	setvar VAR_LITTLEROOT_RIVAL_STATE, 2
-	return
+	.ifndef Debug_PostBattle_1_1
+Debug_PostBattle_1_1::
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_OnWarp:
-	map_script_2 VAR_SECRET_BASE_INITIALIZED, 0, LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor
-	.2byte 0
+	.ifndef Debug_PostBattle_1_2
+Debug_PostBattle_1_2::
+	.byte 0
+	.endif
 
+	.ifndef Debug_PostBattle_1_Text_0
+Debug_PostBattle_1_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Debug_PostBattle_1_Text_1
+Debug_PostBattle_1_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor
 LittlerootTown_BrendansHouse_2F_EventScript_CheckInitDecor::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, SecretBase_EventScript_InitDecorations
-	end
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_EventScript_RivalsPokeBall::
-	lockall
-	goto_if_eq VAR_LITTLEROOT_RIVAL_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan
-	msgbox RivalsHouse_2F_Text_ItsRivalsPokeBall, MSGBOX_DEFAULT
-	releaseall
-	end
-
-LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan::
-	delay 10
-	addobject LOCALID_RIVALS_HOUSE_2F_RIVAL
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanEnters
-	waitmovement 0
-	playse SE_PIN
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, Common_Movement_Delay48
-	waitmovement 0
-	delay 10
-	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	call_if_eq VAR_FACING, DIR_NORTH, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanNorth
-	call_if_eq VAR_FACING, DIR_SOUTH, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanSouth
-	call_if_eq VAR_FACING, DIR_WEST, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanWest
-	call_if_eq VAR_FACING, DIR_EAST, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanEast
-	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
-	setvar VAR_LITTLEROOT_TOWN_STATE, 1
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	releaseall
-	end
-
-LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanNorth::
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerNorth
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanNorth
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCNorth
-	waitmovement 0
-	return
-
-LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanSouth::
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerSouth
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanSouth
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCSouth
-	waitmovement 0
-	return
-
-LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanWest::
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerWest
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanWest
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCWest
-	waitmovement 0
-	return
-
-LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanEast::
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerEast
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	msgbox RivalsHouse_2F_Text_BrendanWhoAreYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCEast
-	waitmovement 0
-	return
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanEnters:
-	walk_down
-	walk_down
-	walk_in_place_faster_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerNorth:
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCNorth:
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_up
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanNorth:
-	delay_16
-	walk_in_place_faster_up
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerSouth:
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCSouth:
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_up
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanSouth:
-	delay_16
-	walk_in_place_faster_up
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerWest:
-	walk_left
-	walk_left
-	walk_down
-	walk_in_place_faster_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCWest:
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_up
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanWest:
-	delay_8
-	delay_16
-	walk_in_place_faster_up
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerEast:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_down
-	step_end
-
-LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCEast:
-	walk_up
-	walk_left
-	walk_left
-	walk_in_place_faster_up
-	step_end
-
-@ Unused, the player is already facing this direction so its unneeded
-LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanEast:
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-LittlerootTown_BrendansHouse_2F_EventScript_PC::
-	lockall
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC
-	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC
-	end
-
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC
 LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC::
-	setvar VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE
-	special DoPCTurnOnEffect
-	playse SE_PC_ON
-	msgbox gText_PlayerHouseBootPC, MSGBOX_DEFAULT
-	special BedroomPC
-	releaseall
-	end
+	.byte 0
+	.endif
 
-LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC::
-	setvar VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE
-	playse SE_PC_OFF
-	special DoPCTurnOffEffect
-	releaseall
-	end
-
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC
 LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC::
-	msgbox gText_PokemonTrainerSchoolEmail, MSGBOX_DEFAULT
-	releaseall
-	end
+	.byte 0
+	.endif
 
-PlayersHouse_2F_EventScript_Notebook::
-	msgbox PlayersHouse_2F_Text_Notebook, MSGBOX_SIGN
-	end
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan
+LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan::
+	.byte 0
+	.endif
 
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos
+LittlerootTown_BrendansHouse_2F_EventScript_CheckShouldUpdateBrendanPos::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanEast
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanEast::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanNorth
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanNorth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanSouth
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanSouth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanWest
+LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendanWest::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_PC
+LittlerootTown_BrendansHouse_2F_EventScript_PC::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_Ret
+LittlerootTown_BrendansHouse_2F_EventScript_Ret::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_RivalsPokeBall
+LittlerootTown_BrendansHouse_2F_EventScript_RivalsPokeBall::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_SetReadyToMeetBrendan
+LittlerootTown_BrendansHouse_2F_EventScript_SetReadyToMeetBrendan::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos
+LittlerootTown_BrendansHouse_2F_EventScript_TryUpdateBrendanPos::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC
+LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_MapScripts
+LittlerootTown_BrendansHouse_2F_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
+LittlerootTown_BrendansHouse_2F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_MapScripts_MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE
+LittlerootTown_BrendansHouse_2F_MapScripts_MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerEast
+LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerEast::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerNorth
+LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerNorth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerSouth
+LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerSouth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerWest
+LittlerootTown_BrendansHouse_2F_Movement_BrendanApproachPlayerWest::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanEnters
+LittlerootTown_BrendansHouse_2F_Movement_BrendanEnters::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCEast
+LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCEast::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCNorth
+LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCNorth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCSouth
+LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCSouth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCWest
+LittlerootTown_BrendansHouse_2F_Movement_BrendanWalkToPCWest::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanEast
+LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanEast::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanNorth
+LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanNorth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanSouth
+LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanSouth::
+	.byte 0
+	.endif
+
+	.ifndef LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanWest
+LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanWest::
+	.byte 0
+	.endif
+
+	.ifndef PlayersHouse_2F_EventScript_GameCube
 PlayersHouse_2F_EventScript_GameCube::
-	msgbox PlayersHouse_2F_Text_ItsAGameCube, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
-PlayersHouse_2F_Text_ClockIsStopped:
-    .string "时钟停着……\p把时间调好吧！$"
+	.ifndef PlayersHouse_2F_EventScript_Notebook
+PlayersHouse_2F_EventScript_Notebook::
+	.byte 0
+	.endif
 
-PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
-    .string "妈妈：{PLAYER}，喜欢你的\n新房间吗？\p太好了！房间收拾得很整洁呢！\p楼下的行李也都\n整理完毕了。\p宝可梦搬家服务真方便啊！\p对了，记得检查一下你桌子上\n的东西是不是都齐了。$"
+	.ifndef PlayersHouse_2F_Text_ClockIsStopped
+PlayersHouse_2F_Text_ClockIsStopped::
+	.byte 0
+	.endif
 
-PlayersHouse_2F_Text_Notebook:
-    .string "{PLAYER}翻开笔记。\p冒险须知第一条\n用START键打开菜单。\p冒险须知第二条\n记录选项可以写下记录。\p后面是空白……$"
+	.ifndef PlayersHouse_2F_Text_HowDoYouLikeYourRoom
+PlayersHouse_2F_Text_HowDoYouLikeYourRoom::
+	.byte 0
+	.endif
 
-Common_Text_LookCloserAtMap:
-	.string "{PLAYER}仔细察看\n"
-	.string "{REGION}地区的地图。$"
+	.ifndef PlayersHouse_2F_Text_ItsAGameCube
+PlayersHouse_2F_Text_ItsAGameCube::
+	.byte 0
+	.endif
 
-PlayersHouse_2F_Text_ItsAGameCube:
-    .string "这是NGC。\p上面连着个GBA\n当做手柄。$"
+	.ifndef PlayersHouse_2F_Text_Notebook
+PlayersHouse_2F_Text_Notebook::
+	.byte 0
+	.endif
+
+	.ifndef SetFlagMan1
+SetFlagMan1::
+	.byte 0
+	.endif
+
+	.ifndef SetFlagMan1_Text_0
+SetFlagMan1_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SetFlagMan2
+SetFlagMan2::
+	.byte 0
+	.endif
+
+	.ifndef SetFlagMan2_Text_0
+SetFlagMan2_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef TestMan
+TestMan::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_EventScript_PlayersPC
+TwinleafTown_PlayersHouse_2F_EventScript_PlayersPC::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_EventScript_Tip
+TwinleafTown_PlayersHouse_2F_EventScript_Tip::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_EventScript_Tip_Text_0
+TwinleafTown_PlayersHouse_2F_EventScript_Tip_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_MapScript201_EventScript
+TwinleafTown_PlayersHouse_2F_MapScript201_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_MapScript201_Text1
+TwinleafTown_PlayersHouse_2F_MapScript201_Text1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_MapScript201_Text2
+TwinleafTown_PlayersHouse_2F_MapScript201_Text2::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_MapScript401_EventScript
+TwinleafTown_PlayersHouse_2F_MapScript401_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EastTrigger
+TwinleafTown_PlayersHouse_2F_Trap_EastTrigger::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript
+TwinleafTown_PlayersHouse_2F_Trap_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_1
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_10
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_11
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_12
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_13
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_15
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_16
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_16::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_17
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_17::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_18
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_19
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_21
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_21::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_22
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_22::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_23
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_23::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_24
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_24::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_3
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_4
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_5
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_6
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_7
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_EventScript_9
+TwinleafTown_PlayersHouse_2F_Trap_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry1
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry2
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry2::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry3
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry3::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry4
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry4::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry5
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry5::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry6
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry6::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry7
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry7::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry8
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry8::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry9
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Barry9::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Player1
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Player1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Player2
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Player2::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival10
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival10::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival11
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival11::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival12
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival12::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival13
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival13::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival14
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival14::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival15
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival15::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival16
+TwinleafTown_PlayersHouse_2F_Trap_Movement_Rival16::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_NorthTrigger
+TwinleafTown_PlayersHouse_2F_Trap_NorthTrigger::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_SouthTrigger
+TwinleafTown_PlayersHouse_2F_Trap_SouthTrigger::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Text_Barry1
+TwinleafTown_PlayersHouse_2F_Trap_Text_Barry1::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Text_Barry2
+TwinleafTown_PlayersHouse_2F_Trap_Text_Barry2::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Text_Barry3
+TwinleafTown_PlayersHouse_2F_Trap_Text_Barry3::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Text_Barry4
+TwinleafTown_PlayersHouse_2F_Trap_Text_Barry4::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_Text_Barry5
+TwinleafTown_PlayersHouse_2F_Trap_Text_Barry5::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Trap_WestTrigger
+TwinleafTown_PlayersHouse_2F_Trap_WestTrigger::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Wii_EventScript
+TwinleafTown_PlayersHouse_2F_Wii_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef TwinleafTown_PlayersHouse_2F_Wii_Text
+TwinleafTown_PlayersHouse_2F_Wii_Text::
+	.byte 0
+	.endif

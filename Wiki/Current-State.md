@@ -50,3 +50,42 @@
 - 在 Windows 上扩大长时间运行和存档恢复测试
 
 默认不安排 GBA 构建维护工作。
+
+## Project-DP-1.2 Map Import
+
+- Desktop `scene.json` files are host supplementary data and survive Project-DP
+  map-directory synchronization. Map `0.2` (`MauvilleCity`) currently contains
+  one `building_0212_tex_0007` instance at `[48, 0, 12]`.
+- Imported 536 source maps, layouts, map groups, map events, block data, borders, and primary/secondary tilesets from `D:\DownLoad\Project-DP-1.2\Project-DP-1.2`.
+- Source map JSON keeps its map names and configuration. Source `scripts.inc` files are present as label-preserving stubs containing only `.byte 0`.
+- Existing Expansion-only maps and layouts remain in the merged indexes; source definitions win when a map/layout ID is shared.
+- The source tree does not contain a standalone wild-encounter table, so the current Expansion wild-encounter data remains authoritative.
+- Map-generated `.inc` files must be refreshed through the WSL/Makefile generation path before a host or ROM link; the Windows `mapjson` binary is not a supported generator.
+- Triple-layer metatiles are enabled in `porymap.project.cfg`; migrated Emerald tilesets use 12 tile entries per metatile where the source data supports the conversion.
+- `data/tilesets/triple_layer_converter.py` is included for repeatable conversion of legacy 8-tile Emerald tilesets.
+- Porymap's C tileset tables are synchronized in `src/data/tilesets/{headers,graphics,metatiles}.h`; `.4bpp.png` compatibility copies mirror source `.4bpp.lz` graphics paths because Porymap resolves graphics paths by replacing only the final extension.
+- Source layout `map.bin`/`border.bin` files replace stale partial binaries; for example, `Route101` now contains all `60x26` block entries instead of the previous truncated 800-byte file.
+- Same-name tileset graphics, palettes, metatiles, attributes, and animation frames are source-authoritative; Porymap compatibility aliases are regenerated after the copy.
+- Runtime third-layer drawing is enabled in `include/fieldmap.h` and `src/field_camera.c`: normal Emerald metatiles now consume all 12 tile entries across BG3/BG2/BG1, while FRLG layouts retain their 8-tile path and door graphics retain their dedicated two-layer path.
+- Project-DP object-event IDs `0..469`, graphics, palettes, picture tables,
+  graphics-info entries, and pointer entries remain first and source-authoritative.
+  The 148 Expansion-only object IDs are appended from 470 onward. Expansion's
+  current OAM, animation, movement, berry-tree, field-effect, and follower ABI
+  tables remain in place; only missing image and palette definitions are appended.
+- Project-DP's complete `spritesheet_rules.mk` is source-authoritative. Its
+  per-frame `-mwidth`/`-mheight` geometry is required when generating horizontal
+  32x32 object sheets such as Lucas, Dawn, and `people_new`; the generic PNG rule
+  does not preserve the frame-contiguous tile layout expected by object events.
+  The WSL build wrapper invalidates cached object `.4bpp` files whenever this
+  rule file changes so stale generic conversions cannot enter the host EXE.
+- Project-DP flag and variable values remain source-authoritative. Expansion-only
+  names needed by retained C modules are appended as compatibility aliases without
+  renumbering Project-DP definitions. Project-DP item flags use the source values
+  (`0x40F`, `0x410`, and `0x41F`).
+- Migrated map script labels remain empty stubs and missing DP music references are
+  normalized to `0`.
+- Project-DP owns `src/tileset_anims.c` and all tileset frame animation data. The
+  six retained FRLG tileset callbacks that Project-DP does not implement remain
+  static through external compatibility stubs.
+- The desktop player avatar uses the Project-DP Lucas/Dawn object graphics for
+  every available movement state.

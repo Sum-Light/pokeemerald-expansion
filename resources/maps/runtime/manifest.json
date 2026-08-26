@@ -3,18 +3,18 @@
   "asset_root": "resources/maps/runtime",
   "assets": [
     {
-      "key": "map_scene_e9ad9e5bfa3e38cd",
-      "path": "assets/e9ad9e5bfa3e38cdfecfc723478f818f97b6db456208085606831901cb5b934b.glb",
-      "sha256": "e9ad9e5bfa3e38cdfecfc723478f818f97b6db456208085606831901cb5b934b",
-      "vertices": 38104,
-      "indices": 6066,
-      "primitives": 11
+      "key": "map_scene_81c428460143527f",
+      "path": "assets/81c428460143527f4f210b0ea123f7abc10186a21a8509c3395b9a6e6caab1da.glb",
+      "sha256": "81c428460143527f4f210b0ea123f7abc10186a21a8509c3395b9a6e6caab1da",
+      "vertices": 5210,
+      "indices": 1596,
+      "primitives": 4
     }
   ],
   "scenes": [
     {
-      "map": "MAP_LITTLEROOT_TOWN",
-      "source": "data/maps/LittlerootTown/scene.json",
+      "map": "MAP_MAUVILLE_CITY",
+      "source": "data/maps/MauvilleCity/scene.json",
       "world_origin": [
         0,
         0,
@@ -22,7 +22,7 @@
       ],
       "ground_height": 0,
       "batches": [
-        "map_scene_e9ad9e5bfa3e38cd"
+        "map_scene_81c428460143527f"
       ]
     }
   ],
@@ -38,12 +38,12 @@
     "source_scenes": 1,
     "assets": 1,
     "runtime_instances": 1,
-    "textures": 11,
+    "textures": 4,
     "max_neighborhood_assets": 1,
     "max_neighborhood_instances": 1,
-    "vertices": 38104,
-    "indices": 6066,
-    "primitives": 11,
+    "vertices": 5210,
+    "indices": 1596,
+    "primitives": 4,
     "batches_per_map": 1
   }
 }

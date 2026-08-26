@@ -1,8 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef SkyPillar_Entrance_MapScripts
 SkyPillar_Entrance_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, SkyPillar_Entrance_OnTransition
 	.byte 0
+	.endif
 
-SkyPillar_Entrance_OnTransition:
-	setflag FLAG_LANDMARK_SKY_PILLAR
-	end
-
+	.ifndef SkyPillar_Entrance_OnTransition
+SkyPillar_Entrance_OnTransition::
+	.byte 0
+	.endif

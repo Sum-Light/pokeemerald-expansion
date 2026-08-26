@@ -1,184 +1,231 @@
-SlateportCity_PokemonFanClub_EventScript_SwaggerTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_SWAGGER, MoveTutor_Text_SwaggerTeach, MoveTutor_Text_SwaggerWhichMon, MoveTutor_EventScript_SwaggerDeclined, MoveTutor_EventScript_SwaggerTaught, FLAG_MOVE_TUTOR_TAUGHT_SWAGGER
-	release
-	end
+@ Project-DP script stub; behavior intentionally disabled.
 
-MoveTutor_EventScript_SwaggerDeclined::
-	msgbox MoveTutor_Text_SwaggerDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_SwaggerTaught::
-	msgbox MoveTutor_Text_SwaggerTaught, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_EventScript_RolloutTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_ROLLOUT, MoveTutor_Text_RolloutTeach, MoveTutor_Text_RolloutWhichMon, MoveTutor_EventScript_RolloutDeclined, MoveTutor_EventScript_RolloutTaught, FLAG_MOVE_TUTOR_TAUGHT_ROLLOUT
-	release
-	end
-
-MoveTutor_EventScript_RolloutDeclined::
-	msgbox MoveTutor_Text_RolloutDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_RolloutTaught::
-	msgbox MoveTutor_Text_RolloutTaught, MSGBOX_DEFAULT
-	release
-	end
-
-VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_FURY_CUTTER, MoveTutor_Text_FuryCutterTeach, MoveTutor_Text_FuryCutterWhichMon, MoveTutor_EventScript_FuryCutterDeclined, MoveTutor_EventScript_FuryCutterTaught, FLAG_MOVE_TUTOR_TAUGHT_FURY_CUTTER
-	end
-
-MoveTutor_EventScript_FuryCutterDeclined::
-	msgbox MoveTutor_Text_FuryCutterDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_FuryCutterTaught::
-	msgbox MoveTutor_Text_FuryCutterTaught, MSGBOX_DEFAULT
-	release
-	end
-
-LavaridgeTown_House_EventScript_MimicTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_MIMIC, MoveTutor_MimicTeach, MoveTutor_Text_MimicWhichMon, MoveTutor_EventScript_MimicDeclined, MoveTutor_EventScript_MimicTaught, FLAG_MOVE_TUTOR_TAUGHT_MIMIC
-	end
-
-MoveTutor_EventScript_MimicDeclined::
-	msgbox MoveTutor_MimicDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_MimicTaught::
-	msgbox MoveTutor_Text_MimicTaught, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef FallarborTown_Mart_EventScript_MetronomeTutor
 FallarborTown_Mart_EventScript_MetronomeTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_METRONOME, MoveTutor_Text_MetronomeTeach, MoveTutor_Text_MetronomeWhichMon, MoveTutor_EventScript_MetronomeDeclined, MoveTutor_EventScript_MetronomeTaught, FLAG_MOVE_TUTOR_TAUGHT_METRONOME
-	end
+	.byte 0
+	.endif
 
-MoveTutor_EventScript_MetronomeDeclined::
-	msgbox MoveTutor_Text_MetronomeDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_MetronomeTaught::
-	msgbox MoveTutor_Text_MetronomeTaught, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef FortreeCity_House2_EventScript_SleepTalkTutor
 FortreeCity_House2_EventScript_SleepTalkTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_SLEEP_TALK, MoveTutor_Text_SleepTalkTeach, MoveTutor_Text_SleepTalkWhichMon, MoveTutor_EventScript_SleepTalkDeclined, MoveTutor_EventScript_SleepTalkTaught, FLAG_MOVE_TUTOR_TAUGHT_SLEEP_TALK
-	end
+	.byte 0
+	.endif
 
-MoveTutor_EventScript_SleepTalkDeclined::
-	msgbox MoveTutor_Text_SleepTalkDeclined, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef LavaridgeTown_House_EventScript_MimicTutor
+LavaridgeTown_House_EventScript_MimicTutor::
+	.byte 0
+	.endif
 
-MoveTutor_EventScript_SleepTalkTaught::
-	msgbox MoveTutor_Text_SleepTalkTaught, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor
 LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_SUBSTITUTE, MoveTutor_Text_SubstituteTeach, MoveTutor_Text_SubstituteWhichMon, MoveTutor_EventScript_SubstituteDeclined, MoveTutor_EventScript_SubstituteTaught, FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE
-	end
+	.byte 0
+	.endif
 
-MoveTutor_EventScript_SubstituteDeclined::
-	msgbox MoveTutor_Text_SubstituteDeclined, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MauvilleCity_EventScript_RolloutTutor
+MauvilleCity_EventScript_RolloutTutor::
+	.byte 0
+	.endif
 
-MoveTutor_EventScript_SubstituteTaught::
-	msgbox MoveTutor_Text_SubstituteTaught, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef MossdeepCity_EventScript_DynamicPunchTutor
 MossdeepCity_EventScript_DynamicPunchTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_DYNAMIC_PUNCH, MoveTutor_Text_DynamicPunchTeach, MoveTutor_Text_DynamicPunchWhichMon, MoveTutor_EventScript_DynamicPunchDeclined, MoveTutor_EventScript_DynamicPunchTaught, FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH
-	end
+	.byte 0
+	.endif
 
-MoveTutor_EventScript_DynamicPunchDeclined::
-	msgbox MoveTutor_Text_DynamicPunchDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_DynamicPunchTaught::
-	msgbox MoveTutor_Text_DynamicPunchTaught, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_DOUBLE_EDGE, MoveTutor_Text_DoubleEdgeTeach, MoveTutor_Text_DoubleEdgeWhichMon, MoveTutor_EventScript_DoubleEdgeDeclined, MoveTutor_EventScript_DoubleEdgeTaught, FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE
-	end
-
-MoveTutor_EventScript_DoubleEdgeDeclined::
-	msgbox MoveTutor_Text_DoubleEdgeDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_DoubleEdgeTaught::
-	msgbox MoveTutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT
-	release
-	end
-
-PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_EXPLOSION, MoveTutor_Text_ExplosionTeach, MoveTutor_Text_ExplosionWhichMon, MoveTutor_EventScript_ExplosionDeclined, MoveTutor_EventScript_ExplosionTaught, FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION
-	end
-
-MoveTutor_EventScript_ExplosionDeclined::
-	msgbox MoveTutor_Text_ExplosionDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_ExplosionTaught::
-	msgbox MoveTutor_Text_ExplosionTaught, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_OpenPartyMenu::
-	special ChooseMonForMoveTutor
-	lock
-	faceplayer
-	return
-
-MoveTutor_EventScript_OpenBox::
-	chooseboxmon SELECT_PC_MON_MOVE_TUTOR
-	waitstate
-	lock
-	faceplayer
-	return
-
+	.ifndef MoveTutor_EventScript_CanOnlyBeLearnedOnce
 MoveTutor_EventScript_CanOnlyBeLearnedOnce::
-	msgbox MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce, MSGBOX_YESNO
-	return
+	.byte 0
+	.endif
 
-MoveTutor_AfterChooseBoxMon::
-	waitstate
-	special CanTeachMoveBoxMon
-	waitstate
-	return
+	.ifndef MoveTutor_EventScript_DoubleEdgeDeclined
+MoveTutor_EventScript_DoubleEdgeDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_DoubleEdgeTaught
+MoveTutor_EventScript_DoubleEdgeTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_DynamicPunchDeclined
+MoveTutor_EventScript_DynamicPunchDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_DynamicPunchTaught
+MoveTutor_EventScript_DynamicPunchTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_ExplosionDeclined
+MoveTutor_EventScript_ExplosionDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_ExplosionTaught
+MoveTutor_EventScript_ExplosionTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_FuryCutterDeclined
+MoveTutor_EventScript_FuryCutterDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_FuryCutterTaught
+MoveTutor_EventScript_FuryCutterTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_MetronomeDeclined
+MoveTutor_EventScript_MetronomeDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_MetronomeTaught
+MoveTutor_EventScript_MetronomeTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_MimicDeclined
+MoveTutor_EventScript_MimicDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_MimicTaught
+MoveTutor_EventScript_MimicTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_OpenPartyMenu
+MoveTutor_EventScript_OpenPartyMenu::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_RolloutDeclined
+MoveTutor_EventScript_RolloutDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_RolloutTaught
+MoveTutor_EventScript_RolloutTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_SleepTalkDeclined
+MoveTutor_EventScript_SleepTalkDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_SleepTalkTaught
+MoveTutor_EventScript_SleepTalkTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_SubstituteDeclined
+MoveTutor_EventScript_SubstituteDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_SubstituteTaught
+MoveTutor_EventScript_SubstituteTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_SwaggerDeclined
+MoveTutor_EventScript_SwaggerDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_EventScript_SwaggerTaught
+MoveTutor_EventScript_SwaggerTaught::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_Text_HiddenPowerDeclined
+MoveTutor_Text_HiddenPowerDeclined::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_Text_HiddenPowerTeach
+MoveTutor_Text_HiddenPowerTeach::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_Text_HiddenPowerTeach_Unused
+MoveTutor_Text_HiddenPowerTeach_Unused::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_Text_HiddenPowerTeach2
+MoveTutor_Text_HiddenPowerTeach2::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_Text_HiddenPowerWantLearnAgain
+MoveTutor_Text_HiddenPowerWantLearnAgain::
+	.byte 0
+	.endif
+
+	.ifndef MoveTutor_Text_HiddenPowerWhichMon
+MoveTutor_Text_HiddenPowerWhichMon::
+	.byte 0
+	.endif
+
+	.ifndef PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor
+PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor::
+	.byte 0
+	.endif
+
+	.ifndef Route210_North_House_DracoMeteorTutor_EventScript
+Route210_North_House_DracoMeteorTutor_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SlateportCity_PokemonFanClub_EventScript_SwaggerTutor
+SlateportCity_PokemonFanClub_EventScript_SwaggerTutor::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor
+SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript
+VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_1
+VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_12
+VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_2
+VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_6
+VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_9
+VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_Text_0
+VeilstoneCity_GameCorner_HiddenPowerTutor_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor
+VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor::
+	.byte 0
+	.endif

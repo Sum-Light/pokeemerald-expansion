@@ -1,38 +1,46 @@
-FortreeCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FortreeCity_PokemonCenter_1F_AceTrainerF_EventScript
+FortreeCity_PokemonCenter_1F_AceTrainerF_EventScript::
 	.byte 0
+	.endif
 
-FortreeCity_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_FORTREE_CITY
-	end
+	.ifndef FortreeCity_PokemonCenter_1F_BattleGirl_EventScript
+FortreeCity_PokemonCenter_1F_BattleGirl_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef FortreeCity_PokemonCenter_1F_EventScript_Nurse
 FortreeCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_FORTREE_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
+	.byte 0
+	.endif
 
-FortreeCity_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox FortreeCity_PokemonCenter_1F_Text_GoToSafariZone, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_PokemonCenter_1F_MapScripts
+FortreeCity_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
 
-FortreeCity_PokemonCenter_1F_EventScript_Man::
-	msgbox FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_PokemonCenter_1F_MiddleMan_EventScript
+FortreeCity_PokemonCenter_1F_MiddleMan_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_PokemonCenter_1F_EventScript_Boy::
-	msgbox FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_PokemonCenter_1F_OnTransition
+FortreeCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
 
-FortreeCity_PokemonCenter_1F_Text_GoToSafariZone:
-    .string "孩子，我问你，你\n在收集宝可梦图鉴吗？\p唔……那么听我的，\n到狩猎地带去。$"
+	.ifndef FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav
+FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav::
+	.byte 0
+	.endif
 
-FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat:
-    .string "你去过记录角吗？\p那里超有意思的，\n可以混合训练家的记录。\p虽然搞不懂具体原理，\n但它很棒，甚至令人吃惊！$"
+	.ifndef FortreeCity_PokemonCenter_1F_Text_GoToSafariZone
+FortreeCity_PokemonCenter_1F_Text_GoToSafariZone::
+	.byte 0
+	.endif
 
-FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav:
-    .string "哇，你有宝可导航！\n就和我的一样！\p你知道宝可导航的\n对战寻呼系统吗？\p用它能随时跟\n登记的训练家联系，\p同时也能显示出\n哪个训练家想跟你对战。\p这太方便了！得文的人\n真的很优秀！$"
-
+	.ifndef FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat
+FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat::
+	.byte 0
+	.endif

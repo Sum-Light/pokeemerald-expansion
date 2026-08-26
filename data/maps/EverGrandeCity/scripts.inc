@@ -1,34 +1,46 @@
-EverGrandeCity_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-EverGrandeCity_OnTransition:
-	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
-	end
-
-EverGrandeCity_EventScript_VictoryRoadSign::
-	msgbox EverGrandeCity_Text_EnteringVictoryRoad, MSGBOX_SIGN
-	end
-
+	.ifndef EverGrandeCity_EventScript_CitySign
 EverGrandeCity_EventScript_CitySign::
-	msgbox EverGrandeCity_Text_CitySign, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
+	.ifndef EverGrandeCity_EventScript_PokemonLeagueSign
 EverGrandeCity_EventScript_PokemonLeagueSign::
-	msgbox EverGrandeCity_Text_EnteringPokemonLeague, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
+	.ifndef EverGrandeCity_EventScript_SetVisitedEverGrande
 EverGrandeCity_EventScript_SetVisitedEverGrande::
-	setflag FLAG_VISITED_EVER_GRANDE_CITY
-	setvar VAR_TEMP_1, 1
-	end
+	.byte 0
+	.endif
 
-EverGrandeCity_Text_EnteringVictoryRoad:
-    .string "由此进入冠军之路$"
+	.ifndef EverGrandeCity_EventScript_VictoryRoadSign
+EverGrandeCity_EventScript_VictoryRoadSign::
+	.byte 0
+	.endif
 
-EverGrandeCity_Text_EnteringPokemonLeague:
-    .string "由此进入宝可梦联盟\n中心大门$"
+	.ifndef EverGrandeCity_MapScripts
+EverGrandeCity_MapScripts::
+	.byte 0
+	.endif
 
-EverGrandeCity_Text_CitySign:
-    .string "这里是彩悠市。\n“鲜花、海洋与宝可梦的乐园。”$"
+	.ifndef EverGrandeCity_OnTransition
+EverGrandeCity_OnTransition::
+	.byte 0
+	.endif
 
+	.ifndef EverGrandeCity_Text_CitySign
+EverGrandeCity_Text_CitySign::
+	.byte 0
+	.endif
+
+	.ifndef EverGrandeCity_Text_EnteringPokemonLeague
+EverGrandeCity_Text_EnteringPokemonLeague::
+	.byte 0
+	.endif
+
+	.ifndef EverGrandeCity_Text_EnteringVictoryRoad
+EverGrandeCity_Text_EnteringVictoryRoad::
+	.byte 0
+	.endif

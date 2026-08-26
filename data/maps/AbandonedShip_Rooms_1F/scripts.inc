@@ -1,66 +1,166 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef AbandonedShip_Rooms_1F_EventScript_Demetrius
+AbandonedShip_Rooms_1F_EventScript_Demetrius::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_Rooms_1F_EventScript_Gentleman
+AbandonedShip_Rooms_1F_EventScript_Gentleman::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_Rooms_1F_EventScript_RegisterThalia
+AbandonedShip_Rooms_1F_EventScript_RegisterThalia::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_Rooms_1F_EventScript_Thalia
+AbandonedShip_Rooms_1F_EventScript_Thalia::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_Rooms_1F_EventScript_ThaliaRematch
+AbandonedShip_Rooms_1F_EventScript_ThaliaRematch::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_Rooms_1F_MapScripts
 AbandonedShip_Rooms_1F_MapScripts::
 	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_EventScript_Gentleman::
-	msgbox AbandonedShip_Rooms_1F_Text_TakingALookAround, MSGBOX_NPC
-	end
+	.ifndef AbandonedShip_Rooms_1F_Text_DemetriusDefeat
+AbandonedShip_Rooms_1F_Text_DemetriusDefeat::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_EventScript_Demetrius::
-	trainerbattle_single TRAINER_DEMETRIUS, AbandonedShip_Rooms_1F_Text_DemetriusIntro, AbandonedShip_Rooms_1F_Text_DemetriusDefeat
-	msgbox AbandonedShip_Rooms_1F_Text_DemetriusPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef AbandonedShip_Rooms_1F_Text_DemetriusIntro
+AbandonedShip_Rooms_1F_Text_DemetriusIntro::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_EventScript_Thalia::
-	trainerbattle_single TRAINER_THALIA_1, AbandonedShip_Rooms_1F_Text_ThaliaIntro, AbandonedShip_Rooms_1F_Text_ThaliaDefeat, AbandonedShip_Rooms_1F_EventScript_RegisterThalia
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, AbandonedShip_Rooms_1F_EventScript_ThaliaRematch
-	msgbox AbandonedShip_Rooms_1F_Text_ThaliaPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef AbandonedShip_Rooms_1F_Text_DemetriusPostBattle
+AbandonedShip_Rooms_1F_Text_DemetriusPostBattle::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_EventScript_RegisterThalia::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox AbandonedShip_Rooms_1F_Text_ThaliaRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_THALIA_1
-	release
-	end
+	.ifndef AbandonedShip_Rooms_1F_Text_TakingALookAround
+AbandonedShip_Rooms_1F_Text_TakingALookAround::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_EventScript_ThaliaRematch::
-	trainerbattle_rematch TRAINER_THALIA_1, AbandonedShip_Rooms_1F_Text_ThaliaRematchIntro, AbandonedShip_Rooms_1F_Text_ThaliaRematchDefeat
-	msgbox AbandonedShip_Rooms_1F_Text_ThaliaPostRematch, MSGBOX_AUTOCLOSE
-	end
+	.ifndef AbandonedShip_Rooms_1F_Text_ThaliaDefeat
+AbandonedShip_Rooms_1F_Text_ThaliaDefeat::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_TakingALookAround:
-    .string "这种船很罕见，\n我得趁机参观一下。\p嗯……\n似乎还有其它船舱……$"
+	.ifndef AbandonedShip_Rooms_1F_Text_ThaliaIntro
+AbandonedShip_Rooms_1F_Text_ThaliaIntro::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_ThaliaIntro:
-    .string "你究竟是为什么来\n这里？肯定是好奇吧！$"
+	.ifndef AbandonedShip_Rooms_1F_Text_ThaliaPostBattle
+AbandonedShip_Rooms_1F_Text_ThaliaPostBattle::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_ThaliaDefeat:
-    .string "不仅好奇，还很强……$"
+	.ifndef AbandonedShip_Rooms_1F_Text_ThaliaPostRematch
+AbandonedShip_Rooms_1F_Text_ThaliaPostRematch::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_ThaliaPostBattle:
-    .string "隔壁的那个人……\p他说他只是来观光，\n可我觉得不对劲。$"
+	.ifndef AbandonedShip_Rooms_1F_Text_ThaliaRegister
+AbandonedShip_Rooms_1F_Text_ThaliaRegister::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_ThaliaRegister:
-    .string "你真是太强了！\n我登记下你的信息作纪念吧！$"
+	.ifndef AbandonedShip_Rooms_1F_Text_ThaliaRematchDefeat
+AbandonedShip_Rooms_1F_Text_ThaliaRematchDefeat::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_ThaliaRematchIntro:
-    .string "你究竟为什么回到\n这里？肯定是好奇吧！$"
+	.ifndef AbandonedShip_Rooms_1F_Text_ThaliaRematchIntro
+AbandonedShip_Rooms_1F_Text_ThaliaRematchIntro::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_ThaliaRematchDefeat:
-    .string "你也太强了吧？$"
+	.ifndef OldChateau_2F_Room1_ItemDreadPlate_EventScript
+OldChateau_2F_Room1_ItemDreadPlate_EventScript::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_ThaliaPostRematch:
-    .string "我敢肯定那个人有什么企图！\n他的行为太可疑了！$"
+	.ifndef OldChateau_2F_Room1_ItemDreadPlate_EventScript_Text_0
+OldChateau_2F_Room1_ItemDreadPlate_EventScript_Text_0::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_DemetriusIntro:
-    .string "哇啊！\n被发现了！……啊？$"
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript
+OldChateau_2F_Room2_RotomTV_EventScript::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_DemetriusDefeat:
-    .string "呼，你不是我妈。$"
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_1
+OldChateau_2F_Room2_RotomTV_EventScript_1::
+	.byte 0
+	.endif
 
-AbandonedShip_Rooms_1F_Text_DemetriusPostBattle:
-    .string "我惹我妈生气了，所以就跑了出来。\n可不要告诉别人我在这儿！$"
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_10
+OldChateau_2F_Room2_RotomTV_EventScript_10::
+	.byte 0
+	.endif
 
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_12
+OldChateau_2F_Room2_RotomTV_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_14
+OldChateau_2F_Room2_RotomTV_EventScript_14::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_15
+OldChateau_2F_Room2_RotomTV_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_4
+OldChateau_2F_Room2_RotomTV_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_5
+OldChateau_2F_Room2_RotomTV_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_6
+OldChateau_2F_Room2_RotomTV_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_Text_0
+OldChateau_2F_Room2_RotomTV_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_Text_1
+OldChateau_2F_Room2_RotomTV_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_Text_2
+OldChateau_2F_Room2_RotomTV_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_EventScript_Text_3
+OldChateau_2F_Room2_RotomTV_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef OldChateau_2F_Room2_RotomTV_Text_TVHasMalevolentFeel
+OldChateau_2F_Room2_RotomTV_Text_TVHasMalevolentFeel::
+	.byte 0
+	.endif

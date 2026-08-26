@@ -1,155 +1,181 @@
-LilycoveCity_DepartmentStore_5F_MapScripts::
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LilycoveCity_DepartmentStore_5F_OnWarp
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-@ During the abnormal weather from Kyogre/Groudon awakening the dept store rooftop is inaccessible
-@ Likely done to avoid dealing with showing the weather. Technically the rooftop is indoors
-LilycoveCity_DepartmentStore_5F_OnWarp:
-	map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 1, LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
-	map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 2, LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
-	map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 3, LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
-	.2byte 0
-
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs
 LilycoveCity_DepartmentStore_5F_EventScript_BlockRoofStairs::
-	setobjectxy LOCALID_DEPARTMENT_STORE_STAIRS_WOMAN, 16, 2
-	turnobject LOCALID_DEPARTMENT_STORE_STAIRS_WOMAN, DIR_NORTH
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarLeft
 LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarLeft::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemartdecoration2 LilycoveCity_DepartmentStore_5F_Pokemart_Dolls
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Dolls:
-	.2byte DECOR_PICHU_DOLL
-	.2byte DECOR_PIKACHU_DOLL
-	.2byte DECOR_MARILL_DOLL
-	.2byte DECOR_JIGGLYPUFF_DOLL
-	.2byte DECOR_DUSKULL_DOLL
-	.2byte DECOR_WYNAUT_DOLL
-	.2byte DECOR_BALTOY_DOLL
-	.2byte DECOR_KECLEON_DOLL
-	.2byte DECOR_AZURILL_DOLL
-	.2byte DECOR_SKITTY_DOLL
-	.2byte DECOR_SWABLU_DOLL
-	.2byte DECOR_GULPIN_DOLL
-	pokemartlistend
-
-LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemartdecoration2 LilycoveCity_DepartmentStore_5F_Pokemart_Cushions
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
-
-	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Cushions:
-	.2byte DECOR_PIKA_CUSHION
-	.2byte DECOR_ROUND_CUSHION
-	.2byte DECOR_ZIGZAG_CUSHION
-	.2byte DECOR_SPIN_CUSHION
-	.2byte DECOR_DIAMOND_CUSHION
-	.2byte DECOR_BALL_CUSHION
-	.2byte DECOR_GRASS_CUSHION
-	.2byte DECOR_FIRE_CUSHION
-	.2byte DECOR_WATER_CUSHION
-	pokemartlistend
-
-LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemartdecoration2 LilycoveCity_DepartmentStore_5F_Pokemart_Posters
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
-
-	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Posters:
-	.2byte DECOR_BALL_POSTER
-	.2byte DECOR_GREEN_POSTER
-	.2byte DECOR_RED_POSTER
-	.2byte DECOR_BLUE_POSTER
-	.2byte DECOR_CUTE_POSTER
-	.2byte DECOR_PIKA_POSTER
-	.2byte DECOR_LONG_POSTER
-	.2byte DECOR_SEA_POSTER
-	.2byte DECOR_SKY_POSTER
-	pokemartlistend
-
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarRight
 LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarRight::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemartdecoration2 LilycoveCity_DepartmentStore_5F_Pokemart_Mats
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Mats:
-	.2byte DECOR_SURF_MAT
-	.2byte DECOR_THUNDER_MAT
-	.2byte DECOR_FIRE_BLAST_MAT
-	.2byte DECOR_POWDER_SNOW_MAT
-	.2byte DECOR_ATTRACT_MAT
-	.2byte DECOR_FISSURE_MAT
-	.2byte DECOR_SPIKES_MAT
-	.2byte DECOR_GLITTER_MAT
-	.2byte DECOR_JUMP_MAT
-	.2byte DECOR_SPIN_MAT
-	pokemartlistend
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft
+LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft::
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight
+LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_LittleBoy
+LilycoveCity_DepartmentStore_5F_EventScript_LittleBoy::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_PokefanF
 LilycoveCity_DepartmentStore_5F_EventScript_PokefanF::
-	msgbox LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_Woman
 LilycoveCity_DepartmentStore_5F_EventScript_Woman::
-	lockall
-	applymovement LOCALID_DEPARTMENT_STORE_STAIRS_WOMAN, Common_Movement_FacePlayer
-	waitmovement 0
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 0, LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal
-	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 4, LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal
-	goto LilycoveCity_DepartmentStore_5F_EventScript_WomanLegendaryWeather
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal::
-	msgbox LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere, MSGBOX_DEFAULT
-	closemessage
-	releaseall
-	end
-
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_WomanLegendaryWeather
 LilycoveCity_DepartmentStore_5F_EventScript_WomanLegendaryWeather::
-	msgbox LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_DEPARTMENT_STORE_STAIRS_WOMAN, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	releaseall
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_5F_EventScript_LittleGirl::
-	msgbox LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon, MSGBOX_NPC
-	end
+	.ifndef LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal
+LilycoveCity_DepartmentStore_5F_EventScript_WomanNormal::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls:
-    .string "这里都是可爱的玩偶。\p不止是孩子，\n连我自己都想要。$"
+	.ifndef LilycoveCity_DepartmentStore_5F_MapScripts
+LilycoveCity_DepartmentStore_5F_MapScripts::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon:
-    .string "我还没到能训练宝可梦的年龄，\n所以还是买个玩偶吧。$"
+	.ifndef LilycoveCity_DepartmentStore_5F_OnWarp
+LilycoveCity_DepartmentStore_5F_OnWarp::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere:
-    .string "这里有很多可爱的\n垫子出售，\p我该买哪个？\n也许可以都买下来……$"
+	.ifndef LilycoveCity_DepartmentStore_5F_Pokemart_Cushions
+LilycoveCity_DepartmentStore_5F_Pokemart_Cushions::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather:
-    .string "我想他们因为天气异常\n而关闭了顶楼。$"
+	.ifndef LilycoveCity_DepartmentStore_5F_Pokemart_Dolls
+LilycoveCity_DepartmentStore_5F_Pokemart_Dolls::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_Pokemart_Mats
+LilycoveCity_DepartmentStore_5F_Pokemart_Mats::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_Pokemart_Posters
+LilycoveCity_DepartmentStore_5F_Pokemart_Posters::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather
+LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon
+LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls
+LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere
+LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_AromaLady_EventScript
+VeilstoneCity_DepartmentStore_5F_AromaLady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_AromaLady_EventScript_Text_0
+VeilstoneCity_DepartmentStore_5F_AromaLady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_LayoutBoard_EventScript
+VeilstoneCity_DepartmentStore_5F_LayoutBoard_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_LayoutBoard_Text
+VeilstoneCity_DepartmentStore_5F_LayoutBoard_Text::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_LittleBoy_EventScript
+VeilstoneCity_DepartmentStore_5F_LittleBoy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_LittleBoy_EventScript_Text_0
+VeilstoneCity_DepartmentStore_5F_LittleBoy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_MartClerkF1_EventScript
+VeilstoneCity_DepartmentStore_5F_MartClerkF1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_MartClerkF2_EventScript
+VeilstoneCity_DepartmentStore_5F_MartClerkF2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_MartClerkM1_EventScript
+VeilstoneCity_DepartmentStore_5F_MartClerkM1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_MartClerkM2_EventScript
+VeilstoneCity_DepartmentStore_5F_MartClerkM2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_MiddleWoman_EventScript
+VeilstoneCity_DepartmentStore_5F_MiddleWoman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_MiddleWoman_EventScript_Text_0
+VeilstoneCity_DepartmentStore_5F_MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_Pokemart_Cushions
+VeilstoneCity_DepartmentStore_5F_Pokemart_Cushions::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_Pokemart_Dolls
+VeilstoneCity_DepartmentStore_5F_Pokemart_Dolls::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_Pokemart_Mats
+VeilstoneCity_DepartmentStore_5F_Pokemart_Mats::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_5F_Pokemart_Posters
+VeilstoneCity_DepartmentStore_5F_Pokemart_Posters::
+	.byte 0
+	.endif

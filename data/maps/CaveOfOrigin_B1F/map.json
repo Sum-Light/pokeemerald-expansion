@@ -1,44 +1,80 @@
 {
   "id": "MAP_CAVE_OF_ORIGIN_B1F",
   "name": "CaveOfOrigin_B1F",
-  "layout": "LAYOUT_CAVE_OF_ORIGIN_B1F",
-  "music": "MUS_NONE",
-  "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_CAVE_OF_ORIGIN",
+  "layout": "LAYOUT_CAVE_OF_ORIGIN_1F",
+  "music": "MUS_DP_MYSTERY_GIFT",
+  "region_map_section": "MAPSEC_AQUA_HIDEOUT_OLD",
   "requires_flash": false,
-  "weather": "WEATHER_FOG_HORIZONTAL",
-  "map_type": "MAP_TYPE_UNDERGROUND",
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
   "allow_cycling": false,
-  "allow_escaping": true,
-  "allow_running": true,
-  "show_map_name": true,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": 0,
   "object_events": [
     {
-      "local_id": "LOCALID_CAVE_OF_ORIGIN_WALLACE",
-      "graphics_id": "OBJ_EVENT_GFX_WALLACE",
-      "x": 9,
-      "y": 13,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_ATTENDANT_1",
+      "x": 4,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CaveOfOrigin_B1F_EventScript_Wallace",
-      "flag": "FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE"
+      "script": "AmitySquare_EastEntrance_Attendant_EventScript",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_ACETRAINER_M",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AmitySquare_EastEntrance_AceTrainerM_EventScript",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 9,
-      "y": 3,
+      "x": 2,
+      "y": 2,
       "elevation": 3,
-      "dest_map": "MAP_CAVE_OF_ORIGIN_1F",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_CAVE_OF_ORIGIN_ENTRANCE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_CAVE_OF_ORIGIN_ENTRANCE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 2,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_LILYCOVE_CITY",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 3,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_LILYCOVE_CITY",
+      "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+
+  ],
+  "bg_events": [
+
+  ]
 }

@@ -1,96 +1,286 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef HearthomeCity_PoffinHouse_BerryBlenderSpeedRecords_EventScript
+HearthomeCity_PoffinHouse_BerryBlenderSpeedRecords_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_1
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_10
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_12
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_2
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_3
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_6
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_7
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_9
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_NoSpareBerries
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_NoSpareBerries::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_NoSpareBerries_Text_0
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_NoSpareBerries_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_0
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_1
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_2
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_3
+HearthomeCity_PoffinHouse_Blender1OldMan_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender2LittleGirl_EventScript
+HearthomeCity_PoffinHouse_Blender2LittleGirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender2LittleGirl_EventScript_Text_0
+HearthomeCity_PoffinHouse_Blender2LittleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender2Man_EventScript
+HearthomeCity_PoffinHouse_Blender2Man_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender2Man_EventScript_Text_0
+HearthomeCity_PoffinHouse_Blender2Man_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender3Boy_EventScript
+HearthomeCity_PoffinHouse_Blender3Boy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender3Boy_EventScript_Text_0
+HearthomeCity_PoffinHouse_Blender3Boy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender3MiddleWoman_EventScript
+HearthomeCity_PoffinHouse_Blender3MiddleWoman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender3MiddleWoman_EventScript_Text_0
+HearthomeCity_PoffinHouse_Blender3MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender3SchoolKidF_EventScript
+HearthomeCity_PoffinHouse_Blender3SchoolKidF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Blender3SchoolKidF_EventScript_Text_0
+HearthomeCity_PoffinHouse_Blender3SchoolKidF_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_BlendMaster_EventScript
+HearthomeCity_PoffinHouse_BlendMaster_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_BlendMaster_Text_IamBlendMaster
+HearthomeCity_PoffinHouse_BlendMaster_Text_IamBlendMaster::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Idol_EventScript
+HearthomeCity_PoffinHouse_Idol_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_Idol_EventScript_Text_0
+HearthomeCity_PoffinHouse_Idol_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_OldMan_EventScript
+HearthomeCity_PoffinHouse_OldMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_OldMan_Text
+HearthomeCity_PoffinHouse_OldMan_Text::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_OldWoman_EventScript
+HearthomeCity_PoffinHouse_OldWoman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_OldWoman_EventScript_Text_0
+HearthomeCity_PoffinHouse_OldWoman_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_OnTransition
+HearthomeCity_PoffinHouse_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouse_OnTransition_2
+HearthomeCity_PoffinHouse_OnTransition_2::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_ContestLobby_EventScript_BlendMaster
+LilycoveCity_ContestLobby_EventScript_BlendMaster::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker1
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker1::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker2
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker2::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker3
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker3::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker4
+LilycoveCity_ContestLobby_EventScript_BlendMasterOnlooker4::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection
+LilycoveCity_ContestLobby_EventScript_FaceOriginalDirection::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
+LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_CoveLilyMotel_1F_EventScript_BlockingTV
+LilycoveCity_CoveLilyMotel_1F_EventScript_BlockingTV::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear
+LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner
+LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_CoveLilyMotel_1F_MapScripts
 LilycoveCity_CoveLilyMotel_1F_MapScripts::
 	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner::
-	lockall
-	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
-	msgbox LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot, MSGBOX_DEFAULT
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
-	end
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Movement_OwnerPushPlayer
+LilycoveCity_CoveLilyMotel_1F_Movement_OwnerPushPlayer::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted::
-	msgbox LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem, MSGBOX_DEFAULT
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
-	end
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Movement_OwnerReturn
+LilycoveCity_CoveLilyMotel_1F_Movement_OwnerReturn::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear::
-	msgbox LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar, MSGBOX_DEFAULT
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
-	end
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Movement_PlayerPushFromTV
+LilycoveCity_CoveLilyMotel_1F_Movement_PlayerPushFromTV::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_EventScript_BlockingTV::
-	lockall
-	playse SE_PIN
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_MOTEL_OWNER, Common_Movement_Delay48
-	waitmovement 0
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	msgbox LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, LilycoveCity_CoveLilyMotel_1F_Movement_PlayerPushFromTV
-	applymovement LOCALID_MOTEL_OWNER, LilycoveCity_CoveLilyMotel_1F_Movement_OwnerPushPlayer
-	waitmovement 0
-	applymovement LOCALID_MOTEL_OWNER, LilycoveCity_CoveLilyMotel_1F_Movement_OwnerReturn
-	waitmovement 0
-	release
-	end
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner
+LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_Movement_PlayerPushFromTV:
-	face_right
-	lock_facing_direction
-	walk_left
-	unlock_facing_direction
-	step_end
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV
+LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_Movement_OwnerPushPlayer:
-	walk_up
-	step_end
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot
+LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_Movement_OwnerReturn:
-	face_down
-	walk_down
-	face_up
-	step_end
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted
+LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot:
-    .string "唔，原来他们\n用宝可梦吸引顾客。\p嗯，也许我也该为我们的旅馆\n找一只可爱的宝可梦做吉祥物。\p这样就能吸引更多人\n来我们这里住宿了吧？$"
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar
+LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua:
-    .string "啊，抱歉，抱歉！\n我看电视看入迷了！\p自从海洋队来城里以后，\n都没什么游客来了。$"
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem
+LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem::
+	.byte 0
+	.endif
 
-LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV:
-    .string "喂，别挡着！\n我看不到电视了！$"
-
-LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem:
-    .string "真吃惊！你说宝可梦\n可以找到别人掉下的东西？\p如果我们也有\n那么聪明的宝可梦……\p我们就能找出\n客人们遗落的东西了……$"
-
-LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted:
-    .string "啊，抱歉，抱歉！\n我看电视看入迷了！\p我听说有人到捣毁了\n海洋队的基地，\p多亏如此，我们刚刚\n接到了一个大团体订房预约，\p是一个公司，叫做……呃……\n游戏什么的……$"
-
-LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar:
-    .string "好家伙！看门的宝可梦\n捉到了窃贼？\p如果我们也有\n强大的宝可梦看门……\p我们的客人\n会更有安全感。$"
-
-LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner:
-    .string "啊，抱歉，抱歉！\n我看电视看入迷了。\p嗯，没错，刚刚来了\n一个团队的客人，\p他们以游戏狂想家之名订的房间，\n我想他们一定是制作游戏的人。\p啊——噢，我得赶紧\n去准备晚饭了！$"
-
+	.ifndef LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua
+LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua::
+	.byte 0
+	.endif

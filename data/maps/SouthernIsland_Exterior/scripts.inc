@@ -1,54 +1,46 @@
-SouthernIsland_Exterior_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, SouthernIsland_Exterior_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-SouthernIsland_Exterior_OnTransition:
-	setflag FLAG_LANDMARK_SOUTHERN_ISLAND
-	end
-
-SouthernIsland_Exterior_EventScript_Sailor::
-	lock
-	faceplayer
-	msgbox EventTicket_Text_SouthernIslandSailBack, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SouthernIsland_Exterior_EventScript_AsYouLike
-	msgbox EventTicket_Text_SailHome, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	delay 30
-	hideobjectat LOCALID_SOUTHERN_ISLAND_SAILOR, MAP_SOUTHERN_ISLAND_EXTERIOR
-	setvar VAR_0x8004, LOCALID_SOUTHERN_ISLAND_SS_TIDAL
-	call Common_EventScript_FerryDepartIsland
-	warp MAP_LILYCOVE_CITY_HARBOR, 8, 11
-	waitstate
-	release
-	end
-
-SouthernIsland_Exterior_EventScript_AsYouLike::
-	msgbox EventTicket_Text_AsYouLike, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef Ferry_EventScript_DepartIslandSouth
 Ferry_EventScript_DepartIslandSouth::
-	applymovement LOCALID_PLAYER, Ferry_Movement_DepartIslandBoardSouth
-	waitmovement 0
-	return
+	.byte 0
+	.endif
 
+	.ifndef Ferry_EventScript_DepartIslandWest
 Ferry_EventScript_DepartIslandWest::
-	applymovement LOCALID_PLAYER, Ferry_Movement_DepartIslandBoardWest
-	waitmovement 0
-	return
+	.byte 0
+	.endif
 
-Ferry_Movement_DepartIslandBoardSouth:
-	walk_down
-	step_end
+	.ifndef Ferry_Movement_DepartIslandBoardSouth
+Ferry_Movement_DepartIslandBoardSouth::
+	.byte 0
+	.endif
 
-Ferry_Movement_DepartIslandBoardWest:
-	walk_left
-	walk_in_place_faster_down
-	step_end
+	.ifndef Ferry_Movement_DepartIslandBoardWest
+Ferry_Movement_DepartIslandBoardWest::
+	.byte 0
+	.endif
 
+	.ifndef SouthernIsland_Exterior_EventScript_AsYouLike
+SouthernIsland_Exterior_EventScript_AsYouLike::
+	.byte 0
+	.endif
+
+	.ifndef SouthernIsland_Exterior_EventScript_Sailor
+SouthernIsland_Exterior_EventScript_Sailor::
+	.byte 0
+	.endif
+
+	.ifndef SouthernIsland_Exterior_EventScript_Sign
 SouthernIsland_Exterior_EventScript_Sign::
-	msgbox SouthernIsland_Exterior_Text_Sign, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
+	.ifndef SouthernIsland_Exterior_MapScripts
+SouthernIsland_Exterior_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef SouthernIsland_Exterior_OnTransition
+SouthernIsland_Exterior_OnTransition::
+	.byte 0
+	.endif

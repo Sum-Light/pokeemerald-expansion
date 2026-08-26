@@ -26,6 +26,9 @@
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#ifdef PLATFORM_SDL2
+#include "platform.h"
+#endif
 #include "palette.h"
 #include "party_menu.h"
 #include "pokemon.h"
@@ -486,6 +489,198 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
     [MOVEMENT_TYPE_DESPAWN_OWE] = DIR_SOUTH,
 };
 
+#define OBJ_EVENT_PAL_TAG_DP_START 0x1200
+#define OBJ_EVENT_PAL_TAG_LUCAS (OBJ_EVENT_PAL_TAG_DP_START + 1)
+#define OBJ_EVENT_PAL_TAG_DAWN (OBJ_EVENT_PAL_TAG_DP_START + 2)
+#define OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_1 (OBJ_EVENT_PAL_TAG_DP_START + 3)
+#define OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_2 (OBJ_EVENT_PAL_TAG_DP_START + 4)
+#define OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_3 (OBJ_EVENT_PAL_TAG_DP_START + 5)
+#define OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_4 (OBJ_EVENT_PAL_TAG_DP_START + 6)
+#define OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_5 (OBJ_EVENT_PAL_TAG_DP_START + 7)
+#define OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_6 (OBJ_EVENT_PAL_TAG_DP_START + 8)
+#define OBJ_EVENT_PAL_TAG_NEW_BABY (OBJ_EVENT_PAL_TAG_DP_START + 9)
+#define OBJ_EVENT_PAL_TAG_NEW_BOSS (OBJ_EVENT_PAL_TAG_DP_START + 10)
+#define OBJ_EVENT_PAL_TAG_NEW_DELIVERY_MAN_1 (OBJ_EVENT_PAL_TAG_DP_START + 11)
+#define OBJ_EVENT_PAL_TAG_NEW_DELIVERY_MAN_2 (OBJ_EVENT_PAL_TAG_DP_START + 12)
+#define OBJ_EVENT_PAL_TAG_NEW_DELIVERY_MAN_3 (OBJ_EVENT_PAL_TAG_DP_START + 13)
+#define OBJ_EVENT_PAL_TAG_NEW_FAT_MAN (OBJ_EVENT_PAL_TAG_DP_START + 14)
+#define OBJ_EVENT_PAL_TAG_NEW_MADAME_PURPLE (OBJ_EVENT_PAL_TAG_DP_START + 15)
+#define OBJ_EVENT_PAL_TAG_NEW_MAN (OBJ_EVENT_PAL_TAG_DP_START + 16)
+#define OBJ_EVENT_PAL_TAG_NEW_MAN_SNOW (OBJ_EVENT_PAL_TAG_DP_START + 17)
+#define OBJ_EVENT_PAL_TAG_NEW_MART_CLERK (OBJ_EVENT_PAL_TAG_DP_START + 18)
+#define OBJ_EVENT_PAL_TAG_NEW_MIDDLE_MAN (OBJ_EVENT_PAL_TAG_DP_START + 19)
+#define OBJ_EVENT_PAL_TAG_NEW_MIDDLE_WOMAN (OBJ_EVENT_PAL_TAG_DP_START + 20)
+#define OBJ_EVENT_PAL_TAG_NEW_NDS_KID (OBJ_EVENT_PAL_TAG_DP_START + 21)
+#define OBJ_EVENT_PAL_TAG_NEW_NURSE_1 (OBJ_EVENT_PAL_TAG_DP_START + 22)
+#define OBJ_EVENT_PAL_TAG_NEW_NURSE_2 (OBJ_EVENT_PAL_TAG_DP_START + 23)
+#define OBJ_EVENT_PAL_TAG_NEW_NURSE_3 (OBJ_EVENT_PAL_TAG_DP_START + 24)
+#define OBJ_EVENT_PAL_TAG_NEW_OLD_MAN_1 (OBJ_EVENT_PAL_TAG_DP_START + 25)
+#define OBJ_EVENT_PAL_TAG_NEW_OLD_MAN_2 (OBJ_EVENT_PAL_TAG_DP_START + 26)
+#define OBJ_EVENT_PAL_TAG_NEW_OLD_WOMAN_1 (OBJ_EVENT_PAL_TAG_DP_START + 27)
+#define OBJ_EVENT_PAL_TAG_NEW_OLD_WOMAN_2 (OBJ_EVENT_PAL_TAG_DP_START + 28)
+#define OBJ_EVENT_PAL_TAG_NEW_SUNGLASSES_MAN (OBJ_EVENT_PAL_TAG_DP_START + 29)
+#define OBJ_EVENT_PAL_TAG_NEW_WOMAN_SNOW (OBJ_EVENT_PAL_TAG_DP_START + 30)
+#define OBJ_EVENT_PAL_TAG_NEW_ACETRAINER (OBJ_EVENT_PAL_TAG_DP_START + 31)
+#define OBJ_EVENT_PAL_TAG_NEW_ACETRAINER_SNOW (OBJ_EVENT_PAL_TAG_DP_START + 32)
+#define OBJ_EVENT_PAL_TAG_NEW_AROMA_LADY (OBJ_EVENT_PAL_TAG_DP_START + 33)
+#define OBJ_EVENT_PAL_TAG_NEW_ARTIST (OBJ_EVENT_PAL_TAG_DP_START + 34)
+#define OBJ_EVENT_PAL_TAG_NEW_BATTLE_GIRL (OBJ_EVENT_PAL_TAG_DP_START + 35)
+#define OBJ_EVENT_PAL_TAG_NEW_BEAUTY (OBJ_EVENT_PAL_TAG_DP_START + 36)
+#define OBJ_EVENT_PAL_TAG_NEW_BLACK_BELT (OBJ_EVENT_PAL_TAG_DP_START + 37)
+#define OBJ_EVENT_PAL_TAG_NEW_BUG_CATCHER (OBJ_EVENT_PAL_TAG_DP_START + 38)
+#define OBJ_EVENT_PAL_TAG_NEW_CAMERAMAN (OBJ_EVENT_PAL_TAG_DP_START + 39)
+#define OBJ_EVENT_PAL_TAG_NEW_CAMPER_PICNICKER (OBJ_EVENT_PAL_TAG_DP_START + 40)
+#define OBJ_EVENT_PAL_TAG_NEW_CLOWN (OBJ_EVENT_PAL_TAG_DP_START + 41)
+#define OBJ_EVENT_PAL_TAG_NEW_COWGIRL (OBJ_EVENT_PAL_TAG_DP_START + 42)
+#define OBJ_EVENT_PAL_TAG_NEW_CYCLIST_F (OBJ_EVENT_PAL_TAG_DP_START + 43)
+#define OBJ_EVENT_PAL_TAG_NEW_CYCLIST_M (OBJ_EVENT_PAL_TAG_DP_START + 44)
+#define OBJ_EVENT_PAL_TAG_NEW_FISHERMAN (OBJ_EVENT_PAL_TAG_DP_START + 45)
+#define OBJ_EVENT_PAL_TAG_NEW_GENTLEMAN (OBJ_EVENT_PAL_TAG_DP_START + 46)
+#define OBJ_EVENT_PAL_TAG_NEW_GUITARIST (OBJ_EVENT_PAL_TAG_DP_START + 47)
+#define OBJ_EVENT_PAL_TAG_NEW_HIKER (OBJ_EVENT_PAL_TAG_DP_START + 48)
+#define OBJ_EVENT_PAL_TAG_NEW_IDOL (OBJ_EVENT_PAL_TAG_DP_START + 49)
+#define OBJ_EVENT_PAL_TAG_NEW_JOGGER (OBJ_EVENT_PAL_TAG_DP_START + 50)
+#define OBJ_EVENT_PAL_TAG_NEW_LADY (OBJ_EVENT_PAL_TAG_DP_START + 51)
+#define OBJ_EVENT_PAL_TAG_NEW_LASS (OBJ_EVENT_PAL_TAG_DP_START + 52)
+#define OBJ_EVENT_PAL_TAG_NEW_LITTLE_BOY (OBJ_EVENT_PAL_TAG_DP_START + 53)
+#define OBJ_EVENT_PAL_TAG_NEW_LITTLE_GIRL (OBJ_EVENT_PAL_TAG_DP_START + 54)
+#define OBJ_EVENT_PAL_TAG_NEW_MADAME (OBJ_EVENT_PAL_TAG_DP_START + 55)
+#define OBJ_EVENT_PAL_TAG_NEW_MAID (OBJ_EVENT_PAL_TAG_DP_START + 56)
+#define OBJ_EVENT_PAL_TAG_NEW_PARASOL_LADY (OBJ_EVENT_PAL_TAG_DP_START + 57)
+#define OBJ_EVENT_PAL_TAG_NEW_POLICEMAN (OBJ_EVENT_PAL_TAG_DP_START + 58)
+#define OBJ_EVENT_PAL_TAG_NEW_PSYCHIC (OBJ_EVENT_PAL_TAG_DP_START + 59)
+#define OBJ_EVENT_PAL_TAG_NEW_RANCHER (OBJ_EVENT_PAL_TAG_DP_START + 60)
+#define OBJ_EVENT_PAL_TAG_NEW_REPORTER (OBJ_EVENT_PAL_TAG_DP_START + 61)
+#define OBJ_EVENT_PAL_TAG_NEW_RICH_BOY (OBJ_EVENT_PAL_TAG_DP_START + 62)
+#define OBJ_EVENT_PAL_TAG_NEW_ROUGHNECK (OBJ_EVENT_PAL_TAG_DP_START + 63)
+#define OBJ_EVENT_PAL_TAG_NEW_RUIN_MANIAC (OBJ_EVENT_PAL_TAG_DP_START + 64)
+#define OBJ_EVENT_PAL_TAG_NEW_SAILOR (OBJ_EVENT_PAL_TAG_DP_START + 65)
+#define OBJ_EVENT_PAL_TAG_NEW_SCHOOL_KID_F (OBJ_EVENT_PAL_TAG_DP_START + 66)
+#define OBJ_EVENT_PAL_TAG_NEW_SCHOOL_KID_M (OBJ_EVENT_PAL_TAG_DP_START + 67)
+#define OBJ_EVENT_PAL_TAG_NEW_SCIENTIST_F (OBJ_EVENT_PAL_TAG_DP_START + 68)
+#define OBJ_EVENT_PAL_TAG_NEW_SCIENTIST_M (OBJ_EVENT_PAL_TAG_DP_START + 69)
+#define OBJ_EVENT_PAL_TAG_NEW_SKIER_F (OBJ_EVENT_PAL_TAG_DP_START + 70)
+#define OBJ_EVENT_PAL_TAG_NEW_SKIER_M (OBJ_EVENT_PAL_TAG_DP_START + 71)
+#define OBJ_EVENT_PAL_TAG_NEW_SWIMMER_F (OBJ_EVENT_PAL_TAG_DP_START + 72)
+#define OBJ_EVENT_PAL_TAG_NEW_SWIMMER_M (OBJ_EVENT_PAL_TAG_DP_START + 73)
+#define OBJ_EVENT_PAL_TAG_NEW_TUBER (OBJ_EVENT_PAL_TAG_DP_START + 74)
+#define OBJ_EVENT_PAL_TAG_NEW_WAITER (OBJ_EVENT_PAL_TAG_DP_START + 75)
+#define OBJ_EVENT_PAL_TAG_NEW_WAITRESS (OBJ_EVENT_PAL_TAG_DP_START + 76)
+#define OBJ_EVENT_PAL_TAG_NEW_WORKER (OBJ_EVENT_PAL_TAG_DP_START + 77)
+#define OBJ_EVENT_PAL_TAG_NEW_YOUNGSTER (OBJ_EVENT_PAL_TAG_DP_START + 78)
+#define OBJ_EVENT_PAL_TAG_NEW_BIRD_KEEPER (OBJ_EVENT_PAL_TAG_DP_START + 79)
+#define OBJ_EVENT_PAL_TAG_NEW_BUG_MANIAC (OBJ_EVENT_PAL_TAG_DP_START + 80)
+#define OBJ_EVENT_PAL_TAG_NEW_COLLECTOR (OBJ_EVENT_PAL_TAG_DP_START + 81)
+#define OBJ_EVENT_PAL_TAG_NEW_DRAGON_TAMER (OBJ_EVENT_PAL_TAG_DP_START + 82)
+#define OBJ_EVENT_PAL_TAG_NEW_EXPERT_F (OBJ_EVENT_PAL_TAG_DP_START + 83)
+#define OBJ_EVENT_PAL_TAG_NEW_EXPERT_M (OBJ_EVENT_PAL_TAG_DP_START + 84)
+#define OBJ_EVENT_PAL_TAG_NEW_HEX_MANIAC (OBJ_EVENT_PAL_TAG_DP_START + 85)
+#define OBJ_EVENT_PAL_TAG_NEW_KINDLER (OBJ_EVENT_PAL_TAG_DP_START + 86)
+#define OBJ_EVENT_PAL_TAG_NEW_PI (OBJ_EVENT_PAL_TAG_DP_START + 87)
+#define OBJ_EVENT_PAL_TAG_NEW_POKEMON_BREEDER (OBJ_EVENT_PAL_TAG_DP_START + 88)
+#define OBJ_EVENT_PAL_TAG_NEW_POKEMON_RANGER_F (OBJ_EVENT_PAL_TAG_DP_START + 89)
+#define OBJ_EVENT_PAL_TAG_NEW_POKEMON_RANGER_M (OBJ_EVENT_PAL_TAG_DP_START + 90)
+#define OBJ_EVENT_PAL_TAG_NEW_POKE_FAN_F (OBJ_EVENT_PAL_TAG_DP_START + 91)
+#define OBJ_EVENT_PAL_TAG_NEW_POKE_FAN_M (OBJ_EVENT_PAL_TAG_DP_START + 92)
+#define OBJ_EVENT_PAL_TAG_NEW_POKE_MANIAC (OBJ_EVENT_PAL_TAG_DP_START + 93)
+#define OBJ_EVENT_PAL_TAG_NEW_BARRY (OBJ_EVENT_PAL_TAG_DP_START + 94)
+#define OBJ_EVENT_PAL_TAG_NEW_MOM (OBJ_EVENT_PAL_TAG_DP_START + 95)
+#define OBJ_EVENT_PAL_TAG_NEW_PROF_OAK (OBJ_EVENT_PAL_TAG_DP_START + 96)
+#define OBJ_EVENT_PAL_TAG_NEW_PROF_ROWAN (OBJ_EVENT_PAL_TAG_DP_START + 97)
+#define OBJ_EVENT_PAL_TAG_NEW_LOOKER (OBJ_EVENT_PAL_TAG_DP_START + 98)
+#define OBJ_EVENT_PAL_TAG_NEW_ROARK (OBJ_EVENT_PAL_TAG_DP_START + 99)
+#define OBJ_EVENT_PAL_TAG_NEW_GARDENIA (OBJ_EVENT_PAL_TAG_DP_START + 100)
+#define OBJ_EVENT_PAL_TAG_NEW_MAYLENE (OBJ_EVENT_PAL_TAG_DP_START + 101)
+#define OBJ_EVENT_PAL_TAG_NEW_WAKE (OBJ_EVENT_PAL_TAG_DP_START + 102)
+#define OBJ_EVENT_PAL_TAG_NEW_FANTINA (OBJ_EVENT_PAL_TAG_DP_START + 103)
+#define OBJ_EVENT_PAL_TAG_NEW_BYRON (OBJ_EVENT_PAL_TAG_DP_START + 104)
+#define OBJ_EVENT_PAL_TAG_NEW_CANDICE (OBJ_EVENT_PAL_TAG_DP_START + 105)
+#define OBJ_EVENT_PAL_TAG_NEW_VOLKNER (OBJ_EVENT_PAL_TAG_DP_START + 106)
+#define OBJ_EVENT_PAL_TAG_NEW_AARON (OBJ_EVENT_PAL_TAG_DP_START + 107)
+#define OBJ_EVENT_PAL_TAG_NEW_BERTHA (OBJ_EVENT_PAL_TAG_DP_START + 108)
+#define OBJ_EVENT_PAL_TAG_NEW_FLINT (OBJ_EVENT_PAL_TAG_DP_START + 109)
+#define OBJ_EVENT_PAL_TAG_NEW_LUCIAN (OBJ_EVENT_PAL_TAG_DP_START + 110)
+#define OBJ_EVENT_PAL_TAG_NEW_CYNTHIA (OBJ_EVENT_PAL_TAG_DP_START + 111)
+#define OBJ_EVENT_PAL_TAG_NEW_PALMER (OBJ_EVENT_PAL_TAG_DP_START + 112)
+#define OBJ_EVENT_PAL_TAG_NEW_ARGENTA (OBJ_EVENT_PAL_TAG_DP_START + 113)
+#define OBJ_EVENT_PAL_TAG_NEW_THORTON (OBJ_EVENT_PAL_TAG_DP_START + 114)
+#define OBJ_EVENT_PAL_TAG_NEW_DARACH (OBJ_EVENT_PAL_TAG_DP_START + 115)
+#define OBJ_EVENT_PAL_TAG_NEW_CAITLIN (OBJ_EVENT_PAL_TAG_DP_START + 116)
+#define OBJ_EVENT_PAL_TAG_NEW_DAHLIA (OBJ_EVENT_PAL_TAG_DP_START + 117)
+#define OBJ_EVENT_PAL_TAG_NEW_GRUNT (OBJ_EVENT_PAL_TAG_DP_START + 118)
+#define OBJ_EVENT_PAL_TAG_NEW_MARS (OBJ_EVENT_PAL_TAG_DP_START + 119)
+#define OBJ_EVENT_PAL_TAG_NEW_JUPITER (OBJ_EVENT_PAL_TAG_DP_START + 120)
+#define OBJ_EVENT_PAL_TAG_NEW_SATURN (OBJ_EVENT_PAL_TAG_DP_START + 121)
+#define OBJ_EVENT_PAL_TAG_NEW_CHARON (OBJ_EVENT_PAL_TAG_DP_START + 122)
+#define OBJ_EVENT_PAL_TAG_NEW_CYRUS (OBJ_EVENT_PAL_TAG_DP_START + 123)
+#define OBJ_EVENT_PAL_TAG_NEW_CHERYL (OBJ_EVENT_PAL_TAG_DP_START + 124)
+#define OBJ_EVENT_PAL_TAG_NEW_MARLEY (OBJ_EVENT_PAL_TAG_DP_START + 125)
+#define OBJ_EVENT_PAL_TAG_NEW_MIRA (OBJ_EVENT_PAL_TAG_DP_START + 126)
+#define OBJ_EVENT_PAL_TAG_NEW_RILEY (OBJ_EVENT_PAL_TAG_DP_START + 127)
+#define OBJ_EVENT_PAL_TAG_NEW_BUCK (OBJ_EVENT_PAL_TAG_DP_START + 128)
+#define OBJ_EVENT_PAL_TAG_POKEMON_START (OBJ_EVENT_PAL_TAG_DP_START + 129)
+#define OBJ_EVENT_PAL_TAG_POKEMON_25 (OBJ_EVENT_PAL_TAG_DP_START + 130)
+#define OBJ_EVENT_PAL_TAG_POKEMON_35 (OBJ_EVENT_PAL_TAG_DP_START + 131)
+#define OBJ_EVENT_PAL_TAG_POKEMON_54 (OBJ_EVENT_PAL_TAG_DP_START + 132)
+#define OBJ_EVENT_PAL_TAG_POKEMON_66 (OBJ_EVENT_PAL_TAG_DP_START + 133)
+#define OBJ_EVENT_PAL_TAG_POKEMON_161 (OBJ_EVENT_PAL_TAG_DP_START + 134)
+#define OBJ_EVENT_PAL_TAG_POKEMON_285 (OBJ_EVENT_PAL_TAG_DP_START + 135)
+#define OBJ_EVENT_PAL_TAG_POKEMON_396 (OBJ_EVENT_PAL_TAG_DP_START + 136)
+#define OBJ_EVENT_PAL_TAG_POKEMON_399 (OBJ_EVENT_PAL_TAG_DP_START + 137)
+#define OBJ_EVENT_PAL_TAG_POKEMON_417 (OBJ_EVENT_PAL_TAG_DP_START + 138)
+#define OBJ_EVENT_PAL_TAG_POKEMON_425 (OBJ_EVENT_PAL_TAG_DP_START + 139)
+#define OBJ_EVENT_PAL_TAG_POKEMON_427 (OBJ_EVENT_PAL_TAG_DP_START + 140)
+#define OBJ_EVENT_PAL_TAG_POKEMON_440 (OBJ_EVENT_PAL_TAG_DP_START + 141)
+#define OBJ_EVENT_PAL_TAG_POKEMON_453 (OBJ_EVENT_PAL_TAG_DP_START + 142)
+#define OBJ_EVENT_PAL_TAG_POKEMON_532 (OBJ_EVENT_PAL_TAG_DP_START + 143)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_START (OBJ_EVENT_PAL_TAG_DP_START + 144)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_BOOKS (OBJ_EVENT_PAL_TAG_DP_START + 145)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_NS (OBJ_EVENT_PAL_TAG_DP_START + 146)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_PC (OBJ_EVENT_PAL_TAG_DP_START + 147)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_PICTURE (OBJ_EVENT_PAL_TAG_DP_START + 148)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_1 (OBJ_EVENT_PAL_TAG_DP_START + 149)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_2 (OBJ_EVENT_PAL_TAG_DP_START + 150)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_3 (OBJ_EVENT_PAL_TAG_DP_START + 151)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_4 (OBJ_EVENT_PAL_TAG_DP_START + 152)
+#define OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_WII (OBJ_EVENT_PAL_TAG_DP_START + 153)
+#define OBJ_EVENT_PAL_TAG_BUILDING_START (OBJ_EVENT_PAL_TAG_DP_START + 154)
+#define OBJ_EVENT_PAL_TAG_GATE (OBJ_EVENT_PAL_TAG_DP_START + 155)
+#define OBJ_EVENT_PAL_TAG_GYM (OBJ_EVENT_PAL_TAG_DP_START + 156)
+#define OBJ_EVENT_PAL_TAG_SHOP (OBJ_EVENT_PAL_TAG_DP_START + 157)
+#define OBJ_EVENT_PAL_TAG_JUBILIFE_TRAINERS_SCHOOL_LOGO (OBJ_EVENT_PAL_TAG_DP_START + 158)
+#define OBJ_EVENT_PAL_TAG_JUBILIFE_POKETCH_COMP_BASE (OBJ_EVENT_PAL_TAG_DP_START + 159)
+#define OBJ_EVENT_PAL_TAG_OREBURGH_MINE_MUSEUM_BASE (OBJ_EVENT_PAL_TAG_DP_START + 160)
+#define OBJ_EVENT_PAL_TAG_ETERNA_GALACTIC_BUILDING_BASE (OBJ_EVENT_PAL_TAG_DP_START + 161)
+#define OBJ_EVENT_PAL_TAG_HEARTHOME_FLAT_ROOF (OBJ_EVENT_PAL_TAG_DP_START + 162)
+#define OBJ_EVENT_PAL_TAG_HEARTHOME_FOREIGN_BUILDING_ROOF (OBJ_EVENT_PAL_TAG_DP_START + 163)
+#define OBJ_EVENT_PAL_TAG_HEARTHOME_POKEMON_FAN_CLUB (OBJ_EVENT_PAL_TAG_DP_START + 164)
+#define OBJ_EVENT_PAL_TAG_SOLACEON_DAY_CARE_LOGO (OBJ_EVENT_PAL_TAG_DP_START + 165)
+#define OBJ_EVENT_PAL_TAG_ROUTE_209_LOST_TOWER_BASE (OBJ_EVENT_PAL_TAG_DP_START + 166)
+#define OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_1 (OBJ_EVENT_PAL_TAG_DP_START + 167)
+#define OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_2 (OBJ_EVENT_PAL_TAG_DP_START + 168)
+#define OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_3 (OBJ_EVENT_PAL_TAG_DP_START + 169)
+#define OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_4 (OBJ_EVENT_PAL_TAG_DP_START + 170)
+#define OBJ_EVENT_PAL_TAG_ITEM_OBJECT_START (OBJ_EVENT_PAL_TAG_DP_START + 171)
+#define OBJ_EVENT_PAL_TAG_ITEM_OBJECT_BALLS (OBJ_EVENT_PAL_TAG_DP_START + 172)
+#define OBJ_EVENT_PAL_TAG_ITEM_OBJECT_ROWANS_BAG (OBJ_EVENT_PAL_TAG_DP_START + 173)
+#define OBJ_EVENT_PAL_TAG_ITEM_OBJECT_SHINES (OBJ_EVENT_PAL_TAG_DP_START + 174)
+#define OBJ_EVENT_PAL_TAG_OBJECT_SIGN_START (OBJ_EVENT_PAL_TAG_DP_START + 175)
+#define OBJ_EVENT_PAL_TAG_OBJECT_SIGN_GYM (OBJ_EVENT_PAL_TAG_DP_START + 176)
+#define OBJ_EVENT_PAL_TAG_OBJECT_SIGN_ROUTE (OBJ_EVENT_PAL_TAG_DP_START + 177)
+#define OBJ_EVENT_PAL_TAG_OBJECT_SIGN_SITE (OBJ_EVENT_PAL_TAG_DP_START + 178)
+#define OBJ_EVENT_PAL_TAG_OBJECT_SIGN_TIP (OBJ_EVENT_PAL_TAG_DP_START + 179)
+#define OBJ_EVENT_PAL_TAG_OBJECT_SIGN_TOWN_CITY (OBJ_EVENT_PAL_TAG_DP_START + 180)
+#define OBJ_EVENT_PAL_TAG_OBJECT_STONE_START (OBJ_EVENT_PAL_TAG_DP_START + 181)
+#define OBJ_EVENT_PAL_TAG_OBJECT_ROCKS (OBJ_EVENT_PAL_TAG_DP_START + 182)
+#define OBJ_EVENT_PAL_TAG_OBJECT_METEORITE (OBJ_EVENT_PAL_TAG_DP_START + 183)
+#define OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_START (OBJ_EVENT_PAL_TAG_DP_START + 184)
+#define OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_HALLOWED_TOWER (OBJ_EVENT_PAL_TAG_DP_START + 185)
+#define OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_MAILBOX (OBJ_EVENT_PAL_TAG_DP_START + 186)
+#define OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_OUTLET (OBJ_EVENT_PAL_TAG_DP_START + 187)
+#define OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_HONEY_TREE (OBJ_EVENT_PAL_TAG_DP_START + 188)
+#define OBJ_EVENT_PAL_TAG_OBJECT_ETERNA_STATUE (OBJ_EVENT_PAL_TAG_DP_START + 189)
+#define OBJ_EVENT_PAL_TAG_OBJECT_SOLACEON_DRINKING_TROUGH (OBJ_EVENT_PAL_TAG_DP_START + 190)
+
 #include "data/object_events/object_event_graphics_info_pointers.h"
 #include "data/field_effects/field_effect_object_template_pointers.h"
 #include "data/object_events/object_event_pic_tables.h"
@@ -531,6 +726,190 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
+    {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
+    {gObjectEventPal_Lucas,                 OBJ_EVENT_PAL_TAG_LUCAS},
+    {gObjectEventPal_Dawn,                  OBJ_EVENT_PAL_TAG_DAWN},
+    {gObjectEventPal_NewAttendant1,         OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_1},
+    {gObjectEventPal_NewAttendant2,         OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_2},
+    {gObjectEventPal_NewAttendant3,         OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_3},
+    {gObjectEventPal_NewAttendant4,         OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_4},
+    {gObjectEventPal_NewAttendant5,         OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_5},
+    {gObjectEventPal_NewAttendant6,         OBJ_EVENT_PAL_TAG_NEW_ATTENDANT_6},
+    {gObjectEventPal_NewBaby,               OBJ_EVENT_PAL_TAG_NEW_BABY},
+    {gObjectEventPal_NewBoss,               OBJ_EVENT_PAL_TAG_NEW_BOSS},
+    {gObjectEventPal_NewDeliveryMan1,       OBJ_EVENT_PAL_TAG_NEW_DELIVERY_MAN_1},
+    {gObjectEventPal_NewDeliveryMan2,       OBJ_EVENT_PAL_TAG_NEW_DELIVERY_MAN_2},
+    {gObjectEventPal_NewDeliveryMan3,       OBJ_EVENT_PAL_TAG_NEW_DELIVERY_MAN_3},
+    {gObjectEventPal_NewFatMan,             OBJ_EVENT_PAL_TAG_NEW_FAT_MAN},
+    {gObjectEventPal_NewMadamePurple,       OBJ_EVENT_PAL_TAG_NEW_MADAME_PURPLE},
+    {gObjectEventPal_NewMan,                OBJ_EVENT_PAL_TAG_NEW_MAN},
+    {gObjectEventPal_NewManSnow,            OBJ_EVENT_PAL_TAG_NEW_MAN_SNOW},
+    {gObjectEventPal_NewMartClerk,          OBJ_EVENT_PAL_TAG_NEW_MART_CLERK},
+    {gObjectEventPal_NewMiddleMan,          OBJ_EVENT_PAL_TAG_NEW_MIDDLE_MAN},
+    {gObjectEventPal_NewMiddleWoman,        OBJ_EVENT_PAL_TAG_NEW_MIDDLE_WOMAN},
+    {gObjectEventPal_NewNdsKid,             OBJ_EVENT_PAL_TAG_NEW_NDS_KID},
+    {gObjectEventPal_NewNurse1,             OBJ_EVENT_PAL_TAG_NEW_NURSE_1},
+    {gObjectEventPal_NewNurse2,             OBJ_EVENT_PAL_TAG_NEW_NURSE_2},
+    {gObjectEventPal_NewNurse3,             OBJ_EVENT_PAL_TAG_NEW_NURSE_3},
+    {gObjectEventPal_NewOldMan1,            OBJ_EVENT_PAL_TAG_NEW_OLD_MAN_1},
+    {gObjectEventPal_NewOldMan2,            OBJ_EVENT_PAL_TAG_NEW_OLD_MAN_2},
+    {gObjectEventPal_NewOldWoman1,          OBJ_EVENT_PAL_TAG_NEW_OLD_WOMAN_1},
+    {gObjectEventPal_NewOldWoman2,          OBJ_EVENT_PAL_TAG_NEW_OLD_WOMAN_2},
+    {gObjectEventPal_NewSunglassesMan,      OBJ_EVENT_PAL_TAG_NEW_SUNGLASSES_MAN},
+    {gObjectEventPal_NewWomanSnow,          OBJ_EVENT_PAL_TAG_NEW_WOMAN_SNOW},
+    {gObjectEventPal_NewAcetrainer,         OBJ_EVENT_PAL_TAG_NEW_ACETRAINER},
+    {gObjectEventPal_NewAcetrainerSnow,     OBJ_EVENT_PAL_TAG_NEW_ACETRAINER_SNOW},
+    {gObjectEventPal_NewAromaLady,          OBJ_EVENT_PAL_TAG_NEW_AROMA_LADY},
+    {gObjectEventPal_NewArtist,             OBJ_EVENT_PAL_TAG_NEW_ARTIST},
+    {gObjectEventPal_NewBattleGirl,         OBJ_EVENT_PAL_TAG_NEW_BATTLE_GIRL},
+    {gObjectEventPal_NewBeauty,             OBJ_EVENT_PAL_TAG_NEW_BEAUTY},
+    {gObjectEventPal_NewBlackBelt,          OBJ_EVENT_PAL_TAG_NEW_BLACK_BELT},
+    {gObjectEventPal_NewBugCatcher,         OBJ_EVENT_PAL_TAG_NEW_BUG_CATCHER},
+    {gObjectEventPal_NewCameraman,          OBJ_EVENT_PAL_TAG_NEW_CAMERAMAN},
+    {gObjectEventPal_NewCamperPicnicker,    OBJ_EVENT_PAL_TAG_NEW_CAMPER_PICNICKER},
+    {gObjectEventPal_NewClown,              OBJ_EVENT_PAL_TAG_NEW_CLOWN},
+    {gObjectEventPal_NewCowgirl,            OBJ_EVENT_PAL_TAG_NEW_COWGIRL},
+    {gObjectEventPal_NewCyclistF,           OBJ_EVENT_PAL_TAG_NEW_CYCLIST_F},
+    {gObjectEventPal_NewCyclistM,           OBJ_EVENT_PAL_TAG_NEW_CYCLIST_M},
+    {gObjectEventPal_NewFisherman,          OBJ_EVENT_PAL_TAG_NEW_FISHERMAN},
+    {gObjectEventPal_NewGentleman,          OBJ_EVENT_PAL_TAG_NEW_GENTLEMAN},
+    {gObjectEventPal_NewGuitarist,          OBJ_EVENT_PAL_TAG_NEW_GUITARIST},
+    {gObjectEventPal_NewHiker,              OBJ_EVENT_PAL_TAG_NEW_HIKER},
+    {gObjectEventPal_NewIdol,               OBJ_EVENT_PAL_TAG_NEW_IDOL},
+    {gObjectEventPal_NewJogger,             OBJ_EVENT_PAL_TAG_NEW_JOGGER},
+    {gObjectEventPal_NewLady,               OBJ_EVENT_PAL_TAG_NEW_LADY},
+    {gObjectEventPal_NewLass,               OBJ_EVENT_PAL_TAG_NEW_LASS},
+    {gObjectEventPal_NewLittleBoy,          OBJ_EVENT_PAL_TAG_NEW_LITTLE_BOY},
+    {gObjectEventPal_NewLittleGirl,         OBJ_EVENT_PAL_TAG_NEW_LITTLE_GIRL},
+    {gObjectEventPal_NewMadame,             OBJ_EVENT_PAL_TAG_NEW_MADAME},
+    {gObjectEventPal_NewMaid,               OBJ_EVENT_PAL_TAG_NEW_MAID},
+    {gObjectEventPal_NewParasolLady,        OBJ_EVENT_PAL_TAG_NEW_PARASOL_LADY},
+    {gObjectEventPal_NewPoliceman,          OBJ_EVENT_PAL_TAG_NEW_POLICEMAN},
+    {gObjectEventPal_NewPsychic,            OBJ_EVENT_PAL_TAG_NEW_PSYCHIC},
+    {gObjectEventPal_NewRancher,            OBJ_EVENT_PAL_TAG_NEW_RANCHER},
+    {gObjectEventPal_NewReporter,           OBJ_EVENT_PAL_TAG_NEW_REPORTER},
+    {gObjectEventPal_NewRichBoy,            OBJ_EVENT_PAL_TAG_NEW_RICH_BOY},
+    {gObjectEventPal_NewRoughneck,          OBJ_EVENT_PAL_TAG_NEW_ROUGHNECK},
+    {gObjectEventPal_NewRuinManiac,         OBJ_EVENT_PAL_TAG_NEW_RUIN_MANIAC},
+    {gObjectEventPal_NewSailor,             OBJ_EVENT_PAL_TAG_NEW_SAILOR},
+    {gObjectEventPal_NewSchoolKidF,         OBJ_EVENT_PAL_TAG_NEW_SCHOOL_KID_F},
+    {gObjectEventPal_NewSchoolKidM,         OBJ_EVENT_PAL_TAG_NEW_SCHOOL_KID_M},
+    {gObjectEventPal_NewScientistF,         OBJ_EVENT_PAL_TAG_NEW_SCIENTIST_F},
+    {gObjectEventPal_NewScientistM,         OBJ_EVENT_PAL_TAG_NEW_SCIENTIST_M},
+    {gObjectEventPal_NewSkierF,             OBJ_EVENT_PAL_TAG_NEW_SKIER_F},
+    {gObjectEventPal_NewSkierM,             OBJ_EVENT_PAL_TAG_NEW_SKIER_M},
+    {gObjectEventPal_NewSwimmerF,           OBJ_EVENT_PAL_TAG_NEW_SWIMMER_F},
+    {gObjectEventPal_NewSwimmerM,           OBJ_EVENT_PAL_TAG_NEW_SWIMMER_M},
+    {gObjectEventPal_NewTuber,              OBJ_EVENT_PAL_TAG_NEW_TUBER},
+    {gObjectEventPal_NewWaiter,             OBJ_EVENT_PAL_TAG_NEW_WAITER},
+    {gObjectEventPal_NewWaitress,           OBJ_EVENT_PAL_TAG_NEW_WAITRESS},
+    {gObjectEventPal_NewWorker,             OBJ_EVENT_PAL_TAG_NEW_WORKER},
+    {gObjectEventPal_NewYoungster,          OBJ_EVENT_PAL_TAG_NEW_YOUNGSTER},
+    {gObjectEventPal_NewBirdKeeper,         OBJ_EVENT_PAL_TAG_NEW_BIRD_KEEPER},
+    {gObjectEventPal_NewBugManiac,          OBJ_EVENT_PAL_TAG_NEW_BUG_MANIAC},
+    {gObjectEventPal_NewCollector,          OBJ_EVENT_PAL_TAG_NEW_COLLECTOR},
+    {gObjectEventPal_NewDragonTamer,        OBJ_EVENT_PAL_TAG_NEW_DRAGON_TAMER},
+    {gObjectEventPal_NewExpertF,            OBJ_EVENT_PAL_TAG_NEW_EXPERT_F},
+    {gObjectEventPal_NewExpertM,            OBJ_EVENT_PAL_TAG_NEW_EXPERT_M},
+    {gObjectEventPal_NewHexManiac,          OBJ_EVENT_PAL_TAG_NEW_HEX_MANIAC},
+    {gObjectEventPal_NewKindler,            OBJ_EVENT_PAL_TAG_NEW_KINDLER},
+    {gObjectEventPal_NewPi,                 OBJ_EVENT_PAL_TAG_NEW_PI},
+    {gObjectEventPal_NewPokemonBreeder,     OBJ_EVENT_PAL_TAG_NEW_POKEMON_BREEDER},
+    {gObjectEventPal_NewPokemonRangerF,     OBJ_EVENT_PAL_TAG_NEW_POKEMON_RANGER_F},
+    {gObjectEventPal_NewPokemonRangerM,     OBJ_EVENT_PAL_TAG_NEW_POKEMON_RANGER_M},
+    {gObjectEventPal_NewPokeFanF,           OBJ_EVENT_PAL_TAG_NEW_POKE_FAN_F},
+    {gObjectEventPal_NewPokeFanM,           OBJ_EVENT_PAL_TAG_NEW_POKE_FAN_M},
+    {gObjectEventPal_NewPokeManiac,         OBJ_EVENT_PAL_TAG_NEW_POKE_MANIAC},
+    {gObjectEventPal_NewBarry,              OBJ_EVENT_PAL_TAG_NEW_BARRY},
+    {gObjectEventPal_NewMom,                OBJ_EVENT_PAL_TAG_NEW_MOM},
+    {gObjectEventPal_NewProfOak,            OBJ_EVENT_PAL_TAG_NEW_PROF_OAK},
+    {gObjectEventPal_NewProfRowan,          OBJ_EVENT_PAL_TAG_NEW_PROF_ROWAN},
+    {gObjectEventPal_NewLooker,             OBJ_EVENT_PAL_TAG_NEW_LOOKER},
+    {gObjectEventPal_NewRoark,              OBJ_EVENT_PAL_TAG_NEW_ROARK},
+    {gObjectEventPal_NewGardenia,           OBJ_EVENT_PAL_TAG_NEW_GARDENIA},
+    {gObjectEventPal_NewMaylene,            OBJ_EVENT_PAL_TAG_NEW_MAYLENE},
+    {gObjectEventPal_NewWake,               OBJ_EVENT_PAL_TAG_NEW_WAKE},
+    {gObjectEventPal_NewFantina,            OBJ_EVENT_PAL_TAG_NEW_FANTINA},
+    {gObjectEventPal_NewByron,              OBJ_EVENT_PAL_TAG_NEW_BYRON},
+    {gObjectEventPal_NewCandice,            OBJ_EVENT_PAL_TAG_NEW_CANDICE},
+    {gObjectEventPal_NewVolkner,            OBJ_EVENT_PAL_TAG_NEW_VOLKNER},
+    {gObjectEventPal_NewAaron,              OBJ_EVENT_PAL_TAG_NEW_AARON},
+    {gObjectEventPal_NewBertha,             OBJ_EVENT_PAL_TAG_NEW_BERTHA},
+    {gObjectEventPal_NewFlint,              OBJ_EVENT_PAL_TAG_NEW_FLINT},
+    {gObjectEventPal_NewLucian,             OBJ_EVENT_PAL_TAG_NEW_LUCIAN},
+    {gObjectEventPal_NewCynthia,            OBJ_EVENT_PAL_TAG_NEW_CYNTHIA},
+    {gObjectEventPal_NewPalmer,             OBJ_EVENT_PAL_TAG_NEW_PALMER},
+    {gObjectEventPal_NewArgenta,            OBJ_EVENT_PAL_TAG_NEW_ARGENTA},
+    {gObjectEventPal_NewThorton,            OBJ_EVENT_PAL_TAG_NEW_THORTON},
+    {gObjectEventPal_NewDarach,             OBJ_EVENT_PAL_TAG_NEW_DARACH},
+    {gObjectEventPal_NewCaitlin,            OBJ_EVENT_PAL_TAG_NEW_CAITLIN},
+    {gObjectEventPal_NewDahlia,             OBJ_EVENT_PAL_TAG_NEW_DAHLIA},
+    {gObjectEventPal_NewGrunt,              OBJ_EVENT_PAL_TAG_NEW_GRUNT},
+    {gObjectEventPal_NewMars,               OBJ_EVENT_PAL_TAG_NEW_MARS},
+    {gObjectEventPal_NewJupiter,            OBJ_EVENT_PAL_TAG_NEW_JUPITER},
+    {gObjectEventPal_NewSaturn,             OBJ_EVENT_PAL_TAG_NEW_SATURN},
+    {gObjectEventPal_NewCharon,             OBJ_EVENT_PAL_TAG_NEW_CHARON},
+    {gObjectEventPal_NewCyrus,              OBJ_EVENT_PAL_TAG_NEW_CYRUS},
+    {gObjectEventPal_NewCheryl,             OBJ_EVENT_PAL_TAG_NEW_CHERYL},
+    {gObjectEventPal_NewMira,               OBJ_EVENT_PAL_TAG_NEW_MIRA},
+    {gObjectEventPal_NewRiley,              OBJ_EVENT_PAL_TAG_NEW_RILEY},
+    {gObjectEventPal_NewMarley,             OBJ_EVENT_PAL_TAG_NEW_MARLEY},
+    {gObjectEventPal_NewBuck,               OBJ_EVENT_PAL_TAG_NEW_BUCK},
+    {gObjectEventPal_Pokemon25,     OBJ_EVENT_PAL_TAG_POKEMON_25},
+    {gObjectEventPal_Pokemon35,     OBJ_EVENT_PAL_TAG_POKEMON_35},
+    {gObjectEventPal_Pokemon54,     OBJ_EVENT_PAL_TAG_POKEMON_54},
+    {gObjectEventPal_Pokemon66,     OBJ_EVENT_PAL_TAG_POKEMON_66},
+    {gObjectEventPal_Pokemon161,    OBJ_EVENT_PAL_TAG_POKEMON_161},
+    {gObjectEventPal_Pokemon285,    OBJ_EVENT_PAL_TAG_POKEMON_285},
+    {gObjectEventPal_Pokemon396,    OBJ_EVENT_PAL_TAG_POKEMON_396},
+    {gObjectEventPal_Pokemon399,    OBJ_EVENT_PAL_TAG_POKEMON_399},
+    {gObjectEventPal_Pokemon417,    OBJ_EVENT_PAL_TAG_POKEMON_417},
+    {gObjectEventPal_Pokemon425,    OBJ_EVENT_PAL_TAG_POKEMON_425},
+    {gObjectEventPal_Pokemon427,    OBJ_EVENT_PAL_TAG_POKEMON_427},
+    {gObjectEventPal_Pokemon440,    OBJ_EVENT_PAL_TAG_POKEMON_440},
+    {gObjectEventPal_Pokemon453,    OBJ_EVENT_PAL_TAG_POKEMON_453},
+    {gObjectEventPal_Pokemon532,    OBJ_EVENT_PAL_TAG_POKEMON_532},
+    {gObjectEventPal_IndoorObjectBooks,     OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_BOOKS},
+    {gObjectEventPal_IndoorObjectNs,        OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_NS},
+    {gObjectEventPal_IndoorObjectPC,        OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_PC},
+    {gObjectEventPal_IndoorObjectPicture,   OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_PICTURE},
+    {gObjectEventPal_IndoorObjectShelf1,    OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_1},
+    {gObjectEventPal_IndoorObjectShelf2,    OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_2},
+    {gObjectEventPal_IndoorObjectShelf3,    OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_3},
+    {gObjectEventPal_IndoorObjectShelf4,    OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_SHELF_4},
+    {gObjectEventPal_IndoorObjectWii,       OBJ_EVENT_PAL_TAG_INDOOR_OBJECT_WII},
+    {gObjectEventPal_Gate,                         OBJ_EVENT_PAL_TAG_GATE},
+    {gObjectEventPal_Gym,                          OBJ_EVENT_PAL_TAG_GYM},
+    {gObjectEventPal_Shop,                         OBJ_EVENT_PAL_TAG_SHOP},
+    {gObjectEventPal_JubilifeTrainersSchoolLogo,   OBJ_EVENT_PAL_TAG_JUBILIFE_TRAINERS_SCHOOL_LOGO},
+    {gObjectEventPal_JubilifePoketchCompBase,      OBJ_EVENT_PAL_TAG_JUBILIFE_POKETCH_COMP_BASE},
+    {gObjectEventPal_OreburghMineMuseumBase,       OBJ_EVENT_PAL_TAG_OREBURGH_MINE_MUSEUM_BASE},
+    {gObjectEventPal_EternaGalacticBuildingBase,   OBJ_EVENT_PAL_TAG_ETERNA_GALACTIC_BUILDING_BASE},
+    {gObjectEventPal_HearthomeFlatRoof,            OBJ_EVENT_PAL_TAG_HEARTHOME_FLAT_ROOF},
+    {gObjectEventPal_HearthomeForeignBuildingRoof, OBJ_EVENT_PAL_TAG_HEARTHOME_FOREIGN_BUILDING_ROOF},
+    {gObjectEventPal_HearthomePokemonFanClub,      OBJ_EVENT_PAL_TAG_HEARTHOME_POKEMON_FAN_CLUB},
+    {gObjectEventPal_SolaceonDayCareLogo,          OBJ_EVENT_PAL_TAG_SOLACEON_DAY_CARE_LOGO},
+    {gObjectEventPal_Route209LostTowerBase,        OBJ_EVENT_PAL_TAG_ROUTE_209_LOST_TOWER_BASE},
+    {gObjectEventPal_ValleyWindworksWhiteDome1,    OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_1},
+    {gObjectEventPal_ValleyWindworksWhiteDome2,    OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_2},
+    {gObjectEventPal_ValleyWindworksWhiteDome3,    OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_3},
+    {gObjectEventPal_ValleyWindworksWhiteDome4,    OBJ_EVENT_PAL_TAG_VALLEY_WINDWORKS_WHITE_DOME_4},
+    {gObjectEventPal_ItemObjectBalls,       OBJ_EVENT_PAL_TAG_ITEM_OBJECT_BALLS},
+    {gObjectEventPal_ItemObjectRowansBag,   OBJ_EVENT_PAL_TAG_ITEM_OBJECT_ROWANS_BAG},
+    {gObjectEventPal_ItemObjectShines,      OBJ_EVENT_PAL_TAG_ITEM_OBJECT_SHINES},
+    {gObjectEventPal_ObjectSignGym,      OBJ_EVENT_PAL_TAG_OBJECT_SIGN_GYM},
+    {gObjectEventPal_ObjectSignRoute,    OBJ_EVENT_PAL_TAG_OBJECT_SIGN_ROUTE},
+    {gObjectEventPal_ObjectSignSite,     OBJ_EVENT_PAL_TAG_OBJECT_SIGN_SITE},
+    {gObjectEventPal_ObjectSignTip,      OBJ_EVENT_PAL_TAG_OBJECT_SIGN_TIP},
+    {gObjectEventPal_ObjectSignTownCity, OBJ_EVENT_PAL_TAG_OBJECT_SIGN_TOWN_CITY},
+    {gObjectEventPal_Rocks,     OBJ_EVENT_PAL_TAG_OBJECT_ROCKS},
+    {gObjectEventPal_Meteorite, OBJ_EVENT_PAL_TAG_OBJECT_METEORITE},
+    {gObjectEventPal_OutdoorObjectHallowedTower,    OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_HALLOWED_TOWER},
+    {gObjectEventPal_OutdoorObjectHoneyTree,        OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_HONEY_TREE},
+    {gObjectEventPal_OutdoorObjectMailBox,          OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_MAILBOX},
+    {gObjectEventPal_OutdoorObjectOutlet,           OBJ_EVENT_PAL_TAG_OUTDOOR_OBJECT_OUTLET},
+    {gObjectEventPal_ObjectEternaStatue,            OBJ_EVENT_PAL_TAG_OBJECT_ETERNA_STATUE},
+    {gObjectEventPal_ObjectSolaceonDrinkingTrough,  OBJ_EVENT_PAL_TAG_OBJECT_SOLACEON_DRINKING_TROUGH},
 #if IS_FRLG
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
@@ -2142,7 +2521,7 @@ struct ObjectEvent *GetFollowerObject(void)
     return NULL;
 }
 
-// Return graphicsInfo for a Pok√©mon species & form
+// Return graphicsInfo for a Pok®¶mon species & form
 const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(enum Species species, bool32 shiny, bool32 female)
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = NULL;
@@ -2177,7 +2556,7 @@ const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(enum Species species
     return graphicsInfo;
 }
 
-// Find, or load, the palette for the specified Pok√©mon info
+// Find, or load, the palette for the specified Pok®¶mon info
 static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32 female)
 {
     u32 paletteNum;
@@ -2218,7 +2597,7 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
     else
 #endif //OW_POKEMON_OBJECT_EVENTS == TRUE && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     {
-        // Note that the shiny palette tag is `species + SPECIES_SHINY_TAG`, which must be increased with more Pok√©mon
+        // Note that the shiny palette tag is `species + SPECIES_SHINY_TAG`, which must be increased with more Pok®¶mon
         // so that palette tags do not overlap
         const u16 *palette = GetMonSpritePalFromSpecies(species, shiny, female); //ETODO
         // palette already loaded
@@ -2342,13 +2721,13 @@ static bool8 GetMonInfo(struct Pokemon *mon, u32 *species, bool32 *shiny, bool32
     return TRUE;
 }
 
-// Retrieve graphic information about the following Pok√©mon, if any
+// Retrieve graphic information about the following Pok®¶mon, if any
 bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
 {
     return GetMonInfo(GetFirstLiveMon(), species, shiny, female);
 }
 
-// Update following Pok√©mon if any
+// Update following Pok®¶mon if any
 void UpdateFollowingPokemon(void)
 {
     struct ObjectEvent *objEvent = GetFollowerObject();
@@ -6368,7 +6747,7 @@ void GetDirectionToFaceScript(struct ScriptContext *ctx)
                                   gObjectEvents[targetId].currentCoords.y);
 }
 
-// Whether following Pok√©mon is also the user of the field move
+// Whether following Pok®¶mon is also the user of the field move
 // Intended to be called before the field effect itself
 void IsFollowerFieldMoveUser(struct ScriptContext *ctx)
 {
@@ -6514,6 +6893,11 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
     if (FlagGet(OW_FLAG_NO_COLLISION))
         return COLLISION_NONE;
     #endif
+
+#ifdef PLATFORM_SDL2
+    if (objectEvent->isPlayer && Platform_IsNoClipEnabled())
+        return COLLISION_NONE;
+#endif
 
     objectEvent->directionOverwrite = DIR_NONE;
 
@@ -7797,7 +8181,7 @@ bool8 MovementAction_ExitPokeball_Step0(struct ObjectEvent *objectEvent, struct 
     objectEvent->invisible = FALSE;
     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
     {
-        // If player is dashing, the Pok√©mon must come out faster
+        // If player is dashing, the Pok®¶mon must come out faster
         StartSpriteAnimInDirection(objectEvent, sprite, direction, GetJumpSpecialDirectionAnimNum(direction));
         sprite->sDuration = 8;
         sprite->sSpeedFlip = 0; // fast speed
@@ -11482,7 +11866,7 @@ bool8 PlayerIsUnderWaterfall(struct ObjectEvent *objectEvent)
     return FALSE;
 }
 
-// Get gfx data from daycare Pok√©mon and store it in vars
+// Get gfx data from daycare Pok®¶mon and store it in vars
 void GetDaycareGraphics(struct ScriptContext *ctx)
 {
     u16 varGfx[] = {ScriptReadHalfword(ctx), ScriptReadHalfword(ctx)};

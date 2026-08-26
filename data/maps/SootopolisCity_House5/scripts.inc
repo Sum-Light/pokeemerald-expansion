@@ -1,17 +1,26 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef SootopolisCity_House5_EventScript_Girl
+SootopolisCity_House5_EventScript_Girl::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House5_EventScript_Maniac
+SootopolisCity_House5_EventScript_Maniac::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House5_MapScripts
 SootopolisCity_House5_MapScripts::
 	.byte 0
+	.endif
 
-SootopolisCity_House5_EventScript_Maniac::
-	msgbox SootopolisCity_House5_Text_SootopolisMtPyreConnection, MSGBOX_NPC
-	end
+	.ifndef SootopolisCity_House5_Text_BrotherUsedToStudySea
+SootopolisCity_House5_Text_BrotherUsedToStudySea::
+	.byte 0
+	.endif
 
-SootopolisCity_House5_EventScript_Girl::
-	msgbox SootopolisCity_House5_Text_BrotherUsedToStudySea, MSGBOX_NPC
-	end
-
-SootopolisCity_House5_Text_SootopolisMtPyreConnection:
-    .string "似乎琉璃市与\n送神山之间存在着某种联系。\p我还在研究所工作的时候\n和同事一起做过这方面的调查。$"
-
-SootopolisCity_House5_Text_BrotherUsedToStudySea:
-    .string "我哥哥曾经研究海洋。$"
-
+	.ifndef SootopolisCity_House5_Text_SootopolisMtPyreConnection
+SootopolisCity_House5_Text_SootopolisMtPyreConnection::
+	.byte 0
+	.endif

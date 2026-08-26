@@ -1,51 +1,96 @@
-OldaleTown_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, OldaleTown_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-OldaleTown_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_OLDALE_TOWN
-	call Common_EventScript_UpdateBrineyLocation
-	end
-
-OldaleTown_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_OLDALE_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
-
-OldaleTown_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC, MSGBOX_NPC
-	end
-
+	.ifndef OldaleTown_PokemonCenter_1F_EventScript_Boy
 OldaleTown_PokemonCenter_1F_EventScript_Boy::
-	msgbox OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef OldaleTown_PokemonCenter_1F_EventScript_Gentleman
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_PokemonCenter_1F_EventScript_Girl
 OldaleTown_PokemonCenter_1F_EventScript_Girl::
-	lock
-	faceplayer
-	goto_if_set FLAG_SYS_POKEDEX_GET, OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable
-	msgbox OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef OldaleTown_PokemonCenter_1F_EventScript_Nurse
+OldaleTown_PokemonCenter_1F_EventScript_Nurse::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable
 OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable::
-	msgbox OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC:
-    .string "那边角落里的电脑是提供给所有\n宝可梦训练家使用的。\p当然，\n你也可以随意使用。$"
+	.ifndef OldaleTown_PokemonCenter_1F_MapScripts
+OldaleTown_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
 
-OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat:
-    .string "宝可梦中心真棒！\p你可以随时使用他们\n提供的服务，而且完全免费，\l什么也不用担心！$"
+	.ifndef OldaleTown_PokemonCenter_1F_OnTransition
+OldaleTown_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
 
-OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable:
-    .string "二楼的宝可梦无线俱乐部\n最近刚刚建好，\p但据说现在\n还在调整中。$"
+	.ifndef OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat
+OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat::
+	.byte 0
+	.endif
 
-OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub:
-    .string "二楼的宝可梦无线俱乐部\n最近刚刚建好，\p我马上就去交换了宝可梦。$"
+	.ifndef OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub
+OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub::
+	.byte 0
+	.endif
 
+	.ifndef OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC
+OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable
+OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_Gentleman_EventScript
+SandgemTown_PokemonCenter_1F_Gentleman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_Gentleman_Text
+SandgemTown_PokemonCenter_1F_Gentleman_Text::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_Girl_EventScript
+SandgemTown_PokemonCenter_1F_Girl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_Girl_Text
+SandgemTown_PokemonCenter_1F_Girl_Text::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_Guitarist_EventScript
+SandgemTown_PokemonCenter_1F_Guitarist_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_Guitarist_Text
+SandgemTown_PokemonCenter_1F_Guitarist_Text::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_Nurse_EventScript
+SandgemTown_PokemonCenter_1F_Nurse_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_PokemonCenter_1F_OnTransition
+SandgemTown_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif

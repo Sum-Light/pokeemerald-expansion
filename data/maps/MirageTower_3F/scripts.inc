@@ -1,11 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef MirageTower_3F_MapScripts
 MirageTower_3F_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, CaveHole_CheckFallDownHole
-	map_script MAP_SCRIPT_ON_TRANSITION, CaveHole_FixCrackedGround
-	map_script MAP_SCRIPT_ON_RESUME, MirageTower_3F_SetHoleWarp
 	.byte 0
+	.endif
 
-MirageTower_3F_SetHoleWarp:
-	setstepcallback STEP_CB_CRACKED_FLOOR
-	setholewarp MAP_MIRAGE_TOWER_2F
-	end
-
+	.ifndef MirageTower_3F_SetHoleWarp
+MirageTower_3F_SetHoleWarp::
+	.byte 0
+	.endif

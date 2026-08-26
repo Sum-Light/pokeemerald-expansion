@@ -1,38 +1,36 @@
-DesertUnderpass_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, DesertUnderpass_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-DesertUnderpass_OnTransition:
-	setflag FLAG_LANDMARK_DESERT_UNDERPASS
-	end
-
+	.ifndef DesertUnderpass_EventScript_Fossil
 DesertUnderpass_EventScript_Fossil::
-	lock
-	faceplayer
-	goto_if_set FLAG_CHOSE_ROOT_FOSSIL, DesertUnderpass_EventScript_GiveClawFossil
-	goto_if_set FLAG_CHOSE_CLAW_FOSSIL, DesertUnderpass_EventScript_GiveRootFossil
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef DesertUnderpass_EventScript_GiveClawFossil
 DesertUnderpass_EventScript_GiveClawFossil::
-	giveitem ITEM_CLAW_FOSSIL
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	removeobject LOCALID_UNDERPASS_FOSSIL
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef DesertUnderpass_EventScript_GiveRootFossil
 DesertUnderpass_EventScript_GiveRootFossil::
-	giveitem ITEM_ROOT_FOSSIL
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	removeobject LOCALID_UNDERPASS_FOSSIL
-	release
-	end
+	.byte 0
+	.endif
 
-@ Unused
-DesertUnderpass_Text_FoundRootFossil:
-    .string "{PLAYER}找到了根状化石。$"
+	.ifndef DesertUnderpass_MapScripts
+DesertUnderpass_MapScripts::
+	.byte 0
+	.endif
 
-@ Unused
-DesertUnderpass_Text_FoundClawFossil:
-    .string "{PLAYER}找到了爪子化石。$"
+	.ifndef DesertUnderpass_OnTransition
+DesertUnderpass_OnTransition::
+	.byte 0
+	.endif
 
+	.ifndef DesertUnderpass_Text_FoundClawFossil
+DesertUnderpass_Text_FoundClawFossil::
+	.byte 0
+	.endif
+
+	.ifndef DesertUnderpass_Text_FoundRootFossil
+DesertUnderpass_Text_FoundRootFossil::
+	.byte 0
+	.endif

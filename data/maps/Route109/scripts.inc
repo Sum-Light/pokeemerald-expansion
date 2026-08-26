@@ -1,525 +1,851 @@
-@ NOTE: Route 109's sail to Dewford script references local IDs from Dewford's map.
-@  These are labeled in DewfordTown/scripts.inc
+@ Project-DP script stub; behavior intentionally disabled.
 
+	.ifndef DewfordTown_Text_BrineyLandedInSlateport
+DewfordTown_Text_BrineyLandedInSlateport::
+	.byte 0
+	.endif
+
+	.ifndef DewfordTown_Text_BrineyLandedInSlateportDeliverGoods
+DewfordTown_Text_BrineyLandedInSlateportDeliverGoods::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Alice
+Route109_EventScript_Alice::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_AlreadyReceivedSoftSand
+Route109_EventScript_AlreadyReceivedSoftSand::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Austina
+Route109_EventScript_Austina::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Carter
+Route109_EventScript_Carter::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Chandler
+Route109_EventScript_Chandler::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_ChoseNotToSail
+Route109_EventScript_ChoseNotToSail::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_David
+Route109_EventScript_David::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_DeliveredDevonGoods
+Route109_EventScript_DeliveredDevonGoods::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_DoSailToDewford
+Route109_EventScript_DoSailToDewford::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Edmond
+Route109_EventScript_Edmond::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Elijah
+Route109_EventScript_Elijah::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_EnterBoatEast
+Route109_EventScript_EnterBoatEast::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_EnterBoatSouth
+Route109_EventScript_EnterBoatSouth::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_EnterBoatWest
+Route109_EventScript_EnterBoatWest::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Gwen
+Route109_EventScript_Gwen::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Hailey
+Route109_EventScript_Hailey::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_HaveNotDeliveredDevonGood
+Route109_EventScript_HaveNotDeliveredDevonGood::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Huey
+Route109_EventScript_Huey::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Lola
+Route109_EventScript_Lola::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_LolaRegisterMatchCallAfterBattle
+Route109_EventScript_LolaRegisterMatchCallAfterBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_LolaRematch
+Route109_EventScript_LolaRematch::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Mel
+Route109_EventScript_Mel::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_MrBriney
+Route109_EventScript_MrBriney::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_OldMan
+Route109_EventScript_OldMan::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Paul
+Route109_EventScript_Paul::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Ricky
+Route109_EventScript_Ricky::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_RickyRegisterMatchCallAfterBattle
+Route109_EventScript_RickyRegisterMatchCallAfterBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_RickyRematch
+Route109_EventScript_RickyRematch::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_SailToDewford
+Route109_EventScript_SailToDewford::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_SandCastleBoy
+Route109_EventScript_SandCastleBoy::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_SeashoreHouseGirl
+Route109_EventScript_SeashoreHouseGirl::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_SeashoreHouseSign
+Route109_EventScript_SeashoreHouseSign::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_SoftSandGirl
+Route109_EventScript_SoftSandGirl::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_StartDepartForDewford
+Route109_EventScript_StartDepartForDewford::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_StayHere
+Route109_EventScript_StayHere::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_TrainerTipsSign
+Route109_EventScript_TrainerTipsSign::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Woman
+Route109_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef Route109_EventScript_Zigzagoon
+Route109_EventScript_Zigzagoon::
+	.byte 0
+	.endif
+
+	.ifndef Route109_MapScripts
 Route109_MapScripts::
 	.byte 0
+	.endif
 
-Route109_EventScript_StartDepartForDewford::
-	call EventScript_BackupMrBrineyLocation
-	setobjectsubpriority LOCALID_ROUTE109_BRINEY, MAP_ROUTE109, 0
-	setobjectsubpriority LOCALID_PLAYER, MAP_ROUTE109, 0
-	applymovement LOCALID_ROUTE109_BRINEY, Route109_Movement_BrineyEnterBoat
-	waitmovement 0
-	removeobject LOCALID_ROUTE109_BRINEY
-	switch VAR_FACING
-	case DIR_SOUTH, Route109_EventScript_EnterBoatSouth
-	case DIR_WEST, Route109_EventScript_EnterBoatWest
-	case DIR_EAST, Route109_EventScript_EnterBoatEast
-	end
+	.ifndef Route109_Movement_BrineyEnterBoat
+Route109_Movement_BrineyEnterBoat::
+	.byte 0
+	.endif
 
-Route109_EventScript_EnterBoatSouth::
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatSouth
-	waitmovement 0
-	goto Route109_EventScript_DoSailToDewford
-	end
+	.ifndef Route109_Movement_BrineyExitBoat
+Route109_Movement_BrineyExitBoat::
+	.byte 0
+	.endif
 
-Route109_EventScript_EnterBoatEast::
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatEast
-	waitmovement 0
-	goto Route109_EventScript_DoSailToDewford
-	end
+	.ifndef Route109_Movement_PlayerEnterBoatEast
+Route109_Movement_PlayerEnterBoatEast::
+	.byte 0
+	.endif
 
-Route109_EventScript_EnterBoatWest::
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatWest
-	waitmovement 0
-	goto Route109_EventScript_DoSailToDewford
-	end
+	.ifndef Route109_Movement_PlayerEnterBoatSouth
+Route109_Movement_PlayerEnterBoatSouth::
+	.byte 0
+	.endif
 
-Route109_EventScript_DoSailToDewford::
-	hideobjectat LOCALID_PLAYER, MAP_ROUTE109
-	call Common_EventScript_PlayBrineysBoatMusic
-	applymovement LOCALID_ROUTE109_BOAT, Route109_Movement_SailToDewford
-	applymovement LOCALID_PLAYER, Route109_Movement_SailToDewford
-	waitmovement 0
-	delay 50
-	call Common_EventScript_StopBrineysBoatMusic
-	showobjectat LOCALID_PLAYER, MAP_DEWFORD_TOWN
-	applymovement LOCALID_PLAYER, Route109_Movement_PlayerExitBoat
-	waitmovement 0
-	addobject LOCALID_DEWFORD_BOAT
-	clearflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
-	setobjectxyperm LOCALID_DEWFORD_BRINEY, 12, 8
-	addobject LOCALID_DEWFORD_BRINEY
-	setobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN, 0
-	applymovement LOCALID_DEWFORD_BRINEY, Route109_Movement_BrineyExitBoat
-	waitmovement 0
-	clearflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
-	setflag FLAG_HIDE_ROUTE_109_MR_BRINEY_BOAT
-	hideobjectat LOCALID_ROUTE109_BOAT, MAP_ROUTE109
-	msgbox DewfordTown_Text_BrineyLandedInDewford, MSGBOX_DEFAULT
-	closemessage
-	copyvar VAR_BRINEY_LOCATION, VAR_0x8008
-	resetobjectsubpriority LOCALID_PLAYER, MAP_ROUTE109
-	resetobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN
-	copyobjectxytoperm LOCALID_DEWFORD_BRINEY
-	release
-	end
+	.ifndef Route109_Movement_PlayerEnterBoatWest
+Route109_Movement_PlayerEnterBoatWest::
+	.byte 0
+	.endif
 
-Route109_Movement_SailToDewford:
-	walk_in_place_faster_down
-	walk_down
-	walk_down
-	walk_fast_down
-	walk_fast_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_faster_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_left
-	walk_fast_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_faster_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_left
-	walk_left
-	walk_in_place_faster_down
-	step_end
+	.ifndef Route109_Movement_PlayerExitBoat
+Route109_Movement_PlayerExitBoat::
+	.byte 0
+	.endif
 
-Route109_Movement_PlayerEnterBoatSouth:
-	walk_down
-	walk_down
-	step_end
+	.ifndef Route109_Movement_SailToDewford
+Route109_Movement_SailToDewford::
+	.byte 0
+	.endif
 
-Route109_Movement_PlayerExitBoat:
-	walk_down
-	walk_down
-	walk_left
-	walk_in_place_faster_right
-	step_end
+	.ifndef Route109_Text_BrineyDeliverDevonGoods
+Route109_Text_BrineyDeliverDevonGoods::
+	.byte 0
+	.endif
 
-Route109_Movement_PlayerEnterBoatEast:
-	walk_right
-	walk_down
-	step_end
+	.ifndef Route109_Text_BrineyDewfordItIs
+Route109_Text_BrineyDewfordItIs::
+	.byte 0
+	.endif
 
-Route109_Movement_PlayerEnterBoatWest:
-	walk_left
-	walk_down
-	step_end
+	.ifndef Route109_Text_BrineySailToDewfordQuestion
+Route109_Text_BrineySailToDewfordQuestion::
+	.byte 0
+	.endif
 
-Route109_Movement_BrineyEnterBoat:
-	walk_down
-	step_end
+	.ifndef Route109_Text_BrineyTellMeWhenYouNeedToSail
+Route109_Text_BrineyTellMeWhenYouNeedToSail::
+	.byte 0
+	.endif
 
-Route109_Movement_BrineyExitBoat:
-	walk_down
-	walk_in_place_faster_left
-	step_end
+	.ifndef Route109_Text_BrineyWhereAreWeBound
+Route109_Text_BrineyWhereAreWeBound::
+	.byte 0
+	.endif
 
-Route109_EventScript_MrBriney::
-	lock
-	faceplayer
-	goto_if_unset FLAG_DELIVERED_DEVON_GOODS, Route109_EventScript_HaveNotDeliveredDevonGood
-	goto Route109_EventScript_DeliveredDevonGoods
-	end
+	.ifndef Route109_Text_ChillAtMyPapasSpot
+Route109_Text_ChillAtMyPapasSpot::
+	.byte 0
+	.endif
 
-Route109_EventScript_HaveNotDeliveredDevonGood::
-	message Route109_Text_BrineySailToDewfordQuestion
-	msgbox Route109_Text_BrineySailToDewfordQuestion, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Route109_EventScript_StayHere
-	goto Route109_EventScript_SailToDewford
-	end
+	.ifndef Route109_Text_LittleKidsDartAround
+Route109_Text_LittleKidsDartAround::
+	.byte 0
+	.endif
 
-Route109_EventScript_DeliveredDevonGoods::
-	message Route109_Text_BrineyWhereAreWeBound
-	waitmessage
-	multichoicedefault 21, 8, MULTI_BRINEY_OFF_DEWFORD, 1, FALSE
-	switch VAR_RESULT
-	case 0, Route109_EventScript_SailToDewford
-	case 1, Route109_EventScript_ChoseNotToSail
-	case MULTI_B_PRESSED, Route109_EventScript_ChoseNotToSail
-	end
+	.ifndef Route109_Text_SandCastleTakingLongTime
+Route109_Text_SandCastleTakingLongTime::
+	.byte 0
+	.endif
 
-Route109_EventScript_SailToDewford::
-	msgbox Route109_Text_BrineyDewfordItIs, MSGBOX_DEFAULT
-	closemessage
-	goto Route109_EventScript_StartDepartForDewford
-	end
+	.ifndef Route109_Text_SeashoreHouseSign
+Route109_Text_SeashoreHouseSign::
+	.byte 0
+	.endif
 
-Route109_EventScript_StayHere::
-	msgbox Route109_Text_BrineyDeliverDevonGoods, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route109_Text_TrainerTipsSign
+Route109_Text_TrainerTipsSign::
+	.byte 0
+	.endif
 
-Route109_EventScript_ChoseNotToSail::
-	msgbox Route109_Text_BrineyTellMeWhenYouNeedToSail, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route109_Text_WereGoingToMakeBigCastle
+Route109_Text_WereGoingToMakeBigCastle::
+	.byte 0
+	.endif
 
-Route109_EventScript_SeashoreHouseGirl::
-	msgbox Route109_Text_ChillAtMyPapasSpot, MSGBOX_NPC
-	end
+	.ifndef Route109_Text_YouCanHaveThis
+Route109_Text_YouCanHaveThis::
+	.byte 0
+	.endif
 
-Route109_EventScript_SandCastleBoy::
-	lock
-	faceplayer
-	msgbox Route109_Text_SandCastleTakingLongTime, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
+	.ifndef Route109_Text_ZigzagoonCry
+Route109_Text_ZigzagoonCry::
+	.byte 0
+	.endif
 
-Route109_EventScript_SoftSandGirl::
-	lock
-	faceplayer
-	special GetPlayerBigGuyGirlString
-	goto_if_set FLAG_RECEIVED_SOFT_SAND, Route109_EventScript_AlreadyReceivedSoftSand
-	msgbox Route109_Text_YouCanHaveThis, MSGBOX_DEFAULT
-	giveitem ITEM_SOFT_SAND
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	setflag FLAG_RECEIVED_SOFT_SAND
-	release
-	end
+	.ifndef Route109_Text_ZigzagoonPicksUpLitter
+Route109_Text_ZigzagoonPicksUpLitter::
+	.byte 0
+	.endif
 
-Route109_EventScript_AlreadyReceivedSoftSand::
-	msgbox Route109_Text_WereGoingToMakeBigCastle, MSGBOX_DEFAULT
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
+	.ifndef Route209_Albert_EventScript
+Route209_Albert_EventScript::
+	.byte 0
+	.endif
 
-Route109_EventScript_Woman::
-	msgbox Route109_Text_LittleKidsDartAround, MSGBOX_NPC
-	end
+	.ifndef Route209_Albert_EventScript_2
+Route209_Albert_EventScript_2::
+	.byte 0
+	.endif
 
-Route109_EventScript_OldMan::
-	msgbox Route109_Text_ZigzagoonPicksUpLitter, MSGBOX_NPC
-	end
+	.ifndef Route209_Albert_EventScript_Register
+Route209_Albert_EventScript_Register::
+	.byte 0
+	.endif
 
-Route109_EventScript_Zigzagoon::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
-	msgbox Route109_Text_ZigzagoonCry, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
+	.ifndef Route209_Albert_EventScript_Register_Text_0
+Route209_Albert_EventScript_Register_Text_0::
+	.byte 0
+	.endif
 
-Route109_EventScript_SeashoreHouseSign::
-	msgbox Route109_Text_SeashoreHouseSign, MSGBOX_SIGN
-	end
+	.ifndef Route209_Albert_EventScript_Text_0
+Route209_Albert_EventScript_Text_0::
+	.byte 0
+	.endif
 
-Route109_EventScript_TrainerTipsSign::
-	msgbox Route109_Text_TrainerTipsSign, MSGBOX_SIGN
-	end
+	.ifndef Route209_Albert_EventScript_Text_1
+Route209_Albert_EventScript_Text_1::
+	.byte 0
+	.endif
 
-Route109_EventScript_David::
-	trainerbattle_single TRAINER_DAVID, Route109_Text_DavidIntro, Route109_Text_DavidDefeated
-	msgbox Route109_Text_DavidPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Albert_Text_Defeat
+Route209_Albert_Text_Defeat::
+	.byte 0
+	.endif
 
-Route109_EventScript_Alice::
-	trainerbattle_single TRAINER_ALICE, Route109_Text_AliceIntro, Route109_Text_AliceDefeated
-	msgbox Route109_Text_AlicePostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Albert_Text_PostBattle
+Route209_Albert_Text_PostBattle::
+	.byte 0
+	.endif
 
-Route109_EventScript_Huey::
-	trainerbattle_single TRAINER_HUEY, Route109_Text_HueyIntro, Route109_Text_HueyDefeated
-	msgbox Route109_Text_HueyPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Danielle_EventScript
+Route209_Danielle_EventScript::
+	.byte 0
+	.endif
 
-Route109_EventScript_Edmond::
-	trainerbattle_single TRAINER_EDMOND, Route109_Text_EdmondIntro, Route109_Text_EdmondDefeated
-	msgbox Route109_Text_EdmondPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Danielle_EventScript_2
+Route209_Danielle_EventScript_2::
+	.byte 0
+	.endif
 
-Route109_EventScript_Ricky::
-	trainerbattle_single TRAINER_RICKY_1, Route109_Text_RickyIntro, Route109_Text_RickyDefeated, Route109_EventScript_RickyRegisterMatchCallAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route109_EventScript_RickyRematch
-	msgbox Route109_Text_RickyPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route209_Danielle_EventScript_Register
+Route209_Danielle_EventScript_Register::
+	.byte 0
+	.endif
 
-Route109_EventScript_RickyRegisterMatchCallAfterBattle::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route109_Text_RickyRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_RICKY_1
-	release
-	end
+	.ifndef Route209_Danielle_EventScript_Text_0
+Route209_Danielle_EventScript_Text_0::
+	.byte 0
+	.endif
 
-Route109_EventScript_RickyRematch::
-	trainerbattle_rematch TRAINER_RICKY_1, Route109_Text_RickyRematchIntro, Route109_Text_RickyRematchDefeated
-	msgbox Route109_Text_RickyRematchPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Danielle_EventScript_Text_1
+Route209_Danielle_EventScript_Text_1::
+	.byte 0
+	.endif
 
-Route109_EventScript_Lola::
-	trainerbattle_single TRAINER_LOLA_1, Route109_Text_LolaIntro, Route109_Text_LolaDefeated, Route109_EventScript_LolaRegisterMatchCallAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route109_EventScript_LolaRematch
-	msgbox Route109_Text_LolaPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef Route209_Danielle_Text_Defeat
+Route209_Danielle_Text_Defeat::
+	.byte 0
+	.endif
 
-Route109_EventScript_LolaRegisterMatchCallAfterBattle::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route109_Text_LolaRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_LOLA_1
-	release
-	end
+	.ifndef Route209_Danielle_Text_PostBattle
+Route209_Danielle_Text_PostBattle::
+	.byte 0
+	.endif
 
-Route109_EventScript_LolaRematch::
-	trainerbattle_rematch TRAINER_LOLA_1, Route109_Text_LolaRematchIntro, Route109_Text_LolaRematchDefeated
-	msgbox Route109_Text_LolaRematchPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Emma_EventScript
+Route209_Emma_EventScript::
+	.byte 0
+	.endif
 
-Route109_EventScript_Austina::
-	trainerbattle_single TRAINER_AUSTINA, Route109_Text_AustinaIntro, Route109_Text_AustinaDefeated
-	msgbox Route109_Text_AustinaPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Emma_EventScript_Text_0
+Route209_Emma_EventScript_Text_0::
+	.byte 0
+	.endif
 
-Route109_EventScript_Gwen::
-	trainerbattle_single TRAINER_GWEN, Route109_Text_GwenIntro, Route109_Text_GwenDefeated
-	msgbox Route109_Text_GwenPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Emma_EventScript_Text_1
+Route209_Emma_EventScript_Text_1::
+	.byte 0
+	.endif
 
-Route109_EventScript_Carter::
-	trainerbattle_single TRAINER_CARTER, Route109_Text_CarterIntro, Route109_Text_CarterDefeated
-	msgbox Route109_Text_CarterPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Emma_EventScript_Text_2
+Route209_Emma_EventScript_Text_2::
+	.byte 0
+	.endif
 
-Route109_EventScript_Paul::
-	trainerbattle_double TRAINER_MEL_AND_PAUL, Route109_Text_PaulIntro, Route109_Text_PaulDefeated, Route109_Text_PaulNotEnoughPokemon
-	msgbox Route109_Text_PaulPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_Emma_EventScript_Text_3
+Route209_Emma_EventScript_Text_3::
+	.byte 0
+	.endif
 
-Route109_EventScript_Mel::
-	trainerbattle_double TRAINER_MEL_AND_PAUL, Route109_Text_MelIntro, Route109_Text_MelDefeated, Route109_Text_MelNotEnoughPokemon
-	msgbox Route109_Text_MelPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_GoodRodFisher_EventScript
+Route209_GoodRodFisher_EventScript::
+	.byte 0
+	.endif
 
-Route109_EventScript_Chandler::
-	trainerbattle_single TRAINER_CHANDLER, Route109_Text_ChandlerIntro, Route109_Text_ChandlerDefeated
-	msgbox Route109_Text_ChandlerPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_GoodRodFisher_EventScript_2
+Route209_GoodRodFisher_EventScript_2::
+	.byte 0
+	.endif
 
-Route109_EventScript_Hailey::
-	trainerbattle_single TRAINER_HAILEY, Route109_Text_HaileyIntro, Route109_Text_HaileyDefeated
-	msgbox Route109_Text_HaileyPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_GoodRodFisher_EventScript_4
+Route209_GoodRodFisher_EventScript_4::
+	.byte 0
+	.endif
 
-Route109_EventScript_Elijah::
-	trainerbattle_single TRAINER_ELIJAH, Route109_Text_ElijahIntro, Route109_Text_ElijahDefeated
-	msgbox Route109_Text_ElijahPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route209_GoodRodFisher_EventScript_7
+Route209_GoodRodFisher_EventScript_7::
+	.byte 0
+	.endif
 
-DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
-    .string "哈奇：好了！\n我们到凯那市了！\p我想你是要去找\n楠木馆长送得文的物品吧？$"
+	.ifndef Route209_GoodRodFisher_EventScript_8
+Route209_GoodRodFisher_EventScript_8::
+	.byte 0
+	.endif
 
-Route109_Text_BrineySailToDewfordQuestion:
-    .string "哈奇：我以为你要\n去送得文的物品。\p那么，\n你想回武斗镇去吗？$"
+	.ifndef Route209_GoodRodFisher_EventScript_Text_0
+Route209_GoodRodFisher_EventScript_Text_0::
+	.byte 0
+	.endif
 
-Route109_Text_BrineyDewfordItIs:
-    .string "哈奇：武斗镇是吗？\p起锚咯！\n小皮，亲爱的，我们出海了！$"
+	.ifndef Route209_GoodRodFisher_EventScript_Text_1
+Route209_GoodRodFisher_EventScript_Text_1::
+	.byte 0
+	.endif
 
-Route109_Text_BrineyDeliverDevonGoods:
-    .string "哈奇：那么你去送得文的物品吧，\n我就在这儿等着。$"
+	.ifndef Route209_HallowedTower_EventScript
+Route209_HallowedTower_EventScript::
+	.byte 0
+	.endif
 
-DewfordTown_Text_BrineyLandedInSlateport:
-    .string "哈奇：好了！\n我们到凯那市了！\p你还想出海的话\n就来找我吧！$"
+	.ifndef Route209_HallowedTower_EventScript_1
+Route209_HallowedTower_EventScript_1::
+	.byte 0
+	.endif
 
-Route109_Text_BrineyWhereAreWeBound:
-    .string "哈奇：嗨！\n只要你愿意，我随时可以出发！\p好了，我的朋友，你想去哪儿？$"
+	.ifndef Route209_HallowedTower_EventScript_10
+Route209_HallowedTower_EventScript_10::
+	.byte 0
+	.endif
 
-Route109_Text_BrineyTellMeWhenYouNeedToSail:
-    .string "哈奇：想出海的话，\n随时来找我！$"
+	.ifndef Route209_HallowedTower_EventScript_17
+Route209_HallowedTower_EventScript_17::
+	.byte 0
+	.endif
 
-Route109_Text_ChillAtMyPapasSpot:
-    .string "哟，训练家！\n不论你是火气冲天，\l还是冷酷无边，\l都能在爸爸的店里找到个人空间！$"
+	.ifndef Route209_HallowedTower_EventScript_21
+Route209_HallowedTower_EventScript_21::
+	.byte 0
+	.endif
 
-Route109_Text_LittleKidsDartAround:
-    .string "小孩子跑得很快……\p你得时时刻刻盯着她们，\n这真的很累人。\p我的孩子跟宝可梦在一起，\n大概没什么问题，可是……$"
+	.ifndef Route209_HallowedTower_EventScript_22
+Route209_HallowedTower_EventScript_22::
+	.byte 0
+	.endif
 
-Route109_Text_SandCastleTakingLongTime:
-    .string "我们用了很长时间\n才堆好沙堡。$"
+	.ifndef Route209_HallowedTower_EventScript_4
+Route209_HallowedTower_EventScript_4::
+	.byte 0
+	.endif
 
-Route109_Text_YouCanHaveThis:
-    .string "这个给你！$"
+	.ifndef Route209_HallowedTower_EventScript_5
+Route209_HallowedTower_EventScript_5::
+	.byte 0
+	.endif
 
-Route109_Text_WereGoingToMakeBigCastle:
-    .string "我们要把沙滩上的沙都\n收集起来，堆一个大大的沙堡！\p我们就是城堡里的\n国王和王后。\p你可以做我们的卫兵。$"
+	.ifndef Route209_HallowedTower_EventScript_6
+Route209_HallowedTower_EventScript_6::
+	.byte 0
+	.endif
 
-Route109_Text_ZigzagoonPicksUpLitter:
-    .string "尽管这附近的水\n很清澈，\p但我仍会带着我的蛇纹熊\n来海岸捡垃圾。\p污水会升到空中形成雨，\n然后落到我们汲水的小河里……\p如果我们污染了海洋，\n最终受害的还是我们自己。$"
+	.ifndef Route209_HallowedTower_EventScript_7
+Route209_HallowedTower_EventScript_7::
+	.byte 0
+	.endif
 
-Route109_Text_ZigzagoonCry:
-    .string "蛇纹熊：咕呜？$"
+	.ifndef Route209_HallowedTower_EventScript_8
+Route209_HallowedTower_EventScript_8::
+	.byte 0
+	.endif
 
-Route109_Text_SeashoreHouseSign:
-    .string "大海之家\p“火热的沙滩上火热的对战！\n欢迎火热的训练家！”$"
+	.ifndef Route209_HallowedTower_EventScript_9
+Route209_HallowedTower_EventScript_9::
+	.byte 0
+	.endif
 
-Route109_Text_TrainerTipsSign:
-    .string "有用的公告牌！\p同样等级的宝可梦实力\n并不完全相同。\p据说训练家训练出的宝可梦\n比野生宝可梦更强。$"
+	.ifndef Route209_HallowedTower_EventScript_Text_0
+Route209_HallowedTower_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_1
+Route209_HallowedTower_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_2
+Route209_HallowedTower_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_3
+Route209_HallowedTower_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_4
+Route209_HallowedTower_EventScript_Text_4::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_5
+Route209_HallowedTower_EventScript_Text_5::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_6
+Route209_HallowedTower_EventScript_Text_6::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_7
+Route209_HallowedTower_EventScript_Text_7::
+	.byte 0
+	.endif
+
+	.ifndef Route209_HallowedTower_EventScript_Text_8
+Route209_HallowedTower_EventScript_Text_8::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Imogen_EventScript
+Route209_Imogen_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Imogen_EventScript_Text_0
+Route209_Imogen_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Imogen_EventScript_Text_1
+Route209_Imogen_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Imogen_EventScript_Text_2
+Route209_Imogen_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_ItemCalcium_EventScript
+Route209_ItemCalcium_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_ItemEther_EventScript
+Route209_ItemEther_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_ItemGreatBall_EventScript
+Route209_ItemGreatBall_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_ItemHyperPotion_EventScript
+Route209_ItemHyperPotion_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_ItemTM19_EventScript
+Route209_ItemTM19_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_ItemTM47_EventScript
+Route209_ItemTM47_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_EventScript
+Route209_Jennifer_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_EventScript_2
+Route209_Jennifer_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_EventScript_Register
+Route209_Jennifer_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_EventScript_Register_Text_0
+Route209_Jennifer_EventScript_Register_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_EventScript_Text_0
+Route209_Jennifer_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_EventScript_Text_1
+Route209_Jennifer_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_Text_Defeat
+Route209_Jennifer_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Jennifer_Text_PostBattle
+Route209_Jennifer_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Leah_EventScript
+Route209_Leah_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Leah_EventScript_Text_0
+Route209_Leah_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Leah_EventScript_Text_1
+Route209_Leah_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Leah_EventScript_Text_2
+Route209_Leah_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Lil_EventScript
+Route209_Lil_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Lil_EventScript_Text_0
+Route209_Lil_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Lil_EventScript_Text_1
+Route209_Lil_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Lil_EventScript_Text_2
+Route209_Lil_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Lil_EventScript_Text_3
+Route209_Lil_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef Route209_MiddleMan_EventScript
+Route209_MiddleMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_MiddleMan_EventScript_Text_0
+Route209_MiddleMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Raul_EventScript
+Route209_Raul_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Raul_EventScript_Text_0
+Route209_Raul_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Raul_EventScript_Text_1
+Route209_Raul_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Raul_EventScript_Text_2
+Route209_Raul_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Richard_EventScript
+Route209_Richard_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Richard_EventScript_Text_0
+Route209_Richard_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Richard_EventScript_Text_1
+Route209_Richard_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Richard_EventScript_Text_2
+Route209_Richard_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_RouteSignNorth_EventScript
+Route209_RouteSignNorth_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_RouteSignNorth_EventScript_Text_0
+Route209_RouteSignNorth_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_RouteSignWest_EventScript
+Route209_RouteSignWest_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_RouteSignWest_EventScript_Text_0
+Route209_RouteSignWest_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Shelley_EventScript
+Route209_Shelley_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Shelley_EventScript_2
+Route209_Shelley_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Shelley_EventScript_Register
+Route209_Shelley_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Shelley_EventScript_Text_0
+Route209_Shelley_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Shelley_EventScript_Text_1
+Route209_Shelley_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Shelley_Text_Defeat
+Route209_Shelley_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Shelley_Text_PostBattle
+Route209_Shelley_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Sue_EventScript
+Route209_Sue_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Sue_EventScript_Text_0
+Route209_Sue_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Sue_EventScript_Text_1
+Route209_Sue_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Sue_EventScript_Text_2
+Route209_Sue_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Sue_EventScript_Text_3
+Route209_Sue_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef Route209_TrainerTips_EventScript
+Route209_TrainerTips_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_TrainerTips_Text
+Route209_TrainerTips_Text::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Ty_EventScript
+Route209_Ty_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Ty_EventScript_Text_0
+Route209_Ty_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Ty_EventScript_Text_1
+Route209_Ty_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Ty_EventScript_Text_2
+Route209_Ty_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route209_Ty_EventScript_Text_3
+Route209_Ty_EventScript_Text_3::
+	.byte 0
+	.endif

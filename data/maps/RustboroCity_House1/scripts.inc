@@ -1,50 +1,56 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef RustboroCity_House1_Boy_EventScript
+RustboroCity_House1_Boy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_House1_Boy_EventScript_Text_0
+RustboroCity_House1_Boy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_House1_Hiker_EventScript
+RustboroCity_House1_Hiker_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_House1_Hiker_EventScript_Text_0
+RustboroCity_House1_Hiker_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_House1_MapScripts
 RustboroCity_House1_MapScripts::
 	.byte 0
+	.endif
 
-RustboroCity_House1_EventScript_Trader::
-	lock
-	faceplayer
-	goto_if_set FLAG_RUSTBORO_NPC_TRADE_COMPLETED, RustboroCity_House1_EventScript_TradeCompleted
-	ingame_trade INGAME_TRADE_SEEDOT, RustboroCity_House1_Text_IllTradeIfYouWant, RustboroCity_House1_EventScript_DeclineTrade, RustboroCity_House1_EventScript_NotRequestedMon, RustboroCity_House1_Text_PleaseBeGoodToMyPokemon
-	setflag FLAG_RUSTBORO_NPC_TRADE_COMPLETED
-	release
-	end
+	.ifndef RustboroCity_House1_MiddleWoman_EventScript
+RustboroCity_House1_MiddleWoman_EventScript::
+	.byte 0
+	.endif
 
-RustboroCity_House1_EventScript_DeclineTrade::
-	msgbox RustboroCity_House1_Text_YouDontWantToThatsOkay, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef RustboroCity_House1_MiddleWoman_EventScript_Text_0
+RustboroCity_House1_MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif
 
-RustboroCity_House1_EventScript_NotRequestedMon::
-	bufferspeciesname STR_VAR_1, VAR_0x8009
-	msgbox RustboroCity_House1_Text_DoesntLookLikeMonToMe, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef RustboroCity_House1_Pikachu_EventScript
+RustboroCity_House1_Pikachu_EventScript::
+	.byte 0
+	.endif
 
-RustboroCity_House1_EventScript_TradeCompleted::
-	msgbox RustboroCity_House1_Text_AnyPokemonCanBeCute, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef RustboroCity_House1_Pikachu_EventScript_Text_0
+RustboroCity_House1_Pikachu_EventScript_Text_0::
+	.byte 0
+	.endif
 
-RustboroCity_House1_EventScript_Hiker::
-	msgbox RustboroCity_House1_Text_AllSortsOfPlaces, MSGBOX_NPC
-	end
+	.ifndef RustboroCity_House1_SchoolKidF_EventScript
+RustboroCity_House1_SchoolKidF_EventScript::
+	.byte 0
+	.endif
 
-RustboroCity_House1_Text_IllTradeIfYouWant:
-    .string "嗯？我的宝可梦很可爱？\n那是当然的。\p但你如果真的想要，\n我也可以考虑跟你交换。\p愿意的话，我用我的{STR_VAR_2}\n跟你换{STR_VAR_1}。$"
-
-RustboroCity_House1_Text_PleaseBeGoodToMyPokemon:
-    .string "呵呵呵……\n要善待我的宝可梦啊。$"
-
-RustboroCity_House1_Text_DoesntLookLikeMonToMe:
-    .string "嗯？这看上去可\n不是{STR_VAR_1}。$"
-
-RustboroCity_House1_Text_YouDontWantToThatsOkay:
-    .string "啊，如果你不想换也不要紧，\n但你知道，我的宝可梦非常可爱……$"
-
-RustboroCity_House1_Text_AnyPokemonCanBeCute:
-    .string "如果用爱心和细心去照顾宝可梦，\n它们都会变得十分可爱。$"
-
-RustboroCity_House1_Text_AllSortsOfPlaces:
-    .string "在不同地方生活着\n不同的人和不同的宝可梦，\p我觉得很有趣，\n所以四处旅行。$"
-
+	.ifndef RustboroCity_House1_SchoolKidF_EventScript_Text_0
+RustboroCity_House1_SchoolKidF_EventScript_Text_0::
+	.byte 0
+	.endif

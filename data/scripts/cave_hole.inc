@@ -1,36 +1,26 @@
-CaveHole_CheckFallDownHole:
-	map_script_2 VAR_ICE_STEP_COUNT, 0, EventScript_FallDownHole
-	.2byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-CaveHole_FixCrackedGround:
-#ifdef UBFIX
-	setvar VAR_ICE_STEP_COUNT, 1
-#else
-	copyvar VAR_ICE_STEP_COUNT, 1, warn=FALSE
-#endif
-	end
+	.ifndef CaveHole_CheckFallDownHole
+CaveHole_CheckFallDownHole::
+	.byte 0
+	.endif
 
+	.ifndef CaveHole_FixCrackedGround
+CaveHole_FixCrackedGround::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_FallDownHole
 EventScript_FallDownHole::
-	lockall
-	delay 20
-	applymovement LOCALID_PLAYER, Movement_SetInvisible
-	waitmovement 0
-	playse SE_FALL
-	delay 60
-	warphole MAP_UNDEFINED
-	waitstate
-	end
+	.byte 0
+	.endif
 
+	.ifndef EventScript_FallDownHoleMtPyre
 EventScript_FallDownHoleMtPyre::
-	lockall
-	delay 20
-	applymovement LOCALID_PLAYER, Movement_SetInvisible
-	waitmovement 0
-	playse SE_FALL
-	delay 60
-	special DoFallWarp
-	end
+	.byte 0
+	.endif
 
-Movement_SetInvisible:
-	set_invisible
-	step_end
+	.ifndef Movement_SetInvisible
+Movement_SetInvisible::
+	.byte 0
+	.endif

@@ -1,153 +1,161 @@
-Route113_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, Route113_OnResume
-	map_script MAP_SCRIPT_ON_TRANSITION, Route113_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route113_OnResume:
-	setstepcallback STEP_CB_ASH
-	end
-
-Route113_OnTransition:
-	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
-	call Route113_EventScript_CheckSetAshWeather
-	end
-
+	.ifndef Route113_EventScript_CheckSetAshWeather
 Route113_EventScript_CheckSetAshWeather::
-	getplayerxy VAR_TEMP_0, VAR_TEMP_1
-	goto_if_lt VAR_TEMP_0, 19, Route113_EventScript_DontSetAshWeather
-	goto_if_gt VAR_TEMP_0, 84, Route113_EventScript_DontSetAshWeather
-	setweather WEATHER_VOLCANIC_ASH
-	return
+	.byte 0
+	.endif
 
-Route113_EventScript_DontSetAshWeather::
-	return
-
-Route113_EventScript_Gentleman::
-	msgbox Route113_Text_AshCanBeFashionedIntoGlass, MSGBOX_NPC
-	end
-
-Route113_EventScript_NinjaBoy::
-	msgbox Route113_Text_FunWalkingThroughAsh, MSGBOX_NPC
-	end
-
-Route113_EventScript_RouteSign111::
-	msgbox Route113_Text_RouteSign111, MSGBOX_SIGN
-	end
-
-Route113_EventScript_RouteSignFallarbor::
-	msgbox Route113_Text_RouteSignFallarbor, MSGBOX_SIGN
-	end
-
-Route113_EventScript_GlassWorkshopSign::
-	msgbox Route113_Text_GlassWorkshopSign, MSGBOX_SIGN
-	end
-
-Route113_EventScript_TrainerTipsRegisterKeyItems::
-	msgbox Route113_Text_TrainerTipsRegisterKeyItems, MSGBOX_SIGN
-	end
-
-Route113_EventScript_Jaylen::
-	trainerbattle_single TRAINER_JAYLEN, Route113_Text_JaylenIntro, Route113_Text_JaylenDefeat
-	msgbox Route113_Text_JaylenPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route113_EventScript_Dillon::
-	trainerbattle_single TRAINER_DILLON, Route113_Text_DillonIntro, Route113_Text_DillonDefeat
-	msgbox Route113_Text_DillonPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route113_EventScript_Madeline::
-	trainerbattle_single TRAINER_MADELINE_1, Route113_Text_MadelineIntro, Route113_Text_MadelineDefeat, Route113_EventScript_RegisterMadeline
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_RematchMadeline
-	msgbox Route113_Text_MadelinePostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route113_EventScript_RegisterMadeline::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route113_Text_MadelineRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_MADELINE_1
-	release
-	end
-
-Route113_EventScript_RematchMadeline::
-	trainerbattle_rematch TRAINER_MADELINE_1, Route113_Text_MadelineRematchIntro, Route113_Text_MadelineRematchDefeat
-	msgbox Route113_Text_MadelinePostRematch, MSGBOX_AUTOCLOSE
-	end
-
-Route113_EventScript_Lao::
-	trainerbattle_single TRAINER_LAO_1, Route113_Text_LaoIntro, Route113_Text_LaoDefeat, Route113_EventScript_RegisterLao
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_RematchLao
-	msgbox Route113_Text_LaoPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route113_EventScript_RegisterLao::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route113_Text_LaoRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_LAO_1
-	release
-	end
-
-Route113_EventScript_RematchLao::
-	trainerbattle_rematch TRAINER_LAO_1, Route113_Text_LaoRematchIntro, Route113_Text_LaoRematchDefeat
-	msgbox Route113_Text_LaoPostRematch, MSGBOX_AUTOCLOSE
-	end
-
-Route113_EventScript_Lung::
-	trainerbattle_single TRAINER_LUNG, Route113_Text_LungIntro, Route113_Text_LungDefeat
-	msgbox Route113_Text_LungPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route113_EventScript_Tori::
-	trainerbattle_double TRAINER_TORI_AND_TIA, Route113_Text_ToriIntro, Route113_Text_ToriDefeat, Route113_Text_ToriNotEnoughMons
-	msgbox Route113_Text_ToriPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route113_EventScript_Tia::
-	trainerbattle_double TRAINER_TORI_AND_TIA, Route113_Text_TiaIntro, Route113_Text_TiaDefeat, Route113_Text_TiaNotEnoughMons
-	msgbox Route113_Text_TiaPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route113_EventScript_Sophie::
-	trainerbattle_single TRAINER_SOPHIE, Route113_Text_SophieIntro, Route113_Text_SophieDefeat
-	msgbox Route113_Text_SophiePostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route113_EventScript_Coby
 Route113_EventScript_Coby::
-	trainerbattle_single TRAINER_COBY, Route113_Text_CobyIntro, Route113_Text_CobyDefeat
-	msgbox Route113_Text_CobyPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route113_EventScript_Dillon
+Route113_EventScript_Dillon::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_DontSetAshWeather
+Route113_EventScript_DontSetAshWeather::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Gentleman
+Route113_EventScript_Gentleman::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_GlassWorkshopSign
+Route113_EventScript_GlassWorkshopSign::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Jaylen
+Route113_EventScript_Jaylen::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Lao
+Route113_EventScript_Lao::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Lawrence
 Route113_EventScript_Lawrence::
-	trainerbattle_single TRAINER_LAWRENCE, Route113_Text_LawrenceIntro, Route113_Text_LawrenceDefeat
-	msgbox Route113_Text_LawrencePostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route113_EventScript_Lung
+Route113_EventScript_Lung::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Madeline
+Route113_EventScript_Madeline::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_NinjaBoy
+Route113_EventScript_NinjaBoy::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_RegisterLao
+Route113_EventScript_RegisterLao::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_RegisterMadeline
+Route113_EventScript_RegisterMadeline::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_RematchLao
+Route113_EventScript_RematchLao::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_RematchMadeline
+Route113_EventScript_RematchMadeline::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_RouteSign111
+Route113_EventScript_RouteSign111::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_RouteSignFallarbor
+Route113_EventScript_RouteSignFallarbor::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Sophie
+Route113_EventScript_Sophie::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Tia
+Route113_EventScript_Tia::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Tori
+Route113_EventScript_Tori::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_TrainerTipsRegisterKeyItems
+Route113_EventScript_TrainerTipsRegisterKeyItems::
+	.byte 0
+	.endif
+
+	.ifndef Route113_EventScript_Wyatt
 Route113_EventScript_Wyatt::
-	trainerbattle_single TRAINER_WYATT, Route113_Text_WyattIntro, Route113_Text_WyattDefeat
-	msgbox Route113_Text_WyattPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route113_Text_AshCanBeFashionedIntoGlass:
-    .string "哇哈哈哈！现今的技术\n真是神奇！\p收集这里的火山灰，\n可以做成玻璃。$"
+	.ifndef Route113_MapScripts
+Route113_MapScripts::
+	.byte 0
+	.endif
 
-Route113_Text_FunWalkingThroughAsh:
-    .string "在布满火山灰的\n草丛里走真好玩，\p回头看看走过的地方——\n哇，都干干净净了！$"
+	.ifndef Route113_OnResume
+Route113_OnResume::
+	.byte 0
+	.endif
 
-Route113_Text_RouteSign111:
-    .string "113号道路\n{RIGHT_ARROW}111号道路$"
+	.ifndef Route113_OnTransition
+Route113_OnTransition::
+	.byte 0
+	.endif
 
-Route113_Text_RouteSignFallarbor:
-    .string "113号道路\n{LEFT_ARROW}秋叶镇$"
+	.ifndef Route113_Text_AshCanBeFashionedIntoGlass
+Route113_Text_AshCanBeFashionedIntoGlass::
+	.byte 0
+	.endif
 
-Route113_Text_TrainerTipsRegisterKeyItems:
-    .string "有用的公告牌！\p可以将包包中的某个重要物品\n登录到SELECT键上，\p按下SELECT键就可以\n方便地使用登录的物品了。$"
+	.ifndef Route113_Text_FunWalkingThroughAsh
+Route113_Text_FunWalkingThroughAsh::
+	.byte 0
+	.endif
 
-Route113_Text_GlassWorkshopSign:
-    .string "琉璃工坊\n“将火山灰变成玻璃”$"
+	.ifndef Route113_Text_GlassWorkshopSign
+Route113_Text_GlassWorkshopSign::
+	.byte 0
+	.endif
 
+	.ifndef Route113_Text_RouteSign111
+Route113_Text_RouteSign111::
+	.byte 0
+	.endif
+
+	.ifndef Route113_Text_RouteSignFallarbor
+Route113_Text_RouteSignFallarbor::
+	.byte 0
+	.endif
+
+	.ifndef Route113_Text_TrainerTipsRegisterKeyItems
+Route113_Text_TrainerTipsRegisterKeyItems::
+	.byte 0
+	.endif

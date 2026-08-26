@@ -3,7 +3,6 @@
   "name": "VictoryRoad_1F",
   "layout": "LAYOUT_VICTORY_ROAD_1F",
   "music": "MUS_VICTORY_ROAD",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_VICTORY_ROAD",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -55,7 +54,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_VICTORY_ROAD_ENTRANCE_WALLY",
       "graphics_id": "OBJ_EVENT_GFX_WALLY",
       "x": 12,
       "y": 25,
@@ -77,9 +75,9 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_MAX_ELIXIR",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR"
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_1F_EventScript_ItemMaxElixir",
+      "flag": "FLAG_ITEM_MT_CORONET_ROUTE_216_1F_NEVER_MELT_ICE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -90,9 +88,9 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_PP_UP",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_VICTORY_ROAD_1F_PP_UP"
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VictoryRoad_1F_EventScript_ItemPPUp",
+      "flag": "FLAG_ITEM_MT_CORONET_ROUTE_207_1F_DAWN_STONE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WALLY",

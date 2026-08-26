@@ -1,148 +1,126 @@
-AbandonedShip_HiddenFloorCorridors_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, AbandonedShip_HiddenFloorCorridors_OnResume
-	map_script MAP_SCRIPT_ON_LOAD, AbandonedShip_HiddenFloorCorridors_OnLoad
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-AbandonedShip_HiddenFloorCorridors_OnResume:
-	setdivewarp MAP_ABANDONED_SHIP_UNDERWATER1, 5, 4
-	end
-
-AbandonedShip_HiddenFloorCorridors_OnLoad:
-	call_if_unset FLAG_USED_ROOM_1_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom1
-	call_if_unset FLAG_USED_ROOM_2_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom2
-	call_if_unset FLAG_USED_ROOM_4_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom4
-	call_if_unset FLAG_USED_ROOM_6_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom6
-	call_if_set FLAG_USED_ROOM_1_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom1
-	call_if_set FLAG_USED_ROOM_2_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom2
-	call_if_set FLAG_USED_ROOM_4_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom4
-	call_if_set FLAG_USED_ROOM_6_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom6
-	end
-
-AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom1::
-	setmetatile 3, 8, METATILE_InsideShip_IntactDoor_Bottom_Unlocked, TRUE
-	return
-
-AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom2::
-	setmetatile 6, 8, METATILE_InsideShip_IntactDoor_Bottom_Unlocked, TRUE
-	return
-
-AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom4::
-	setmetatile 3, 3, METATILE_InsideShip_DoorIndent_Unlocked, FALSE
-	return
-
-AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom6::
-	setmetatile 9, 3, METATILE_InsideShip_DoorIndent_Unlocked, FALSE
-	return
-
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom1
 AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom1::
-	setmetatile 3, 8, METATILE_InsideShip_IntactDoor_Bottom_Locked, TRUE
-	return
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom2
 AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom2::
-	setmetatile 6, 8, METATILE_InsideShip_IntactDoor_Bottom_Locked, TRUE
-	return
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom4
 AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom4::
-	setmetatile 3, 3, METATILE_InsideShip_DoorIndent_Locked, FALSE
-	return
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom6
 AbandonedShip_HiddenFloorCorridors_EventScript_LockRoom6::
-	setmetatile 9, 3, METATILE_InsideShip_DoorIndent_Locked, FALSE
-	return
+	.byte 0
+	.endif
 
-AbandonedShip_HiddenFloorCorridors_EventScript_Room1Door::
-	lockall
-	goto_if_set FLAG_USED_ROOM_1_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_TheDoorIsOpen
-	checkitem ITEM_KEY_TO_ROOM_1
-	goto_if_eq VAR_RESULT, FALSE, AbandonedShip_HiddenFloorCorridors_EventScript_Rm1IsLocked
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_InsertedKey, MSGBOX_DEFAULT
-	playse SE_PIN
-	removeitem ITEM_KEY_TO_ROOM_1
-	setflag FLAG_USED_ROOM_1_KEY
-	call AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom1
-	special DrawWholeMapView
-	releaseall
-	end
-
-AbandonedShip_HiddenFloorCorridors_EventScript_Room2Door::
-	lockall
-	goto_if_set FLAG_USED_ROOM_2_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_TheDoorIsOpen
-	checkitem ITEM_KEY_TO_ROOM_2
-	goto_if_eq VAR_RESULT, FALSE, AbandonedShip_HiddenFloorCorridors_EventScript_Rm2IsLocked
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_InsertedKey, MSGBOX_DEFAULT
-	playse SE_PIN
-	removeitem ITEM_KEY_TO_ROOM_2
-	setflag FLAG_USED_ROOM_2_KEY
-	call AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom2
-	special DrawWholeMapView
-	releaseall
-	end
-
-AbandonedShip_HiddenFloorCorridors_EventScript_Room4Door::
-	lockall
-	goto_if_set FLAG_USED_ROOM_4_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_TheDoorIsOpen
-	checkitem ITEM_KEY_TO_ROOM_4
-	goto_if_eq VAR_RESULT, FALSE, AbandonedShip_HiddenFloorCorridors_EventScript_Rm4IsLocked
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_InsertedKey, MSGBOX_DEFAULT
-	playse SE_PIN
-	removeitem ITEM_KEY_TO_ROOM_4
-	setflag FLAG_USED_ROOM_4_KEY
-	call AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom4
-	special DrawWholeMapView
-	releaseall
-	end
-
-AbandonedShip_HiddenFloorCorridors_EventScript_Room6Door::
-	lockall
-	goto_if_set FLAG_USED_ROOM_6_KEY, AbandonedShip_HiddenFloorCorridors_EventScript_TheDoorIsOpen
-	checkitem ITEM_KEY_TO_ROOM_6
-	goto_if_eq VAR_RESULT, FALSE, AbandonedShip_HiddenFloorCorridors_EventScript_Rm6IsLocked
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_InsertedKey, MSGBOX_DEFAULT
-	playse SE_PIN
-	removeitem ITEM_KEY_TO_ROOM_6
-	setflag FLAG_USED_ROOM_6_KEY
-	call AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom6
-	special DrawWholeMapView
-	releaseall
-	end
-
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Rm1IsLocked
 AbandonedShip_HiddenFloorCorridors_EventScript_Rm1IsLocked::
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_Rm1DoorIsLocked, MSGBOX_DEFAULT
-	releaseall
-	end
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Rm2IsLocked
 AbandonedShip_HiddenFloorCorridors_EventScript_Rm2IsLocked::
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_Rm2DoorIsLocked, MSGBOX_DEFAULT
-	releaseall
-	end
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Rm4IsLocked
 AbandonedShip_HiddenFloorCorridors_EventScript_Rm4IsLocked::
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_Rm4DoorIsLocked, MSGBOX_DEFAULT
-	releaseall
-	end
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Rm6IsLocked
 AbandonedShip_HiddenFloorCorridors_EventScript_Rm6IsLocked::
-	msgbox AbandonedShip_HiddenFloorCorridors_Text_Rm6DoorIsLocked, MSGBOX_DEFAULT
-	releaseall
-	end
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Room1Door
+AbandonedShip_HiddenFloorCorridors_EventScript_Room1Door::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Room2Door
+AbandonedShip_HiddenFloorCorridors_EventScript_Room2Door::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Room4Door
+AbandonedShip_HiddenFloorCorridors_EventScript_Room4Door::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_Room6Door
+AbandonedShip_HiddenFloorCorridors_EventScript_Room6Door::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_TheDoorIsOpen
 AbandonedShip_HiddenFloorCorridors_EventScript_TheDoorIsOpen::
-	msgbox AbandonedShip_Text_TheDoorIsOpen, MSGBOX_DEFAULT
-	releaseall
-	end
+	.byte 0
+	.endif
 
-AbandonedShip_HiddenFloorCorridors_Text_Rm1DoorIsLocked:
-    .string "门锁上了。\p门上写着“1号房”。$"
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom1
+AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom1::
+	.byte 0
+	.endif
 
-AbandonedShip_HiddenFloorCorridors_Text_Rm2DoorIsLocked:
-    .string "门锁上了。\p门上写着“2号房”。$"
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom2
+AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom2::
+	.byte 0
+	.endif
 
-AbandonedShip_HiddenFloorCorridors_Text_Rm4DoorIsLocked:
-    .string "门锁上了。\p门上写着“4号房”。$"
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom4
+AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom4::
+	.byte 0
+	.endif
 
-AbandonedShip_HiddenFloorCorridors_Text_Rm6DoorIsLocked:
-    .string "门锁上了。\p门上写着“6号房”。$"
+	.ifndef AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom6
+AbandonedShip_HiddenFloorCorridors_EventScript_UnlockRoom6::
+	.byte 0
+	.endif
 
-AbandonedShip_HiddenFloorCorridors_Text_InsertedKey:
-    .string "{PLAYER}插入了钥匙。\p插入的钥匙很快卡住了，\n不过门被打开了。$"
+	.ifndef AbandonedShip_HiddenFloorCorridors_MapScripts
+AbandonedShip_HiddenFloorCorridors_MapScripts::
+	.byte 0
+	.endif
 
+	.ifndef AbandonedShip_HiddenFloorCorridors_OnLoad
+AbandonedShip_HiddenFloorCorridors_OnLoad::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_OnResume
+AbandonedShip_HiddenFloorCorridors_OnResume::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_Text_InsertedKey
+AbandonedShip_HiddenFloorCorridors_Text_InsertedKey::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_Text_Rm1DoorIsLocked
+AbandonedShip_HiddenFloorCorridors_Text_Rm1DoorIsLocked::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_Text_Rm2DoorIsLocked
+AbandonedShip_HiddenFloorCorridors_Text_Rm2DoorIsLocked::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_Text_Rm4DoorIsLocked
+AbandonedShip_HiddenFloorCorridors_Text_Rm4DoorIsLocked::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_HiddenFloorCorridors_Text_Rm6DoorIsLocked
+AbandonedShip_HiddenFloorCorridors_Text_Rm6DoorIsLocked::
+	.byte 0
+	.endif

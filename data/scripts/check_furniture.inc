@@ -1,27 +1,41 @@
-EventScript_PictureBookShelf::
-	msgbox Text_PictureBookShelf, MSGBOX_SIGN
-	end
+@ Project-DP script stub; behavior intentionally disabled.
 
-EventScript_BookShelf::
-	msgbox Text_BookShelf, MSGBOX_SIGN
-	end
-
-EventScript_PokemonCenterBookShelf::
-	msgbox Text_PokemonCenterBookShelf, MSGBOX_SIGN
-	end
-
-EventScript_Vase::
-	msgbox Text_Vase, MSGBOX_SIGN
-	end
-
-EventScript_EmptyTrashCan::
-	msgbox Text_EmptyTrashCan, MSGBOX_SIGN
-	end
-
-EventScript_ShopShelf::
-	msgbox Text_ShopShelf, MSGBOX_SIGN
-	end
-
+	.ifndef EventScript_Blueprint
 EventScript_Blueprint::
-	msgbox Text_Blueprint, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
+
+	.ifndef EventScript_BookShelf
+EventScript_BookShelf::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_EmptyTrashCan
+EventScript_EmptyTrashCan::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_Outlet
+EventScript_Outlet::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_PictureBookShelf
+EventScript_PictureBookShelf::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_PokemonCenterBookShelf
+EventScript_PokemonCenterBookShelf::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_ShopShelf
+EventScript_ShopShelf::
+	.byte 0
+	.endif
+
+	.ifndef EventScript_Vase
+EventScript_Vase::
+	.byte 0
+	.endif

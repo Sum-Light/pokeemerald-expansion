@@ -1,8 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef AlteringCave_MapScripts
 AlteringCave_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, AlteringCave_OnTransition
 	.byte 0
+	.endif
 
-AlteringCave_OnTransition:
-	setflag FLAG_LANDMARK_ALTERING_CAVE
-	end
-
+	.ifndef AlteringCave_OnTransition
+AlteringCave_OnTransition::
+	.byte 0
+	.endif

@@ -3,7 +3,6 @@
   "name": "BattleFrontier_BattleTowerMultiBattleRoom",
   "layout": "LAYOUT_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM",
   "music": "MUS_B_TOWER",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BATTLE_FRONTIER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -16,7 +15,6 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1",
       "graphics_id": "OBJ_EVENT_GFX_VAR_0",
       "x": 5,
       "y": 1,
@@ -30,7 +28,6 @@
       "flag": "FLAG_HIDE_BATTLE_TOWER_OPPONENT"
     },
     {
-      "local_id": "LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_1",
       "graphics_id": "OBJ_EVENT_GFX_TEALA",
       "x": 1,
       "y": 4,
@@ -44,7 +41,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_2",
       "graphics_id": "OBJ_EVENT_GFX_TEALA",
       "x": 1,
       "y": 5,
@@ -58,7 +54,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2",
       "graphics_id": "OBJ_EVENT_GFX_VAR_1",
       "x": 4,
       "y": 1,
@@ -72,7 +67,6 @@
       "flag": "FLAG_HIDE_BATTLE_TOWER_OPPONENT"
     },
     {
-      "local_id": "LOCALID_TOWER_MULTI_BATTLE_PLAYER",
       "graphics_id": "OBJ_EVENT_GFX_VAR_F",
       "x": 4,
       "y": 8,
@@ -86,7 +80,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TOWER_MULTI_BATTLE_PARTNER",
       "graphics_id": "OBJ_EVENT_GFX_VAR_E",
       "x": 5,
       "y": 8,

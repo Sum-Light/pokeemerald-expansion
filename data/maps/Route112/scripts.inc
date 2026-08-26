@@ -1,132 +1,116 @@
-Route112_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route112_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route112_OnTransition:
-	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
-	setvar VAR_JAGGED_PASS_ASH_WEATHER, 0
-	end
-
-Route112_EventScript_MagmaGrunts::
-	lockall
-	delay 40
-	applymovement LOCALID_ROUTE112_GRUNT_1, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	delay 20
-	msgbox Route112_Text_LeaderGoingToAwakenThing, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ROUTE112_GRUNT_1, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	delay 40
-	applymovement LOCALID_ROUTE112_GRUNT_2, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	delay 20
-	msgbox Route112_Text_YeahWeNeedMeteorite, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ROUTE112_GRUNT_2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	delay 40
-	applymovement LOCALID_ROUTE112_GRUNT_1, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	delay 20
-	msgbox Route112_Text_OhThatsWhyCrewWentToFallarbor, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ROUTE112_GRUNT_1, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	delay 40
-	applymovement LOCALID_ROUTE112_GRUNT_2, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	delay 20
-	msgbox Route112_Text_CantLetAnyonePassUntilTheyreBack, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ROUTE112_GRUNT_2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
-	end
-
-Route112_EventScript_MtChimneyCableCarSign::
-	msgbox Route112_Text_MtChimneyCableCarSign, MSGBOX_SIGN
-	end
-
-Route112_EventScript_MtChimneySign::
-	msgbox Route112_Text_MtChimneySign, MSGBOX_SIGN
-	end
-
-Route112_EventScript_RouteSignLavaridge::
-	msgbox Route112_Text_RouteSignLavaridge, MSGBOX_SIGN
-	end
-
-Route112_EventScript_Hiker::
-	msgbox Route112_Text_NotEasyToGetBackToLavaridge, MSGBOX_NPC
-	end
-
+	.ifndef Route112_EventScript_Brice
 Route112_EventScript_Brice::
-	trainerbattle_single TRAINER_BRICE, Route112_Text_BriceIntro, Route112_Text_BriceDefeat
-	msgbox Route112_Text_BricePostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route112_EventScript_Trent::
-	trainerbattle_single TRAINER_TRENT_1, Route112_Text_TrentIntro, Route112_Text_TrentDefeat, Route112_EventScript_RegisterTrent
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route112_EventScript_RematchTrent
-	msgbox Route112_Text_TrentPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-Route112_EventScript_RegisterTrent::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route112_Text_TrentRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_TRENT_1
-	release
-	end
-
-Route112_EventScript_RematchTrent::
-	trainerbattle_rematch TRAINER_TRENT_1, Route112_Text_TrentRematchIntro, Route112_Text_TrentRematchDefeat
-	msgbox Route112_Text_TrentRematchPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route112_EventScript_Larry::
-	trainerbattle_single TRAINER_LARRY, Route112_Text_LarryIntro, Route112_Text_LarryDefeat
-	msgbox Route112_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route112_EventScript_Carol::
-	trainerbattle_single TRAINER_CAROL, Route112_Text_CarolIntro, Route112_Text_CarolDefeat
-	msgbox Route112_Text_CarolPostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route112_EventScript_Bryant
 Route112_EventScript_Bryant::
-	trainerbattle_single TRAINER_BRYANT, Route112_Text_BryantIntro, Route112_Text_BryantDefeat
-	msgbox Route112_Text_BryantPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route112_EventScript_Carol
+Route112_EventScript_Carol::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_Hiker
+Route112_EventScript_Hiker::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_Larry
+Route112_EventScript_Larry::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_MagmaGrunts
+Route112_EventScript_MagmaGrunts::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_MtChimneyCableCarSign
+Route112_EventScript_MtChimneyCableCarSign::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_MtChimneySign
+Route112_EventScript_MtChimneySign::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_RegisterTrent
+Route112_EventScript_RegisterTrent::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_RematchTrent
+Route112_EventScript_RematchTrent::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_RouteSignLavaridge
+Route112_EventScript_RouteSignLavaridge::
+	.byte 0
+	.endif
+
+	.ifndef Route112_EventScript_Shayla
 Route112_EventScript_Shayla::
-	trainerbattle_single TRAINER_SHAYLA, Route112_Text_ShaylaIntro, Route112_Text_ShaylaDefeat
-	msgbox Route112_Text_ShaylaPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route112_Text_LeaderGoingToAwakenThing:
-    .string "喂，我们老大真的\n打算唤醒那东西？$"
+	.ifndef Route112_EventScript_Trent
+Route112_EventScript_Trent::
+	.byte 0
+	.endif
 
-Route112_Text_YeahWeNeedMeteorite:
-    .string "嗯，听上去是这样，\n但据说我们还需要一块陨石。$"
+	.ifndef Route112_MapScripts
+Route112_MapScripts::
+	.byte 0
+	.endif
 
-Route112_Text_OhThatsWhyCrewWentToFallarbor:
-    .string "哦，我明白了，\n所以大家才会去秋叶镇。$"
+	.ifndef Route112_OnTransition
+Route112_OnTransition::
+	.byte 0
+	.endif
 
-Route112_Text_CantLetAnyonePassUntilTheyreBack:
-    .string "说得没错。而且在他们回来前，\n我们不能让任何人通过这里。$"
+	.ifndef Route112_Text_CantLetAnyonePassUntilTheyreBack
+Route112_Text_CantLetAnyonePassUntilTheyreBack::
+	.byte 0
+	.endif
 
-Route112_Text_NotEasyToGetBackToLavaridge:
-    .string "呃，我想去紫堇市，\n但如果我从这些岩脊上走下去，\l再回到釜炎镇就没那么容易了。$"
+	.ifndef Route112_Text_LeaderGoingToAwakenThing
+Route112_Text_LeaderGoingToAwakenThing::
+	.byte 0
+	.endif
 
-Route112_Text_MtChimneyCableCarSign:
-    .string "烟囱山缆车\n“登山的捷径！”$"
+	.ifndef Route112_Text_MtChimneyCableCarSign
+Route112_Text_MtChimneyCableCarSign::
+	.byte 0
+	.endif
 
-Route112_Text_MtChimneySign:
-    .string "烟囱山\p“去釜炎镇或山顶，\n请乘坐缆车。”$"
+	.ifndef Route112_Text_MtChimneySign
+Route112_Text_MtChimneySign::
+	.byte 0
+	.endif
 
-Route112_Text_RouteSignLavaridge:
-    .string "112号道路\n{LEFT_ARROW}釜炎镇$"
+	.ifndef Route112_Text_NotEasyToGetBackToLavaridge
+Route112_Text_NotEasyToGetBackToLavaridge::
+	.byte 0
+	.endif
 
+	.ifndef Route112_Text_OhThatsWhyCrewWentToFallarbor
+Route112_Text_OhThatsWhyCrewWentToFallarbor::
+	.byte 0
+	.endif
+
+	.ifndef Route112_Text_RouteSignLavaridge
+Route112_Text_RouteSignLavaridge::
+	.byte 0
+	.endif
+
+	.ifndef Route112_Text_YeahWeNeedMeteorite
+Route112_Text_YeahWeNeedMeteorite::
+	.byte 0
+	.endif

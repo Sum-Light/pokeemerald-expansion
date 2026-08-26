@@ -1,24 +1,21 @@
-SkyPillar_4F_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, CaveHole_CheckFallDownHole
-	map_script MAP_SCRIPT_ON_TRANSITION, SkyPillar_4F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, SkyPillar_4F_SetHoleWarp
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-SkyPillar_4F_OnTransition:
-	call_if_lt VAR_SKY_PILLAR_STATE, 2, SkyPillar_4F_EventScript_CleanFloor
-#ifdef UBFIX
-	setvar VAR_ICE_STEP_COUNT, 1
-#else
-	copyvar VAR_ICE_STEP_COUNT, 1, warn=FALSE
-#endif
-	end
-
+	.ifndef SkyPillar_4F_EventScript_CleanFloor
 SkyPillar_4F_EventScript_CleanFloor::
-	setmaplayoutindex LAYOUT_SKY_PILLAR_4F_CLEAN
-	return
+	.byte 0
+	.endif
 
-SkyPillar_4F_SetHoleWarp:
-	setstepcallback STEP_CB_CRACKED_FLOOR
-	setholewarp MAP_SKY_PILLAR_3F
-	end
+	.ifndef SkyPillar_4F_MapScripts
+SkyPillar_4F_MapScripts::
+	.byte 0
+	.endif
 
+	.ifndef SkyPillar_4F_OnTransition
+SkyPillar_4F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef SkyPillar_4F_SetHoleWarp
+SkyPillar_4F_SetHoleWarp::
+	.byte 0
+	.endif

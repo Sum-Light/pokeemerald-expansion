@@ -1,91 +1,116 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef SolaceonTown_House2_AromaLady_EventScript
+SolaceonTown_House2_AromaLady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SolaceonTown_House2_AromaLady_EventScript_Text_0
+SolaceonTown_House2_AromaLady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef SolaceonTown_House2_Cowgirl_EventScript
+SolaceonTown_House2_Cowgirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef SolaceonTown_House2_Cowgirl_EventScript_Text_0
+SolaceonTown_House2_Cowgirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_AdoresYou
+VerdanturfTown_FriendshipRatersHouse_EventScript_AdoresYou::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_DetestsYou
+VerdanturfTown_FriendshipRatersHouse_EventScript_DetestsYou::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_FriendshipRater
+VerdanturfTown_FriendshipRatersHouse_EventScript_FriendshipRater::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_GettingUsedToYou
+VerdanturfTown_FriendshipRatersHouse_EventScript_GettingUsedToYou::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_LikesYouQuiteALot
+VerdanturfTown_FriendshipRatersHouse_EventScript_LikesYouQuiteALot::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_NotUsedToYou
+VerdanturfTown_FriendshipRatersHouse_EventScript_NotUsedToYou::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_Pikachu
+VerdanturfTown_FriendshipRatersHouse_EventScript_Pikachu::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_VeryHappy
+VerdanturfTown_FriendshipRatersHouse_EventScript_VeryHappy::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_EventScript_VeryWary
+VerdanturfTown_FriendshipRatersHouse_EventScript_VeryWary::
+	.byte 0
+	.endif
+
+	.ifndef VerdanturfTown_FriendshipRatersHouse_MapScripts
 VerdanturfTown_FriendshipRatersHouse_MapScripts::
 	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_FriendshipRater::
-	lock
-	faceplayer
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_SeeHowMuchPokemonLikesYou, MSGBOX_DEFAULT
-	specialvar VAR_RESULT, GetLeadMonFriendshipScore
-	switch VAR_RESULT
-	case FRIENDSHIP_NONE, VerdanturfTown_FriendshipRatersHouse_EventScript_DetestsYou
-	case FRIENDSHIP_1_TO_49, VerdanturfTown_FriendshipRatersHouse_EventScript_VeryWary
-	case FRIENDSHIP_50_TO_99, VerdanturfTown_FriendshipRatersHouse_EventScript_NotUsedToYou
-	case FRIENDSHIP_100_TO_149, VerdanturfTown_FriendshipRatersHouse_EventScript_GettingUsedToYou
-	case FRIENDSHIP_150_TO_199, VerdanturfTown_FriendshipRatersHouse_EventScript_LikesYouQuiteALot
-	case FRIENDSHIP_200_TO_254, VerdanturfTown_FriendshipRatersHouse_EventScript_VeryHappy
-	case FRIENDSHIP_MAX, VerdanturfTown_FriendshipRatersHouse_EventScript_AdoresYou
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_AdoresYou
+VerdanturfTown_FriendshipRatersHouse_Text_AdoresYou::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_DetestsYou::
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou
+VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_VeryWary::
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_VeryWary, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_GettingUsedToYou
+VerdanturfTown_FriendshipRatersHouse_Text_GettingUsedToYou::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_NotUsedToYou::
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_NotUsedToYou, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_LikesYouQuiteALot
+VerdanturfTown_FriendshipRatersHouse_Text_LikesYouQuiteALot::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_GettingUsedToYou::
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_GettingUsedToYou, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_NotUsedToYou
+VerdanturfTown_FriendshipRatersHouse_Text_NotUsedToYou::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_LikesYouQuiteALot::
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_LikesYouQuiteALot, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_Pikachu
+VerdanturfTown_FriendshipRatersHouse_Text_Pikachu::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_VeryHappy::
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_VeryHappy, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_SeeHowMuchPokemonLikesYou
+VerdanturfTown_FriendshipRatersHouse_Text_SeeHowMuchPokemonLikesYou::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_AdoresYou::
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_AdoresYou, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_VeryHappy
+VerdanturfTown_FriendshipRatersHouse_Text_VeryHappy::
+	.byte 0
+	.endif
 
-VerdanturfTown_FriendshipRatersHouse_EventScript_Pikachu::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
-	msgbox VerdanturfTown_FriendshipRatersHouse_Text_Pikachu, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-VerdanturfTown_FriendshipRatersHouse_Text_SeeHowMuchPokemonLikesYou:
-    .string "让我看看你的宝可梦，\n我能看出它对你的感情如何。\p哎，\n你的宝可梦……$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_AdoresYou:
-    .string "它很敬仰你，\n非常非常喜欢你。\l看着它，我也很开心。$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_VeryHappy:
-    .string "它看上去很高兴，\n明显很喜欢你。$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_LikesYouQuiteALot:
-    .string "它挺喜欢你的，\n看上去还想再被宠一些。$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_GettingUsedToYou:
-    .string "它开始习惯和你相处了，\n好像已经开始相信你。$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_NotUsedToYou:
-    .string "它还不太习惯和你相处，\n很难说是喜欢你还是讨厌你。$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_VeryWary:
-    .string "它的警惕心很强，\n眼神特别吓人。\l它一点也不喜欢你。$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou:
-    .string "有些遗憾……\p你的宝可梦非常厌恶你。\n这没让你感到愧疚吗？$"
-
-VerdanturfTown_FriendshipRatersHouse_Text_Pikachu:
-    .string "皮卡丘：皮卡！皮卡！$"
-
+	.ifndef VerdanturfTown_FriendshipRatersHouse_Text_VeryWary
+VerdanturfTown_FriendshipRatersHouse_Text_VeryWary::
+	.byte 0
+	.endif

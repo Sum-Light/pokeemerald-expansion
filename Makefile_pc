@@ -103,7 +103,7 @@ HOST_AS_CPPFLAGS := -I include -DPORTABLE -DMODERN=1 -DTESTING=0 -DEMERALD
 # host assembler invocation.
 HOST_ASFLAGS := --32 --defsym MODERN=1 --defsym PORTABLE=1 --defsym UBFIX=1 \
 	--defsym STR_VAR_1=0 --defsym STR_VAR_2=1 --defsym STR_VAR_3=2 \
-	--defsym ANIM_BATTLER=0
+	--defsym ANIM_BATTLER=0 --defsym OBJ_KIND_NORMAL=0
 HOST_ASM_CONV := sed -E 's/@.*$$//; s/(^|[[:space:]])\.(word|4byte)([[:space:]])/\1.long\3/g; s/(^|[[:space:]])\.2byte([[:space:]])/\1.short\2/g; s/(^|[[:space:]])\.align([[:space:]]+)/\1.p2align\2/g'
 # Data sources contain GAS macro-local names such as \@. Preserve those while
 # removing only actual comments; the song sources do not need this distinction.

@@ -1,8 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef ArtisanCave_B1F_MapScripts
 ArtisanCave_B1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, ArtisanCave_B1F_OnTransition
 	.byte 0
+	.endif
 
-ArtisanCave_B1F_OnTransition:
-	setflag FLAG_LANDMARK_ARTISAN_CAVE
-	end
-
+	.ifndef ArtisanCave_B1F_OnTransition
+ArtisanCave_B1F_OnTransition::
+	.byte 0
+	.endif

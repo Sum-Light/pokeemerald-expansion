@@ -1,63 +1,96 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef OldaleTown_Mart_EventScript_Boy
+OldaleTown_Mart_EventScript_Boy::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Mart_EventScript_Clerk
+OldaleTown_Mart_EventScript_Clerk::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Mart_EventScript_PokeBallsInStock
+OldaleTown_Mart_EventScript_PokeBallsInStock::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Mart_EventScript_Woman
+OldaleTown_Mart_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Mart_ExpandedItems
+OldaleTown_Mart_ExpandedItems::
+	.byte 0
+	.endif
+
+	.ifndef OldaleTown_Mart_MapScripts
 OldaleTown_Mart_MapScripts::
 	.byte 0
+	.endif
 
-OldaleTown_Mart_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	goto_if_set FLAG_ADVENTURE_STARTED, OldaleTown_Mart_ExpandedItems
-	pokemart OldaleTown_Mart_Pokemart_Basic
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef OldaleTown_Mart_Pokemart_Basic
+OldaleTown_Mart_Pokemart_Basic::
+	.byte 0
+	.endif
 
-	.align 2
-OldaleTown_Mart_Pokemart_Basic:
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	pokemartlistend
+	.ifndef OldaleTown_Mart_Pokemart_Expanded
+OldaleTown_Mart_Pokemart_Expanded::
+	.byte 0
+	.endif
 
-OldaleTown_Mart_ExpandedItems::
-	pokemart OldaleTown_Mart_Pokemart_Expanded
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef OldaleTown_Mart_Text_ImGoingToBuyPokeBalls
+OldaleTown_Mart_Text_ImGoingToBuyPokeBalls::
+	.byte 0
+	.endif
 
-	.align 2
-OldaleTown_Mart_Pokemart_Expanded:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	pokemartlistend
+	.ifndef OldaleTown_Mart_Text_PokeBallsAreSoldOut
+OldaleTown_Mart_Text_PokeBallsAreSoldOut::
+	.byte 0
+	.endif
 
-OldaleTown_Mart_EventScript_Woman::
-	lock
-	faceplayer
-	goto_if_set FLAG_ADVENTURE_STARTED, OldaleTown_Mart_EventScript_PokeBallsInStock
-	msgbox OldaleTown_Mart_Text_PokeBallsAreSoldOut, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef OldaleTown_Mart_Text_RestoreHPWithPotion
+OldaleTown_Mart_Text_RestoreHPWithPotion::
+	.byte 0
+	.endif
 
-OldaleTown_Mart_EventScript_PokeBallsInStock::
-	msgbox OldaleTown_Mart_Text_ImGoingToBuyPokeBalls, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef SandgemTown_Mart_Man_EventScript
+SandgemTown_Mart_Man_EventScript::
+	.byte 0
+	.endif
 
-OldaleTown_Mart_EventScript_Boy::
-	msgbox OldaleTown_Mart_Text_RestoreHPWithPotion, MSGBOX_NPC
-	end
+	.ifndef SandgemTown_Mart_Man_Text
+SandgemTown_Mart_Man_Text::
+	.byte 0
+	.endif
 
-OldaleTown_Mart_Text_PokeBallsAreSoldOut:
-    .string "店员说精灵球\n已经卖光了。$"
+	.ifndef SandgemTown_Mart_MartClerkM_EventScript
+SandgemTown_Mart_MartClerkM_EventScript::
+	.byte 0
+	.endif
 
-OldaleTown_Mart_Text_ImGoingToBuyPokeBalls:
-    .string "我要买一大堆精灵球，\n然后捕捉一大堆宝可梦！$"
+	.ifndef SandgemTown_Mart_SchoolKidM_EventScript
+SandgemTown_Mart_SchoolKidM_EventScript::
+	.byte 0
+	.endif
 
-OldaleTown_Mart_Text_RestoreHPWithPotion:
-    .string "如果宝可梦受伤过重昏厥，\n就不能再战斗了。\p要想避免宝可梦昏厥，\n就要用伤药恢复它的体力。$"
+	.ifndef SandgemTown_Mart_SchoolKidM_EventScript_1
+SandgemTown_Mart_SchoolKidM_EventScript_1::
+	.byte 0
+	.endif
 
+	.ifndef SandgemTown_Mart_SchoolKidM_EventScript_2
+SandgemTown_Mart_SchoolKidM_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Mart_SchoolKidM_Text1
+SandgemTown_Mart_SchoolKidM_Text1::
+	.byte 0
+	.endif
+
+	.ifndef SandgemTown_Mart_SchoolKidM_Text2
+SandgemTown_Mart_SchoolKidM_Text2::
+	.byte 0
+	.endif

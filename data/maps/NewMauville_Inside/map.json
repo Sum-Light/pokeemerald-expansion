@@ -2,289 +2,194 @@
   "id": "MAP_NEW_MAUVILLE_INSIDE",
   "name": "NewMauville_Inside",
   "layout": "LAYOUT_NEW_MAUVILLE_INSIDE",
-  "music": "MUS_MT_PYRE",
-  "region": "REGION_HOENN",
+  "music": "MUS_DP_ROUTE205_DAY",
   "region_map_section": "MAPSEC_NEW_MAUVILLE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
-  "map_type": "MAP_TYPE_UNDERGROUND",
-  "allow_cycling": true,
-  "allow_escaping": true,
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
-  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "battle_scene": "MAP_BATTLE_SCENE_AQUA",
+  "connections": 0,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 32,
-      "y": 25,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_SCIENTIST_M",
+      "x": 20,
+      "y": 2,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ULTRA_BALL",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL"
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ValleyWindworks_Interior_ScientistM_EventScript",
+      "flag": "FLAG_UNUSED_0x281"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 16,
-      "y": 22,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ESCAPE_ROPE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 39,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_CHARON",
+      "x": 20,
       "y": 4,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_THUNDER_STONE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE"
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_UNUSED_0x27A"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_MARS",
+      "x": 19,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_UNUSED_0x27A"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LITTLE_GIRL",
+      "x": 10,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ValleyWindworks_Interior_LittleGirl_EventScript",
+      "flag": "FLAG_UNUSED_0x280"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GRUNT_M",
       "x": 17,
-      "y": 10,
+      "y": 7,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_FULL_HEAL",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL"
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ValleyWindworks_Interior_GruntM2_EventScript",
+      "flag": "FLAG_UNUSED_0x27A"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GRUNT_F",
+      "x": 11,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "ValleyWindworks_Interior_GruntF_EventScript",
+      "flag": "FLAG_UNUSED_0x27A"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GRUNT_M",
       "x": 2,
-      "y": 11,
+      "y": 8,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_PARALYZE_HEAL",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL"
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "ValleyWindworks_Interior_GruntM1_EventScript",
+      "flag": "FLAG_UNUSED_0x27A"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 25,
-      "y": 18,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_GRUNT_M",
+      "x": 11,
+      "y": 13,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewMauville_Inside_EventScript_Voltorb1",
-      "flag": "FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1"
+      "script": "ValleyWindworks_Interior_PC_EventScript",
+      "flag": "FLAG_UNUSED_0x27B"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 6,
-      "y": 11,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_SCIENTIST_M",
+      "x": 17,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewMauville_Inside_EventScript_Voltorb2",
-      "flag": "FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2"
+      "script": "ValleyWindworks_Interior_ScientistM_EventScript",
+      "flag": "FLAG_UNUSED_0x27C"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 13,
-      "y": 10,
+      "graphics_id": "OBJ_EVENT_GFX_NEW_LITTLE_GIRL",
+      "x": 20,
+      "y": 5,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 3,
+      "movement_range_y": 3,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NewMauville_Inside_EventScript_Voltorb3",
-      "flag": "FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3"
+      "script": "ValleyWindworks_Interior_LittleGirl_EventScript",
+      "flag": "FLAG_UNUSED_0x27C"
     }
   ],
   "warp_events": [
     {
-      "x": 32,
-      "y": 33,
-      "elevation": 3,
+      "x": 11,
+      "y": 15,
+      "elevation": 0,
       "dest_map": "MAP_NEW_MAUVILLE_ENTRANCE",
-      "dest_warp_id": "1"
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
     {
       "type": "trigger",
-      "x": 30,
-      "y": 38,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_BlueButton"
+      "x": 18,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "27",
+      "script": "ValleyWindworks_Interior_Trap_Trigger1"
     },
     {
       "type": "trigger",
       "x": 18,
-      "y": 36,
-      "elevation": 3,
-      "var": "VAR_TEMP_2",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_GreenButton"
-    },
-    {
-      "type": "trigger",
-      "x": 4,
-      "y": 26,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_BlueButton"
-    },
-    {
-      "type": "trigger",
-      "x": 16,
-      "y": 22,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_BlueButton"
-    },
-    {
-      "type": "trigger",
-      "x": 25,
-      "y": 18,
-      "elevation": 3,
-      "var": "VAR_TEMP_2",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_GreenButton"
-    },
-    {
-      "type": "trigger",
-      "x": 2,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_TEMP_2",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_GreenButton"
-    },
-    {
-      "type": "trigger",
-      "x": 6,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_BlueButton"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_BlueButton"
-    },
-    {
-      "type": "trigger",
-      "x": 17,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_TEMP_2",
-      "var_value": "0",
-      "script": "NewMauville_Inside_EventScript_GreenButton"
-    },
-    {
-      "type": "trigger",
-      "x": 33,
       "y": 6,
-      "elevation": 3,
-      "var": "VAR_NEW_MAUVILLE_STATE",
-      "var_value": "1",
-      "script": "NewMauville_Inside_EventScript_RedButton"
+      "elevation": 0,
+      "var": "VAR_OLDALE_TOWN_STATE",
+      "var_value": "27",
+      "script": "ValleyWindworks_Interior_Trap_Trigger2"
     }
   ],
   "bg_events": [
     {
       "type": "sign",
-      "x": 32,
-      "y": 4,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
-    },
-    {
-      "type": "sign",
-      "x": 32,
-      "y": 3,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
-    },
-    {
-      "type": "sign",
-      "x": 32,
-      "y": 2,
+      "x": 18,
+      "y": 7,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "ValleyWindworks_Interior_PC_EventScript"
     },
     {
       "type": "sign",
-      "x": 33,
-      "y": 4,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
-    },
-    {
-      "type": "sign",
-      "x": 34,
-      "y": 4,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
-    },
-    {
-      "type": "sign",
-      "x": 35,
-      "y": 4,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
-    },
-    {
-      "type": "sign",
-      "x": 35,
-      "y": 3,
-      "elevation": 3,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
-    },
-    {
-      "type": "sign",
-      "x": 35,
-      "y": 2,
+      "x": 21,
+      "y": 7,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "ValleyWindworks_Interior_PC_EventScript"
     }
   ]
 }

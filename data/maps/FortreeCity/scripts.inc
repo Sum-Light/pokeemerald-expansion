@@ -1,125 +1,276 @@
-FortreeCity_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, FortreeCity_OnResume
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FortreeCity_AromaLady_EventScript
+FortreeCity_AromaLady_EventScript::
 	.byte 0
+	.endif
 
-FortreeCity_OnTransition:
-	setflag FLAG_VISITED_FORTREE_CITY
-	end
+	.ifndef FortreeCity_AromaLady_EventScript_Text_0
+FortreeCity_AromaLady_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_OnResume:
-	setstepcallback STEP_CB_FORTREE_BRIDGE
-	end
+	.ifndef FortreeCity_BattleGirl_EventScript
+FortreeCity_BattleGirl_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_EventScript_Man::
-	msgbox FortreeCity_Text_SawGiganticPokemonInSky, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_BattleGirl_EventScript_Text_0
+FortreeCity_BattleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_EventScript_Woman::
-	lock
-	faceplayer
-	goto_if_set FLAG_KECLEON_FLED_FORTREE, FortreeCity_EventScript_WomanGymAccessible
-	msgbox FortreeCity_Text_SomethingBlockingGym, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FortreeCity_Camper_EventScript
+FortreeCity_Camper_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_EventScript_WomanGymAccessible::
-	msgbox FortreeCity_Text_ThisTimeIllBeatWinona, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FortreeCity_Camper_EventScript_Text_0
+FortreeCity_Camper_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_EventScript_Girl::
-	msgbox FortreeCity_Text_TreesGrowByDrinkingRainwater, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_OldMan::
-	msgbox FortreeCity_Text_EveryoneHealthyAndLively, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_Boy::
-	msgbox FortreeCity_Text_BugPokemonComeThroughWindow, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_GameboyKid::
-	msgbox FortreeCity_Text_PokemonThatEvolveWhenTraded, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_CitySign::
-	msgbox FortreeCity_Text_CitySign, MSGBOX_SIGN
-	end
-
-FortreeCity_EventScript_GymSign::
-	msgbox FortreeCity_Text_GymSign, MSGBOX_SIGN
-	end
-
-FortreeCity_EventScript_Kecleon::
-	lock
-	faceplayer
-	checkitem ITEM_DEVON_SCOPE
-	goto_if_eq VAR_RESULT, TRUE, FortreeCity_EventScript_AskUseDevonScope
-	msgbox FortreeCity_Text_SomethingUnseeable, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef FortreeCity_EventScript_AskUseDevonScope
 FortreeCity_EventScript_AskUseDevonScope::
-	msgbox FortreeCity_Text_UnseeableUseDevonScope, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, FortreeCity_EventScript_UseDevonScope
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef FortreeCity_EventScript_Boy
+FortreeCity_EventScript_Boy::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_EventScript_GameboyKid
+FortreeCity_EventScript_GameboyKid::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_EventScript_Girl
+FortreeCity_EventScript_Girl::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_EventScript_Kecleon
+FortreeCity_EventScript_Kecleon::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_EventScript_OldMan
+FortreeCity_EventScript_OldMan::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_EventScript_UseDevonScope
 FortreeCity_EventScript_UseDevonScope::
-	msgbox FortreeCity_Text_UsedDevonScopePokemonFled, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Movement_KecleonAppears
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	applymovement VAR_LAST_TALKED, FortreeCity_Movement_KecleonFlee
-	waitmovement 0
-	removeobject VAR_LAST_TALKED
-	setflag FLAG_KECLEON_FLED_FORTREE
-	release
-	end
+	.byte 0
+	.endif
 
-FortreeCity_Movement_KecleonFlee:
-	walk_right
-	step_end
+	.ifndef FortreeCity_Girl_EventScript
+FortreeCity_Girl_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_Text_SawGiganticPokemonInSky:
-    .string "没人肯相信我，但我确实在天空中\n看到了巨大的宝可梦。\p它好像在辗转着\n飞向131号水路。\p话说……\n唔唔……你身上，呃……好像有焦味。\p你刚从火山或什么地方来吗？$"
+	.ifndef FortreeCity_Girl_EventScript_Text_0
+FortreeCity_Girl_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_Text_SomethingBlockingGym:
-    .string "我想去宝可梦道馆，\n但有东西堵了路。\p在120号道路训练了\n那么久，现在却……$"
+	.ifndef FortreeCity_GruntM1_EventScript
+FortreeCity_GruntM1_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_Text_ThisTimeIllBeatWinona:
-    .string "我带着我漂亮又可爱的\n宝可梦一起来了。\l这一次，我一定要打败娜琪。$"
+	.ifndef FortreeCity_GruntM1_EventScript_Text_0
+FortreeCity_GruntM1_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_Text_TreesGrowByDrinkingRainwater:
-    .string "树木吸收了渗进地面的雨水，\n慢慢长大……\p我们茵郁市就是在\n水和土地上建造起来的。$"
+	.ifndef FortreeCity_GruntM2_EventScript
+FortreeCity_GruntM2_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_Text_EveryoneHealthyAndLively:
-    .string "城市中的房子\n都建在树上。\p也许正因这种生活方式，\n大家都很健康，充满活力。\p哈，我也一样——我感觉\n好像年轻了30岁。$"
+	.ifndef FortreeCity_GruntM2_EventScript_Text_0
+FortreeCity_GruntM2_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_Text_BugPokemonComeThroughWindow:
-    .string "住在树顶上\n没什么问题，\p但有时虫属性宝可梦会\n从窗户爬进来，\l经常吓人一跳。$"
+	.ifndef FortreeCity_Man_EventScript
+FortreeCity_Man_EventScript::
+	.byte 0
+	.endif
 
-FortreeCity_Text_PokemonThatEvolveWhenTraded:
-    .string "我听说，有些宝可梦\n会在交换中进化！$"
+	.ifndef FortreeCity_Man_EventScript_1
+FortreeCity_Man_EventScript_1::
+	.byte 0
+	.endif
 
-FortreeCity_Text_SomethingUnseeable:
-    .string "有什么看不见的东西挡在路上。$"
+	.ifndef FortreeCity_Man_EventScript_Text_0
+FortreeCity_Man_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FortreeCity_Text_UnseeableUseDevonScope:
-    .string "有什么看不见的东西挡在路上。\p要使用得文侦测镜吗？$"
+	.ifndef FortreeCity_Man_EventScript_Text_1
+FortreeCity_Man_EventScript_Text_1::
+	.byte 0
+	.endif
 
-FortreeCity_Text_UsedDevonScopePokemonFled:
-    .string "{PLAYER}使用得文侦测镜。\p看不见的宝可梦\n现出了原形！\p受惊的宝可梦溜掉了！$"
+	.ifndef FortreeCity_MapScripts
+FortreeCity_MapScripts::
+	.byte 0
+	.endif
 
-FortreeCity_Text_CitySign:
-    .string "这里是茵郁市。\n“与自然嬉戏的树上城市。”$"
+	.ifndef FortreeCity_Movement_KecleonFlee
+FortreeCity_Movement_KecleonFlee::
+	.byte 0
+	.endif
 
-FortreeCity_Text_GymSign:
-    .string "茵郁市宝可梦道馆\n馆主：娜琪\p“翱翔在世界的\n鸟宝可梦训练家！”$"
+	.ifndef FortreeCity_OnResume
+FortreeCity_OnResume::
+	.byte 0
+	.endif
 
+	.ifndef FortreeCity_OnTransition
+FortreeCity_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript
+FortreeCity_SchoolKidM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript_1
+FortreeCity_SchoolKidM_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript_5
+FortreeCity_SchoolKidM_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript_6
+FortreeCity_SchoolKidM_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript_Text_0
+FortreeCity_SchoolKidM_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript_Text_1
+FortreeCity_SchoolKidM_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript_Text_2
+FortreeCity_SchoolKidM_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_SchoolKidM_EventScript_Text_3
+FortreeCity_SchoolKidM_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Sign1_EventScript
+FortreeCity_Sign1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Sign1_EventScript_Text_0
+FortreeCity_Sign1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Sign2_EventScript
+FortreeCity_Sign2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Sign2_EventScript_Text_0
+FortreeCity_Sign2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Sign3_EventScript
+FortreeCity_Sign3_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Sign3_EventScript_Text_0
+FortreeCity_Sign3_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_BugPokemonComeThroughWindow
+FortreeCity_Text_BugPokemonComeThroughWindow::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_EveryoneHealthyAndLively
+FortreeCity_Text_EveryoneHealthyAndLively::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_PokemonThatEvolveWhenTraded
+FortreeCity_Text_PokemonThatEvolveWhenTraded::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_SomethingBlockingGym
+FortreeCity_Text_SomethingBlockingGym::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_SomethingUnseeable
+FortreeCity_Text_SomethingUnseeable::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_TreesGrowByDrinkingRainwater
+FortreeCity_Text_TreesGrowByDrinkingRainwater::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_UnseeableUseDevonScope
+FortreeCity_Text_UnseeableUseDevonScope::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Text_UsedDevonScopePokemonFled
+FortreeCity_Text_UsedDevonScopePokemonFled::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Woman_EventScript
+FortreeCity_Woman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Woman_EventScript_1
+FortreeCity_Woman_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Woman_EventScript_4
+FortreeCity_Woman_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Woman_EventScript_Text_0
+FortreeCity_Woman_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Woman_EventScript_Text_1
+FortreeCity_Woman_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_Woman_EventScript_Text_2
+FortreeCity_Woman_EventScript_Text_2::
+	.byte 0
+	.endif

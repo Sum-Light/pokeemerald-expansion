@@ -1,134 +1,171 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef MeteorFalls_1F_2R_EventScript_Jay
+MeteorFalls_1F_2R_EventScript_Jay::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_John
+MeteorFalls_1F_2R_EventScript_John::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_Nicolas
+MeteorFalls_1F_2R_EventScript_Nicolas::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_RegisterJay
+MeteorFalls_1F_2R_EventScript_RegisterJay::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_RegisterJohn
+MeteorFalls_1F_2R_EventScript_RegisterJohn::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_RegisterNicolas
+MeteorFalls_1F_2R_EventScript_RegisterNicolas::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_RematchJay
+MeteorFalls_1F_2R_EventScript_RematchJay::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_RematchJohn
+MeteorFalls_1F_2R_EventScript_RematchJohn::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_EventScript_RematchNicolas
+MeteorFalls_1F_2R_EventScript_RematchNicolas::
+	.byte 0
+	.endif
+
+	.ifndef MeteorFalls_1F_2R_MapScripts
 MeteorFalls_1F_2R_MapScripts::
 	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_Nicolas::
-	trainerbattle_single TRAINER_NICOLAS_1, MeteorFalls_1F_2R_Text_NicolasIntro, MeteorFalls_1F_2R_Text_NicolasDefeat, MeteorFalls_1F_2R_EventScript_RegisterNicolas
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MeteorFalls_1F_2R_EventScript_RematchNicolas
-	msgbox MeteorFalls_1F_2R_Text_NicolasPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayDefeat
+MeteorFalls_1F_2R_Text_JayDefeat::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_RegisterNicolas::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox MeteorFalls_1F_2R_Text_NicolasRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_NICOLAS_1
-	release
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayIntro
+MeteorFalls_1F_2R_Text_JayIntro::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_RematchNicolas::
-	trainerbattle_rematch TRAINER_NICOLAS_1, MeteorFalls_1F_2R_Text_NicolasRematchIntro, MeteorFalls_1F_2R_Text_NicolasRematchDefeat
-	msgbox MeteorFalls_1F_2R_Text_NicolasPostRematch, MSGBOX_AUTOCLOSE
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayNotEnoughMons
+MeteorFalls_1F_2R_Text_JayNotEnoughMons::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_John::
-	trainerbattle_double TRAINER_JOHN_AND_JAY_1, MeteorFalls_1F_2R_Text_JohnIntro, MeteorFalls_1F_2R_Text_JohnDefeat, MeteorFalls_1F_2R_Text_JohnNotEnoughMons, MeteorFalls_1F_2R_EventScript_RegisterJohn
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MeteorFalls_1F_2R_EventScript_RematchJohn
-	msgbox MeteorFalls_1F_2R_Text_JohnPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayPostBattle
+MeteorFalls_1F_2R_Text_JayPostBattle::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_RegisterJohn::
-	msgbox MeteorFalls_1F_2R_Text_JohnRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_JOHN_AND_JAY_1
-	release
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayPostRematch
+MeteorFalls_1F_2R_Text_JayPostRematch::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_RematchJohn::
-	trainerbattle_rematch_double TRAINER_JOHN_AND_JAY_1, MeteorFalls_1F_2R_Text_JohnRematchIntro, MeteorFalls_1F_2R_Text_JohnRematchDefeat, MeteorFalls_1F_2R_Text_JohnRematchNotEnoughMons
-	msgbox MeteorFalls_1F_2R_Text_JohnPostRematch, MSGBOX_AUTOCLOSE
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayRematchDefeat
+MeteorFalls_1F_2R_Text_JayRematchDefeat::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_Jay::
-	trainerbattle_double TRAINER_JOHN_AND_JAY_1, MeteorFalls_1F_2R_Text_JayIntro, MeteorFalls_1F_2R_Text_JayDefeat, MeteorFalls_1F_2R_Text_JayNotEnoughMons, MeteorFalls_1F_2R_EventScript_RegisterJay
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MeteorFalls_1F_2R_EventScript_RematchJay
-	msgbox MeteorFalls_1F_2R_Text_JayPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayRematchIntro
+MeteorFalls_1F_2R_Text_JayRematchIntro::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_RegisterJay::
-	msgbox MeteorFalls_1F_2R_Text_JohnRegister, MSGBOX_DEFAULT  @ John speaks for both during register
-	register_matchcall TRAINER_JOHN_AND_JAY_1
-	release
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JayRematchNotEnoughMons
+MeteorFalls_1F_2R_Text_JayRematchNotEnoughMons::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_EventScript_RematchJay::
-	trainerbattle_rematch_double TRAINER_JOHN_AND_JAY_1, MeteorFalls_1F_2R_Text_JayRematchIntro, MeteorFalls_1F_2R_Text_JayRematchDefeat, MeteorFalls_1F_2R_Text_JayRematchNotEnoughMons
-	msgbox MeteorFalls_1F_2R_Text_JayPostRematch, MSGBOX_AUTOCLOSE
-	end
+	.ifndef MeteorFalls_1F_2R_Text_JohnDefeat
+MeteorFalls_1F_2R_Text_JohnDefeat::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_NicolasIntro:
-    .string "这里是我们龙使者\n训练的地方。\p冠军也来过。\n你看得出这里有什么特别吗？$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnIntro
+MeteorFalls_1F_2R_Text_JohnIntro::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_NicolasDefeat:
-    .string "呃！\n没想到你那么强！$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnNotEnoughMons
+MeteorFalls_1F_2R_Text_JohnNotEnoughMons::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_NicolasPostBattle:
-    .string "前方的路还很曲折。\p何时我和我的宝可梦\n会成为最强？$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnPostBattle
+MeteorFalls_1F_2R_Text_JohnPostBattle::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_NicolasRegister:
-    .string "我想更多了解你的力量。\n把你登记到宝可导航里吧。$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnPostRematch
+MeteorFalls_1F_2R_Text_JohnPostRematch::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_NicolasRematchIntro:
-    .string "自从上次相遇，\n我们一直为第一的目标而努力训练。\p帮忙见识一下我们成长\n得有多强大吧！$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnRegister
+MeteorFalls_1F_2R_Text_JohnRegister::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_NicolasRematchDefeat:
-    .string "呃！\n没想到你那么强！$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnRematchDefeat
+MeteorFalls_1F_2R_Text_JohnRematchDefeat::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_NicolasPostRematch:
-    .string "很显然你和\n宝可梦一直都在锻炼。\p只要你变强，我\n也会变得更强！$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnRematchIntro
+MeteorFalls_1F_2R_Text_JohnRematchIntro::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JohnIntro:
-    .string "源：我们一直是\n两人一起战斗的。\l我们对自己充满信心。$"
+	.ifndef MeteorFalls_1F_2R_Text_JohnRematchNotEnoughMons
+MeteorFalls_1F_2R_Text_JohnRematchNotEnoughMons::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JohnDefeat:
-    .string "源：哦，天。\n我们输了，亲爱的老婆。$"
+	.ifndef MeteorFalls_1F_2R_Text_NicolasDefeat
+MeteorFalls_1F_2R_Text_NicolasDefeat::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JohnPostBattle:
-    .string "源：我们结婚\n50年了。\p想想看，我都没有击败过\n我亲爱的老婆。$"
+	.ifndef MeteorFalls_1F_2R_Text_NicolasIntro
+MeteorFalls_1F_2R_Text_NicolasIntro::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JohnNotEnoughMons:
-    .string "源：多么年轻的训练家！\p想和我们对战吗？想的话就\n带来更多的宝可梦。$"
+	.ifndef MeteorFalls_1F_2R_Text_NicolasPostBattle
+MeteorFalls_1F_2R_Text_NicolasPostBattle::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JohnRegister:
-    .string "源：年轻的训练家，如果有机会\n的话，你还会和我们对战吗？$"
+	.ifndef MeteorFalls_1F_2R_Text_NicolasPostRematch
+MeteorFalls_1F_2R_Text_NicolasPostRematch::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JayIntro:
-    .string "初：我们结婚\n50年了。\p我们作为夫妻的牵绊\n永远不会解除。$"
+	.ifndef MeteorFalls_1F_2R_Text_NicolasRegister
+MeteorFalls_1F_2R_Text_NicolasRegister::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JayDefeat:
-    .string "初：哦，亲爱的。\n我们输了，我亲爱的老公。$"
+	.ifndef MeteorFalls_1F_2R_Text_NicolasRematchDefeat
+MeteorFalls_1F_2R_Text_NicolasRematchDefeat::
+	.byte 0
+	.endif
 
-MeteorFalls_1F_2R_Text_JayPostBattle:
-    .string "初：结婚50年了……\p每当我们吵架，我们都是通过\n宝可梦对战来解决……$"
-
-MeteorFalls_1F_2R_Text_JayNotEnoughMons:
-    .string "初：好啦，好啦，你难道不是\n年轻的训练家？\p如果你想和我们对战，\n就得拿来更多的宝可梦。$"
-
-MeteorFalls_1F_2R_Text_JohnRematchIntro:
-    .string "源：我们一直是\n两人一起战斗的。\l我们对自己充满信心。$"
-
-MeteorFalls_1F_2R_Text_JohnRematchDefeat:
-    .string "源：天啊。\n我们输了，亲爱的老婆。$"
-
-MeteorFalls_1F_2R_Text_JohnPostRematch:
-    .string "源：结婚50年了……\p仔细想想，我和亲爱的老婆\n每天都是在战斗的……$"
-
-MeteorFalls_1F_2R_Text_JohnRematchNotEnoughMons:
-    .string "源：多么年轻的训练家！\p想和我们战斗吗？想的话就\n带来更多的宝可梦。$"
-
-MeteorFalls_1F_2R_Text_JayRematchIntro:
-    .string "初：我们结婚\n50年了。\p我们一直互相支持\n我们会让自己变得更强。$"
-
-MeteorFalls_1F_2R_Text_JayRematchDefeat:
-    .string "初：哦，亲爱的。\n我们输了，我亲爱的老公。$"
-
-MeteorFalls_1F_2R_Text_JayPostRematch:
-    .string "初：结婚50年了……\n发生过太多事。\p我希望我们可以继续\n一起创造快乐的记忆。$"
-
-MeteorFalls_1F_2R_Text_JayRematchNotEnoughMons:
-    .string "初：好啦，好啦，你难道不是\n年轻的训练家？\p如果你想和我们战斗，\n就得拿来更多的宝可梦。$"
-
+	.ifndef MeteorFalls_1F_2R_Text_NicolasRematchIntro
+MeteorFalls_1F_2R_Text_NicolasRematchIntro::
+	.byte 0
+	.endif

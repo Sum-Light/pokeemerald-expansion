@@ -1,72 +1,121 @@
-PetalburgCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgCity_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef JubilifeCity_PokemonCenter_1F_AceTrainerF_EventScript
+JubilifeCity_PokemonCenter_1F_AceTrainerF_EventScript::
 	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_PETALBURG_CITY
-	call Common_EventScript_UpdateBrineyLocation
-	end
+	.ifndef JubilifeCity_PokemonCenter_1F_AceTrainerF_Text
+JubilifeCity_PokemonCenter_1F_AceTrainerF_Text::
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_PETALBURG_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
+	.ifndef JubilifeCity_PokemonCenter_1F_LittleGirl_EventScript
+JubilifeCity_PokemonCenter_1F_LittleGirl_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef JubilifeCity_PokemonCenter_1F_LittleGirl_Text
+JubilifeCity_PokemonCenter_1F_LittleGirl_Text::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_PokemonCenter_1F_Nurse_EventScript
+JubilifeCity_PokemonCenter_1F_Nurse_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_PokemonCenter_1F_OnTransition
+JubilifeCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_PokemonCenter_1F_SchoolKidM_EventScript
+JubilifeCity_PokemonCenter_1F_SchoolKidM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef JubilifeCity_PokemonCenter_1F_SchoolKidM_Text
+JubilifeCity_PokemonCenter_1F_SchoolKidM_Text::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_FatMan
 PetalburgCity_PokemonCenter_1F_EventScript_FatMan::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_EventScript_Youngster::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_OranBerryRegainedHP, MSGBOX_NPC
-	end
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_Nurse
+PetalburgCity_PokemonCenter_1F_EventScript_Nurse::
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_EventScript_Woman::
-	lock
-	faceplayer
-	msgbox PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon, MSGBOX_DEFAULT
-	specialvar VAR_RESULT, IsStarterInParty
-	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo
-	release
-	end
-
-PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo::
-	call_if_eq VAR_STARTER_MON, 0, PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType
-	call_if_eq VAR_STARTER_MON, 1, PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType
-	call_if_eq VAR_STARTER_MON, 2, PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType
-	release
-	end
-
-PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType, MSGBOX_DEFAULT
-	return
-
-PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType, MSGBOX_DEFAULT
-	return
-
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType
 PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType, MSGBOX_DEFAULT
-	return
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem:
-    .string "电脑上的\n宝可梦寄放系统……\p无论是谁发明的，\n那人一定是个科学奇人！$"
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo
+PetalburgCity_PokemonCenter_1F_EventScript_SayStarterTypeInfo::
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_Text_OranBerryRegainedHP:
-    .string "我的宝可梦吃了蓝橘果后，\n它的体力就恢复了！$"
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType
+PetalburgCity_PokemonCenter_1F_EventScript_SayTorchicType::
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon:
-    .string "宝可梦分为很多属性。\p每种属性对其他属性\n都有不同的优势和弱点。\p由于宝可梦属性的不同，\n战斗可能会变得更加容易或棘手。$"
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType
+PetalburgCity_PokemonCenter_1F_EventScript_SayTreeckoType::
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType:
-    .string "比如，你的木守宫\n是草属性。\p它对水属性和地面属性时\n占有优势，\p但对火属性宝可梦时\n则处于劣势。$"
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_Woman
+PetalburgCity_PokemonCenter_1F_EventScript_Woman::
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType:
-    .string "比如，你的火稚鸡\n是火属性。\p它对草属性和虫属性时\n占有优势，\p但对水属性宝可梦时\n则处于劣势。$"
+	.ifndef PetalburgCity_PokemonCenter_1F_EventScript_Youngster
+PetalburgCity_PokemonCenter_1F_EventScript_Youngster::
+	.byte 0
+	.endif
 
-PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType:
-    .string "比如，你的水跃鱼\n是水属性。\p它对火属性时\n占有优势，\p但对草属性和电属性宝可梦时\n则处于劣势。$"
+	.ifndef PetalburgCity_PokemonCenter_1F_MapScripts
+PetalburgCity_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
 
+	.ifndef PetalburgCity_PokemonCenter_1F_OnTransition
+PetalburgCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon
+PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType
+PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_PokemonCenter_1F_Text_OranBerryRegainedHP
+PetalburgCity_PokemonCenter_1F_Text_OranBerryRegainedHP::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem
+PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType
+PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType::
+	.byte 0
+	.endif
+
+	.ifndef PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType
+PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType::
+	.byte 0
+	.endif

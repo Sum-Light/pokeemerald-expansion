@@ -1,554 +1,1561 @@
-MauvilleCity_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-MauvilleCity_OnTransition:
-	setflag FLAG_VISITED_MAUVILLE_CITY
-	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
-	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
-	setflag FLAG_SYS_TV_START
-	clearflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
-	setvar VAR_MAUVILLE_GYM_STATE, 0
-	call_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_MoveWattsonBackToGym
-	end
-
-MauvilleCity_EventScript_MoveWattsonBackToGym::
-	clearflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
-	setflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
-	setflag FLAG_WATTSON_REMATCH_AVAILABLE
-	return
-
-MauvilleCity_EventScript_Boy::
-	msgbox MauvilleCity_Text_NurseHurtMonBackToHealth, MSGBOX_NPC
-	end
-
-MauvilleCity_EventScript_Maniac::
-	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
-	end
-
-MauvilleCity_EventScript_Woman::
-	msgbox MauvilleCity_Text_RydelVeryGenerous, MSGBOX_NPC
-	end
-
-MauvilleCity_EventScript_RichBoy::
-	msgbox MauvilleCity_Text_PokemonCanJumpYouOnBike, MSGBOX_NPC
-	end
-
-MauvilleCity_EventScript_CitySign::
-	msgbox MauvilleCity_Text_CitySign, MSGBOX_SIGN
-	end
-
-MauvilleCity_EventScript_GymSign::
-	msgbox MauvilleCity_Text_GymSign, MSGBOX_SIGN
-	end
-
-MauvilleCity_EventScript_BikeShopSign::
-	msgbox MauvilleCity_Text_BikeShopSign, MSGBOX_SIGN
-	end
-
-MauvilleCity_EventScript_GameCornerSign::
-	msgbox MauvilleCity_Text_GameCornerSign, MSGBOX_SIGN
-	end
-
-MauvilleCity_EventScript_SchoolKidM::
-	lock
-	faceplayer
-	goto_if_set FLAG_TV_EXPLAINED, MauvilleCity_EventScript_TVExplained
-	msgbox MauvilleCity_Text_ExplainTV, MSGBOX_DEFAULT
-	setflag FLAG_TV_EXPLAINED
-	release
-	end
-
-MauvilleCity_EventScript_TVExplained::
-	msgbox MauvilleCity_Text_BeenCheckingOutTV, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_EventScript_WallysUncle::
-	lock
-	faceplayer
-	goto_if_set FLAG_DECLINED_WALLY_BATTLE_MAUVILLE, MauvilleCity_EventScript_UncleAskPlayerToBattleWally
-	msgbox MauvilleCity_Text_UncleHesTooPeppy, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
-MauvilleCity_EventScript_UncleAskPlayerToBattleWally::
-	msgbox MauvilleCity_Text_UncleCanYouBattleWally, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
-MauvilleCity_EventScript_Wally::
-	lockall
-	goto_if_set FLAG_DECLINED_WALLY_BATTLE_MAUVILLE, MauvilleCity_EventScript_WallyRequestBattleAgain
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox MauvilleCity_Text_WallyWantToChallengeGym, MSGBOX_DEFAULT
-	msgbox MauvilleCity_Text_UncleYourePushingIt, MSGBOX_DEFAULT
-	msgbox MauvilleCity_Text_WallyWeCanBeatAnyone, MSGBOX_DEFAULT
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_FacePlayer
-	waitmovement 0
-	playse SE_PIN
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_Delay48
-	waitmovement 0
-	msgbox MauvilleCity_Text_WallyWillYouBattleMe, MSGBOX_YESNO
-	goto MauvilleCity_EventScript_BattleWallyPrompt
-	end
-
-MauvilleCity_EventScript_BattleWallyPrompt::
-	call_if_eq VAR_RESULT, YES, MauvilleCity_EventScript_BattleWally
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_EventScript_DeclineWallyBattle
-	closemessage
-	switch VAR_FACING
-	case DIR_NORTH, MauvilleCity_EventScript_WallyAndUncleExitNorth
-	case DIR_EAST, MauvilleCity_EventScript_WallyAndUncleExitEast
-	end
-
-MauvilleCity_EventScript_WallyAndUncleExitNorth::
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchWallyExitNorth1
-	applymovement LOCALID_MAUVILLE_WALLY, MauvilleCity_Movement_WallyExitNorth1
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleExitNorth1
-	waitmovement 0
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	delay 30
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerFaceUncleNorth
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleApproachPlayerNorth
-	waitmovement 0
-	msgbox MauvilleCity_Text_UncleVisitUsSometime, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchWallyExitNorth2
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleExitNorth2
-	applymovement LOCALID_MAUVILLE_WALLY, MauvilleCity_Movement_WallyExitNorth2
-	waitmovement 0
-	goto MauvilleCity_EventScript_DefeatedWally
-	end
-
-MauvilleCity_EventScript_WallyAndUncleExitEast::
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchWallyExitEast1
-	applymovement LOCALID_MAUVILLE_WALLY, MauvilleCity_Movement_WallyExitEast1
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleExitEast1
-	waitmovement 0
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	delay 30
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleApproachPlayerEast
-	waitmovement 0
-	msgbox MauvilleCity_Text_UncleVisitUsSometime, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchWallyExitEast2
-	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleExitEast2
-	applymovement LOCALID_MAUVILLE_WALLY, MauvilleCity_Movement_WallyExitEast2
-	waitmovement 0
-	goto MauvilleCity_EventScript_DefeatedWally
-	end
-
-MauvilleCity_EventScript_DefeatedWally::
-	removeobject LOCALID_MAUVILLE_WALLY
-	removeobject LOCALID_MAUVILLE_WALLYS_UNCLE
-	clearflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
-	clearflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLYS_UNCLE
-	setflag FLAG_DEFEATED_WALLY_MAUVILLE
-	setvar VAR_WALLY_CALL_STEP_COUNTER, 0
-	setflag FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL
-	call_if_eq VAR_FACING, DIR_NORTH, MauvilleCity_EventScript_ScottApproachPlayerNorth
-	call_if_eq VAR_FACING, DIR_EAST, MauvilleCity_EventScript_ScottApproachPlayerEast
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	msgbox MauvilleCity_Text_ScottYouDidntHoldBack, MSGBOX_DEFAULT
-	closemessage
-	addvar VAR_SCOTT_STATE, 1
-	call_if_eq VAR_FACING, DIR_NORTH, MauvilleCity_EventScript_ScottExitNorth
-	call_if_eq VAR_FACING, DIR_EAST, MauvilleCity_EventScript_ScottExitEast
-	removeobject LOCALID_MAUVILLE_SCOTT
-	releaseall
-	end
-
-MauvilleCity_EventScript_ScottApproachPlayerNorth::
-	addobject LOCALID_MAUVILLE_SCOTT
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottApproachPlayerNorth
-	waitmovement 0
-	return
-
-MauvilleCity_EventScript_ScottApproachPlayerEast::
-	setobjectxyperm LOCALID_MAUVILLE_SCOTT, 12, 13
-	addobject LOCALID_MAUVILLE_SCOTT
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottApproachPlayerEast
-	waitmovement 0
-	return
-
-MauvilleCity_EventScript_ScottExitNorth::
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchScottExitNorth
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottExitNorth
-	waitmovement 0
-	return
-
-MauvilleCity_EventScript_ScottExitEast::
-	applymovement LOCALID_PLAYER, MauvilleCity_Movement_PlayerWatchScottExitEast
-	applymovement LOCALID_MAUVILLE_SCOTT, MauvilleCity_Movement_ScottExitEast
-	waitmovement 0
-	return
-
+	.ifndef MauvilleCity_EventScript_BattleWally
 MauvilleCity_EventScript_BattleWally::
-	msgbox MauvilleCity_Text_WallyHereICome, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_WALLY_MAUVILLE, MauvilleCity_Text_WallyDefeat
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox MauvilleCity_Text_WallyIllGoBackToVerdanturf, MSGBOX_DEFAULT
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox MauvilleCity_Text_ThankYouNotEnoughToBattle, MSGBOX_DEFAULT
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox MauvilleCity_Text_UncleNoNeedToBeDown, MSGBOX_DEFAULT
-	return
+	.byte 0
+	.endif
 
-MauvilleCity_EventScript_DeclineWallyBattle::
-	setflag FLAG_DECLINED_WALLY_BATTLE_MAUVILLE
-	msgbox MauvilleCity_Text_WallyMyUncleWontKnowImStrong, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MauvilleCity_EventScript_BattleWallyPrompt
+MauvilleCity_EventScript_BattleWallyPrompt::
+	.byte 0
+	.endif
 
-MauvilleCity_EventScript_WallyRequestBattleAgain::
-	applymovement LOCALID_MAUVILLE_WALLY, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox MauvilleCity_Text_WallyPleaseBattleMe, MSGBOX_YESNO
-	goto MauvilleCity_EventScript_BattleWallyPrompt
-	end
-
-MauvilleCity_Movement_WallyExitNorth1:
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_left
-	step_end
-
-MauvilleCity_Movement_WallyExitEast1:
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_Movement_WallyExitNorth2:
-	delay_16
-	delay_16
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	delay_8
-	step_end
-
-MauvilleCity_Movement_WallyExitEast2:
-	delay_16
-	delay_16
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	delay_8
-	step_end
-
-MauvilleCity_Movement_PlayerWatchWallyExitNorth2:
-	delay_16
-	delay_8
-	walk_in_place_faster_left
-	step_end
-
-MauvilleCity_Movement_PlayerWatchWallyExitEast2:
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-MauvilleCity_Movement_PlayerWatchScottExitNorth:
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-MauvilleCity_Movement_PlayerWatchScottExitEast:
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-MauvilleCity_Movement_PlayerWatchWallyExitEast1:
-	delay_16
-	walk_in_place_faster_down
-	step_end
-
-MauvilleCity_Movement_PlayerWatchWallyExitNorth1:
-	delay_16
-	walk_in_place_faster_left
-	step_end
-
-MauvilleCity_Movement_WallysUncleExitNorth1:
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	step_end
-
-MauvilleCity_Movement_WallysUncleExitEast1:
-	walk_left
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_Movement_PlayerFaceUncleNorth:
-	delay_16
-	delay_8
-	delay_4
-	walk_in_place_faster_down
-	step_end
-
-MauvilleCity_Movement_WallysUncleApproachPlayerNorth:
-	walk_right
-	walk_right
-	walk_in_place_faster_up
-	step_end
-
-MauvilleCity_Movement_WallysUncleApproachPlayerEast:
-	walk_right
-	walk_up
-	step_end
-
-MauvilleCity_Movement_WallysUncleExitNorth2:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_Movement_WallysUncleExitEast2:
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_Movement_ScottApproachPlayerNorth:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_up
-	step_end
-
-MauvilleCity_Movement_ScottApproachPlayerEast:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	step_end
-
-MauvilleCity_Movement_ScottExitNorth:
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_Movement_ScottExitEast:
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	step_end
-
-MauvilleCity_EventScript_Wattson::
-	lock
-	faceplayer
-	goto_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_ReceivedThunderbolt
-	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_EventScript_CompletedNewMauville
-	goto_if_set FLAG_GOT_BASEMENT_KEY_FROM_WATTSON, MauvilleCity_EventScript_BegunNewMauville
-	msgbox MauvilleCity_Text_WattsonNeedFavorTakeKey, MSGBOX_DEFAULT
-	giveitem ITEM_BASEMENT_KEY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_GOT_BASEMENT_KEY_FROM_WATTSON
-	msgbox MauvilleCity_Text_WattsonWontBeChallenge, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef MauvilleCity_EventScript_BegunNewMauville
 MauvilleCity_EventScript_BegunNewMauville::
-	msgbox MauvilleCity_Text_WattsonWontBeChallenge, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef MauvilleCity_EventScript_BikeShopSign
+MauvilleCity_EventScript_BikeShopSign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_Boy
+MauvilleCity_EventScript_Boy::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_CitySign
+MauvilleCity_EventScript_CitySign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_CompletedNewMauville
 MauvilleCity_EventScript_CompletedNewMauville::
-	msgbox MauvilleCity_Text_WattsonThanksTakeTM, MSGBOX_DEFAULT
-	giveitem ITEM_TM_THUNDERBOLT
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON
-	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef MauvilleCity_EventScript_DeclineWallyBattle
+MauvilleCity_EventScript_DeclineWallyBattle::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_DefeatedWally
+MauvilleCity_EventScript_DefeatedWally::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_GameCornerSign
+MauvilleCity_EventScript_GameCornerSign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_GymSign
+MauvilleCity_EventScript_GymSign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_Maniac
+MauvilleCity_EventScript_Maniac::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_MoveWattsonBackToGym
+MauvilleCity_EventScript_MoveWattsonBackToGym::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_EventScript_ReceivedThunderbolt
 MauvilleCity_EventScript_ReceivedThunderbolt::
-	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef MauvilleCity_EventScript_RegisterWallyCall
 MauvilleCity_EventScript_RegisterWallyCall::
-	lockall
-	pokenavcall MauvilleCity_Text_WallyPokenavCall
-	waitmessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox MauvilleCity_Text_RegisteredWally, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_WALLY_MATCH_CALL
-	clearflag FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL
-	releaseall
-	end
+	.byte 0
+	.endif
 
-MauvilleCity_Text_UncleHesTooPeppy:
-    .string "叔叔：我想是宝可梦\n让那孩子打起精神来的……\l但他好像有点兴奋过头了……$"
+	.ifndef MauvilleCity_EventScript_RichBoy
+MauvilleCity_EventScript_RichBoy::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyWantToChallengeGym:
-    .string "满充：叔叔，拜托你了。\p我想挑战这个道馆，\n我想试试我变得多强了。\p可以吗？$"
+	.ifndef MauvilleCity_EventScript_SchoolKidM
+MauvilleCity_EventScript_SchoolKidM::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_UncleYourePushingIt:
-    .string "叔叔：等等，满充。\p自从你开始和宝可梦旅行以来，\n确实成长了不少。\p但你不觉得现在就挑战道馆\n也太勉强了吗？$"
+	.ifndef MauvilleCity_EventScript_ScottApproachPlayerEast
+MauvilleCity_EventScript_ScottApproachPlayerEast::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyWeCanBeatAnyone:
-    .string "满充：才不勉强！\p只要和拉鲁拉丝齐心协力的话，\n我们不会输给任何人！$"
+	.ifndef MauvilleCity_EventScript_ScottApproachPlayerNorth
+MauvilleCity_EventScript_ScottApproachPlayerNorth::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyWillYouBattleMe:
-    .string "满充：啊，{PLAYER}！\p我比之前见面时\n要强多了。\p{PLAYER}，\n我想让你和叔叔看看！\p{PLAYER}，拜托了，\n和我对战吧！$"
+	.ifndef MauvilleCity_EventScript_ScottExitEast
+MauvilleCity_EventScript_ScottExitEast::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyMyUncleWontKnowImStrong:
-    .string "满充：唔……{PLAYER}，如果你不跟我对战，\n叔叔就不会知道\l我真的变强了……$"
+	.ifndef MauvilleCity_EventScript_ScottExitNorth
+MauvilleCity_EventScript_ScottExitNorth::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_UncleCanYouBattleWally:
-    .string "叔叔：你是{PLAYER}{KUN}吧？\n为了满充，\l能请你和来一场对战吗？\p我想他现在这样\n是没法听得进劝的。$"
+	.ifndef MauvilleCity_EventScript_TVExplained
+MauvilleCity_EventScript_TVExplained::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyPleaseBattleMe:
-    .string "满充：{PLAYER}，拜托了！\n和我对战吧！$"
+	.ifndef MauvilleCity_EventScript_UncleAskPlayerToBattleWally
+MauvilleCity_EventScript_UncleAskPlayerToBattleWally::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyHereICome:
-    .string "满充：{PLAYER}，谢谢！\p那么……我要上了！$"
+	.ifndef MauvilleCity_EventScript_Wally
+MauvilleCity_EventScript_Wally::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyDefeat:
-    .string "满充：…… …… …… ……\p…… …… …… ……\p我输了……$"
+	.ifndef MauvilleCity_EventScript_WallyAndUncleExitEast
+MauvilleCity_EventScript_WallyAndUncleExitEast::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyIllGoBackToVerdanturf:
-    .string "满充：叔叔……\n我会回绿茵镇的……$"
+	.ifndef MauvilleCity_EventScript_WallyAndUncleExitNorth
+MauvilleCity_EventScript_WallyAndUncleExitNorth::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_ThankYouNotEnoughToBattle:
-    .string "{PLAYER}，谢谢你。\n果然做训练家真的\l很不容易啊……\p光是拥有自己的宝可梦\n让它们对战还不够，\l还算不上是真正的训练家……$"
+	.ifndef MauvilleCity_EventScript_WallyRequestBattleAgain
+MauvilleCity_EventScript_WallyRequestBattleAgain::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_UncleNoNeedToBeDown:
-    .string "叔叔：满充，\n别这么沮丧。\p想想是什么激励着你\n要变得越来越强的？\p好了，我们回家吧，\n大家都在等你呢。$"
+	.ifndef MauvilleCity_EventScript_WallysUncle
+MauvilleCity_EventScript_WallysUncle::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_UncleVisitUsSometime:
-    .string "叔叔：{PLAYER}{KUN}，我刚刚才想起来，\n你就是那位看着满充捕捉他的\l第一只宝可梦的训练家吧？\p有空的话，\n来绿茵镇转转好吗？\l我想满充也会很开心的。$"
+	.ifndef MauvilleCity_EventScript_Wattson
+MauvilleCity_EventScript_Wattson::
+	.byte 0
+	.endif
 
+	.ifndef MauvilleCity_EventScript_Woman
+MauvilleCity_EventScript_Woman::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WallyPokenavCall:
-    .string "…… …… ……\n…… …… ……哔！\p满充：啊，{PLAYER}！\p我只是想告诉你\n我叔叔刚给我买了个宝可导航！\p现在我随时都\n可以联系你了，{PLAYER}！\p…… …… ……\n…… …… ……咔哒！$"
+	.ifndef MauvilleCity_MapScripts
+MauvilleCity_MapScripts::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_RegisteredWally:
-    .string "把满充\n登记到宝可导航里了。$"
+	.ifndef MauvilleCity_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
+MauvilleCity_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_ScottYouDidntHoldBack:
-    .string "亚希达：嘿嘿……\n刚才的对战我都看到了！\p那个叫满充的男孩\n是你的朋友吧？\p即便如此你还是全力以赴\n漂亮地取胜了！\p没错！这才是真正的\n宝可梦对战！\p我所欣赏的就是这样的训练家！\p…… …… ……\n我会继续为你加油的！$"
+	.ifndef MauvilleCity_Movement_PlayerFaceUncleNorth
+MauvilleCity_Movement_PlayerFaceUncleNorth::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WattsonNeedFavorTakeKey:
-    .string "铁旋：嗨，{PLAYER}{KUN}！\n你看起来挺精神嘛！\l不错，不错，啊哈哈哈哈！\p好！我决定了！\n{PLAYER}{KUN}，我需要帮助！\p紫堇市这里有一个\n叫做新紫堇的地下区域。\p{PLAYER}{KUN}，希望你能\n去那里关掉发电器。\p最近发电器的运转有些失控，\n现在那里不是很安全。\p给，这是进入\n新紫堇的钥匙。$"
+	.ifndef MauvilleCity_Movement_PlayerWatchScottExitEast
+MauvilleCity_Movement_PlayerWatchScottExitEast::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WattsonWontBeChallenge:
-    .string "铁旋：不用担心，\n这对你应该是小菜一碟。\p从110号道路用冲浪一小段\n就到新紫堇的入口了。\p那就这么说定了，我相信你！\n啊哈哈哈哈！$"
+	.ifndef MauvilleCity_Movement_PlayerWatchScottExitNorth
+MauvilleCity_Movement_PlayerWatchScottExitNorth::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WattsonThanksTakeTM:
-    .string "铁旋：啊哈哈哈哈！\p我就知道，{PLAYER}{KUN}！\n我就知道叫你去肯定没问题！\p这是我的谢礼——\n十万伏特的招式学习器！\p来，收下它吧！$"
+	.ifndef MauvilleCity_Movement_PlayerWatchWallyExitEast1
+MauvilleCity_Movement_PlayerWatchWallyExitEast1::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_WattsonYoungTakeCharge:
-    .string "铁旋：啊哈哈哈哈！\p我最喜欢看到年轻人\n挑起重担，引领这个时代！$"
+	.ifndef MauvilleCity_Movement_PlayerWatchWallyExitEast2
+MauvilleCity_Movement_PlayerWatchWallyExitEast2::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_NurseHurtMonBackToHealth:
-    .string "你知道吗，看着宝可梦对战\n真是太棒了……\p但如果你的宝可梦受了伤，\n就得赶快帮它治疗。$"
+	.ifndef MauvilleCity_Movement_PlayerWatchWallyExitNorth1
+MauvilleCity_Movement_PlayerWatchWallyExitNorth1::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_AllSortsOfPeopleComeThrough:
-    .string "这个镇子的道路\n通向四面八方。\p因此在这里\n能见到各式各样的人。$"
+	.ifndef MauvilleCity_Movement_PlayerWatchWallyExitNorth2
+MauvilleCity_Movement_PlayerWatchWallyExitNorth2::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_RydelVeryGenerous:
-    .string "你去过风野的自行车行了吗？\p那里的主人风野\n是个很大方的人。$"
+	.ifndef MauvilleCity_Movement_ScottApproachPlayerEast
+MauvilleCity_Movement_ScottApproachPlayerEast::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_PokemonCanJumpYouOnBike:
-    .string "就算你骑着自行车，\n野生宝可梦也会跳出来袭击你。$"
+	.ifndef MauvilleCity_Movement_ScottApproachPlayerNorth
+MauvilleCity_Movement_ScottApproachPlayerNorth::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_CitySign:
-    .string "这里是紫堇市。\n“流光溢彩的欢乐城市！”$"
+	.ifndef MauvilleCity_Movement_ScottExitEast
+MauvilleCity_Movement_ScottExitEast::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_GymSign:
-    .string "紫堇市宝可梦道馆\n馆主：铁旋\l“开朗的电击大叔！”$"
+	.ifndef MauvilleCity_Movement_ScottExitNorth
+MauvilleCity_Movement_ScottExitNorth::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_BikeShopSign:
-    .string "“骑车到砂石路上去，\n晃动爱车的灵魂！”\l风野自行车店$"
+	.ifndef MauvilleCity_Movement_WallyExitEast1
+MauvilleCity_Movement_WallyExitEast1::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_GameCornerSign:
-    .string "“大家的游乐场！”\n紫堇游戏城$"
+	.ifndef MauvilleCity_Movement_WallyExitEast2
+MauvilleCity_Movement_WallyExitEast2::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_ExplainTV:
-    .string "嗨，你看电视了吗？\p最近电视台\n设立了很多新节目。\p电视太棒了，有一次我意外地\n发现我朋友上电视了。\p而且有时候电视台根本不告诉你\n你就会出现在荧屏上了。\p希望哪天我也\n能上电视，\p所以你要经常\n看电视哦。$"
+	.ifndef MauvilleCity_Movement_WallyExitNorth1
+MauvilleCity_Movement_WallyExitNorth1::
+	.byte 0
+	.endif
 
-MauvilleCity_Text_BeenCheckingOutTV:
-    .string "嗨，你看过电视了吗？$"
+	.ifndef MauvilleCity_Movement_WallyExitNorth2
+MauvilleCity_Movement_WallyExitNorth2::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Movement_WallysUncleApproachPlayerEast
+MauvilleCity_Movement_WallysUncleApproachPlayerEast::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Movement_WallysUncleApproachPlayerNorth
+MauvilleCity_Movement_WallysUncleApproachPlayerNorth::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Movement_WallysUncleExitEast1
+MauvilleCity_Movement_WallysUncleExitEast1::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Movement_WallysUncleExitEast2
+MauvilleCity_Movement_WallysUncleExitEast2::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Movement_WallysUncleExitNorth1
+MauvilleCity_Movement_WallysUncleExitNorth1::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Movement_WallysUncleExitNorth2
+MauvilleCity_Movement_WallysUncleExitNorth2::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_OnTransition
+MauvilleCity_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_AllSortsOfPeopleComeThrough
+MauvilleCity_Text_AllSortsOfPeopleComeThrough::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_BeenCheckingOutTV
+MauvilleCity_Text_BeenCheckingOutTV::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_BikeShopSign
+MauvilleCity_Text_BikeShopSign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_CitySign
+MauvilleCity_Text_CitySign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_ExplainTV
+MauvilleCity_Text_ExplainTV::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_GameCornerSign
+MauvilleCity_Text_GameCornerSign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_GymSign
+MauvilleCity_Text_GymSign::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_NurseHurtMonBackToHealth
+MauvilleCity_Text_NurseHurtMonBackToHealth::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_PokemonCanJumpYouOnBike
+MauvilleCity_Text_PokemonCanJumpYouOnBike::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_RegisteredWally
+MauvilleCity_Text_RegisteredWally::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_RydelVeryGenerous
+MauvilleCity_Text_RydelVeryGenerous::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_ScottYouDidntHoldBack
+MauvilleCity_Text_ScottYouDidntHoldBack::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_ThankYouNotEnoughToBattle
+MauvilleCity_Text_ThankYouNotEnoughToBattle::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_UncleCanYouBattleWally
+MauvilleCity_Text_UncleCanYouBattleWally::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_UncleHesTooPeppy
+MauvilleCity_Text_UncleHesTooPeppy::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_UncleNoNeedToBeDown
+MauvilleCity_Text_UncleNoNeedToBeDown::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_UncleVisitUsSometime
+MauvilleCity_Text_UncleVisitUsSometime::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_UncleYourePushingIt
+MauvilleCity_Text_UncleYourePushingIt::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyDefeat
+MauvilleCity_Text_WallyDefeat::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyHereICome
+MauvilleCity_Text_WallyHereICome::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyIllGoBackToVerdanturf
+MauvilleCity_Text_WallyIllGoBackToVerdanturf::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyMyUncleWontKnowImStrong
+MauvilleCity_Text_WallyMyUncleWontKnowImStrong::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyPleaseBattleMe
+MauvilleCity_Text_WallyPleaseBattleMe::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyPokenavCall
+MauvilleCity_Text_WallyPokenavCall::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyWantToChallengeGym
+MauvilleCity_Text_WallyWantToChallengeGym::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyWeCanBeatAnyone
+MauvilleCity_Text_WallyWeCanBeatAnyone::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WallyWillYouBattleMe
+MauvilleCity_Text_WallyWillYouBattleMe::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WattsonNeedFavorTakeKey
+MauvilleCity_Text_WattsonNeedFavorTakeKey::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WattsonThanksTakeTM
+MauvilleCity_Text_WattsonThanksTakeTM::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WattsonWontBeChallenge
+MauvilleCity_Text_WattsonWontBeChallenge::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_Text_WattsonYoungTakeCharge
+MauvilleCity_Text_WattsonYoungTakeCharge::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_AceTrainerF_EventScript
+VeilstoneCity_AceTrainerF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_AceTrainerF_EventScript_Text_0
+VeilstoneCity_AceTrainerF_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_AttackMeteorite_EventScript
+VeilstoneCity_AttackMeteorite_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_BattleGirl_EventScript
+VeilstoneCity_BattleGirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_BattleGirl_EventScript_Text_0
+VeilstoneCity_BattleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_CitySign_EventScript
+VeilstoneCity_CitySign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_CitySign_EventScript_Text_0
+VeilstoneCity_CitySign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript
+VeilstoneCity_DawnLucas_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_1
+VeilstoneCity_DawnLucas_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_12
+VeilstoneCity_DawnLucas_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_14
+VeilstoneCity_DawnLucas_EventScript_14::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_15
+VeilstoneCity_DawnLucas_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_16
+VeilstoneCity_DawnLucas_EventScript_16::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_18
+VeilstoneCity_DawnLucas_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_19
+VeilstoneCity_DawnLucas_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_20
+VeilstoneCity_DawnLucas_EventScript_20::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_22
+VeilstoneCity_DawnLucas_EventScript_22::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_23
+VeilstoneCity_DawnLucas_EventScript_23::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_24
+VeilstoneCity_DawnLucas_EventScript_24::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_25
+VeilstoneCity_DawnLucas_EventScript_25::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_27
+VeilstoneCity_DawnLucas_EventScript_27::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_28
+VeilstoneCity_DawnLucas_EventScript_28::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_29
+VeilstoneCity_DawnLucas_EventScript_29::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_3
+VeilstoneCity_DawnLucas_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_31
+VeilstoneCity_DawnLucas_EventScript_31::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_32
+VeilstoneCity_DawnLucas_EventScript_32::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_34
+VeilstoneCity_DawnLucas_EventScript_34::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_35
+VeilstoneCity_DawnLucas_EventScript_35::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_36
+VeilstoneCity_DawnLucas_EventScript_36::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_38
+VeilstoneCity_DawnLucas_EventScript_38::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_39
+VeilstoneCity_DawnLucas_EventScript_39::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_4
+VeilstoneCity_DawnLucas_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_40
+VeilstoneCity_DawnLucas_EventScript_40::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_41
+VeilstoneCity_DawnLucas_EventScript_41::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_43
+VeilstoneCity_DawnLucas_EventScript_43::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_44
+VeilstoneCity_DawnLucas_EventScript_44::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_45
+VeilstoneCity_DawnLucas_EventScript_45::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_47
+VeilstoneCity_DawnLucas_EventScript_47::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_48
+VeilstoneCity_DawnLucas_EventScript_48::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_49
+VeilstoneCity_DawnLucas_EventScript_49::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_5
+VeilstoneCity_DawnLucas_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_51
+VeilstoneCity_DawnLucas_EventScript_51::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_52
+VeilstoneCity_DawnLucas_EventScript_52::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_53
+VeilstoneCity_DawnLucas_EventScript_53::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_55
+VeilstoneCity_DawnLucas_EventScript_55::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_56
+VeilstoneCity_DawnLucas_EventScript_56::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_57
+VeilstoneCity_DawnLucas_EventScript_57::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_59
+VeilstoneCity_DawnLucas_EventScript_59::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_60
+VeilstoneCity_DawnLucas_EventScript_60::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_61
+VeilstoneCity_DawnLucas_EventScript_61::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_63
+VeilstoneCity_DawnLucas_EventScript_63::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_64
+VeilstoneCity_DawnLucas_EventScript_64::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_65
+VeilstoneCity_DawnLucas_EventScript_65::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_67
+VeilstoneCity_DawnLucas_EventScript_67::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_68
+VeilstoneCity_DawnLucas_EventScript_68::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_7
+VeilstoneCity_DawnLucas_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_8
+VeilstoneCity_DawnLucas_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_9
+VeilstoneCity_DawnLucas_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_Text_0
+VeilstoneCity_DawnLucas_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_Text_1
+VeilstoneCity_DawnLucas_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_Text_2
+VeilstoneCity_DawnLucas_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_Text_3
+VeilstoneCity_DawnLucas_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_Text_4
+VeilstoneCity_DawnLucas_EventScript_Text_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_Text_5
+VeilstoneCity_DawnLucas_EventScript_Text_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_EventScript_Text_6
+VeilstoneCity_DawnLucas_EventScript_Text_6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_DawnLucas1
+VeilstoneCity_DawnLucas_Movement_DawnLucas1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_DawnLucas2
+VeilstoneCity_DawnLucas_Movement_DawnLucas2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_DawnLucas3
+VeilstoneCity_DawnLucas_Movement_DawnLucas3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Grunt1
+VeilstoneCity_DawnLucas_Movement_Grunt1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Grunt2
+VeilstoneCity_DawnLucas_Movement_Grunt2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Looker1
+VeilstoneCity_DawnLucas_Movement_Looker1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Looker2
+VeilstoneCity_DawnLucas_Movement_Looker2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Looker3
+VeilstoneCity_DawnLucas_Movement_Looker3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Looker4
+VeilstoneCity_DawnLucas_Movement_Looker4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Player1
+VeilstoneCity_DawnLucas_Movement_Player1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Player2
+VeilstoneCity_DawnLucas_Movement_Player2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Movement_Player3
+VeilstoneCity_DawnLucas_Movement_Player3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_DawnCanYouHelpMe
+VeilstoneCity_DawnLucas_Text_DawnCanYouHelpMe::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_DawnIllWait
+VeilstoneCity_DawnLucas_Text_DawnIllWait::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_DawnImSorry
+VeilstoneCity_DawnLucas_Text_DawnImSorry::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_DawnThankYou
+VeilstoneCity_DawnLucas_Text_DawnThankYou::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_DawnYouTogetherWithMe
+VeilstoneCity_DawnLucas_Text_DawnYouTogetherWithMe::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_Grunt1Defeat
+VeilstoneCity_DawnLucas_Text_Grunt1Defeat::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_Grunt1OurPokemonAreChumps
+VeilstoneCity_DawnLucas_Text_Grunt1OurPokemonAreChumps::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_Grunt2Defeat
+VeilstoneCity_DawnLucas_Text_Grunt2Defeat::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_Grunt2ThingsAlreadyMoved
+VeilstoneCity_DawnLucas_Text_Grunt2ThingsAlreadyMoved::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_LookerTheyStealFromChild
+VeilstoneCity_DawnLucas_Text_LookerTheyStealFromChild::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_LucasIllWait
+VeilstoneCity_DawnLucas_Text_LucasIllWait::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_LucasINeedYourHelp
+VeilstoneCity_DawnLucas_Text_LucasINeedYourHelp::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_LucasOhSorry
+VeilstoneCity_DawnLucas_Text_LucasOhSorry::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_LucasThanks
+VeilstoneCity_DawnLucas_Text_LucasThanks::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_LucasYouTogetherWithMe
+VeilstoneCity_DawnLucas_Text_LucasYouTogetherWithMe::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DawnLucas_Text_WhyGalacticOutInStreet
+VeilstoneCity_DawnLucas_Text_WhyGalacticOutInStreet::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DenfeseMeteorite_EventScript
+VeilstoneCity_DenfeseMeteorite_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStoreSign_EventScript
+VeilstoneCity_DepartmentStoreSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStoreSign_EventScript_Text_0
+VeilstoneCity_DepartmentStoreSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GalacticVeilstoneBuildingSign_EventScript
+VeilstoneCity_GalacticVeilstoneBuildingSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GalacticVeilstoneBuildingSign_EventScript_Text_0
+VeilstoneCity_GalacticVeilstoneBuildingSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GalacticWarehouseSign_EventScript
+VeilstoneCity_GalacticWarehouseSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GalacticWarehouseSign_EventScript_Text_0
+VeilstoneCity_GalacticWarehouseSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCornerSign_EventScript
+VeilstoneCity_GameCornerSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCornerSign_EventScript_Text_0
+VeilstoneCity_GameCornerSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM1_EventScript
+VeilstoneCity_GruntM1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM1_EventScript_1
+VeilstoneCity_GruntM1_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM1_EventScript_2
+VeilstoneCity_GruntM1_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM1_Text_HeyYou
+VeilstoneCity_GruntM1_Text_HeyYou::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM1_Text_YouBroughtYourBuddy
+VeilstoneCity_GruntM1_Text_YouBroughtYourBuddy::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM2_EventScript
+VeilstoneCity_GruntM2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM2_EventScript_1
+VeilstoneCity_GruntM2_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM2_EventScript_2
+VeilstoneCity_GruntM2_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM2_Text_ThisIsTheAwesome
+VeilstoneCity_GruntM2_Text_ThisIsTheAwesome::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM2_Text_YoureTryingToGet
+VeilstoneCity_GruntM2_Text_YoureTryingToGet::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM3_EventScript
+VeilstoneCity_GruntM3_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GruntM3_EventScript_Text_0
+VeilstoneCity_GruntM3_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Guitarist1_EventScript
+VeilstoneCity_Guitarist1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Guitarist1_EventScript_Text_0
+VeilstoneCity_Guitarist1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Guitarist2_EventScript
+VeilstoneCity_Guitarist2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Guitarist2_EventScript_Text_0
+VeilstoneCity_Guitarist2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GymSign_EventScript
+VeilstoneCity_GymSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GymSign_EventScript_Text_0
+VeilstoneCity_GymSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_ItemFullIncense_EventScript
+VeilstoneCity_ItemFullIncense_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_ItemStarPiece_EventScript
+VeilstoneCity_ItemStarPiece_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Lady_EventScript
+VeilstoneCity_Lady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Lady_EventScript_Text_0
+VeilstoneCity_Lady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_EventScript
+VeilstoneCity_MapScript201_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_EventScript_1
+VeilstoneCity_MapScript201_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_EventScript_3
+VeilstoneCity_MapScript201_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_EventScript_4
+VeilstoneCity_MapScript201_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_Movement_DawnLucas1
+VeilstoneCity_MapScript201_Movement_DawnLucas1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_Movement_DawnLucas2
+VeilstoneCity_MapScript201_Movement_DawnLucas2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_Text_DawnGalacticTookPokedexAway
+VeilstoneCity_MapScript201_Text_DawnGalacticTookPokedexAway::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MapScript201_Text_LucasGalacticGrabbedPokedex
+VeilstoneCity_MapScript201_Text_LucasGalacticGrabbedPokedex::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MetronomeStyleShopSign_EventScript
+VeilstoneCity_MetronomeStyleShopSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MetronomeStyleShopSign_EventScript_Text_0
+VeilstoneCity_MetronomeStyleShopSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MiddleMan_EventScript
+VeilstoneCity_MiddleMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_MiddleMan_EventScript_Text_0
+VeilstoneCity_MiddleMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_NormalMeteorite_EventScript
+VeilstoneCity_NormalMeteorite_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_NormalMeteorite_EventScript_Text_0
+VeilstoneCity_NormalMeteorite_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_OnTransition
+VeilstoneCity_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_OnTransition_1
+VeilstoneCity_OnTransition_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_OnTransition_2
+VeilstoneCity_OnTransition_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_ParasolLady_EventScript
+VeilstoneCity_ParasolLady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_ParasolLady_EventScript_Text_0
+VeilstoneCity_ParasolLady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchangeSign_EventScript
+VeilstoneCity_PrizeExchangeSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchangeSign_EventScript_Text_0
+VeilstoneCity_PrizeExchangeSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck1_EventScript
+VeilstoneCity_Roughneck1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck1_EventScript_Text_0
+VeilstoneCity_Roughneck1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck2_EventScript
+VeilstoneCity_Roughneck2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck2_EventScript_1
+VeilstoneCity_Roughneck2_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck2_EventScript_4
+VeilstoneCity_Roughneck2_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck2_EventScript_5
+VeilstoneCity_Roughneck2_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck2_EventScript_Text_0
+VeilstoneCity_Roughneck2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Roughneck2_EventScript_Text_1
+VeilstoneCity_Roughneck2_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_RouteSign_EventScript
+VeilstoneCity_RouteSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_RouteSign_EventScript_Text_0
+VeilstoneCity_RouteSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_SpeedMeteorite_EventScript
+VeilstoneCity_SpeedMeteorite_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript
+VeilstoneCity_Trap1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_1
+VeilstoneCity_Trap1_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_10
+VeilstoneCity_Trap1_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_11
+VeilstoneCity_Trap1_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_13
+VeilstoneCity_Trap1_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_14
+VeilstoneCity_Trap1_EventScript_14::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_15
+VeilstoneCity_Trap1_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_17
+VeilstoneCity_Trap1_EventScript_17::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_18
+VeilstoneCity_Trap1_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_20
+VeilstoneCity_Trap1_EventScript_20::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_21
+VeilstoneCity_Trap1_EventScript_21::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_22
+VeilstoneCity_Trap1_EventScript_22::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_24
+VeilstoneCity_Trap1_EventScript_24::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_25
+VeilstoneCity_Trap1_EventScript_25::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_26
+VeilstoneCity_Trap1_EventScript_26::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_27
+VeilstoneCity_Trap1_EventScript_27::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_29
+VeilstoneCity_Trap1_EventScript_29::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_3
+VeilstoneCity_Trap1_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_30
+VeilstoneCity_Trap1_EventScript_30::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_31
+VeilstoneCity_Trap1_EventScript_31::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_32
+VeilstoneCity_Trap1_EventScript_32::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_33
+VeilstoneCity_Trap1_EventScript_33::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_35
+VeilstoneCity_Trap1_EventScript_35::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_36
+VeilstoneCity_Trap1_EventScript_36::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_37
+VeilstoneCity_Trap1_EventScript_37::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_39
+VeilstoneCity_Trap1_EventScript_39::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_4
+VeilstoneCity_Trap1_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_40
+VeilstoneCity_Trap1_EventScript_40::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_41
+VeilstoneCity_Trap1_EventScript_41::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_43
+VeilstoneCity_Trap1_EventScript_43::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_44
+VeilstoneCity_Trap1_EventScript_44::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_5
+VeilstoneCity_Trap1_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_7
+VeilstoneCity_Trap1_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_8
+VeilstoneCity_Trap1_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_EventScript_9
+VeilstoneCity_Trap1_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Camera1
+VeilstoneCity_Trap1_Movement_Camera1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Camera2
+VeilstoneCity_Trap1_Movement_Camera2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_DawnLucas1
+VeilstoneCity_Trap1_Movement_DawnLucas1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_DawnLucas2
+VeilstoneCity_Trap1_Movement_DawnLucas2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_DawnLucas3
+VeilstoneCity_Trap1_Movement_DawnLucas3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_DawnLucas4
+VeilstoneCity_Trap1_Movement_DawnLucas4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_DawnLucas5
+VeilstoneCity_Trap1_Movement_DawnLucas5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_DawnLucas6
+VeilstoneCity_Trap1_Movement_DawnLucas6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Player1
+VeilstoneCity_Trap1_Movement_Player1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Player2
+VeilstoneCity_Trap1_Movement_Player2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Wake1
+VeilstoneCity_Trap1_Movement_Wake1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Wake2
+VeilstoneCity_Trap1_Movement_Wake2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Wake3
+VeilstoneCity_Trap1_Movement_Wake3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Wake4
+VeilstoneCity_Trap1_Movement_Wake4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Wake5
+VeilstoneCity_Trap1_Movement_Wake5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Movement_Wake6
+VeilstoneCity_Trap1_Movement_Wake6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_DawnDefeat
+VeilstoneCity_Trap1_Text_DawnDefeat::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_DawnGoodLuck
+VeilstoneCity_Trap1_Text_DawnGoodLuck::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_DawnIntro
+VeilstoneCity_Trap1_Text_DawnIntro::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_DawnTrustWithPokemon
+VeilstoneCity_Trap1_Text_DawnTrustWithPokemon::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_LucasDefeat
+VeilstoneCity_Trap1_Text_LucasDefeat::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_LucasGoodLuck
+VeilstoneCity_Trap1_Text_LucasGoodLuck::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_LucasIntro
+VeilstoneCity_Trap1_Text_LucasIntro::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_LucasTrustWithPokemon
+VeilstoneCity_Trap1_Text_LucasTrustWithPokemon::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_Slience
+VeilstoneCity_Trap1_Text_Slience::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_WakeDudeAndLady
+VeilstoneCity_Trap1_Text_WakeDudeAndLady::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Text_WakeTheRingIsMySea
+VeilstoneCity_Trap1_Text_WakeTheRingIsMySea::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Trigger1
+VeilstoneCity_Trap1_Trigger1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Trigger2
+VeilstoneCity_Trap1_Trigger2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Trigger3
+VeilstoneCity_Trap1_Trigger3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap1_Trigger4
+VeilstoneCity_Trap1_Trigger4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap2_EventScript
+VeilstoneCity_Trap2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap2_Movement_GruntM1
+VeilstoneCity_Trap2_Movement_GruntM1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap2_Movement_GruntM2
+VeilstoneCity_Trap2_Movement_GruntM2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap2_Movement_Player
+VeilstoneCity_Trap2_Movement_Player::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_Trap2_Text_HeyYou
+VeilstoneCity_Trap2_Text_HeyYou::
+	.byte 0
+	.endif

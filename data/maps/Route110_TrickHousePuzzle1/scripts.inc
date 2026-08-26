@@ -1,68 +1,91 @@
-Route110_TrickHousePuzzle1_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, Route110_TrickHousePuzzle1_OnLoad
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route110_TrickHousePuzzle1_OnLoad:
-	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_1_STATE, 2, Route110_TrickHousePuzzle1_EventScript_OpenDoor
-	end
-
-Route110_TrickHousePuzzle1_EventScript_OpenDoor::
-	setmetatile 13, 1, METATILE_TrickHousePuzzle_Stairs_Down, FALSE
-	end
-
-Route110_TrickHousePuzzle1_EventScript_Scroll::
-	lockall
-	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_1_STATE, 0, Route110_TrickHousePuzzle1_EventScript_FoundScroll
-	goto Route110_TrickHousePuzzle_EventScript_ReadScrollAgain
-	end
-
-Route110_TrickHousePuzzle1_EventScript_FoundScroll::
-	setvar VAR_TRICK_HOUSE_PUZZLE_1_STATE, 1
-	goto Route110_TrickHousePuzzle_EventScript_FoundScroll
-	end
-
-Route110_TrickHousePuzzle1_EventScript_Sally::
-	trainerbattle_single TRAINER_SALLY, Route110_TrickHousePuzzle1_Text_SallyIntro, Route110_TrickHousePuzzle1_Text_SallyDefeat
-	msgbox Route110_TrickHousePuzzle1_Text_SallyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route110_TrickHousePuzzle1_EventScript_Eddie
 Route110_TrickHousePuzzle1_EventScript_Eddie::
-	trainerbattle_single TRAINER_EDDIE, Route110_TrickHousePuzzle1_Text_EddieIntro, Route110_TrickHousePuzzle1_Text_EddieDefeat
-	msgbox Route110_TrickHousePuzzle1_Text_EddiePostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route110_TrickHousePuzzle1_EventScript_FoundScroll
+Route110_TrickHousePuzzle1_EventScript_FoundScroll::
+	.byte 0
+	.endif
+
+	.ifndef Route110_TrickHousePuzzle1_EventScript_OpenDoor
+Route110_TrickHousePuzzle1_EventScript_OpenDoor::
+	.byte 0
+	.endif
+
+	.ifndef Route110_TrickHousePuzzle1_EventScript_Robin
 Route110_TrickHousePuzzle1_EventScript_Robin::
-	trainerbattle_single TRAINER_ROBIN, Route110_TrickHousePuzzle1_Text_RobinIntro, Route110_TrickHousePuzzle1_Text_RobinDefeat
-	msgbox Route110_TrickHousePuzzle1_Text_RobinPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened:
-    .string "{PLAYER}在门上写下\n密码。\p“戏法大王是传说般的人”\n…… …… …… ……\p锁“咔嗒”一声开了！$"
+	.ifndef Route110_TrickHousePuzzle1_EventScript_Sally
+Route110_TrickHousePuzzle1_EventScript_Sally::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_SallyIntro:
-    .string "我要用刚刚学会的居合劈\n砍出一条路！$"
+	.ifndef Route110_TrickHousePuzzle1_EventScript_Scroll
+Route110_TrickHousePuzzle1_EventScript_Scroll::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_SallyDefeat:
-    .string "你这么认真干什么？$"
+	.ifndef Route110_TrickHousePuzzle1_MapScripts
+Route110_TrickHousePuzzle1_MapScripts::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_SallyPostBattle:
-    .string "对砍树我永远\n不会厌烦！$"
+	.ifndef Route110_TrickHousePuzzle1_OnLoad
+Route110_TrickHousePuzzle1_OnLoad::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_EddieIntro:
-    .string "我只是偶然地走进了\n这间奇怪的房屋……$"
+	.ifndef Route110_TrickHousePuzzle1_Text_EddieDefeat
+Route110_TrickHousePuzzle1_Text_EddieDefeat::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_EddieDefeat:
-    .string "我输了……$"
+	.ifndef Route110_TrickHousePuzzle1_Text_EddieIntro
+Route110_TrickHousePuzzle1_Text_EddieIntro::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_EddiePostBattle:
-    .string "我迷路了，我输了对战，\n现在我越来越伤心……\l我出不去了……$"
+	.ifndef Route110_TrickHousePuzzle1_Text_EddiePostBattle
+Route110_TrickHousePuzzle1_Text_EddiePostBattle::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_RobinIntro:
-    .string "戏法大王究竟是谁？$"
+	.ifndef Route110_TrickHousePuzzle1_Text_RobinDefeat
+Route110_TrickHousePuzzle1_Text_RobinDefeat::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_RobinDefeat:
-    .string "在我出神的时候，我输掉了！$"
+	.ifndef Route110_TrickHousePuzzle1_Text_RobinIntro
+Route110_TrickHousePuzzle1_Text_RobinIntro::
+	.byte 0
+	.endif
 
-Route110_TrickHousePuzzle1_Text_RobinPostBattle:
-    .string "你真强！\n你究竟是谁？$"
+	.ifndef Route110_TrickHousePuzzle1_Text_RobinPostBattle
+Route110_TrickHousePuzzle1_Text_RobinPostBattle::
+	.byte 0
+	.endif
 
+	.ifndef Route110_TrickHousePuzzle1_Text_SallyDefeat
+Route110_TrickHousePuzzle1_Text_SallyDefeat::
+	.byte 0
+	.endif
+
+	.ifndef Route110_TrickHousePuzzle1_Text_SallyIntro
+Route110_TrickHousePuzzle1_Text_SallyIntro::
+	.byte 0
+	.endif
+
+	.ifndef Route110_TrickHousePuzzle1_Text_SallyPostBattle
+Route110_TrickHousePuzzle1_Text_SallyPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened
+Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened::
+	.byte 0
+	.endif

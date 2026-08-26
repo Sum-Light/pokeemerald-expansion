@@ -1,33 +1,36 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef AbandonedShip_CaptainsOffice_EventScript_CanYouDeliverScanner
+AbandonedShip_CaptainsOffice_EventScript_CanYouDeliverScanner::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_CaptainsOffice_EventScript_CaptSternAide
+AbandonedShip_CaptainsOffice_EventScript_CaptSternAide::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_CaptainsOffice_EventScript_ThisIsSSCactus
+AbandonedShip_CaptainsOffice_EventScript_ThisIsSSCactus::
+	.byte 0
+	.endif
+
+	.ifndef AbandonedShip_CaptainsOffice_MapScripts
 AbandonedShip_CaptainsOffice_MapScripts::
 	.byte 0
+	.endif
 
-AbandonedShip_CaptainsOffice_EventScript_CaptSternAide::
-	lock
-	faceplayer
-	goto_if_set FLAG_EXCHANGED_SCANNER, AbandonedShip_CaptainsOffice_EventScript_ThisIsSSCactus
-	checkitem ITEM_SCANNER
-	goto_if_eq VAR_RESULT, TRUE, AbandonedShip_CaptainsOffice_EventScript_CanYouDeliverScanner
-	goto_if_set FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER, AbandonedShip_CaptainsOffice_EventScript_ThisIsSSCactus
-	msgbox AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner
+AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner::
+	.byte 0
+	.endif
 
-AbandonedShip_CaptainsOffice_EventScript_CanYouDeliverScanner::
-	msgbox AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner
+AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner::
+	.byte 0
+	.endif
 
-AbandonedShip_CaptainsOffice_EventScript_ThisIsSSCactus::
-	msgbox AbandonedShip_CaptainsOffice_Text_ThisIsSSCactus, MSGBOX_DEFAULT
-	release
-	end
-
-AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner:
-    .string "我代表楠木馆长\n对这艘船进行调查，\p他还让我找一个探测器，\n但目前为止还没有找到……$"
-
-AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner:
-    .string "哦！那就是探测器！\p听着，你能不能替我把它\n送给楠木馆长？\p我还要对这艘船\n继续进行一些调查。$"
-
-AbandonedShip_CaptainsOffice_Text_ThisIsSSCactus:
-    .string "这艘船叫仙人掌号。\n它似乎有些年头了。$"
-
+	.ifndef AbandonedShip_CaptainsOffice_Text_ThisIsSSCactus
+AbandonedShip_CaptainsOffice_Text_ThisIsSSCactus::
+	.byte 0
+	.endif

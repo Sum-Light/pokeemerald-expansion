@@ -4,6 +4,934 @@
 #include "constants/global.h"
 #include "constants/map_event_ids.h"
 
+#ifndef LOCALID_PLAYERS_HOUSE_1F_MOM
+#define LOCALID_PLAYERS_HOUSE_1F_MOM 1
+#endif
+
+#define OBJ_EVENT_GFX_BRENDAN_NORMAL               0
+#define OBJ_EVENT_GFX_BRENDAN_MACH_BIKE            1
+#define OBJ_EVENT_GFX_BRENDAN_SURFING              2
+#define OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE           3
+#define OBJ_EVENT_GFX_QUINTY_PLUMP                 4
+#define OBJ_EVENT_GFX_NINJA_BOY                    5
+#define OBJ_EVENT_GFX_TWIN                         6
+#define OBJ_EVENT_GFX_BOY_1                        7
+#define OBJ_EVENT_GFX_GIRL_1                       8
+#define OBJ_EVENT_GFX_BOY_2                        9
+#define OBJ_EVENT_GFX_GIRL_2                      10
+#define OBJ_EVENT_GFX_LITTLE_BOY                  11
+#define OBJ_EVENT_GFX_LITTLE_GIRL                 12
+#define OBJ_EVENT_GFX_BOY_3                       13
+#define OBJ_EVENT_GFX_GIRL_3                      14
+#define OBJ_EVENT_GFX_RICH_BOY                    15
+#define OBJ_EVENT_GFX_WOMAN_1                     16
+#define OBJ_EVENT_GFX_FAT_MAN                     17
+#define OBJ_EVENT_GFX_POKEFAN_F                   18
+#define OBJ_EVENT_GFX_MAN_1                       19
+#define OBJ_EVENT_GFX_WOMAN_2                     20
+#define OBJ_EVENT_GFX_EXPERT_M                    21
+#define OBJ_EVENT_GFX_EXPERT_F                    22
+#define OBJ_EVENT_GFX_MAN_2                       23
+#define OBJ_EVENT_GFX_WOMAN_3                     24
+#define OBJ_EVENT_GFX_POKEFAN_M                   25
+#define OBJ_EVENT_GFX_WOMAN_4                     26
+#define OBJ_EVENT_GFX_COOK                        27
+#define OBJ_EVENT_GFX_LINK_RECEPTIONIST           28
+#define OBJ_EVENT_GFX_OLD_MAN                     29
+#define OBJ_EVENT_GFX_OLD_WOMAN                   30
+#define OBJ_EVENT_GFX_CAMPER                      31
+#define OBJ_EVENT_GFX_PICNICKER                   32
+#define OBJ_EVENT_GFX_MAN_3                       33
+#define OBJ_EVENT_GFX_WOMAN_5                     34
+#define OBJ_EVENT_GFX_YOUNGSTER                   35
+#define OBJ_EVENT_GFX_BUG_CATCHER                 36
+#define OBJ_EVENT_GFX_PSYCHIC_M                   37
+#define OBJ_EVENT_GFX_SCHOOL_KID_M                38
+#define OBJ_EVENT_GFX_MANIAC                      39
+#define OBJ_EVENT_GFX_HEX_MANIAC                  40
+#define OBJ_EVENT_GFX_RAYQUAZA_STILL              41
+#define OBJ_EVENT_GFX_SWIMMER_M                   42
+#define OBJ_EVENT_GFX_SWIMMER_F                   43
+#define OBJ_EVENT_GFX_BLACK_BELT                  44
+#define OBJ_EVENT_GFX_BEAUTY                      45
+#define OBJ_EVENT_GFX_SCIENTIST_1                 46
+#define OBJ_EVENT_GFX_LASS                        47
+#define OBJ_EVENT_GFX_GENTLEMAN                   48
+#define OBJ_EVENT_GFX_SAILOR                      49
+#define OBJ_EVENT_GFX_FISHERMAN                   50
+#define OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M        51
+#define OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F        52
+#define OBJ_EVENT_GFX_TUBER_F                     53
+#define OBJ_EVENT_GFX_TUBER_M                     54
+#define OBJ_EVENT_GFX_HIKER                       55
+#define OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M        56
+#define OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F        57
+#define OBJ_EVENT_GFX_NURSE                       58
+#define OBJ_EVENT_GFX_ITEM_BALL                   59
+#define OBJ_EVENT_GFX_BERRY_TREE                  60
+#define OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES     61
+#define OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES      62
+#define OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE           63
+#define OBJ_EVENT_GFX_PROF_BIRCH                  64
+#define OBJ_EVENT_GFX_MAN_4                       65
+#define OBJ_EVENT_GFX_MAN_5                       66
+#define OBJ_EVENT_GFX_REPORTER_M                  67
+#define OBJ_EVENT_GFX_REPORTER_F                  68
+#define OBJ_EVENT_GFX_BARD                        69
+#define OBJ_EVENT_GFX_ANABEL                      70
+#define OBJ_EVENT_GFX_TUCKER                      71
+#define OBJ_EVENT_GFX_GRETA                       72
+#define OBJ_EVENT_GFX_SPENSER                     73
+#define OBJ_EVENT_GFX_NOLAND                      74
+#define OBJ_EVENT_GFX_LUCY                        75
+#define OBJ_EVENT_GFX_UNUSED_NATU_DOLL            76
+#define OBJ_EVENT_GFX_UNUSED_MAGNEMITE_DOLL       77
+#define OBJ_EVENT_GFX_UNUSED_SQUIRTLE_DOLL        78
+#define OBJ_EVENT_GFX_UNUSED_WOOPER_DOLL          79
+#define OBJ_EVENT_GFX_UNUSED_PIKACHU_DOLL         80
+#define OBJ_EVENT_GFX_UNUSED_PORYGON2_DOLL        81
+#define OBJ_EVENT_GFX_CUTTABLE_TREE               82
+#define OBJ_EVENT_GFX_MART_EMPLOYEE               83
+#define OBJ_EVENT_GFX_ROOFTOP_SALE_WOMAN          84
+#define OBJ_EVENT_GFX_TEALA                       85
+#define OBJ_EVENT_GFX_BREAKABLE_ROCK              86
+#define OBJ_EVENT_GFX_PUSHABLE_BOULDER            87
+#define OBJ_EVENT_GFX_MR_BRINEYS_BOAT             88
+#define OBJ_EVENT_GFX_MAY_NORMAL                  89
+#define OBJ_EVENT_GFX_MAY_MACH_BIKE               90
+#define OBJ_EVENT_GFX_MAY_ACRO_BIKE               91
+#define OBJ_EVENT_GFX_MAY_SURFING                 92
+#define OBJ_EVENT_GFX_MAY_FIELD_MOVE              93
+#define OBJ_EVENT_GFX_TRUCK                       94
+#define OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX       95
+#define OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY        96
+#define OBJ_EVENT_GFX_BIRCHS_BAG                  97
+#define OBJ_EVENT_GFX_ZIGZAGOON_1                 98
+#define OBJ_EVENT_GFX_ARTIST                      99
+#define OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL       100
+#define OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE    101
+#define OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE    102
+#define OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING      103
+#define OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE   104
+#define OBJ_EVENT_GFX_RIVAL_MAY_NORMAL           105
+#define OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE        106
+#define OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE        107
+#define OBJ_EVENT_GFX_RIVAL_MAY_SURFING          108
+#define OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE       109
+#define OBJ_EVENT_GFX_CAMERAMAN                  110
+#define OBJ_EVENT_GFX_BRENDAN_UNDERWATER         111
+#define OBJ_EVENT_GFX_MAY_UNDERWATER             112
+#define OBJ_EVENT_GFX_MOVING_BOX                 113
+#define OBJ_EVENT_GFX_CABLE_CAR                  114
+#define OBJ_EVENT_GFX_SCIENTIST_2                115
+#define OBJ_EVENT_GFX_DEVON_EMPLOYEE             116
+#define OBJ_EVENT_GFX_AQUA_MEMBER_M              117
+#define OBJ_EVENT_GFX_AQUA_MEMBER_F              118
+#define OBJ_EVENT_GFX_MAGMA_MEMBER_M             119
+#define OBJ_EVENT_GFX_MAGMA_MEMBER_F             120
+#define OBJ_EVENT_GFX_SIDNEY                     121
+#define OBJ_EVENT_GFX_PHOEBE                     122
+#define OBJ_EVENT_GFX_GLACIA                     123
+#define OBJ_EVENT_GFX_DRAKE                      124
+#define OBJ_EVENT_GFX_ROXANNE                    125
+#define OBJ_EVENT_GFX_BRAWLY                     126
+#define OBJ_EVENT_GFX_WATTSON                    127
+#define OBJ_EVENT_GFX_FLANNERY                   128
+#define OBJ_EVENT_GFX_NORMAN                     129
+#define OBJ_EVENT_GFX_WINONA                     130
+#define OBJ_EVENT_GFX_LIZA                       131
+#define OBJ_EVENT_GFX_TATE                       132
+#define OBJ_EVENT_GFX_WALLACE                    133
+#define OBJ_EVENT_GFX_STEVEN                     134
+#define OBJ_EVENT_GFX_WALLY                      135
+#define OBJ_EVENT_GFX_LITTLE_BOY_3               136
+#define OBJ_EVENT_GFX_BRENDAN_FISHING            137
+#define OBJ_EVENT_GFX_MAY_FISHING                138
+#define OBJ_EVENT_GFX_HOT_SPRINGS_OLD_WOMAN      139
+#define OBJ_EVENT_GFX_SS_TIDAL                   140
+#define OBJ_EVENT_GFX_SUBMARINE_SHADOW           141
+#define OBJ_EVENT_GFX_PICHU_DOLL                 142
+#define OBJ_EVENT_GFX_PIKACHU_DOLL               143
+#define OBJ_EVENT_GFX_MARILL_DOLL                144
+#define OBJ_EVENT_GFX_TOGEPI_DOLL                145
+#define OBJ_EVENT_GFX_CYNDAQUIL_DOLL             146
+#define OBJ_EVENT_GFX_CHIKORITA_DOLL             147
+#define OBJ_EVENT_GFX_TOTODILE_DOLL              148
+#define OBJ_EVENT_GFX_JIGGLYPUFF_DOLL            149
+#define OBJ_EVENT_GFX_MEOWTH_DOLL                150
+#define OBJ_EVENT_GFX_CLEFAIRY_DOLL              151
+#define OBJ_EVENT_GFX_DITTO_DOLL                 152
+#define OBJ_EVENT_GFX_SMOOCHUM_DOLL              153
+#define OBJ_EVENT_GFX_TREECKO_DOLL               154
+#define OBJ_EVENT_GFX_TORCHIC_DOLL               155
+#define OBJ_EVENT_GFX_MUDKIP_DOLL                156
+#define OBJ_EVENT_GFX_DUSKULL_DOLL               157
+#define OBJ_EVENT_GFX_WYNAUT_DOLL                158
+#define OBJ_EVENT_GFX_BALTOY_DOLL                159
+#define OBJ_EVENT_GFX_KECLEON_DOLL               160
+#define OBJ_EVENT_GFX_AZURILL_DOLL               161
+#define OBJ_EVENT_GFX_SKITTY_DOLL                162
+#define OBJ_EVENT_GFX_SWABLU_DOLL                163
+#define OBJ_EVENT_GFX_GULPIN_DOLL                164
+#define OBJ_EVENT_GFX_LOTAD_DOLL                 165
+#define OBJ_EVENT_GFX_SEEDOT_DOLL                166
+#define OBJ_EVENT_GFX_PIKA_CUSHION               167
+#define OBJ_EVENT_GFX_ROUND_CUSHION              168
+#define OBJ_EVENT_GFX_KISS_CUSHION               169
+#define OBJ_EVENT_GFX_ZIGZAG_CUSHION             170
+#define OBJ_EVENT_GFX_SPIN_CUSHION               171
+#define OBJ_EVENT_GFX_DIAMOND_CUSHION            172
+#define OBJ_EVENT_GFX_BALL_CUSHION               173
+#define OBJ_EVENT_GFX_GRASS_CUSHION              174
+#define OBJ_EVENT_GFX_FIRE_CUSHION               175
+#define OBJ_EVENT_GFX_WATER_CUSHION              176
+#define OBJ_EVENT_GFX_BIG_SNORLAX_DOLL           177
+#define OBJ_EVENT_GFX_BIG_RHYDON_DOLL            178
+#define OBJ_EVENT_GFX_BIG_LAPRAS_DOLL            179
+#define OBJ_EVENT_GFX_BIG_VENUSAUR_DOLL          180
+#define OBJ_EVENT_GFX_BIG_CHARIZARD_DOLL         181
+#define OBJ_EVENT_GFX_BIG_BLASTOISE_DOLL         182
+#define OBJ_EVENT_GFX_BIG_WAILMER_DOLL           183
+#define OBJ_EVENT_GFX_BIG_REGIROCK_DOLL          184
+#define OBJ_EVENT_GFX_BIG_REGICE_DOLL            185
+#define OBJ_EVENT_GFX_BIG_REGISTEEL_DOLL         186
+#define OBJ_EVENT_GFX_LATIAS                     187
+#define OBJ_EVENT_GFX_LATIOS                     188
+#define OBJ_EVENT_GFX_GAMEBOY_KID                189
+#define OBJ_EVENT_GFX_CONTEST_JUDGE              190
+#define OBJ_EVENT_GFX_BRENDAN_WATERING           191
+#define OBJ_EVENT_GFX_MAY_WATERING               192
+#define OBJ_EVENT_GFX_BRENDAN_DECORATING         193
+#define OBJ_EVENT_GFX_MAY_DECORATING             194
+#define OBJ_EVENT_GFX_ARCHIE                     195
+#define OBJ_EVENT_GFX_MAXIE                      196
+#define OBJ_EVENT_GFX_KYOGRE_FRONT               197
+#define OBJ_EVENT_GFX_GROUDON_FRONT              198
+#define OBJ_EVENT_GFX_FOSSIL                     199
+#define OBJ_EVENT_GFX_REGIROCK                   200
+#define OBJ_EVENT_GFX_REGICE                     201
+#define OBJ_EVENT_GFX_REGISTEEL                  202
+#define OBJ_EVENT_GFX_SKITTY                     203
+#define OBJ_EVENT_GFX_KECLEON                    204
+#define OBJ_EVENT_GFX_KYOGRE_ASLEEP              205
+#define OBJ_EVENT_GFX_GROUDON_ASLEEP             206
+#define OBJ_EVENT_GFX_RAYQUAZA                   207
+#define OBJ_EVENT_GFX_ZIGZAGOON_2                208
+#define OBJ_EVENT_GFX_PIKACHU                    209
+#define OBJ_EVENT_GFX_AZUMARILL                  210
+#define OBJ_EVENT_GFX_WINGULL                    211
+#define OBJ_EVENT_GFX_KECLEON_BRIDGE_SHADOW      212
+#define OBJ_EVENT_GFX_TUBER_M_SWIMMING           213
+#define OBJ_EVENT_GFX_AZURILL                    214
+#define OBJ_EVENT_GFX_MOM                        215
+#define OBJ_EVENT_GFX_LINK_BRENDAN               216
+#define OBJ_EVENT_GFX_LINK_MAY                   217
+#define OBJ_EVENT_GFX_JUAN                       218
+#define OBJ_EVENT_GFX_SCOTT                      219
+#define OBJ_EVENT_GFX_POOCHYENA                  220
+#define OBJ_EVENT_GFX_KYOGRE_SIDE                221
+#define OBJ_EVENT_GFX_GROUDON_SIDE               222
+#define OBJ_EVENT_GFX_MYSTERY_GIFT_MAN           223
+#define OBJ_EVENT_GFX_TRICK_HOUSE_STATUE         224
+#define OBJ_EVENT_GFX_KIRLIA                     225
+#define OBJ_EVENT_GFX_DUSCLOPS                   226
+#define OBJ_EVENT_GFX_UNION_ROOM_NURSE           227
+#define OBJ_EVENT_GFX_SUDOWOODO                  228
+#define OBJ_EVENT_GFX_MEW                        229
+#define OBJ_EVENT_GFX_RED                        230
+#define OBJ_EVENT_GFX_LEAF                       231
+#define OBJ_EVENT_GFX_DEOXYS                     232
+#define OBJ_EVENT_GFX_DEOXYS_TRIANGLE            233
+#define OBJ_EVENT_GFX_BRANDON                    234
+#define OBJ_EVENT_GFX_LINK_RS_BRENDAN            235
+#define OBJ_EVENT_GFX_LINK_RS_MAY                236
+#define OBJ_EVENT_GFX_LUGIA                      237
+#define OBJ_EVENT_GFX_HOOH                       238
+
+// 人物行走图部分(明辉)
+#define OBJ_EVENT_GFX_PLAYER_START          OBJ_EVENT_GFX_HOOH  // 起始值是238
+#define OBJ_EVENT_GFX_LUCAS_NORMAL          (OBJ_EVENT_GFX_PLAYER_START + 1)
+#define OBJ_EVENT_GFX_LUCAS_FIELD_MOVE      (OBJ_EVENT_GFX_PLAYER_START + 2)
+#define OBJ_EVENT_GFX_LUCAS_SURFING         (OBJ_EVENT_GFX_PLAYER_START + 3)
+#define OBJ_EVENT_GFX_LUCAS_MACH_BIKE       (OBJ_EVENT_GFX_PLAYER_START + 4)
+#define OBJ_EVENT_GFX_LUCAS_ACRO_BIKE       (OBJ_EVENT_GFX_PLAYER_START + 5)
+#define OBJ_EVENT_GFX_LUCAS_FISHING         (OBJ_EVENT_GFX_PLAYER_START + 6)
+#define OBJ_EVENT_GFX_LUCAS_WATERING        (OBJ_EVENT_GFX_PLAYER_START + 7)
+#define OBJ_EVENT_GFX_LUCAS_DECORATING      (OBJ_EVENT_GFX_PLAYER_START + 8)
+
+// 人物行走图部分(小光)
+#define OBJ_EVENT_GFX_DAWN_NORMAL           (OBJ_EVENT_GFX_PLAYER_START + 9)
+#define OBJ_EVENT_GFX_DAWN_FIELD_MOVE       (OBJ_EVENT_GFX_PLAYER_START + 10)
+#define OBJ_EVENT_GFX_DAWN_SURFING          (OBJ_EVENT_GFX_PLAYER_START + 11)
+#define OBJ_EVENT_GFX_DAWN_MACH_BIKE        (OBJ_EVENT_GFX_PLAYER_START + 12)
+#define OBJ_EVENT_GFX_DAWN_ACRO_BIKE        (OBJ_EVENT_GFX_PLAYER_START + 13)
+#define OBJ_EVENT_GFX_DAWN_FISHING          (OBJ_EVENT_GFX_PLAYER_START + 14)
+#define OBJ_EVENT_GFX_DAWN_WATERING         (OBJ_EVENT_GFX_PLAYER_START + 15)
+#define OBJ_EVENT_GFX_DAWN_DECORATING       (OBJ_EVENT_GFX_PLAYER_START + 16)
+
+// 人物行走图部分(常规对话角色)
+#define OBJ_EVENT_GFX_PEOPLE_START          OBJ_EVENT_GFX_DAWN_DECORATING  // 起始值是254
+#define OBJ_EVENT_GFX_NEW_ATTENDANT_1       (OBJ_EVENT_GFX_PEOPLE_START + 1)
+#define OBJ_EVENT_GFX_NEW_ATTENDANT_2       (OBJ_EVENT_GFX_PEOPLE_START + 2)
+#define OBJ_EVENT_GFX_NEW_ATTENDANT_3       (OBJ_EVENT_GFX_PEOPLE_START + 3)
+#define OBJ_EVENT_GFX_NEW_ATTENDANT_4       (OBJ_EVENT_GFX_PEOPLE_START + 4)
+#define OBJ_EVENT_GFX_NEW_ATTENDANT_5_F     (OBJ_EVENT_GFX_PEOPLE_START + 5)
+#define OBJ_EVENT_GFX_NEW_ATTENDANT_5_M     (OBJ_EVENT_GFX_PEOPLE_START + 6)
+#define OBJ_EVENT_GFX_NEW_ATTENDANT_6       (OBJ_EVENT_GFX_PEOPLE_START + 7)
+#define OBJ_EVENT_GFX_NEW_BABY              (OBJ_EVENT_GFX_PEOPLE_START + 8)
+#define OBJ_EVENT_GFX_NEW_BOSS              (OBJ_EVENT_GFX_PEOPLE_START + 9)
+#define OBJ_EVENT_GFX_NEW_DELIVERY_MAN_1    (OBJ_EVENT_GFX_PEOPLE_START + 10)
+#define OBJ_EVENT_GFX_NEW_DELIVERY_MAN_2    (OBJ_EVENT_GFX_PEOPLE_START + 11)
+#define OBJ_EVENT_GFX_NEW_DELIVERY_MAN_3    (OBJ_EVENT_GFX_PEOPLE_START + 12)
+#define OBJ_EVENT_GFX_NEW_FAT_MAN           (OBJ_EVENT_GFX_PEOPLE_START + 13)
+#define OBJ_EVENT_GFX_NEW_MADAME_PURPLE     (OBJ_EVENT_GFX_PEOPLE_START + 14)
+#define OBJ_EVENT_GFX_NEW_MAN               (OBJ_EVENT_GFX_PEOPLE_START + 15)
+#define OBJ_EVENT_GFX_NEW_MAN_SNOW          (OBJ_EVENT_GFX_PEOPLE_START + 16)
+#define OBJ_EVENT_GFX_NEW_MART_CLERK_F      (OBJ_EVENT_GFX_PEOPLE_START + 17)
+#define OBJ_EVENT_GFX_NEW_MART_CLERK_M      (OBJ_EVENT_GFX_PEOPLE_START + 18)
+#define OBJ_EVENT_GFX_NEW_MIDDLE_MAN        (OBJ_EVENT_GFX_PEOPLE_START + 19)
+#define OBJ_EVENT_GFX_NEW_MIDDLE_WOMAN      (OBJ_EVENT_GFX_PEOPLE_START + 20)
+#define OBJ_EVENT_GFX_NEW_NDS_KID           (OBJ_EVENT_GFX_PEOPLE_START + 21)
+#define OBJ_EVENT_GFX_NEW_NURSE_1           (OBJ_EVENT_GFX_PEOPLE_START + 22)
+#define OBJ_EVENT_GFX_NEW_NURSE_2           (OBJ_EVENT_GFX_PEOPLE_START + 23)
+#define OBJ_EVENT_GFX_NEW_NURSE_3           (OBJ_EVENT_GFX_PEOPLE_START + 24)
+#define OBJ_EVENT_GFX_NEW_OLD_MAN_1         (OBJ_EVENT_GFX_PEOPLE_START + 25)
+#define OBJ_EVENT_GFX_NEW_OLD_MAN_2         (OBJ_EVENT_GFX_PEOPLE_START + 26)
+#define OBJ_EVENT_GFX_NEW_OLD_WOMAN_1       (OBJ_EVENT_GFX_PEOPLE_START + 27)
+#define OBJ_EVENT_GFX_NEW_OLD_WOMAN_2       (OBJ_EVENT_GFX_PEOPLE_START + 28)
+#define OBJ_EVENT_GFX_NEW_SUNGLASSES_MAN    (OBJ_EVENT_GFX_PEOPLE_START + 29)
+#define OBJ_EVENT_GFX_NEW_WOMAN_SNOW        (OBJ_EVENT_GFX_PEOPLE_START + 30)
+
+// 人物行走图部分(常规训练家)
+#define OBJ_EVENT_GFX_NEW_ACETRAINER_F      (OBJ_EVENT_GFX_PEOPLE_START + 31)
+#define OBJ_EVENT_GFX_NEW_ACETRAINER_M      (OBJ_EVENT_GFX_PEOPLE_START + 32)
+#define OBJ_EVENT_GFX_NEW_ACETRAINER_SNOW_F (OBJ_EVENT_GFX_PEOPLE_START + 33)
+#define OBJ_EVENT_GFX_NEW_ACETRAINER_SNOW_M (OBJ_EVENT_GFX_PEOPLE_START + 34)
+#define OBJ_EVENT_GFX_NEW_AROMA_LADY        (OBJ_EVENT_GFX_PEOPLE_START + 35)
+#define OBJ_EVENT_GFX_NEW_ARTIST            (OBJ_EVENT_GFX_PEOPLE_START + 36)
+#define OBJ_EVENT_GFX_NEW_BATTLE_GIRL       (OBJ_EVENT_GFX_PEOPLE_START + 37)
+#define OBJ_EVENT_GFX_NEW_BEAUTY            (OBJ_EVENT_GFX_PEOPLE_START + 38)
+#define OBJ_EVENT_GFX_NEW_BLACK_BELT        (OBJ_EVENT_GFX_PEOPLE_START + 39)
+#define OBJ_EVENT_GFX_NEW_BUG_CATCHER       (OBJ_EVENT_GFX_PEOPLE_START + 40)
+#define OBJ_EVENT_GFX_NEW_CAMERAMAN         (OBJ_EVENT_GFX_PEOPLE_START + 41)
+#define OBJ_EVENT_GFX_NEW_CAMPER            (OBJ_EVENT_GFX_PEOPLE_START + 42)
+#define OBJ_EVENT_GFX_NEW_CLOWN             (OBJ_EVENT_GFX_PEOPLE_START + 43)
+#define OBJ_EVENT_GFX_NEW_COWGIRL           (OBJ_EVENT_GFX_PEOPLE_START + 44)
+#define OBJ_EVENT_GFX_NEW_CYCLIST_F         (OBJ_EVENT_GFX_PEOPLE_START + 45)
+#define OBJ_EVENT_GFX_NEW_CYCLIST_M         (OBJ_EVENT_GFX_PEOPLE_START + 46)
+#define OBJ_EVENT_GFX_NEW_FISHERMAN         (OBJ_EVENT_GFX_PEOPLE_START + 47)
+#define OBJ_EVENT_GFX_NEW_GENTLEMAN         (OBJ_EVENT_GFX_PEOPLE_START + 48)
+#define OBJ_EVENT_GFX_NEW_GUITARIST         (OBJ_EVENT_GFX_PEOPLE_START + 49)
+#define OBJ_EVENT_GFX_NEW_HIKER             (OBJ_EVENT_GFX_PEOPLE_START + 50)
+#define OBJ_EVENT_GFX_NEW_IDOL              (OBJ_EVENT_GFX_PEOPLE_START + 51)
+#define OBJ_EVENT_GFX_NEW_JOGGER            (OBJ_EVENT_GFX_PEOPLE_START + 52)
+#define OBJ_EVENT_GFX_NEW_LADY              (OBJ_EVENT_GFX_PEOPLE_START + 53)
+#define OBJ_EVENT_GFX_NEW_LASS              (OBJ_EVENT_GFX_PEOPLE_START + 54)
+#define OBJ_EVENT_GFX_NEW_LITTLE_BOY        (OBJ_EVENT_GFX_PEOPLE_START + 55)
+#define OBJ_EVENT_GFX_NEW_LITTLE_GIRL       (OBJ_EVENT_GFX_PEOPLE_START + 56)
+#define OBJ_EVENT_GFX_NEW_MADAME            (OBJ_EVENT_GFX_PEOPLE_START + 57)
+#define OBJ_EVENT_GFX_NEW_MAID              (OBJ_EVENT_GFX_PEOPLE_START + 58)
+#define OBJ_EVENT_GFX_NEW_PARASOL_LADY      (OBJ_EVENT_GFX_PEOPLE_START + 59)
+#define OBJ_EVENT_GFX_NEW_PICNICKER         (OBJ_EVENT_GFX_PEOPLE_START + 60)
+#define OBJ_EVENT_GFX_NEW_POLICEMAN         (OBJ_EVENT_GFX_PEOPLE_START + 61)
+#define OBJ_EVENT_GFX_NEW_PSYCHIC_M         (OBJ_EVENT_GFX_PEOPLE_START + 62)
+#define OBJ_EVENT_GFX_NEW_RANCHER           (OBJ_EVENT_GFX_PEOPLE_START + 63)
+#define OBJ_EVENT_GFX_NEW_REPORTER          (OBJ_EVENT_GFX_PEOPLE_START + 64)
+#define OBJ_EVENT_GFX_NEW_RICH_BOY          (OBJ_EVENT_GFX_PEOPLE_START + 65)
+#define OBJ_EVENT_GFX_NEW_ROUGHNECK         (OBJ_EVENT_GFX_PEOPLE_START + 66)
+#define OBJ_EVENT_GFX_NEW_RUIN_MANIAC       (OBJ_EVENT_GFX_PEOPLE_START + 67)
+#define OBJ_EVENT_GFX_NEW_SAILOR            (OBJ_EVENT_GFX_PEOPLE_START + 68)
+#define OBJ_EVENT_GFX_NEW_SCHOOL_KID_F      (OBJ_EVENT_GFX_PEOPLE_START + 69)
+#define OBJ_EVENT_GFX_NEW_SCHOOL_KID_M      (OBJ_EVENT_GFX_PEOPLE_START + 70)
+#define OBJ_EVENT_GFX_NEW_SCIENTIST_F       (OBJ_EVENT_GFX_PEOPLE_START + 71)
+#define OBJ_EVENT_GFX_NEW_SCIENTIST_M       (OBJ_EVENT_GFX_PEOPLE_START + 72)
+#define OBJ_EVENT_GFX_NEW_SKIER_F           (OBJ_EVENT_GFX_PEOPLE_START + 73)
+#define OBJ_EVENT_GFX_NEW_SKIER_M           (OBJ_EVENT_GFX_PEOPLE_START + 74)
+#define OBJ_EVENT_GFX_NEW_SWIMMER_F         (OBJ_EVENT_GFX_PEOPLE_START + 75)
+#define OBJ_EVENT_GFX_NEW_SWIMMER_M         (OBJ_EVENT_GFX_PEOPLE_START + 76)
+#define OBJ_EVENT_GFX_NEW_TUBER_F           (OBJ_EVENT_GFX_PEOPLE_START + 77)
+#define OBJ_EVENT_GFX_NEW_TUBER_M           (OBJ_EVENT_GFX_PEOPLE_START + 78)
+#define OBJ_EVENT_GFX_NEW_WAITER            (OBJ_EVENT_GFX_PEOPLE_START + 79)
+#define OBJ_EVENT_GFX_NEW_WAITRESS          (OBJ_EVENT_GFX_PEOPLE_START + 80)
+#define OBJ_EVENT_GFX_NEW_WORKER            (OBJ_EVENT_GFX_PEOPLE_START + 81)
+#define OBJ_EVENT_GFX_NEW_YOUNGSTER         (OBJ_EVENT_GFX_PEOPLE_START + 82)
+
+// 人物行走图部分(常规训练家)(新增)
+#define OBJ_EVENT_GFX_NEW_BIRD_KEEPER_F     (OBJ_EVENT_GFX_PEOPLE_START + 83)
+#define OBJ_EVENT_GFX_NEW_BIRD_KEEPER_M     (OBJ_EVENT_GFX_PEOPLE_START + 84)
+#define OBJ_EVENT_GFX_NEW_BUG_MANIAC        (OBJ_EVENT_GFX_PEOPLE_START + 85)
+#define OBJ_EVENT_GFX_NEW_COLLECTOR         (OBJ_EVENT_GFX_PEOPLE_START + 86)
+#define OBJ_EVENT_GFX_NEW_DRAGON_TAMER      (OBJ_EVENT_GFX_PEOPLE_START + 87)
+#define OBJ_EVENT_GFX_NEW_EXPERT_F          (OBJ_EVENT_GFX_PEOPLE_START + 88)
+#define OBJ_EVENT_GFX_NEW_EXPERT_M          (OBJ_EVENT_GFX_PEOPLE_START + 89)
+#define OBJ_EVENT_GFX_NEW_HEX_MANIAC        (OBJ_EVENT_GFX_PEOPLE_START + 90)
+#define OBJ_EVENT_GFX_NEW_KINDLER           (OBJ_EVENT_GFX_PEOPLE_START + 91)
+#define OBJ_EVENT_GFX_NEW_PI                (OBJ_EVENT_GFX_PEOPLE_START + 92)
+#define OBJ_EVENT_GFX_NEW_POKEMON_BREEDER_F (OBJ_EVENT_GFX_PEOPLE_START + 93)
+#define OBJ_EVENT_GFX_NEW_POKEMON_BREEDER_M (OBJ_EVENT_GFX_PEOPLE_START + 94)
+#define OBJ_EVENT_GFX_NEW_POKEMON_RANGER_F  (OBJ_EVENT_GFX_PEOPLE_START + 95)
+#define OBJ_EVENT_GFX_NEW_POKEMON_RANGER_M  (OBJ_EVENT_GFX_PEOPLE_START + 96)
+#define OBJ_EVENT_GFX_NEW_POKE_FAN_F        (OBJ_EVENT_GFX_PEOPLE_START + 97)
+#define OBJ_EVENT_GFX_NEW_POKE_FAN_M        (OBJ_EVENT_GFX_PEOPLE_START + 98)
+#define OBJ_EVENT_GFX_NEW_POKE_MANIAC       (OBJ_EVENT_GFX_PEOPLE_START + 99)
+#define OBJ_EVENT_GFX_NEW_PSYCHIC_F         (OBJ_EVENT_GFX_PEOPLE_START + 100)
+
+// 人物行走图部分(森之洋馆的幽灵)
+#define OBJ_EVENT_GFX_NEW_LITTLE_GIRL_GHOST (OBJ_EVENT_GFX_PEOPLE_START + 101)
+#define OBJ_EVENT_GFX_NEW_OLD_MAN_GHOST     (OBJ_EVENT_GFX_PEOPLE_START + 102)
+
+// 人物行走图部分(特殊角色)
+#define OBJ_EVENT_GFX_NEW_BARRY             (OBJ_EVENT_GFX_PEOPLE_START + 103)
+#define OBJ_EVENT_GFX_NEW_MOM               (OBJ_EVENT_GFX_PEOPLE_START + 104)
+#define OBJ_EVENT_GFX_NEW_PROF_OAK          (OBJ_EVENT_GFX_PEOPLE_START + 105)
+#define OBJ_EVENT_GFX_NEW_PROF_ROWAN        (OBJ_EVENT_GFX_PEOPLE_START + 106)
+#define OBJ_EVENT_GFX_NEW_LOOKER            (OBJ_EVENT_GFX_PEOPLE_START + 107)
+
+// 人物行走图部分(道馆馆主)
+#define OBJ_EVENT_GFX_NEW_ROARK             (OBJ_EVENT_GFX_PEOPLE_START + 108) // 瓢太
+#define OBJ_EVENT_GFX_NEW_GARDENIA          (OBJ_EVENT_GFX_PEOPLE_START + 109) // 菜种
+#define OBJ_EVENT_GFX_NEW_MAYLENE           (OBJ_EVENT_GFX_PEOPLE_START + 110) // 阿李
+#define OBJ_EVENT_GFX_NEW_WAKE              (OBJ_EVENT_GFX_PEOPLE_START + 111) // 吉宪
+#define OBJ_EVENT_GFX_NEW_FANTINA           (OBJ_EVENT_GFX_PEOPLE_START + 112) // 梅丽莎
+#define OBJ_EVENT_GFX_NEW_BYRON             (OBJ_EVENT_GFX_PEOPLE_START + 113) // 冬瓜
+#define OBJ_EVENT_GFX_NEW_CANDICE           (OBJ_EVENT_GFX_PEOPLE_START + 114) // 小菘
+#define OBJ_EVENT_GFX_NEW_VOLKNER           (OBJ_EVENT_GFX_PEOPLE_START + 115) // 电次
+
+// 人物行走图部分(四天王和冠军)
+#define OBJ_EVENT_GFX_NEW_AARON             (OBJ_EVENT_GFX_PEOPLE_START + 116) // 阿柳
+#define OBJ_EVENT_GFX_NEW_BERTHA            (OBJ_EVENT_GFX_PEOPLE_START + 117) // 菊野
+#define OBJ_EVENT_GFX_NEW_FLINT             (OBJ_EVENT_GFX_PEOPLE_START + 118) // 大叶
+#define OBJ_EVENT_GFX_NEW_LUCIAN            (OBJ_EVENT_GFX_PEOPLE_START + 119) // 悟松
+#define OBJ_EVENT_GFX_NEW_CYNTHIA           (OBJ_EVENT_GFX_PEOPLE_START + 120) // 竹兰
+
+// 人物行走图部分(开拓头脑)
+#define OBJ_EVENT_GFX_NEW_PALMER            (OBJ_EVENT_GFX_PEOPLE_START + 121) // 桕榔
+#define OBJ_EVENT_GFX_NEW_ARGENTA           (OBJ_EVENT_GFX_PEOPLE_START + 122) // 青葙
+#define OBJ_EVENT_GFX_NEW_THORTON           (OBJ_EVENT_GFX_PEOPLE_START + 123) // 捩木
+#define OBJ_EVENT_GFX_NEW_DARACH            (OBJ_EVENT_GFX_PEOPLE_START + 124) // 石兰
+#define OBJ_EVENT_GFX_NEW_CAITLIN           (OBJ_EVENT_GFX_PEOPLE_START + 125) // 嘉德丽雅
+#define OBJ_EVENT_GFX_NEW_DAHLIA            (OBJ_EVENT_GFX_PEOPLE_START + 126) // 大丽
+
+// 人物行走图部分(银河队)
+#define OBJ_EVENT_GFX_NEW_GRUNT_F           (OBJ_EVENT_GFX_PEOPLE_START + 127)
+#define OBJ_EVENT_GFX_NEW_GRUNT_M           (OBJ_EVENT_GFX_PEOPLE_START + 128)
+#define OBJ_EVENT_GFX_NEW_MARS              (OBJ_EVENT_GFX_PEOPLE_START + 129) // 伙星
+#define OBJ_EVENT_GFX_NEW_JUPITER           (OBJ_EVENT_GFX_PEOPLE_START + 130) // 岁星
+#define OBJ_EVENT_GFX_NEW_SATURN            (OBJ_EVENT_GFX_PEOPLE_START + 131) // 镇星
+#define OBJ_EVENT_GFX_NEW_CHARON            (OBJ_EVENT_GFX_PEOPLE_START + 132) // 冥王
+#define OBJ_EVENT_GFX_NEW_CYRUS             (OBJ_EVENT_GFX_PEOPLE_START + 133) // 赤日
+
+// 人物行走图部分(搭档训练家)
+#define OBJ_EVENT_GFX_NEW_CHERYL            (OBJ_EVENT_GFX_PEOPLE_START + 134) // 米依
+#define OBJ_EVENT_GFX_NEW_MIRA              (OBJ_EVENT_GFX_PEOPLE_START + 135) // 麦儿
+#define OBJ_EVENT_GFX_NEW_RILEY             (OBJ_EVENT_GFX_PEOPLE_START + 136) // 亚玄
+#define OBJ_EVENT_GFX_NEW_MARLEY            (OBJ_EVENT_GFX_PEOPLE_START + 137) // 芽米
+#define OBJ_EVENT_GFX_NEW_BUCK              (OBJ_EVENT_GFX_PEOPLE_START + 138) // 麦可
+
+// 宝可梦行走图部分
+#define OBJ_EVENT_GFX_POKEMON_START OBJ_EVENT_GFX_NEW_BUCK // 起始值是392
+#define OBJ_EVENT_GFX_POKEMON_25    (OBJ_EVENT_GFX_POKEMON_START + 1)  // 皮卡丘
+#define OBJ_EVENT_GFX_POKEMON_35    (OBJ_EVENT_GFX_POKEMON_START + 2)  // 皮皮
+#define OBJ_EVENT_GFX_POKEMON_54    (OBJ_EVENT_GFX_POKEMON_START + 3)  // 胖丁(未使用)
+#define OBJ_EVENT_GFX_POKEMON_66    (OBJ_EVENT_GFX_POKEMON_START + 4)  // 火稚鸡
+#define OBJ_EVENT_GFX_POKEMON_161   (OBJ_EVENT_GFX_POKEMON_START + 5)  // 尾立
+#define OBJ_EVENT_GFX_POKEMON_285   (OBJ_EVENT_GFX_POKEMON_START + 6)  // 蘑蘑菇
+#define OBJ_EVENT_GFX_POKEMON_396   (OBJ_EVENT_GFX_POKEMON_START + 7)  // 姆克儿
+#define OBJ_EVENT_GFX_POKEMON_399   (OBJ_EVENT_GFX_POKEMON_START + 8)  // 大牙狸
+#define OBJ_EVENT_GFX_POKEMON_417   (OBJ_EVENT_GFX_POKEMON_START + 9)  // 帕奇利兹
+#define OBJ_EVENT_GFX_POKEMON_425   (OBJ_EVENT_GFX_POKEMON_START + 10) // 飘飘球
+#define OBJ_EVENT_GFX_POKEMON_427   (OBJ_EVENT_GFX_POKEMON_START + 11) // 卷卷耳
+#define OBJ_EVENT_GFX_POKEMON_440   (OBJ_EVENT_GFX_POKEMON_START + 12) // 小福蛋
+#define OBJ_EVENT_GFX_POKEMON_453   (OBJ_EVENT_GFX_POKEMON_START + 13) // 不良蛙
+#define OBJ_EVENT_GFX_POKEMON_532   (OBJ_EVENT_GFX_POKEMON_START + 14) // 搬运小匠
+
+// 室内装饰对象部分(INDOOR_OBJECT)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_START   OBJ_EVENT_GFX_POKEMON_532 // 起始值是406
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_BOOKS   (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 1)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_NS      (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 2)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_PC      (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 3)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_PICTURE (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 4)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_SHELF_1 (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 5)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_SHELF_2 (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 6)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_SHELF_3 (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 7)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_SHELF_4 (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 8)
+#define OBJ_EVENT_GFX_INDOOR_OBJECT_WII     (OBJ_EVENT_GFX_INDOOR_OBJECT_START + 9)
+
+// 建筑部分
+#define OBJ_EVENT_GFX_BUILDING_START                    OBJ_EVENT_GFX_INDOOR_OBJECT_WII // 起始值是415
+#define OBJ_EVENT_GFX_GATE_HORIZONTAL_1                 (OBJ_EVENT_GFX_BUILDING_START + 1)  // 道馆(东西走向)
+#define OBJ_EVENT_GFX_GATE_HORIZONTAL_2                 (OBJ_EVENT_GFX_BUILDING_START + 2)
+#define OBJ_EVENT_GFX_GATE_HORIZONTAL_3                 (OBJ_EVENT_GFX_BUILDING_START + 3)
+#define OBJ_EVENT_GFX_GATE_HORIZONTAL_4                 (OBJ_EVENT_GFX_BUILDING_START + 4)
+#define OBJ_EVENT_GFX_GATE_VERTICAL_1                   (OBJ_EVENT_GFX_BUILDING_START + 5)  // 闸口(南北走向)
+#define OBJ_EVENT_GFX_GATE_VERTICAL_2                   (OBJ_EVENT_GFX_BUILDING_START + 6)
+#define OBJ_EVENT_GFX_GATE_VERTICAL_3                   (OBJ_EVENT_GFX_BUILDING_START + 7)
+#define OBJ_EVENT_GFX_GATE_VERTICAL_4                   (OBJ_EVENT_GFX_BUILDING_START + 8)
+#define OBJ_EVENT_GFX_GYM_1                             (OBJ_EVENT_GFX_BUILDING_START + 9)  // 道馆
+#define OBJ_EVENT_GFX_GYM_2                             (OBJ_EVENT_GFX_BUILDING_START + 10)
+#define OBJ_EVENT_GFX_GYM_3                             (OBJ_EVENT_GFX_BUILDING_START + 11)
+#define OBJ_EVENT_GFX_GYM_4                             (OBJ_EVENT_GFX_BUILDING_START + 12)
+#define OBJ_EVENT_GFX_SHOP_1                            (OBJ_EVENT_GFX_BUILDING_START + 13) // 友好商店
+#define OBJ_EVENT_GFX_SHOP_2                            (OBJ_EVENT_GFX_BUILDING_START + 14)
+#define OBJ_EVENT_GFX_JUBILIFE_TRAINERS_SCHOOL_LOGO     (OBJ_EVENT_GFX_BUILDING_START + 15) // 祝庆市，训练家学校的精灵球标志
+#define OBJ_EVENT_GFX_JUBILIFE_POKETCH_COMP_BASE_1      (OBJ_EVENT_GFX_BUILDING_START + 16) // 祝庆市，宝可表公司的底部
+#define OBJ_EVENT_GFX_JUBILIFE_POKETCH_COMP_BASE_2      (OBJ_EVENT_GFX_BUILDING_START + 17)
+#define OBJ_EVENT_GFX_JUBILIFE_POKETCH_COMP_BASE_3      (OBJ_EVENT_GFX_BUILDING_START + 18)
+#define OBJ_EVENT_GFX_OREBURGH_MINE_MUSEUM_BASE_1       (OBJ_EVENT_GFX_BUILDING_START + 19) // 黑金市，黑金炭坑博物馆的底部
+#define OBJ_EVENT_GFX_OREBURGH_MINE_MUSEUM_BASE_2       (OBJ_EVENT_GFX_BUILDING_START + 20)
+#define OBJ_EVENT_GFX_ETERNA_GALACTIC_BUILDING_BASE     (OBJ_EVENT_GFX_BUILDING_START + 21) // 百代市，银河百代大楼的底部
+#define OBJ_EVENT_GFX_HEARTHOME_FLAT_ROOF               (OBJ_EVENT_GFX_BUILDING_START + 22) // 家缘市，双层民房的屋顶
+#define OBJ_EVENT_GFX_HEARTHOME_FOREIGN_BUILDING_ROOF   (OBJ_EVENT_GFX_BUILDING_START + 23) // 家缘市，异文化建筑的屋顶
+#define OBJ_EVENT_GFX_HEARTHOME_POKEMON_FAN_CLUB_1      (OBJ_EVENT_GFX_BUILDING_START + 24) // 家缘市，宝可梦发烧友俱乐部
+#define OBJ_EVENT_GFX_HEARTHOME_POKEMON_FAN_CLUB_2      (OBJ_EVENT_GFX_BUILDING_START + 25)
+#define OBJ_EVENT_GFX_HEARTHOME_POKEMON_FAN_CLUB_3      (OBJ_EVENT_GFX_BUILDING_START + 26)
+#define OBJ_EVENT_GFX_HEARTHOME_POKEMON_FAN_CLUB_4      (OBJ_EVENT_GFX_BUILDING_START + 27)
+#define OBJ_EVENT_GFX_SOLACEON_DAY_CARE_LOGO            (OBJ_EVENT_GFX_BUILDING_START + 28) // 随意镇，培育屋的标志
+#define OBJ_EVENT_GFX_ROUTE_209_LOST_TOWER_BASE         (OBJ_EVENT_GFX_BUILDING_START + 29) // 209号道路，迷失塔的底部
+#define OBJ_EVENT_GFX_VALLEY_WINDWORKS_WHITE_DOME_1     (OBJ_EVENT_GFX_BUILDING_START + 30) // 山谷发电厂，白色穹顶
+#define OBJ_EVENT_GFX_VALLEY_WINDWORKS_WHITE_DOME_2     (OBJ_EVENT_GFX_BUILDING_START + 31)
+#define OBJ_EVENT_GFX_VALLEY_WINDWORKS_WHITE_DOME_3     (OBJ_EVENT_GFX_BUILDING_START + 32)
+#define OBJ_EVENT_GFX_VALLEY_WINDWORKS_WHITE_DOME_4     (OBJ_EVENT_GFX_BUILDING_START + 33)
+
+// 道具对象部分
+#define OBJ_EVENT_GFX_ITEM_OBJECT_START         OBJ_EVENT_GFX_VALLEY_WINDWORKS_WHITE_DOME_4 // 起始值是448
+#define OBJ_EVENT_GFX_ITEM_OBJECT_ITEM_BALL     (OBJ_EVENT_GFX_ITEM_OBJECT_START + 1)
+#define OBJ_EVENT_GFX_ITEM_OBJECT_TMHM_BALL     (OBJ_EVENT_GFX_ITEM_OBJECT_START + 2)
+#define OBJ_EVENT_GFX_ITEM_OBJECT_ROWANS_BAG    (OBJ_EVENT_GFX_ITEM_OBJECT_START + 3)
+#define OBJ_EVENT_GFX_ITEM_OBJECT_MEGA_STONE    (OBJ_EVENT_GFX_ITEM_OBJECT_START + 4)
+#define OBJ_EVENT_GFX_ITEM_OBJECT_ZYGARDES_CELL (OBJ_EVENT_GFX_ITEM_OBJECT_START + 5)
+
+
+// 路牌部分(OBJECT_SIGN)
+#define OBJ_EVENT_GFX_OBJECT_SIGN_START     OBJ_EVENT_GFX_ITEM_OBJECT_ZYGARDES_CELL // 起始值是453
+#define OBJ_EVENT_GFX_OBJECT_SIGN_GYM       (OBJ_EVENT_GFX_OBJECT_SIGN_START + 1)
+#define OBJ_EVENT_GFX_OBJECT_SIGN_ROUTE     (OBJ_EVENT_GFX_OBJECT_SIGN_START + 2)
+#define OBJ_EVENT_GFX_OBJECT_SIGN_SITE      (OBJ_EVENT_GFX_OBJECT_SIGN_START + 3)
+#define OBJ_EVENT_GFX_OBJECT_SIGN_TIP       (OBJ_EVENT_GFX_OBJECT_SIGN_START + 4)
+#define OBJ_EVENT_GFX_OBJECT_SIGN_TOWN_CITY (OBJ_EVENT_GFX_OBJECT_SIGN_START + 5)
+
+// 特殊岩石部分
+#define OBJ_EVENT_GFX_OBJECT_STONE_START    OBJ_EVENT_GFX_OBJECT_SIGN_TOWN_CITY // 起始值是458
+#define OBJ_EVENT_GFX_OBJECT_ICE_ROCK       (OBJ_EVENT_GFX_OBJECT_STONE_START + 1)
+#define OBJ_EVENT_GFX_OBJECT_MOSS_ROCK      (OBJ_EVENT_GFX_OBJECT_STONE_START + 2)
+#define OBJ_EVENT_GFX_OBJECT_METEORITE      (OBJ_EVENT_GFX_OBJECT_STONE_START + 3)
+
+// 其他室外装饰对象部分(OUTDOOR_OBJECT)
+#define OBJ_EVENT_GFX_OUTDOOR_OBJECT_START              OBJ_EVENT_GFX_OBJECT_METEORITE // 起始值是461
+#define OBJ_EVENT_GFX_OUTDOOR_OBJECT_HALLOWED_TOWER     (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 1)
+#define OBJ_EVENT_GFX_OUTDOOR_OBJECT_HONEY_TREE_48      (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 2)
+#define OBJ_EVENT_GFX_OUTDOOR_OBJECT_HONEY_TREE_64      (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 3)
+#define OBJ_EVENT_GFX_OUTDOOR_OBJECT_MAILBOX            (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 4)
+#define OBJ_EVENT_GFX_OUTDOOR_OBJECT_OUTLET             (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 5)
+#define OBJ_EVENT_GFX_OBJECT_ETERNA_STATUE_1            (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 6)
+#define OBJ_EVENT_GFX_OBJECT_ETERNA_STATUE_2            (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 7)
+// #define OBJ_EVENT_GFX_OBJECT_ETERNA_STATUE_BASE         (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 7)
+// #define OBJ_EVENT_GFX_OBJECT_ETERNA_STATUE_FIGURE       (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 8)
+#define OBJ_EVENT_GFX_OBJECT_SOLACEON_DRINKING_TROUGH   (OBJ_EVENT_GFX_OUTDOOR_OBJECT_START + 8) // 结束值是469
+
+// NOTE: By default, the max value for NUM_OBJ_EVENT_GFX is 239.
+//
+// Object event graphics ids are 1 byte in size (max value of 255), and the dynamic
+// graphics ids that start after NUM_OBJ_EVENT_GFX reach this limit. No graphics id
+// uses the value 239 itself, so removing the "+ 1" in OBJ_EVENT_GFX_VARS would
+// allow increasing NUM_OBJ_EVENT_GFX to 240. There are also a handful of unused
+// object graphics that can be removed. If more graphics are needed, anything that
+// stores graphics ids will need to be increased in size. See wiki entry below:
+// https://github.com/pret/pokeemerald/wiki/Feature-Branches#overworld-expansion
+
+// Expansion object graphics appended after the Project-DP id range.
+#define OBJ_EVENT_GFX_POKE_BALL                      470
+#define OBJ_EVENT_GFX_OW_MON                         471
+#define OBJ_EVENT_GFX_LIGHT_SPRITE                   472
+#define OBJ_EVENT_GFX_APRICORN_TREE                  473
+#define OBJ_EVENT_GFX_RED_NORMAL                     474
+#define OBJ_EVENT_GFX_RED_BIKE                       475
+#define OBJ_EVENT_GFX_RED_SURF                       476
+#define OBJ_EVENT_GFX_RED_FIELD_MOVE                 477
+#define OBJ_EVENT_GFX_RED_FISH                       478
+#define OBJ_EVENT_GFX_RED_VS_SEEKER                  479
+#define OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE             480
+#define OBJ_EVENT_GFX_GREEN_NORMAL                   481
+#define OBJ_EVENT_GFX_GREEN_BIKE                     482
+#define OBJ_EVENT_GFX_GREEN_SURF                     483
+#define OBJ_EVENT_GFX_GREEN_FIELD_MOVE               484
+#define OBJ_EVENT_GFX_GREEN_FISH                     485
+#define OBJ_EVENT_GFX_GREEN_VS_SEEKER                486
+#define OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE           487
+#define OBJ_EVENT_GFX_LITTLE_BOY_FRLG                488
+#define OBJ_EVENT_GFX_LITTLE_GIRL_FRLG               489
+#define OBJ_EVENT_GFX_YOUNGSTER_FRLG                 490
+#define OBJ_EVENT_GFX_BOY                            491
+#define OBJ_EVENT_GFX_BUG_CATCHER_FRLG               492
+#define OBJ_EVENT_GFX_LASS_FRLG                      493
+#define OBJ_EVENT_GFX_WOMAN_1_FRLG                   494
+#define OBJ_EVENT_GFX_CRUSH_GIRL                     495
+#define OBJ_EVENT_GFX_MAN                            496
+#define OBJ_EVENT_GFX_ROCKER                         497
+#define OBJ_EVENT_GFX_FAT_MAN_FRLG                   498
+#define OBJ_EVENT_GFX_WOMAN_2_FRLG                   499
+#define OBJ_EVENT_GFX_BEAUTY_FRLG                    500
+#define OBJ_EVENT_GFX_BALDING_MAN                    501
+#define OBJ_EVENT_GFX_WOMAN_3_FRLG                   502
+#define OBJ_EVENT_GFX_OLD_MAN_1                      503
+#define OBJ_EVENT_GFX_OLD_MAN_2                      504
+#define OBJ_EVENT_GFX_OLD_MAN_LYING_DOWN             505
+#define OBJ_EVENT_GFX_OLD_WOMAN_FRLG                 506
+#define OBJ_EVENT_GFX_TUBER_M_WATER                  507
+#define OBJ_EVENT_GFX_TUBER_F_FRLG                   508
+#define OBJ_EVENT_GFX_TUBER_M_LAND                   509
+#define OBJ_EVENT_GFX_CAMPER_FRLG                    510
+#define OBJ_EVENT_GFX_PICNICKER_FRLG                 511
+#define OBJ_EVENT_GFX_COOLTRAINER_M                  512
+#define OBJ_EVENT_GFX_COOLTRAINER_F                  513
+#define OBJ_EVENT_GFX_SWIMMER_M_WATER                514
+#define OBJ_EVENT_GFX_SWIMMER_F_WATER                515
+#define OBJ_EVENT_GFX_SWIMMER_M_LAND                 516
+#define OBJ_EVENT_GFX_SWIMMER_F_LAND                 517
+#define OBJ_EVENT_GFX_WORKER_M                       518
+#define OBJ_EVENT_GFX_WORKER_F                       519
+#define OBJ_EVENT_GFX_ROCKET_M                       520
+#define OBJ_EVENT_GFX_ROCKET_F                       521
+#define OBJ_EVENT_GFX_GBA_KID                        522
+#define OBJ_EVENT_GFX_POKE_MANIAC_FRLG               523
+#define OBJ_EVENT_GFX_BIKER                          524
+#define OBJ_EVENT_GFX_BLACK_BELT_FRLG                525
+#define OBJ_EVENT_GFX_SCIENTIST                      526
+#define OBJ_EVENT_GFX_HIKER_FRLG                     527
+#define OBJ_EVENT_GFX_FISHER                         528
+#define OBJ_EVENT_GFX_CHANNELER                      529
+#define OBJ_EVENT_GFX_CHEF                           530
+#define OBJ_EVENT_GFX_POLICEMAN                      531
+#define OBJ_EVENT_GFX_GENTLEMAN_FRLG                 532
+#define OBJ_EVENT_GFX_SAILOR_FRLG                    533
+#define OBJ_EVENT_GFX_CAPTAIN                        534
+#define OBJ_EVENT_GFX_NURSE_FRLG                     535
+#define OBJ_EVENT_GFX_CABLE_CLUB_RECEPTIONIST        536
+#define OBJ_EVENT_GFX_UNION_ROOM_RECEPTIONIST        537
+#define OBJ_EVENT_GFX_CLERK                          538
+#define OBJ_EVENT_GFX_MG_DELIVERYMAN                 539
+#define OBJ_EVENT_GFX_TRAINER_TOWER_DUDE             540
+#define OBJ_EVENT_GFX_PROF_OAK                       541
+#define OBJ_EVENT_GFX_BLUE                           542
+#define OBJ_EVENT_GFX_BILL                           543
+#define OBJ_EVENT_GFX_LANCE                          544
+#define OBJ_EVENT_GFX_AGATHA                         545
+#define OBJ_EVENT_GFX_DAISY                          546
+#define OBJ_EVENT_GFX_LORELEI                        547
+#define OBJ_EVENT_GFX_MR_FUJI                        548
+#define OBJ_EVENT_GFX_BRUNO                          549
+#define OBJ_EVENT_GFX_BROCK                          550
+#define OBJ_EVENT_GFX_MISTY                          551
+#define OBJ_EVENT_GFX_LT_SURGE                       552
+#define OBJ_EVENT_GFX_ERIKA                          553
+#define OBJ_EVENT_GFX_KOGA                           554
+#define OBJ_EVENT_GFX_SABRINA                        555
+#define OBJ_EVENT_GFX_BLAINE                         556
+#define OBJ_EVENT_GFX_GIOVANNI                       557
+#define OBJ_EVENT_GFX_MOM_FRLG                       558
+#define OBJ_EVENT_GFX_CELIO                          559
+#define OBJ_EVENT_GFX_TEACHY_TV_HOST                 560
+#define OBJ_EVENT_GFX_GYM_GUY                        561
+#define OBJ_EVENT_GFX_TOWN_MAP                       562
+#define OBJ_EVENT_GFX_POKEDEX                        563
+#define OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG             564
+#define OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG            565
+#define OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG          566
+#define OBJ_EVENT_GFX_FOSSIL_FRLG                    567
+#define OBJ_EVENT_GFX_RUBY                           568
+#define OBJ_EVENT_GFX_SAPPHIRE                       569
+#define OBJ_EVENT_GFX_OLD_AMBER                      570
+#define OBJ_EVENT_GFX_GYM_SIGN                       571
+#define OBJ_EVENT_GFX_SIGN                           572
+#define OBJ_EVENT_GFX_TRAINER_TIPS                   573
+#define OBJ_EVENT_GFX_CLIPBOARD                      574
+#define OBJ_EVENT_GFX_METEORITE                      575
+#define OBJ_EVENT_GFX_LAPRAS_DOLL                    576
+#define OBJ_EVENT_GFX_SEAGALLOP                      577
+#define OBJ_EVENT_GFX_SNORLAX                        578
+#define OBJ_EVENT_GFX_SPEAROW                        579
+#define OBJ_EVENT_GFX_CUBONE                         580
+#define OBJ_EVENT_GFX_POLIWRATH                      581
+#define OBJ_EVENT_GFX_CLEFAIRY                       582
+#define OBJ_EVENT_GFX_PIDGEOT                        583
+#define OBJ_EVENT_GFX_JIGGLYPUFF                     584
+#define OBJ_EVENT_GFX_PIDGEY                         585
+#define OBJ_EVENT_GFX_CHANSEY                        586
+#define OBJ_EVENT_GFX_OMANYTE                        587
+#define OBJ_EVENT_GFX_KANGASKHAN                     588
+#define OBJ_EVENT_GFX_PIKACHU_FRLG                   589
+#define OBJ_EVENT_GFX_PSYDUCK                        590
+#define OBJ_EVENT_GFX_NIDORAN_F                      591
+#define OBJ_EVENT_GFX_NIDORAN_M                      592
+#define OBJ_EVENT_GFX_NIDORINO                       593
+#define OBJ_EVENT_GFX_MEOWTH                         594
+#define OBJ_EVENT_GFX_SEEL                           595
+#define OBJ_EVENT_GFX_VOLTORB                        596
+#define OBJ_EVENT_GFX_SLOWPOKE                       597
+#define OBJ_EVENT_GFX_SLOWBRO                        598
+#define OBJ_EVENT_GFX_MACHOP                         599
+#define OBJ_EVENT_GFX_WIGGLYTUFF                     600
+#define OBJ_EVENT_GFX_DODUO                          601
+#define OBJ_EVENT_GFX_FEAROW                         602
+#define OBJ_EVENT_GFX_MACHOKE                        603
+#define OBJ_EVENT_GFX_LAPRAS                         604
+#define OBJ_EVENT_GFX_ZAPDOS                         605
+#define OBJ_EVENT_GFX_MOLTRES                        606
+#define OBJ_EVENT_GFX_ARTICUNO                       607
+#define OBJ_EVENT_GFX_MEWTWO                         608
+#define OBJ_EVENT_GFX_ENTEI                          609
+#define OBJ_EVENT_GFX_SUICUNE                        610
+#define OBJ_EVENT_GFX_RAIKOU                         611
+#define OBJ_EVENT_GFX_CELEBI                         612
+#define OBJ_EVENT_GFX_KABUTO                         613
+#define OBJ_EVENT_GFX_DEOXYS_D                       614
+#define OBJ_EVENT_GFX_DEOXYS_A                       615
+#define OBJ_EVENT_GFX_DEOXYS_N                       616
+#define OBJ_EVENT_GFX_SS_ANNE                        617
+#define NUM_OBJ_EVENT_GFX 618
+// These are dynamic object gfx ids.
+// They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
+// More info about them in include/constants/vars.h
+#define OBJ_EVENT_GFX_VARS   (NUM_OBJ_EVENT_GFX + 1)
+#define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0) // 240
+#define OBJ_EVENT_GFX_VAR_1  (OBJ_EVENT_GFX_VARS + 0x1)
+#define OBJ_EVENT_GFX_VAR_2  (OBJ_EVENT_GFX_VARS + 0x2)
+#define OBJ_EVENT_GFX_VAR_3  (OBJ_EVENT_GFX_VARS + 0x3)
+#define OBJ_EVENT_GFX_VAR_4  (OBJ_EVENT_GFX_VARS + 0x4)
+#define OBJ_EVENT_GFX_VAR_5  (OBJ_EVENT_GFX_VARS + 0x5)
+#define OBJ_EVENT_GFX_VAR_6  (OBJ_EVENT_GFX_VARS + 0x6)
+#define OBJ_EVENT_GFX_VAR_7  (OBJ_EVENT_GFX_VARS + 0x7)
+#define OBJ_EVENT_GFX_VAR_8  (OBJ_EVENT_GFX_VARS + 0x8)
+#define OBJ_EVENT_GFX_VAR_9  (OBJ_EVENT_GFX_VARS + 0x9)
+#define OBJ_EVENT_GFX_VAR_A  (OBJ_EVENT_GFX_VARS + 0xA)
+#define OBJ_EVENT_GFX_VAR_B  (OBJ_EVENT_GFX_VARS + 0xB)
+#define OBJ_EVENT_GFX_VAR_C  (OBJ_EVENT_GFX_VARS + 0xC)
+#define OBJ_EVENT_GFX_VAR_D  (OBJ_EVENT_GFX_VARS + 0xD)
+#define OBJ_EVENT_GFX_VAR_E  (OBJ_EVENT_GFX_VARS + 0xE)
+#define OBJ_EVENT_GFX_VAR_F  (OBJ_EVENT_GFX_VARS + 0xF) // 255
+
+#define SHADOW_SIZE_S   0
+#define SHADOW_SIZE_M   1
+#define SHADOW_SIZE_L   2
+#define SHADOW_SIZE_XL  3
+
+#define F_INANIMATE                        (1 << 6)
+#define F_DISABLE_REFLECTION_PALETTE_LOAD  (1 << 7)
+
+#define TRACKS_NONE       0
+#define TRACKS_FOOT       1
+#define TRACKS_BIKE_TIRE  2
+
+#define FIRST_DECORATION_SPRITE_GFX OBJ_EVENT_GFX_PICHU_DOLL
+
+// Special object event local ids
+#define OBJ_EVENT_ID_PLAYER 0xFF
+#define OBJ_EVENT_ID_FOLLOWER 0xFE
+#define OBJ_EVENT_ID_CAMERA 0x7F
+
+// Object event local ids referenced in C files
+#ifndef LOCALID_ROUTE111_PLAYER_FALLING
+#define LOCALID_ROUTE111_PLAYER_FALLING 45
+#endif
+#ifndef LOCALID_BIRTH_ISLAND_EXTERIOR_ROCK
+#define LOCALID_BIRTH_ISLAND_EXTERIOR_ROCK 1
+#endif
+#ifndef LOCALID_FARAWAY_ISLAND_MEW
+#define LOCALID_FARAWAY_ISLAND_MEW 1
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_4
+#define LOCALID_UNION_ROOM_PLAYER_4 2
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_8
+#define LOCALID_UNION_ROOM_PLAYER_8 3
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_7
+#define LOCALID_UNION_ROOM_PLAYER_7 4
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_6
+#define LOCALID_UNION_ROOM_PLAYER_6 5
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_5
+#define LOCALID_UNION_ROOM_PLAYER_5 6
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_3
+#define LOCALID_UNION_ROOM_PLAYER_3 7
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_2
+#define LOCALID_UNION_ROOM_PLAYER_2 8
+#endif
+#ifndef LOCALID_UNION_ROOM_PLAYER_1
+#define LOCALID_UNION_ROOM_PLAYER_1 9
+#endif
+#ifndef LOCALID_BATTLE_TOWER_LOBBY_REPORTER
+#define LOCALID_BATTLE_TOWER_LOBBY_REPORTER 5
+#endif
+#ifndef LOCALID_TOWER_LOBBY_REPORTER
+#define LOCALID_TOWER_LOBBY_REPORTER LOCALID_BATTLE_TOWER_LOBBY_REPORTER
+#endif
+#ifndef LOCALID_ROUTE111_GABBY_1
+#define LOCALID_ROUTE111_GABBY_1 14
+#endif
+#ifndef LOCALID_ROUTE111_TY_1
+#define LOCALID_ROUTE111_TY_1 13
+#endif
+#ifndef LOCALID_ROUTE111_GABBY_2
+#define LOCALID_ROUTE111_GABBY_2 21
+#endif
+#ifndef LOCALID_ROUTE111_TY_2
+#define LOCALID_ROUTE111_TY_2 22
+#endif
+#ifndef LOCALID_ROUTE111_GABBY_3
+#define LOCALID_ROUTE111_GABBY_3 23
+#endif
+#ifndef LOCALID_ROUTE111_TY_3
+#define LOCALID_ROUTE111_TY_3 24
+#endif
+#ifndef LOCALID_ROUTE118_GABBY_1
+#define LOCALID_ROUTE118_GABBY_1 LOCALID_NONE
+#endif
+#ifndef LOCALID_ROUTE118_TY_1
+#define LOCALID_ROUTE118_TY_1 LOCALID_NONE
+#endif
+#ifndef LOCALID_ROUTE118_GABBY_2
+#define LOCALID_ROUTE118_GABBY_2 LOCALID_NONE
+#endif
+#ifndef LOCALID_ROUTE118_TY_2
+#define LOCALID_ROUTE118_TY_2 LOCALID_NONE
+#endif
+#ifndef LOCALID_ROUTE118_GABBY_3
+#define LOCALID_ROUTE118_GABBY_3 LOCALID_NONE
+#endif
+#ifndef LOCALID_ROUTE118_TY_3
+#define LOCALID_ROUTE118_TY_3 LOCALID_NONE
+#endif
+#ifndef LOCALID_ROUTE120_GABBY_1
+#define LOCALID_ROUTE120_GABBY_1 18
+#endif
+#ifndef LOCALID_ROUTE120_TY_1
+#define LOCALID_ROUTE120_TY_1 17
+#endif
+#ifndef LOCALID_ROUTE120_GABBY_2
+#define LOCALID_ROUTE120_GABBY_2 19
+#endif
+#ifndef LOCALID_ROUTE120_TY_2
+#define LOCALID_ROUTE120_TY_2 20
+#endif
+#ifndef LOCALID_CONTESTANT_1
+#define LOCALID_CONTESTANT_1 3
+#endif
+#ifndef LOCALID_CONTESTANT_2
+#define LOCALID_CONTESTANT_2 4
+#endif
+#ifndef LOCALID_CONTESTANT_3
+#define LOCALID_CONTESTANT_3 5
+#endif
+#ifndef LOCALID_CONTESTANT_4
+#define LOCALID_CONTESTANT_4 14
+#endif
+#ifndef LOCALID_TRUCK_BOX_TOP
+#define LOCALID_TRUCK_BOX_TOP 1
+#endif
+#ifndef LOCALID_TRUCK_BOX_BOTTOM_L
+#define LOCALID_TRUCK_BOX_BOTTOM_L 2
+#endif
+#ifndef LOCALID_TRUCK_BOX_BOTTOM_R
+#define LOCALID_TRUCK_BOX_BOTTOM_R 3
+#endif
+#ifndef LOCALID_OLDALE_MART_CLERK
+#define LOCALID_OLDALE_MART_CLERK 1
+#endif
+#ifndef LOCALID_LAVARIDGE_MART_CLERK
+#define LOCALID_LAVARIDGE_MART_CLERK 1
+#endif
+#ifndef LOCALID_FALLARBOR_MART_CLERK
+#define LOCALID_FALLARBOR_MART_CLERK 1
+#endif
+#ifndef LOCALID_VERDANTURF_MART_CLERK
+#define LOCALID_VERDANTURF_MART_CLERK 1
+#endif
+#ifndef LOCALID_PETALBURG_MART_CLERK
+#define LOCALID_PETALBURG_MART_CLERK 1
+#endif
+#ifndef LOCALID_SLATEPORT_MART_CLERK
+#define LOCALID_SLATEPORT_MART_CLERK 1
+#endif
+#ifndef LOCALID_MAUVILLE_MART_CLERK
+#define LOCALID_MAUVILLE_MART_CLERK 1
+#endif
+#ifndef LOCALID_RUSTBORO_MART_CLERK
+#define LOCALID_RUSTBORO_MART_CLERK 1
+#endif
+#ifndef LOCALID_FORTREE_MART_CLERK
+#define LOCALID_FORTREE_MART_CLERK 1
+#endif
+#ifndef LOCALID_MOSSDEEP_MART_CLERK
+#define LOCALID_MOSSDEEP_MART_CLERK 1
+#endif
+#ifndef LOCALID_SOOTOPOLIS_MART_CLERK
+#define LOCALID_SOOTOPOLIS_MART_CLERK 1
+#endif
+#ifndef LOCALID_BATTLE_FRONTIER_MART_CLERK
+#define LOCALID_BATTLE_FRONTIER_MART_CLERK 1
+#endif
+#ifndef LOCALID_FRONTIER_MART_CLERK
+#define LOCALID_FRONTIER_MART_CLERK LOCALID_BATTLE_FRONTIER_MART_CLERK
+#endif
+#ifndef LOCALID_PETALBURG_NURSE
+#define LOCALID_PETALBURG_NURSE 1
+#endif
+#ifndef LOCALID_SLATEPORT_NURSE
+#define LOCALID_SLATEPORT_NURSE 1
+#endif
+#ifndef LOCALID_MAUVILLE_NURSE
+#define LOCALID_MAUVILLE_NURSE 1
+#endif
+#ifndef LOCALID_RUSTBORO_NURSE
+#define LOCALID_RUSTBORO_NURSE 1
+#endif
+#ifndef LOCALID_FORTREE_NURSE
+#define LOCALID_FORTREE_NURSE 1
+#endif
+#ifndef LOCALID_LILYCOVE_NURSE
+#define LOCALID_LILYCOVE_NURSE 1
+#endif
+#ifndef LOCALID_MOSSDEEP_NURSE
+#define LOCALID_MOSSDEEP_NURSE 1
+#endif
+#ifndef LOCALID_SOOTOPOLIS_NURSE
+#define LOCALID_SOOTOPOLIS_NURSE 1
+#endif
+#ifndef LOCALID_EVER_GRANDE_NURSE
+#define LOCALID_EVER_GRANDE_NURSE 1
+#endif
+#ifndef LOCALID_OLDALE_NURSE
+#define LOCALID_OLDALE_NURSE 1
+#endif
+#ifndef LOCALID_DEWFORD_NURSE
+#define LOCALID_DEWFORD_NURSE 1
+#endif
+#ifndef LOCALID_LAVARIDGE_NURSE
+#define LOCALID_LAVARIDGE_NURSE 1
+#endif
+#ifndef LOCALID_FALLARBOR_NURSE
+#define LOCALID_FALLARBOR_NURSE 1
+#endif
+#ifndef LOCALID_VERDANTURF_NURSE
+#define LOCALID_VERDANTURF_NURSE 1
+#endif
+#ifndef LOCALID_PACIFIDLOG_NURSE
+#define LOCALID_PACIFIDLOG_NURSE 1
+#endif
+#ifndef LOCALID_LEAGUE_NURSE
+#define LOCALID_LEAGUE_NURSE 1
+#endif
+#ifndef LOCALID_FRONTIER_NURSE
+#define LOCALID_FRONTIER_NURSE 1
+#endif
+#ifndef LOCALID_SLATEPORT_ENERGY_GURU
+#define LOCALID_SLATEPORT_ENERGY_GURU 25
+#endif
+
 #define PLAYER_AVATAR_GFX_MALE_NORMAL     (IS_FRLG ? OBJ_EVENT_GFX_RED_NORMAL     : OBJ_EVENT_GFX_BRENDAN_NORMAL)
 #define PLAYER_AVATAR_GFX_MALE_MACH_BIKE  (IS_FRLG ? OBJ_EVENT_GFX_RED_BIKE       : OBJ_EVENT_GFX_BRENDAN_MACH_BIKE)
 #define PLAYER_AVATAR_GFX_MALE_ACRO_BIKE  (IS_FRLG ? OBJ_EVENT_GFX_RED_BIKE       : OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE)
@@ -22,500 +950,34 @@
 #define PLAYER_AVATAR_GFX_FEMALE_FISHING    (IS_FRLG ? OBJ_EVENT_GFX_GREEN_FISH       : OBJ_EVENT_GFX_MAY_FISHING)
 #define PLAYER_AVATAR_GFX_FEMALE_WATERING   (IS_FRLG ? OBJ_EVENT_GFX_GREEN_FIELD_MOVE : OBJ_EVENT_GFX_MAY_WATERING)
 #define PLAYER_AVATAR_GFX_FEMALE_VSSEEKER   (IS_FRLG ? OBJ_EVENT_GFX_GREEN_VS_SEEKER  : OBJ_EVENT_GFX_MAY_FIELD_MOVE)
-
-enum
-{
-    OBJ_EVENT_GFX_BRENDAN_NORMAL,
-    OBJ_EVENT_GFX_BRENDAN_MACH_BIKE,
-    OBJ_EVENT_GFX_BRENDAN_SURFING,
-    OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE,
-    OBJ_EVENT_GFX_QUINTY_PLUMP,
-    OBJ_EVENT_GFX_NINJA_BOY,
-    OBJ_EVENT_GFX_TWIN,
-    OBJ_EVENT_GFX_BOY_1,
-    OBJ_EVENT_GFX_GIRL_1,
-    OBJ_EVENT_GFX_BOY_2,
-    OBJ_EVENT_GFX_GIRL_2,
-    OBJ_EVENT_GFX_LITTLE_BOY,
-    OBJ_EVENT_GFX_LITTLE_GIRL,
-    OBJ_EVENT_GFX_BOY_3,
-    OBJ_EVENT_GFX_GIRL_3,
-    OBJ_EVENT_GFX_RICH_BOY,
-    OBJ_EVENT_GFX_WOMAN_1,
-    OBJ_EVENT_GFX_FAT_MAN,
-    OBJ_EVENT_GFX_POKEFAN_F,
-    OBJ_EVENT_GFX_MAN_1,
-    OBJ_EVENT_GFX_WOMAN_2,
-    OBJ_EVENT_GFX_EXPERT_M,
-    OBJ_EVENT_GFX_EXPERT_F,
-    OBJ_EVENT_GFX_MAN_2,
-    OBJ_EVENT_GFX_WOMAN_3,
-    OBJ_EVENT_GFX_POKEFAN_M,
-    OBJ_EVENT_GFX_WOMAN_4,
-    OBJ_EVENT_GFX_COOK,
-    OBJ_EVENT_GFX_LINK_RECEPTIONIST,
-    OBJ_EVENT_GFX_OLD_MAN,
-    OBJ_EVENT_GFX_OLD_WOMAN,
-    OBJ_EVENT_GFX_CAMPER,
-    OBJ_EVENT_GFX_PICNICKER,
-    OBJ_EVENT_GFX_MAN_3,
-    OBJ_EVENT_GFX_WOMAN_5,
-    OBJ_EVENT_GFX_YOUNGSTER,
-    OBJ_EVENT_GFX_BUG_CATCHER,
-    OBJ_EVENT_GFX_PSYCHIC_M,
-    OBJ_EVENT_GFX_SCHOOL_KID_M,
-    OBJ_EVENT_GFX_MANIAC,
-    OBJ_EVENT_GFX_HEX_MANIAC,
-    OBJ_EVENT_GFX_RAYQUAZA_STILL,
-    OBJ_EVENT_GFX_SWIMMER_M,
-    OBJ_EVENT_GFX_SWIMMER_F,
-    OBJ_EVENT_GFX_BLACK_BELT,
-    OBJ_EVENT_GFX_BEAUTY,
-    OBJ_EVENT_GFX_SCIENTIST_1,
-    OBJ_EVENT_GFX_LASS,
-    OBJ_EVENT_GFX_GENTLEMAN,
-    OBJ_EVENT_GFX_SAILOR,
-    OBJ_EVENT_GFX_FISHERMAN,
-    OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M,
-    OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F,
-    OBJ_EVENT_GFX_TUBER_F,
-    OBJ_EVENT_GFX_TUBER_M,
-    OBJ_EVENT_GFX_HIKER,
-    OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M,
-    OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F,
-    OBJ_EVENT_GFX_NURSE,
-    OBJ_EVENT_GFX_ITEM_BALL,
-    OBJ_EVENT_GFX_BERRY_TREE,
-    OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES,
-    OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES,
-    OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE,
-    OBJ_EVENT_GFX_PROF_BIRCH,
-    OBJ_EVENT_GFX_MAN_4,
-    OBJ_EVENT_GFX_MAN_5,
-    OBJ_EVENT_GFX_REPORTER_M,
-    OBJ_EVENT_GFX_REPORTER_F,
-    OBJ_EVENT_GFX_BARD,
-    OBJ_EVENT_GFX_ANABEL,
-    OBJ_EVENT_GFX_TUCKER,
-    OBJ_EVENT_GFX_GRETA,
-    OBJ_EVENT_GFX_SPENSER,
-    OBJ_EVENT_GFX_NOLAND,
-    OBJ_EVENT_GFX_LUCY,
-    OBJ_EVENT_GFX_UNUSED_NATU_DOLL,
-    OBJ_EVENT_GFX_UNUSED_MAGNEMITE_DOLL,
-    OBJ_EVENT_GFX_UNUSED_SQUIRTLE_DOLL,
-    OBJ_EVENT_GFX_UNUSED_WOOPER_DOLL,
-    OBJ_EVENT_GFX_UNUSED_PIKACHU_DOLL,
-    OBJ_EVENT_GFX_UNUSED_PORYGON2_DOLL,
-    OBJ_EVENT_GFX_CUTTABLE_TREE,
-    OBJ_EVENT_GFX_MART_EMPLOYEE,
-    OBJ_EVENT_GFX_ROOFTOP_SALE_WOMAN,
-    OBJ_EVENT_GFX_TEALA,
-    OBJ_EVENT_GFX_BREAKABLE_ROCK,
-    OBJ_EVENT_GFX_PUSHABLE_BOULDER,
-    OBJ_EVENT_GFX_MR_BRINEYS_BOAT,
-    OBJ_EVENT_GFX_MAY_NORMAL,
-    OBJ_EVENT_GFX_MAY_MACH_BIKE,
-    OBJ_EVENT_GFX_MAY_ACRO_BIKE,
-    OBJ_EVENT_GFX_MAY_SURFING,
-    OBJ_EVENT_GFX_MAY_FIELD_MOVE,
-    OBJ_EVENT_GFX_TRUCK,
-    OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX,
-    OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY,
-    OBJ_EVENT_GFX_BIRCHS_BAG,
-    OBJ_EVENT_GFX_ZIGZAGOON_1,
-    OBJ_EVENT_GFX_ARTIST,
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE,
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE,
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING,
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE,
-    OBJ_EVENT_GFX_RIVAL_MAY_NORMAL,
-    OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE,
-    OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE,
-    OBJ_EVENT_GFX_RIVAL_MAY_SURFING,
-    OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE,
-    OBJ_EVENT_GFX_CAMERAMAN,
-    OBJ_EVENT_GFX_BRENDAN_UNDERWATER,
-    OBJ_EVENT_GFX_MAY_UNDERWATER,
-    OBJ_EVENT_GFX_MOVING_BOX,
-    OBJ_EVENT_GFX_CABLE_CAR,
-    OBJ_EVENT_GFX_SCIENTIST_2,
-    OBJ_EVENT_GFX_DEVON_EMPLOYEE,
-    OBJ_EVENT_GFX_AQUA_MEMBER_M,
-    OBJ_EVENT_GFX_AQUA_MEMBER_F,
-    OBJ_EVENT_GFX_MAGMA_MEMBER_M,
-    OBJ_EVENT_GFX_MAGMA_MEMBER_F,
-    OBJ_EVENT_GFX_SIDNEY,
-    OBJ_EVENT_GFX_PHOEBE,
-    OBJ_EVENT_GFX_GLACIA,
-    OBJ_EVENT_GFX_DRAKE,
-    OBJ_EVENT_GFX_ROXANNE,
-    OBJ_EVENT_GFX_BRAWLY,
-    OBJ_EVENT_GFX_WATTSON,
-    OBJ_EVENT_GFX_FLANNERY,
-    OBJ_EVENT_GFX_NORMAN,
-    OBJ_EVENT_GFX_WINONA,
-    OBJ_EVENT_GFX_LIZA,
-    OBJ_EVENT_GFX_TATE,
-    OBJ_EVENT_GFX_WALLACE,
-    OBJ_EVENT_GFX_STEVEN,
-    OBJ_EVENT_GFX_WALLY,
-    OBJ_EVENT_GFX_LITTLE_BOY_3,
-    OBJ_EVENT_GFX_BRENDAN_FISHING,
-    OBJ_EVENT_GFX_MAY_FISHING,
-    OBJ_EVENT_GFX_HOT_SPRINGS_OLD_WOMAN,
-    OBJ_EVENT_GFX_SS_TIDAL,
-    OBJ_EVENT_GFX_SUBMARINE_SHADOW,
-    OBJ_EVENT_GFX_PICHU_DOLL,
-    OBJ_EVENT_GFX_PIKACHU_DOLL,
-    OBJ_EVENT_GFX_MARILL_DOLL,
-    OBJ_EVENT_GFX_TOGEPI_DOLL,
-    OBJ_EVENT_GFX_CYNDAQUIL_DOLL,
-    OBJ_EVENT_GFX_CHIKORITA_DOLL,
-    OBJ_EVENT_GFX_TOTODILE_DOLL,
-    OBJ_EVENT_GFX_JIGGLYPUFF_DOLL,
-    OBJ_EVENT_GFX_MEOWTH_DOLL,
-    OBJ_EVENT_GFX_CLEFAIRY_DOLL,
-    OBJ_EVENT_GFX_DITTO_DOLL,
-    OBJ_EVENT_GFX_SMOOCHUM_DOLL,
-    OBJ_EVENT_GFX_TREECKO_DOLL,
-    OBJ_EVENT_GFX_TORCHIC_DOLL,
-    OBJ_EVENT_GFX_MUDKIP_DOLL,
-    OBJ_EVENT_GFX_DUSKULL_DOLL,
-    OBJ_EVENT_GFX_WYNAUT_DOLL,
-    OBJ_EVENT_GFX_BALTOY_DOLL,
-    OBJ_EVENT_GFX_KECLEON_DOLL,
-    OBJ_EVENT_GFX_AZURILL_DOLL,
-    OBJ_EVENT_GFX_SKITTY_DOLL,
-    OBJ_EVENT_GFX_SWABLU_DOLL,
-    OBJ_EVENT_GFX_GULPIN_DOLL,
-    OBJ_EVENT_GFX_LOTAD_DOLL,
-    OBJ_EVENT_GFX_SEEDOT_DOLL,
-    OBJ_EVENT_GFX_PIKA_CUSHION,
-    OBJ_EVENT_GFX_ROUND_CUSHION,
-    OBJ_EVENT_GFX_KISS_CUSHION,
-    OBJ_EVENT_GFX_ZIGZAG_CUSHION,
-    OBJ_EVENT_GFX_SPIN_CUSHION,
-    OBJ_EVENT_GFX_DIAMOND_CUSHION,
-    OBJ_EVENT_GFX_BALL_CUSHION,
-    OBJ_EVENT_GFX_GRASS_CUSHION,
-    OBJ_EVENT_GFX_FIRE_CUSHION,
-    OBJ_EVENT_GFX_WATER_CUSHION,
-    OBJ_EVENT_GFX_BIG_SNORLAX_DOLL,
-    OBJ_EVENT_GFX_BIG_RHYDON_DOLL,
-    OBJ_EVENT_GFX_BIG_LAPRAS_DOLL,
-    OBJ_EVENT_GFX_BIG_VENUSAUR_DOLL,
-    OBJ_EVENT_GFX_BIG_CHARIZARD_DOLL,
-    OBJ_EVENT_GFX_BIG_BLASTOISE_DOLL,
-    OBJ_EVENT_GFX_BIG_WAILMER_DOLL,
-    OBJ_EVENT_GFX_BIG_REGIROCK_DOLL,
-    OBJ_EVENT_GFX_BIG_REGICE_DOLL,
-    OBJ_EVENT_GFX_BIG_REGISTEEL_DOLL,
-    OBJ_EVENT_GFX_LATIAS,
-    OBJ_EVENT_GFX_LATIOS,
-    OBJ_EVENT_GFX_GAMEBOY_KID,
-    OBJ_EVENT_GFX_CONTEST_JUDGE,
-    OBJ_EVENT_GFX_BRENDAN_WATERING,
-    OBJ_EVENT_GFX_MAY_WATERING,
-    OBJ_EVENT_GFX_BRENDAN_DECORATING,
-    OBJ_EVENT_GFX_MAY_DECORATING,
-    OBJ_EVENT_GFX_ARCHIE,
-    OBJ_EVENT_GFX_MAXIE,
-    OBJ_EVENT_GFX_KYOGRE_FRONT,
-    OBJ_EVENT_GFX_GROUDON_FRONT,
-    OBJ_EVENT_GFX_FOSSIL,
-    OBJ_EVENT_GFX_REGIROCK,
-    OBJ_EVENT_GFX_REGICE,
-    OBJ_EVENT_GFX_REGISTEEL,
-    OBJ_EVENT_GFX_SKITTY,
-    OBJ_EVENT_GFX_KECLEON,
-    OBJ_EVENT_GFX_KYOGRE_ASLEEP,
-    OBJ_EVENT_GFX_GROUDON_ASLEEP,
-    OBJ_EVENT_GFX_RAYQUAZA,
-    OBJ_EVENT_GFX_ZIGZAGOON_2,
-    OBJ_EVENT_GFX_PIKACHU,
-    OBJ_EVENT_GFX_AZUMARILL,
-    OBJ_EVENT_GFX_WINGULL,
-    OBJ_EVENT_GFX_KECLEON_BRIDGE_SHADOW,
-    OBJ_EVENT_GFX_TUBER_M_SWIMMING,
-    OBJ_EVENT_GFX_AZURILL,
-    OBJ_EVENT_GFX_MOM,
-    OBJ_EVENT_GFX_LINK_BRENDAN,
-    OBJ_EVENT_GFX_LINK_MAY,
-    OBJ_EVENT_GFX_JUAN,
-    OBJ_EVENT_GFX_SCOTT,
-    OBJ_EVENT_GFX_POOCHYENA,
-    OBJ_EVENT_GFX_KYOGRE_SIDE,
-    OBJ_EVENT_GFX_GROUDON_SIDE,
-    OBJ_EVENT_GFX_MYSTERY_GIFT_MAN,
-    OBJ_EVENT_GFX_TRICK_HOUSE_STATUE,
-    OBJ_EVENT_GFX_KIRLIA,
-    OBJ_EVENT_GFX_DUSCLOPS,
-    OBJ_EVENT_GFX_UNION_ROOM_NURSE,
-    OBJ_EVENT_GFX_SUDOWOODO,
-    OBJ_EVENT_GFX_MEW,
-    OBJ_EVENT_GFX_RED,
-    OBJ_EVENT_GFX_LEAF,
-    OBJ_EVENT_GFX_DEOXYS,
-    OBJ_EVENT_GFX_DEOXYS_TRIANGLE,
-    OBJ_EVENT_GFX_BRANDON,
-    OBJ_EVENT_GFX_LINK_RS_BRENDAN,
-    OBJ_EVENT_GFX_LINK_RS_MAY,
-    OBJ_EVENT_GFX_LUGIA,
-    OBJ_EVENT_GFX_HOOH,
-    OBJ_EVENT_GFX_POKE_BALL,
-    OBJ_EVENT_GFX_OW_MON,
-    OBJ_EVENT_GFX_LIGHT_SPRITE,
-    OBJ_EVENT_GFX_APRICORN_TREE,
-    OBJ_EVENT_GFX_RED_NORMAL, // FRLG objects
-    OBJ_EVENT_GFX_RED_BIKE,
-    OBJ_EVENT_GFX_RED_SURF,
-    OBJ_EVENT_GFX_RED_FIELD_MOVE,
-    OBJ_EVENT_GFX_RED_FISH,
-    OBJ_EVENT_GFX_RED_VS_SEEKER,
-    OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE,
-    OBJ_EVENT_GFX_UNUSED_250,
-    OBJ_EVENT_GFX_GREEN_NORMAL,
-    OBJ_EVENT_GFX_GREEN_BIKE,
-    OBJ_EVENT_GFX_GREEN_SURF,
-    OBJ_EVENT_GFX_GREEN_FIELD_MOVE,
-    OBJ_EVENT_GFX_GREEN_FISH,
-    OBJ_EVENT_GFX_GREEN_VS_SEEKER,
-    OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE,
-    OBJ_EVENT_GFX_BOY,
-    OBJ_EVENT_GFX_CRUSH_GIRL,
-    OBJ_EVENT_GFX_MAN,
-    OBJ_EVENT_GFX_ROCKER,
-    OBJ_EVENT_GFX_BALDING_MAN,
-    OBJ_EVENT_GFX_OLD_MAN_1,
-    OBJ_EVENT_GFX_OLD_MAN_2,
-    OBJ_EVENT_GFX_OLD_MAN_LYING_DOWN,
-    OBJ_EVENT_GFX_TUBER_M_WATER,
-    OBJ_EVENT_GFX_TUBER_M_LAND,
-    OBJ_EVENT_GFX_COOLTRAINER_M,
-    OBJ_EVENT_GFX_COOLTRAINER_F,
-    OBJ_EVENT_GFX_SWIMMER_M_WATER,
-    OBJ_EVENT_GFX_SWIMMER_F_WATER,
-    OBJ_EVENT_GFX_SWIMMER_M_LAND,
-    OBJ_EVENT_GFX_SWIMMER_F_LAND,
-    OBJ_EVENT_GFX_WORKER_M,
-    OBJ_EVENT_GFX_WORKER_F,
-    OBJ_EVENT_GFX_ROCKET_M,
-    OBJ_EVENT_GFX_ROCKET_F,
-    OBJ_EVENT_GFX_GBA_KID,
-    OBJ_EVENT_GFX_POKE_MANIAC_FRLG,
-    OBJ_EVENT_GFX_BIKER,
-    OBJ_EVENT_GFX_BLACK_BELT_FRLG,
-    OBJ_EVENT_GFX_SCIENTIST,
-    OBJ_EVENT_GFX_FISHER,
-    OBJ_EVENT_GFX_CHANNELER,
-    OBJ_EVENT_GFX_CHEF,
-    OBJ_EVENT_GFX_POLICEMAN,
-    OBJ_EVENT_GFX_CAPTAIN,
-    OBJ_EVENT_GFX_CABLE_CLUB_RECEPTIONIST,
-    OBJ_EVENT_GFX_UNION_ROOM_RECEPTIONIST,
-    OBJ_EVENT_GFX_CLERK,
-    OBJ_EVENT_GFX_MG_DELIVERYMAN,
-    OBJ_EVENT_GFX_TRAINER_TOWER_DUDE,
-    OBJ_EVENT_GFX_PROF_OAK,
-    OBJ_EVENT_GFX_BLUE,
-    OBJ_EVENT_GFX_BILL,
-    OBJ_EVENT_GFX_LANCE,
-    OBJ_EVENT_GFX_AGATHA,
-    OBJ_EVENT_GFX_DAISY,
-    OBJ_EVENT_GFX_LORELEI,
-    OBJ_EVENT_GFX_MR_FUJI,
-    OBJ_EVENT_GFX_BRUNO,
-    OBJ_EVENT_GFX_BROCK,
-    OBJ_EVENT_GFX_MISTY,
-    OBJ_EVENT_GFX_LT_SURGE,
-    OBJ_EVENT_GFX_ERIKA,
-    OBJ_EVENT_GFX_KOGA,
-    OBJ_EVENT_GFX_SABRINA,
-    OBJ_EVENT_GFX_BLAINE,
-    OBJ_EVENT_GFX_GIOVANNI,
-    OBJ_EVENT_GFX_CELIO,
-    OBJ_EVENT_GFX_TEACHY_TV_HOST,
-    OBJ_EVENT_GFX_GYM_GUY,
-    OBJ_EVENT_GFX_TOWN_MAP,
-    OBJ_EVENT_GFX_POKEDEX,
-    OBJ_EVENT_GFX_LITTLE_BOY_FRLG,
-    OBJ_EVENT_GFX_LITTLE_GIRL_FRLG,
-    OBJ_EVENT_GFX_YOUNGSTER_FRLG,
-    OBJ_EVENT_GFX_BUG_CATCHER_FRLG,
-    OBJ_EVENT_GFX_LASS_FRLG,
-    OBJ_EVENT_GFX_WOMAN_1_FRLG,
-    OBJ_EVENT_GFX_FAT_MAN_FRLG,
-    OBJ_EVENT_GFX_WOMAN_2_FRLG,
-    OBJ_EVENT_GFX_BEAUTY_FRLG,
-    OBJ_EVENT_GFX_WOMAN_3_FRLG,
-    OBJ_EVENT_GFX_OLD_WOMAN_FRLG,
-    OBJ_EVENT_GFX_CAMPER_FRLG,
-    OBJ_EVENT_GFX_PICNICKER_FRLG,
-    OBJ_EVENT_GFX_MOM_FRLG,
-    OBJ_EVENT_GFX_TUBER_F_FRLG,
-    OBJ_EVENT_GFX_HIKER_FRLG,
-    OBJ_EVENT_GFX_GENTLEMAN_FRLG,
-    OBJ_EVENT_GFX_SAILOR_FRLG,
-    OBJ_EVENT_GFX_NURSE_FRLG,
-    OBJ_EVENT_GFX_FOSSIL_FRLG,
-    OBJ_EVENT_GFX_RUBY,
-    OBJ_EVENT_GFX_SAPPHIRE,
-    OBJ_EVENT_GFX_OLD_AMBER,
-    OBJ_EVENT_GFX_GYM_SIGN,
-    OBJ_EVENT_GFX_SIGN,
-    OBJ_EVENT_GFX_TRAINER_TIPS,
-    OBJ_EVENT_GFX_CLIPBOARD,
-    OBJ_EVENT_GFX_METEORITE,
-    OBJ_EVENT_GFX_LAPRAS_DOLL,
-    OBJ_EVENT_GFX_SEAGALLOP,
-    OBJ_EVENT_GFX_SNORLAX,
-    OBJ_EVENT_GFX_SPEAROW,
-    OBJ_EVENT_GFX_CUBONE,
-    OBJ_EVENT_GFX_POLIWRATH,
-    OBJ_EVENT_GFX_CLEFAIRY,
-    OBJ_EVENT_GFX_PIDGEOT,
-    OBJ_EVENT_GFX_JIGGLYPUFF,
-    OBJ_EVENT_GFX_PIDGEY,
-    OBJ_EVENT_GFX_CHANSEY,
-    OBJ_EVENT_GFX_OMANYTE,
-    OBJ_EVENT_GFX_KANGASKHAN,
-    OBJ_EVENT_GFX_PIKACHU_FRLG,
-    OBJ_EVENT_GFX_PSYDUCK,
-    OBJ_EVENT_GFX_NIDORAN_F,
-    OBJ_EVENT_GFX_NIDORAN_M,
-    OBJ_EVENT_GFX_NIDORINO,
-    OBJ_EVENT_GFX_MEOWTH,
-    OBJ_EVENT_GFX_SEEL,
-    OBJ_EVENT_GFX_VOLTORB,
-    OBJ_EVENT_GFX_SLOWPOKE,
-    OBJ_EVENT_GFX_SLOWBRO,
-    OBJ_EVENT_GFX_MACHOP,
-    OBJ_EVENT_GFX_WIGGLYTUFF,
-    OBJ_EVENT_GFX_DODUO,
-    OBJ_EVENT_GFX_FEAROW,
-    OBJ_EVENT_GFX_MACHOKE,
-    OBJ_EVENT_GFX_LAPRAS,
-    OBJ_EVENT_GFX_ZAPDOS,
-    OBJ_EVENT_GFX_MOLTRES,
-    OBJ_EVENT_GFX_ARTICUNO,
-    OBJ_EVENT_GFX_MEWTWO,
-    OBJ_EVENT_GFX_ENTEI,
-    OBJ_EVENT_GFX_SUICUNE,
-    OBJ_EVENT_GFX_RAIKOU,
-    OBJ_EVENT_GFX_CELEBI,
-    OBJ_EVENT_GFX_KABUTO,
-    OBJ_EVENT_GFX_DEOXYS_D,
-    OBJ_EVENT_GFX_DEOXYS_A,
-    OBJ_EVENT_GFX_DEOXYS_N,
-    OBJ_EVENT_GFX_SS_ANNE,
-    OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
-    OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
-    OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
-    NUM_OBJ_EVENT_GFX,
-};
-
-// FRLG equivalents
-// #define OBJ_EVENT_GFX_MEW OBJ_EVENT_GFX_NINJA_BOY
-// #define OBJ_EVENT_GFX_LUGIA OBJ_EVENT_GFX_NINJA_BOY
-
-// NOTE: The maximum amount of object events has been expanded from 255 to 65535.
-// Since dynamic graphics ids still require at least 16 free values, the actual limit
-// is 65519, but even considering follower Pokémon, this should be more than enough :)
-
-
-// These are dynamic object gfx ids.
-// They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
-// More info about them in include/constants/vars.h
-#define OBJ_EVENT_GFX_VARS   (NUM_OBJ_EVENT_GFX + 1)
-#define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0)
-#define OBJ_EVENT_GFX_VAR_1  (OBJ_EVENT_GFX_VARS + 0x1)
-#define OBJ_EVENT_GFX_VAR_2  (OBJ_EVENT_GFX_VARS + 0x2)
-#define OBJ_EVENT_GFX_VAR_3  (OBJ_EVENT_GFX_VARS + 0x3)
-#define OBJ_EVENT_GFX_VAR_4  (OBJ_EVENT_GFX_VARS + 0x4)
-#define OBJ_EVENT_GFX_VAR_5  (OBJ_EVENT_GFX_VARS + 0x5)
-#define OBJ_EVENT_GFX_VAR_6  (OBJ_EVENT_GFX_VARS + 0x6)
-#define OBJ_EVENT_GFX_VAR_7  (OBJ_EVENT_GFX_VARS + 0x7)
-#define OBJ_EVENT_GFX_VAR_8  (OBJ_EVENT_GFX_VARS + 0x8)
-#define OBJ_EVENT_GFX_VAR_9  (OBJ_EVENT_GFX_VARS + 0x9)
-#define OBJ_EVENT_GFX_VAR_A  (OBJ_EVENT_GFX_VARS + 0xA)
-#define OBJ_EVENT_GFX_VAR_B  (OBJ_EVENT_GFX_VARS + 0xB)
-#define OBJ_EVENT_GFX_VAR_C  (OBJ_EVENT_GFX_VARS + 0xC)
-#define OBJ_EVENT_GFX_VAR_D  (OBJ_EVENT_GFX_VARS + 0xD)
-#define OBJ_EVENT_GFX_VAR_E  (OBJ_EVENT_GFX_VARS + 0xE)
-#define OBJ_EVENT_GFX_VAR_F  (OBJ_EVENT_GFX_VARS + 0xF)
-
-// Don't use (1u << 15) to avoid conflict with BLEND_IMMUNE_FLAG.
 #define OBJ_EVENT_MON               (1u << 14)
 #define OBJ_EVENT_MON_SHINY         (1u << 13)
 #define OBJ_EVENT_MON_FEMALE        (1u << 12)
 #define OBJ_EVENT_MON_SPECIES_MASK  (~(7u << 12))
-
-// Used to call a specific species' follower graphics. Useful for static encounters.
-#define OBJ_EVENT_GFX_SPECIES(name)                 (SPECIES_##name + OBJ_EVENT_MON)
-#define OBJ_EVENT_GFX_SPECIES_SHINY(name)           (SPECIES_##name + OBJ_EVENT_MON + OBJ_EVENT_MON_SHINY)
-#define OBJ_EVENT_GFX_SPECIES_FEMALE(name)          (SPECIES_##name + OBJ_EVENT_MON + OBJ_EVENT_MON_FEMALE)
-#define OBJ_EVENT_GFX_SPECIES_SHINY_FEMALE(name)    (SPECIES_##name + OBJ_EVENT_MON + OBJ_EVENT_MON_SHINY + OBJ_EVENT_MON_FEMALE)
-
 #define OW_SPECIES(x) ((x)->graphicsId & OBJ_EVENT_MON_SPECIES_MASK)
 #define OW_SHINY(x) ((x)->graphicsId & OBJ_EVENT_MON_SHINY)
 #define OW_FEMALE(x) ((x)->graphicsId & OBJ_EVENT_MON_FEMALE)
-
-// Whether Object Event is an OW Pokémon
 #define IS_OW_MON_OBJ(obj) ((obj)->graphicsId & OBJ_EVENT_MON)
-
-#define SHADOW_SIZE_S       0
-#define SHADOW_SIZE_M       1
-#define SHADOW_SIZE_L       2
 #define SHADOW_SIZE_NONE    3   // Originally SHADOW_SIZE_XL, which went unused due to shadowSize in ObjectEventGraphicsInfo being only 2 bits.
-
 #define SHADOW_SIZE_XL_BATTLE_ONLY  SHADOW_SIZE_NONE    // Battle-only definition for XL shadow size.
-
-#define F_INANIMATE                        (1 << 6)
-#define F_DISABLE_REFLECTION_PALETTE_LOAD  (1 << 7)
-
-#define TRACKS_NONE       0
-#define TRACKS_FOOT       1
-#define TRACKS_BIKE_TIRE  2
 #define TRACKS_SLITHER    3
 #define TRACKS_SPOT       4
 #define TRACKS_BUG        5
-
 #define LIGHT_TYPE_BALL             0
 #define LIGHT_TYPE_PKMN_CENTER_SIGN 1
 #define LIGHT_TYPE_POKE_MART_SIGN   2
-
-#define FIRST_DECORATION_SPRITE_GFX OBJ_EVENT_GFX_PICHU_DOLL
-
 #define OBJ_KIND_NORMAL 0
 #define OBJ_KIND_CLONE  255 // Exclusive to FRLG
-
-
-// Each object event template gets an ID that can be used to refer to it in scripts and elsewhere.
-// This is referred to as the "local id" (and it's really just 1 + its index in the templates array).
-// There are a few special IDs reserved for objects that don't have templates in the map data -- one for the player
-// in regular offline play, five for linked players while playing Berry Blender, and one for an invisible object that
-// can be spawned for the camera to track instead of the player. Additionally, the value 0 is reserved as an "empty" indicator.
 #define LOCALID_NONE                              0
 #define LOCALID_CAMERA                          127
 #define LOCALID_BERRY_BLENDER_PLAYER_END        240 // This will use 5 (MAX_RFU_PLAYERS) IDs ending at 240, i.e. 236-240
 #define LOCALID_OW_ENCOUNTER_END                252 // This will use 4 (OWE_SPAWNS_MAX) IDs ending at 252, i.e. 249-252
 #define LOCALID_FOLLOWING_POKEMON               254
 #define LOCALID_PLAYER                          255
-#define OBJ_EVENT_ID_FOLLOWER                   0xFE
 #define OBJ_EVENT_ID_NPC_FOLLOWER               0xFD
-
 #define IS_LOCALID_GENERATED_OWE(localId)       (localId <= LOCALID_OW_ENCOUNTER_END \
                                                  && localId > (LOCALID_OW_ENCOUNTER_END - OWE_SPAWNS_MAX))
-
-// Aliases for old names. "object event id" normally refers to an index into gObjectEvents, which these are not.
-// Used for link player OWs in CreateLinkPlayerSprite
-#define OBJ_EVENT_ID_CAMERA LOCALID_CAMERA
-#define OBJ_EVENT_ID_PLAYER LOCALID_PLAYER
 #define OBJ_EVENT_ID_DYNAMIC_BASE 0xF0
-
-// Moved from src/event_object_movement.c so that they're accesible from other files.
 #define OBJ_EVENT_PAL_TAG_BRENDAN                 0x1100
 #define OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION      0x1101
 #define OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION       0x1102
@@ -568,9 +1030,6 @@ enum
 #define OBJ_EVENT_PAL_TAG_METEORITE               0x1131
 #define OBJ_EVENT_PAL_TAG_SEAGALLOP               0x1132
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
-
-#if OW_FOLLOWERS_POKEBALLS
-// Vanilla
 #define OBJ_EVENT_PAL_TAG_BALL_MASTER             0x1150
 #define OBJ_EVENT_PAL_TAG_BALL_ULTRA              0x1151
 #define OBJ_EVENT_PAL_TAG_BALL_GREAT              0x1152
@@ -582,13 +1041,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_BALL_TIMER              0x1158
 #define OBJ_EVENT_PAL_TAG_BALL_LUXURY             0x1159
 #define OBJ_EVENT_PAL_TAG_BALL_PREMIER            0x115A
-// Gen IV/Sinnoh
 #define OBJ_EVENT_PAL_TAG_BALL_DUSK               0x115B
 #define OBJ_EVENT_PAL_TAG_BALL_HEAL               0x115C
 #define OBJ_EVENT_PAL_TAG_BALL_QUICK              0x115D
 #define OBJ_EVENT_PAL_TAG_BALL_CHERISH            0x115E
 #define OBJ_EVENT_PAL_TAG_BALL_PARK               0x115F
-// Gen II/Johto Apricorns
 #define OBJ_EVENT_PAL_TAG_BALL_FAST               0x1160
 #define OBJ_EVENT_PAL_TAG_BALL_LEVEL              0x1161
 #define OBJ_EVENT_PAL_TAG_BALL_LURE               0x1162
@@ -597,26 +1054,16 @@ enum
 #define OBJ_EVENT_PAL_TAG_BALL_FRIEND             0x1165
 #define OBJ_EVENT_PAL_TAG_BALL_MOON               0x1166
 #define OBJ_EVENT_PAL_TAG_BALL_SPORT              0x1167
-// Gen V
 #define OBJ_EVENT_PAL_TAG_BALL_DREAM              0x1168
-// Gen VII
 #define OBJ_EVENT_PAL_TAG_BALL_BEAST              0x1169
-// Gen VIII
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
-#endif //OW_FOLLOWERS_POKEBALLS
-// Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
 #define OBJ_EVENT_PAL_TAG_LIGHT_2                 0x8002
 #define OBJ_EVENT_PAL_TAG_EMOTES                  0x8003
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
-// Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
-
-// This + localId is used as the tileTag
-// for compressed graphicsInfos
-// '(C)ompressed (E)vent'
 #define COMP_OW_TILE_TAG_BASE 0xCE00
 
-#endif  // GUARD_CONSTANTS_EVENT_OBJECTS_H
+#endif // GUARD_CONSTANTS_EVENT_OBJECTS_H

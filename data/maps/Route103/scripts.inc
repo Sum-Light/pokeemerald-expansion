@@ -1,321 +1,616 @@
-Route103_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route103_OnTransition
-	map_script MAP_SCRIPT_ON_LOAD, Route103_OnLoad
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route103_OnTransition:
-	call Common_EventScript_SetupRivalGfxId
-	call ProfBirch_EventScript_UpdateLocation
-	end
-
-Route103_OnLoad:
-	call_if_set FLAG_SYS_GAME_CLEAR, Route103_EventScript_OpenAlteringCave
-	end
-
-Route103_EventScript_OpenAlteringCave::
-	setmetatile 45, 5, METATILE_General_CaveEntrance_Top, TRUE
-	setmetatile 45, 6, METATILE_General_CaveEntrance_Bottom, FALSE
-	return
-
-Route103_EventScript_Rival::
-	lockall
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Route103_EventScript_RivalMay
-	goto_if_eq VAR_RESULT, FEMALE, Route103_EventScript_RivalBrendan
-	end
-
-Route103_EventScript_RivalMay::
-	msgbox Route103_Text_MayRoute103Pokemon, MSGBOX_DEFAULT
-	closemessage
-	playbgm MUS_ENCOUNTER_MAY, TRUE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
-	waitmovement 0
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
-	waitmovement 0
-	msgbox Route103_Text_MayLetsBattle, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, Route103_EventScript_StartMayBattleTreecko
-	case 1, Route103_EventScript_StartMayBattleTorchic
-	case 2, Route103_EventScript_StartMayBattleMudkip
-	end
-
-Route103_EventScript_RivalBrendan::
-	msgbox Route103_Text_BrendanRoute103Pokemon, MSGBOX_DEFAULT
-	closemessage
-	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
-	waitmovement 0
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
-	waitmovement 0
-	msgbox Route103_Text_BrendanLetsBattle, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, Route103_EventScript_StartBrendanBattleTreecko
-	case 1, Route103_EventScript_StartBrendanBattleTorchic
-	case 2, Route103_EventScript_StartBrendanBattleMudkip
-	end
-
-Route103_EventScript_StartMayBattleTreecko::
-	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_TREECKO, Route103_Text_MayDefeated
-	goto Route103_EventScript_AfterMayBattle
-	end
-
-Route103_EventScript_StartMayBattleTorchic::
-	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_TORCHIC, Route103_Text_MayDefeated
-	goto Route103_EventScript_AfterMayBattle
-	end
-
-Route103_EventScript_StartMayBattleMudkip::
-	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_MUDKIP, Route103_Text_MayDefeated
-	goto Route103_EventScript_AfterMayBattle
-	end
-
-Route103_EventScript_StartBrendanBattleTreecko::
-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TREECKO, Route103_Text_BrendanDefeated
-	goto Route103_EventScript_AfterBrendanBattle
-	end
-
-Route103_EventScript_StartBrendanBattleTorchic::
-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TORCHIC, Route103_Text_BrendanDefeated
-	goto Route103_EventScript_AfterBrendanBattle
-	end
-
-Route103_EventScript_StartBrendanBattleMudkip::
-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_MUDKIP, Route103_Text_BrendanDefeated
-	goto Route103_EventScript_AfterBrendanBattle
-	end
-
-Route103_EventScript_AfterMayBattle::
-	msgbox Route103_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
-	goto Route103_EventScript_RivalExit
-	end
-
-Route103_EventScript_AfterBrendanBattle::
-	msgbox Route103_Text_BrendanTimeToHeadBack, MSGBOX_DEFAULT
-	goto Route103_EventScript_RivalExit
-	end
-
-Route103_EventScript_RivalExit::
-	closemessage
-	switch VAR_FACING
-	case DIR_SOUTH, Route103_EventScript_RivalExitFacingSouth
-	case DIR_NORTH, Route103_EventScript_RivalExitFacingNorth
-	case DIR_WEST, Route103_EventScript_RivalExitFacingEastOrWest
-	case DIR_EAST, Route103_EventScript_RivalExitFacingEastOrWest
-	end
-
-Route103_EventScript_RivalExitFacingNorth::
-	applymovement LOCALID_PLAYER, Route103_Movement_WatchRivalExitFacingNorth
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth1
-	waitmovement 0
-	playse SE_LEDGE
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExitFacingNorth2
-	waitmovement 0
-	goto Route103_EventScript_RivalEnd
-	end
-
-Route103_EventScript_RivalExitFacingEastOrWest::
-	applymovement LOCALID_PLAYER, Route103_Movement_WatchRivalExitFacingEastOrWest
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit1
-	waitmovement 0
-	playse SE_LEDGE
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit2
-	waitmovement 0
-	goto Route103_EventScript_RivalEnd
-	end
-
-Route103_EventScript_RivalExitFacingSouth::
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit1
-	waitmovement 0
-	playse SE_LEDGE
-	applymovement LOCALID_ROUTE103_RIVAL, Route103_Movement_RivalExit2
-	waitmovement 0
-	goto Route103_EventScript_RivalEnd
-	end
-
-Route103_EventScript_RivalEnd::
-	removeobject LOCALID_ROUTE103_RIVAL
-	setvar VAR_BIRCH_LAB_STATE, 4
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
-	setflag FLAG_DEFEATED_RIVAL_ROUTE103
-	setvar VAR_OLDALE_RIVAL_STATE, 1
-	clearflag FLAG_HIDE_OLDALE_TOWN_RIVAL
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	releaseall
-	end
-
-Route103_Movement_RivalExitFacingNorth1:
-	walk_left
-	walk_down
-	step_end
-
-Route103_Movement_RivalExitFacingNorth2:
-	jump_2_down
-	delay_16
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
-
-Route103_Movement_WatchRivalExitFacingNorth:
-	delay_16
-	delay_4
-	walk_in_place_faster_left
-	delay_16
-	walk_in_place_faster_down
-	step_end
-
-Route103_Movement_RivalExit1:
-	walk_down
-	step_end
-
-Route103_Movement_RivalExit2:
-	jump_2_down
-	delay_16
-	walk_down
-	walk_down
-	walk_down
-	step_end
-
-Route103_Movement_WatchRivalExitFacingEastOrWest:
-	delay_16
-	walk_in_place_faster_down
-	step_end
-
-Route103_EventScript_Boy::
-	msgbox Route103_Text_ShouldHaveBroughtPotion, MSGBOX_NPC
-	end
-
-Route103_EventScript_Man::
-	msgbox Route103_Text_ShortcutToOldale, MSGBOX_NPC
-	end
-
-Route103_EventScript_RouteSign::
-	msgbox Route103_Text_RouteSign, MSGBOX_SIGN
-	end
-
-Route103_EventScript_Daisy::
-	trainerbattle_single TRAINER_DAISY, Route103_Text_DaisyIntro, Route103_Text_DaisyDefeated
-	msgbox Route103_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route103_EventScript_Amy::
-	trainerbattle_double TRAINER_AMY_AND_LIV_1, Route103_Text_AmyIntro, Route103_Text_AmyDefeated, Route103_Text_AmyNotEnoughPokemon, Route102_EventScript_AmyRegisterMatchCallAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route102_EventScript_AmyRematch
-	msgbox Route103_Text_AmyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route102_EventScript_AmyRegisterMatchCallAfterBattle
 Route102_EventScript_AmyRegisterMatchCallAfterBattle::
-	msgbox Route103_Text_AmyLivRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_AMY_AND_LIV_1
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route102_EventScript_AmyRematch
 Route102_EventScript_AmyRematch::
-	trainerbattle_rematch_double TRAINER_AMY_AND_LIV_1, Route103_Text_AmyRematchIntro, Route103_Text_AmyRematchDefeated, Route103_Text_AmyRematchNotEnoughPokemon
-	msgbox Route103_Text_AmyRematchPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route103_EventScript_Liv::
-	trainerbattle_double TRAINER_AMY_AND_LIV_1, Route103_Text_LivIntro, Route103_Text_LivDefeated, Route103_Text_LivNotEnoughPokemon, Route102_EventScript_LivRegisterMatchCallAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route102_EventScript_LivRematch
-	msgbox Route103_Text_LivPostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef Route102_EventScript_LivRegisterMatchCallAfterBattle
 Route102_EventScript_LivRegisterMatchCallAfterBattle::
-	msgbox Route103_Text_AmyLivRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_AMY_AND_LIV_1
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route102_EventScript_LivRematch
 Route102_EventScript_LivRematch::
-	trainerbattle_rematch_double TRAINER_AMY_AND_LIV_1, Route103_Text_LivRematchIntro, Route103_Text_LivRematchDefeated, Route103_Text_LivRematchNotEnoughPokemon
-	msgbox Route103_Text_LivRematchPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route103_EventScript_Andrew::
-	trainerbattle_single TRAINER_ANDREW, Route103_Text_AndrewIntro, Route103_Text_AndrewDefeated
-	msgbox Route103_Text_AndrewPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-Route103_EventScript_Miguel::
-	trainerbattle_single TRAINER_MIGUEL_1, Route103_Text_MiguelIntro, Route103_Text_MiguelDefeated, Route102_EventScript_MiguelRegisterMatchCallAfterBattle
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_MiguelRematch
-	msgbox Route103_Text_MiguelPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef Route102_EventScript_MiguelRegisterMatchCallAfterBattle
 Route102_EventScript_MiguelRegisterMatchCallAfterBattle::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox Route103_Text_MiguelRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_MIGUEL_1
-	release
-	end
+	.byte 0
+	.endif
 
-Route103_EventScript_MiguelRematch::
-	trainerbattle_rematch TRAINER_MIGUEL_1, Route103_Text_MiguelRematchIntro, Route103_Text_MiguelRematchDefeated
-	msgbox Route103_Text_MiguelRematchPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route103_EventScript_AfterBrendanBattle
+Route103_EventScript_AfterBrendanBattle::
+	.byte 0
+	.endif
 
-Route103_EventScript_Marcos::
-	trainerbattle_single TRAINER_MARCOS, Route103_Text_MarcosIntro, Route103_Text_MarcosDefeated
-	msgbox Route103_Text_MarcosPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route103_EventScript_AfterMayBattle
+Route103_EventScript_AfterMayBattle::
+	.byte 0
+	.endif
 
-Route103_EventScript_Rhett::
-	trainerbattle_single TRAINER_RHETT, Route103_Text_RhettIntro, Route103_Text_RhettDefeated
-	msgbox Route103_Text_RhettPostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route103_EventScript_Amy
+Route103_EventScript_Amy::
+	.byte 0
+	.endif
 
-Route103_EventScript_Pete::
-	trainerbattle_single TRAINER_PETE, Route103_Text_PeteIntro, Route103_Text_PeteDefeated
-	msgbox Route103_Text_PetePostBattle, MSGBOX_AUTOCLOSE
-	end
+	.ifndef Route103_EventScript_Andrew
+Route103_EventScript_Andrew::
+	.byte 0
+	.endif
 
+	.ifndef Route103_EventScript_Boy
+Route103_EventScript_Boy::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_Daisy
+Route103_EventScript_Daisy::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_Isabelle
 Route103_EventScript_Isabelle::
-	trainerbattle_single TRAINER_ISABELLE, Route103_Text_IsabelleIntro, Route103_Text_IsabelleDefeated
-	msgbox Route103_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-Route103_Text_MayRoute103Pokemon:
-    .string "小遥：我看看……在103号道路\n发现的宝可梦有……$"
+	.ifndef Route103_EventScript_Liv
+Route103_EventScript_Liv::
+	.byte 0
+	.endif
 
-Route103_Text_MayLetsBattle:
-    .string "啊，你好，{PLAYER}{KUN}！\p……哦，原来爸爸送你了\n一只宝可梦。\p机会难得，\n我们来一场对战吧！\p让我教你怎样当\n一位训练家！$"
+	.ifndef Route103_EventScript_Man
+Route103_EventScript_Man::
+	.byte 0
+	.endif
 
-Route103_Text_MayDefeated:
-    .string "哇！好厉害！\n{PLAYER}{KUN}，你真棒！$"
+	.ifndef Route103_EventScript_Marcos
+Route103_EventScript_Marcos::
+	.byte 0
+	.endif
 
-Route103_Text_MayTimeToHeadBack:
-    .string "小遥：现在我明白爸爸\n为什么会对你青睐有加了。\p你刚获得的宝可梦\n就已经这么亲近你了。\p你一定能和任何宝可梦\n成为朋友！\p好了，\n我们回研究所去吧！$"
+	.ifndef Route103_EventScript_Miguel
+Route103_EventScript_Miguel::
+	.byte 0
+	.endif
 
-Route103_Text_BrendanRoute103Pokemon:
-    .string "小悠：好，原来103号道路上\n的宝可梦有这个和这个……$"
+	.ifndef Route103_EventScript_MiguelRematch
+Route103_EventScript_MiguelRematch::
+	.byte 0
+	.endif
 
-Route103_Text_BrendanLetsBattle:
-    .string "嗨，{PLAYER}！\p……这样啊，\n爸爸给你了一只宝可梦吗？\p这样正好，\n我们来一场对战吧？\p我来教你如何\n成为一位训练家！$"
+	.ifndef Route103_EventScript_OpenAlteringCave
+Route103_EventScript_OpenAlteringCave::
+	.byte 0
+	.endif
 
-Route103_Text_BrendanDefeated:
-    .string "呵，{PLAYER}，你还挺厉害的嘛。$"
+	.ifndef Route103_EventScript_Pete
+Route103_EventScript_Pete::
+	.byte 0
+	.endif
 
-Route103_Text_BrendanTimeToHeadBack:
-    .string "小悠：我明白了……\n难怪爸爸会对你青睐有加。\p看，你刚拿到的宝可梦\n就已经这么亲近你了。\p{PLAYER}，我想你说不定能和\n任何宝可梦都成为朋友呢！\p我们先回研究所吧！$"
+	.ifndef Route103_EventScript_Rhett
+Route103_EventScript_Rhett::
+	.byte 0
+	.endif
 
-Route103_Text_ShouldHaveBroughtPotion:
-    .string "我的宝可梦已经很累了……\n我本该买点伤药的……$"
+	.ifndef Route103_EventScript_Rival
+Route103_EventScript_Rival::
+	.byte 0
+	.endif
 
-Route103_Text_ShortcutToOldale:
-    .string "如果从这儿渡海，\n就能到达古玫镇。\p呵呵呵，这条捷径会派上不少用场的。$"
+	.ifndef Route103_EventScript_RivalBrendan
+Route103_EventScript_RivalBrendan::
+	.byte 0
+	.endif
 
-Route103_Text_RouteSign:
-    .string "103号道路\n{DOWN_ARROW}古玫镇$"
+	.ifndef Route103_EventScript_RivalEnd
+Route103_EventScript_RivalEnd::
+	.byte 0
+	.endif
 
+	.ifndef Route103_EventScript_RivalExit
+Route103_EventScript_RivalExit::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_RivalExitFacingEastOrWest
+Route103_EventScript_RivalExitFacingEastOrWest::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_RivalExitFacingNorth
+Route103_EventScript_RivalExitFacingNorth::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_RivalExitFacingSouth
+Route103_EventScript_RivalExitFacingSouth::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_RivalMay
+Route103_EventScript_RivalMay::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_RouteSign
+Route103_EventScript_RouteSign::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_StartBrendanBattleMudkip
+Route103_EventScript_StartBrendanBattleMudkip::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_StartBrendanBattleTorchic
+Route103_EventScript_StartBrendanBattleTorchic::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_StartBrendanBattleTreecko
+Route103_EventScript_StartBrendanBattleTreecko::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_StartMayBattleMudkip
+Route103_EventScript_StartMayBattleMudkip::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_StartMayBattleTorchic
+Route103_EventScript_StartMayBattleTorchic::
+	.byte 0
+	.endif
+
+	.ifndef Route103_EventScript_StartMayBattleTreecko
+Route103_EventScript_StartMayBattleTreecko::
+	.byte 0
+	.endif
+
+	.ifndef Route103_MapScripts
+Route103_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Movement_RivalExit1
+Route103_Movement_RivalExit1::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Movement_RivalExit2
+Route103_Movement_RivalExit2::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Movement_RivalExitFacingNorth1
+Route103_Movement_RivalExitFacingNorth1::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Movement_RivalExitFacingNorth2
+Route103_Movement_RivalExitFacingNorth2::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Movement_WatchRivalExitFacingEastOrWest
+Route103_Movement_WatchRivalExitFacingEastOrWest::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Movement_WatchRivalExitFacingNorth
+Route103_Movement_WatchRivalExitFacingNorth::
+	.byte 0
+	.endif
+
+	.ifndef Route103_OnLoad
+Route103_OnLoad::
+	.byte 0
+	.endif
+
+	.ifndef Route103_OnTransition
+Route103_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_BrendanDefeated
+Route103_Text_BrendanDefeated::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_BrendanLetsBattle
+Route103_Text_BrendanLetsBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_BrendanRoute103Pokemon
+Route103_Text_BrendanRoute103Pokemon::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_BrendanTimeToHeadBack
+Route103_Text_BrendanTimeToHeadBack::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_MayDefeated
+Route103_Text_MayDefeated::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_MayLetsBattle
+Route103_Text_MayLetsBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_MayRoute103Pokemon
+Route103_Text_MayRoute103Pokemon::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_MayTimeToHeadBack
+Route103_Text_MayTimeToHeadBack::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_RouteSign
+Route103_Text_RouteSign::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_ShortcutToOldale
+Route103_Text_ShortcutToOldale::
+	.byte 0
+	.endif
+
+	.ifndef Route103_Text_ShouldHaveBroughtPotion
+Route103_Text_ShouldHaveBroughtPotion::
+	.byte 0
+	.endif
+
+	.ifndef Route202_RouteSignEast_EventScript
+Route202_RouteSignEast_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route202_RouteSignEast_EventScript_Text_0
+Route202_RouteSignEast_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route202_RouteSignWest_EventScript
+Route202_RouteSignWest_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route202_RouteSignWest_EventScript_Text_0
+Route202_RouteSignWest_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_EventScript
+Route203_Dallas_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_EventScript_2
+Route203_Dallas_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_EventScript_Register
+Route203_Dallas_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_EventScript_Register_Text_0
+Route203_Dallas_EventScript_Register_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_EventScript_Text_0
+Route203_Dallas_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_EventScript_Text_1
+Route203_Dallas_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_Text_Defeat
+Route203_Dallas_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Dallas_Text_PostBattle
+Route203_Dallas_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Girl_EventScript
+Route203_Girl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Girl_EventScript_Text_0
+Route203_Girl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_ItemPokeBall_EventScript
+Route203_ItemPokeBall_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_ItemRepel_EventScript
+Route203_ItemRepel_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_ItemXDefense_EventScript
+Route203_ItemXDefense_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Kaitlin_EventScript
+Route203_Kaitlin_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Kaitlin_EventScript_Text_0
+Route203_Kaitlin_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Kaitlin_EventScript_Text_1
+Route203_Kaitlin_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Kaitlin_EventScript_Text_2
+Route203_Kaitlin_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_EventScript
+Route203_Madeline_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_EventScript_2
+Route203_Madeline_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_EventScript_Register
+Route203_Madeline_EventScript_Register::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_EventScript_Register_Text_0
+Route203_Madeline_EventScript_Register_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_EventScript_Text_0
+Route203_Madeline_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_EventScript_Text_1
+Route203_Madeline_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_Text_Defeat
+Route203_Madeline_Text_Defeat::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Madeline_Text_PostBattle
+Route203_Madeline_Text_PostBattle::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Michael_EventScript
+Route203_Michael_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Michael_EventScript_Text_0
+Route203_Michael_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Michael_EventScript_Text_1
+Route203_Michael_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Michael_EventScript_Text_2
+Route203_Michael_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Sebastian_EventScript
+Route203_Sebastian_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Sebastian_EventScript_Text_0
+Route203_Sebastian_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Sebastian_EventScript_Text_1
+Route203_Sebastian_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Sebastian_EventScript_Text_2
+Route203_Sebastian_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_TrainerTips1_EventScript
+Route203_TrainerTips1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_TrainerTips1_EventScript_Text_0
+Route203_TrainerTips1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_TrainerTips2_EventScript
+Route203_TrainerTips2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_TrainerTips2_EventScript_Text_0
+Route203_TrainerTips2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript
+Route203_Trap_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_1
+Route203_Trap_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_10
+Route203_Trap_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_11
+Route203_Trap_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_12
+Route203_Trap_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_3
+Route203_Trap_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_4
+Route203_Trap_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_5
+Route203_Trap_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_6
+Route203_Trap_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_7
+Route203_Trap_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_EventScript_8
+Route203_Trap_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Movement_Rival1
+Route203_Trap_Movement_Rival1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Movement_Rival2
+Route203_Trap_Movement_Rival2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Movement_Rival3
+Route203_Trap_Movement_Rival3::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Movement_Rival4
+Route203_Trap_Movement_Rival4::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Movement_Rival5
+Route203_Trap_Movement_Rival5::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Movement_Rival6
+Route203_Trap_Movement_Rival6::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Text_Rival1
+Route203_Trap_Text_Rival1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Text_Rival2
+Route203_Trap_Text_Rival2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Text_Rival3
+Route203_Trap_Text_Rival3::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Text_Rival4
+Route203_Trap_Text_Rival4::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Text_Rival5
+Route203_Trap_Text_Rival5::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Trigger1
+Route203_Trap_Trigger1::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Trigger2
+Route203_Trap_Trigger2::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Trigger3
+Route203_Trap_Trigger3::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Trigger4
+Route203_Trap_Trigger4::
+	.byte 0
+	.endif
+
+	.ifndef Route203_Trap_Trigger5
+Route203_Trap_Trigger5::
+	.byte 0
+	.endif

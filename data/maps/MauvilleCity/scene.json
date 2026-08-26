@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "map": "MAP_MAUVILLE_CITY",
+  "dimensions": [
+    68,
+    70
+  ],
+  "world_origin": [
+    0,
+    0,
+    0
+  ],
+  "ground_height": 0,
+  "instances": [
+    {
+      "enabled": true,
+      "id": "building_0212_tex_0007_0000",
+      "layer": "environment",
+      "model": "building_0212_tex_0007",
+      "position": [
+        48,
+        0,
+        12
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

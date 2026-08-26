@@ -1,122 +1,151 @@
-Route123_BerryMastersHouse_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route123_BerryMastersHouse_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route123_BerryMastersHouse_OnTransition:
-	setflag FLAG_LANDMARK_BERRY_MASTERS_HOUSE
-	end
-
+	.ifndef Route123_BerryMastersHouse_EventScript_BerryMaster
 Route123_BerryMastersHouse_EventScript_BerryMaster::
-	lock
-	faceplayer
-	dotimebasedevents
-	goto_if_set FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY, Route123_BerryMastersHouse_EventScript_ReceivedBerryToday
-	msgbox Route123_BerryMastersHouse_Text_YoureDeservingOfBerry, MSGBOX_DEFAULT
-	giverandomberry BERRY_ID_POMEG, BERRY_ID_NOMEL
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY
-	msgbox Route123_BerryMastersHouse_Text_WhyBeStingyTakeAnother, MSGBOX_DEFAULT
-	giverandomberry BERRY_ID_POMEG, BERRY_ID_NOMEL
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox Route123_BerryMastersHouse_Text_VisitPrettyPetalFlowerShop, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-Route123_BerryMastersHouse_EventScript_ReceivedBerryToday::
-	msgbox Route123_BerryMastersHouse_Text_DoneForToday, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef Route123_BerryMastersHouse_EventScript_BerryMastersWife
 Route123_BerryMastersHouse_EventScript_BerryMastersWife::
-	lock
-	faceplayer
-	dotimebasedevents
-	goto_if_set FLAG_DAILY_BERRY_MASTERS_WIFE, Route123_BerryMastersHouse_EventScript_ReceivedWifeBerryToday
-	msgbox Route123_BerryMastersHouse_Text_HeardAGoodSayingLately, MSGBOX_DEFAULT
-	setvar VAR_0x8004, EASY_CHAT_TYPE_GOOD_SAYING
-	call Common_ShowEasyChatScreen
-	lock
-	faceplayer
-	goto_if_eq VAR_RESULT, TRUE, Route123_BerryMastersHouse_EventScript_GavePhrase
-	goto_if_eq VAR_RESULT, FALSE, Route123_BerryMastersHouse_EventScript_CancelPhrase
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route123_BerryMastersHouse_EventScript_CancelPhrase
 Route123_BerryMastersHouse_EventScript_CancelPhrase::
-	msgbox Route123_BerryMastersHouse_Text_Ah, MSGBOX_DEFAULT
-	msgbox Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-Route123_BerryMastersHouse_EventScript_GavePhrase::
-	goto_if_eq VAR_0x8004, NOT_SPECIAL_PHRASE, Route123_BerryMastersHouse_EventScript_GiveNormalBerry
-	goto_if_eq VAR_0x8004, PHRASE_GREAT_BATTLE, Route123_BerryMastersHouse_EventScript_GiveSpelonBerry
-	goto_if_eq VAR_0x8004, PHRASE_CHALLENGE_CONTEST, Route123_BerryMastersHouse_EventScript_GivePamtreBerry
-	goto_if_eq VAR_0x8004, PHRASE_OVERWHELMING_LATIAS, Route123_BerryMastersHouse_EventScript_GiveWatmelBerry
-	goto_if_eq VAR_0x8004, PHRASE_COOL_LATIOS, Route123_BerryMastersHouse_EventScript_GiveDurinBerry
-	goto_if_eq VAR_0x8004, PHRASE_SUPER_HUSTLE, Route123_BerryMastersHouse_EventScript_GiveBelueBerry
-	end
-
-Route123_BerryMastersHouse_EventScript_GiveNormalBerry::
-	msgbox Route123_BerryMastersHouse_Text_GoodSayingTakeThis, MSGBOX_DEFAULT
-	giverandomberry BERRY_ID_CHERI, BERRY_ID_SITRUS
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	goto Route123_BerryMastersHouse_EventScript_GaveBerry
-	release
-	end
-
-Route123_BerryMastersHouse_EventScript_GiveSpelonBerry::
-	goto_if_set FLAG_RECEIVED_SPELON_BERRY, Route123_BerryMastersHouse_EventScript_GiveNormalBerry
-	msgbox Route123_BerryMastersHouse_Text_InspirationalTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_SPELON_BERRY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_SPELON_BERRY
-	goto Route123_BerryMastersHouse_EventScript_GaveBerry
-	end
-
-Route123_BerryMastersHouse_EventScript_GivePamtreBerry::
-	goto_if_set FLAG_RECEIVED_PAMTRE_BERRY, Route123_BerryMastersHouse_EventScript_GiveNormalBerry
-	msgbox Route123_BerryMastersHouse_Text_InspirationalTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_PAMTRE_BERRY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_PAMTRE_BERRY
-	goto Route123_BerryMastersHouse_EventScript_GaveBerry
-	end
-
-Route123_BerryMastersHouse_EventScript_GiveWatmelBerry::
-	goto_if_set FLAG_RECEIVED_WATMEL_BERRY, Route123_BerryMastersHouse_EventScript_GiveNormalBerry
-	msgbox Route123_BerryMastersHouse_Text_InspirationalTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_WATMEL_BERRY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_WATMEL_BERRY
-	goto Route123_BerryMastersHouse_EventScript_GaveBerry
-	end
-
-Route123_BerryMastersHouse_EventScript_GiveDurinBerry::
-	goto_if_set FLAG_RECEIVED_DURIN_BERRY, Route123_BerryMastersHouse_EventScript_GiveNormalBerry
-	msgbox Route123_BerryMastersHouse_Text_InspirationalTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_DURIN_BERRY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_DURIN_BERRY
-	goto Route123_BerryMastersHouse_EventScript_GaveBerry
-	end
-
-Route123_BerryMastersHouse_EventScript_GiveBelueBerry::
-	goto_if_set FLAG_RECEIVED_BELUE_BERRY, Route123_BerryMastersHouse_EventScript_GiveNormalBerry
-	msgbox Route123_BerryMastersHouse_Text_InspirationalTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_BELUE_BERRY
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_BELUE_BERRY
-	goto Route123_BerryMastersHouse_EventScript_GaveBerry
-	end
-
-Route123_BerryMastersHouse_EventScript_ReceivedWifeBerryToday::
-	msgbox Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef Route123_BerryMastersHouse_EventScript_GaveBerry
 Route123_BerryMastersHouse_EventScript_GaveBerry::
-	setflag FLAG_DAILY_BERRY_MASTERS_WIFE
-	msgbox Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef Route123_BerryMastersHouse_EventScript_GavePhrase
+Route123_BerryMastersHouse_EventScript_GavePhrase::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_GiveBelueBerry
+Route123_BerryMastersHouse_EventScript_GiveBelueBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_GiveDurinBerry
+Route123_BerryMastersHouse_EventScript_GiveDurinBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_GiveNormalBerry
+Route123_BerryMastersHouse_EventScript_GiveNormalBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_GivePamtreBerry
+Route123_BerryMastersHouse_EventScript_GivePamtreBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_GiveSpelonBerry
+Route123_BerryMastersHouse_EventScript_GiveSpelonBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_GiveWatmelBerry
+Route123_BerryMastersHouse_EventScript_GiveWatmelBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_ReceivedBerryToday
+Route123_BerryMastersHouse_EventScript_ReceivedBerryToday::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_EventScript_ReceivedWifeBerryToday
+Route123_BerryMastersHouse_EventScript_ReceivedWifeBerryToday::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_MapScripts
+Route123_BerryMastersHouse_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef Route123_BerryMastersHouse_OnTransition
+Route123_BerryMastersHouse_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_Berry
+Route208_BerryMastersHouse_Berry::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMaster_EventScript
+Route208_BerryMastersHouse_BerryMaster_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMaster_EventScript_1
+Route208_BerryMastersHouse_BerryMaster_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMaster_EventScript_4
+Route208_BerryMastersHouse_BerryMaster_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMaster_EventScript_5
+Route208_BerryMastersHouse_BerryMaster_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMaster_Text_BerryIsGiftOfNature
+Route208_BerryMastersHouse_BerryMaster_Text_BerryIsGiftOfNature::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMaster_Text_YoureDeservingOfBerry
+Route208_BerryMastersHouse_BerryMaster_Text_YoureDeservingOfBerry::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMastersWife_EventScript
+Route208_BerryMastersHouse_BerryMastersWife_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMastersWife_EventScript_Text_0
+Route208_BerryMastersHouse_BerryMastersWife_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_BerryMastersWife_EventScript_Text_1
+Route208_BerryMastersHouse_BerryMastersWife_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_LittleGirl_EventScript
+Route208_BerryMastersHouse_LittleGirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_LittleGirl_EventScript_Text_0
+Route208_BerryMastersHouse_LittleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_Mulch
+Route208_BerryMastersHouse_Mulch::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_MulchGuide_EventScript
+Route208_BerryMastersHouse_MulchGuide_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route208_BerryMastersHouse_OnTransition
+Route208_BerryMastersHouse_OnTransition::
+	.byte 0
+	.endif

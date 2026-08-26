@@ -1,45 +1,51 @@
-Underwater_SeafloorCavern_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, Underwater_SeafloorCavern_OnResume
-	map_script MAP_SCRIPT_ON_TRANSITION, Underwater_SeafloorCavern_OnTransition
-	map_script MAP_SCRIPT_ON_LOAD, Underwater_SeafloorCavern_OnLoad
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef SolaceonRuins_1stBigRoom_BrailleMessage_EventScript
+SolaceonRuins_1stBigRoom_BrailleMessage_EventScript::
 	.byte 0
+	.endif
 
-Underwater_SeafloorCavern_OnTransition:
-	setflag FLAG_LANDMARK_SEAFLOOR_CAVERN
-	goto_if_set FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, Underwater_SeafloorCavern_EventScript_HideSubmarine
-	end
+	.ifndef SolaceonRuins_1stBigRoom_BrailleMessage_Text
+SolaceonRuins_1stBigRoom_BrailleMessage_Text::
+	.byte 0
+	.endif
 
-Underwater_SeafloorCavern_EventScript_HideSubmarine::
-	setflag FLAG_HIDE_UNDERWATER_SEA_FLOOR_CAVERN_STOLEN_SUBMARINE
-	end
-
-Underwater_SeafloorCavern_OnLoad:
-	call_if_set FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles
-	end
-
-Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles::
-	setmetatile 5, 3, METATILE_Underwater_RockWall, TRUE
-	setmetatile 6, 3, METATILE_Underwater_RockWall, TRUE
-	setmetatile 7, 3, METATILE_Underwater_RockWall, TRUE
-	setmetatile 8, 3, METATILE_Underwater_RockWall, TRUE
-	setmetatile 5, 4, METATILE_Underwater_FloorShadow, FALSE
-	setmetatile 6, 4, METATILE_Underwater_FloorShadow, FALSE
-	setmetatile 7, 4, METATILE_Underwater_FloorShadow, FALSE
-	setmetatile 8, 4, METATILE_Underwater_FloorShadow, FALSE
-	setmetatile 5, 5, METATILE_Underwater_FloorShadow, FALSE
-	setmetatile 6, 5, METATILE_Underwater_FloorShadow, FALSE
-	setmetatile 7, 5, METATILE_Underwater_FloorShadow, FALSE
-	setmetatile 8, 5, METATILE_Underwater_FloorShadow, FALSE
-	return
-
-Underwater_SeafloorCavern_OnResume:
-	setdivewarp MAP_SEAFLOOR_CAVERN_ENTRANCE, 10, 17
-	end
-
+	.ifndef Underwater_SeafloorCavern_EventScript_CheckStolenSub
 Underwater_SeafloorCavern_EventScript_CheckStolenSub::
-	msgbox Underwater_SeafloorCavern_Text_SubExplorer1, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
-Underwater_SeafloorCavern_Text_SubExplorer1:
-    .string "船体上涂着“海渊1号潜艇”\n的字样。\p这就是那艘海洋队从凯那市\n偷走的潜水艇！\p海洋队一定是在\n这里靠岸的。$"
+	.ifndef Underwater_SeafloorCavern_EventScript_HideSubmarine
+Underwater_SeafloorCavern_EventScript_HideSubmarine::
+	.byte 0
+	.endif
 
+	.ifndef Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles
+Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles::
+	.byte 0
+	.endif
+
+	.ifndef Underwater_SeafloorCavern_MapScripts
+Underwater_SeafloorCavern_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef Underwater_SeafloorCavern_OnLoad
+Underwater_SeafloorCavern_OnLoad::
+	.byte 0
+	.endif
+
+	.ifndef Underwater_SeafloorCavern_OnResume
+Underwater_SeafloorCavern_OnResume::
+	.byte 0
+	.endif
+
+	.ifndef Underwater_SeafloorCavern_OnTransition
+Underwater_SeafloorCavern_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef Underwater_SeafloorCavern_Text_SubExplorer1
+Underwater_SeafloorCavern_Text_SubExplorer1::
+	.byte 0
+	.endif

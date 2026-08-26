@@ -1,38 +1,46 @@
-PacifidlogTown_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, PacifidlogTown_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-PacifidlogTown_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_PACIFIDLOG_TOWN
-	end
-
-PacifidlogTown_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_PACIFIDLOG_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
-
+	.ifndef PacifidlogTown_PokemonCenter_1F_EventScript_Girl
 PacifidlogTown_PokemonCenter_1F_EventScript_Girl::
-	msgbox PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-PacifidlogTown_PokemonCenter_1F_EventScript_Woman::
-	msgbox PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola, MSGBOX_NPC
-	end
+	.ifndef PacifidlogTown_PokemonCenter_1F_EventScript_Nurse
+PacifidlogTown_PokemonCenter_1F_EventScript_Nurse::
+	.byte 0
+	.endif
 
+	.ifndef PacifidlogTown_PokemonCenter_1F_EventScript_OldMan
 PacifidlogTown_PokemonCenter_1F_EventScript_OldMan::
-	msgbox PacifidlogTown_PokemonCenter_1F_Text_AncestorsLivedOnBoats, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard:
-    .string "你的训练家卡是什么颜色？\n我的是紫铜的！$"
+	.ifndef PacifidlogTown_PokemonCenter_1F_EventScript_Woman
+PacifidlogTown_PokemonCenter_1F_EventScript_Woman::
+	.byte 0
+	.endif
 
-PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola:
-    .string "暮水镇浮在\n大群太阳珊瑚上。\p我这么说的话，\n你会相信吗？$"
+	.ifndef PacifidlogTown_PokemonCenter_1F_MapScripts
+PacifidlogTown_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
 
-PacifidlogTown_PokemonCenter_1F_Text_AncestorsLivedOnBoats:
-    .string "据说暮水镇人的祖先\n一生都与船只相伴——\l在船上生活，在船上终老。\p我想他们选择这样的生活，\n是为了追寻什么重要的东西吧。$"
+	.ifndef PacifidlogTown_PokemonCenter_1F_OnTransition
+PacifidlogTown_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
 
+	.ifndef PacifidlogTown_PokemonCenter_1F_Text_AncestorsLivedOnBoats
+PacifidlogTown_PokemonCenter_1F_Text_AncestorsLivedOnBoats::
+	.byte 0
+	.endif
+
+	.ifndef PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola
+PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola::
+	.byte 0
+	.endif
+
+	.ifndef PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard
+PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard::
+	.byte 0
+	.endif

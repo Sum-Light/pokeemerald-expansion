@@ -1,94 +1,116 @@
-Route112_CableCarStation_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Route112_CableCarStation_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route112_CableCarStation_OnFrame
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-Route112_CableCarStation_OnTransition:
-	setescapewarp MAP_ROUTE112, 28, 28
-	call_if_eq VAR_CABLE_CAR_STATION_STATE, 2, Route112_CableCarStation_EventScript_MoveAttendantAside
-	end
-
-Route112_CableCarStation_EventScript_MoveAttendantAside::
-	setobjectxyperm LOCALID_ROUTE112_CABLE_CAR_ATTENDANT, 7, 4
-	setobjectmovementtype LOCALID_ROUTE112_CABLE_CAR_ATTENDANT, MOVEMENT_TYPE_FACE_LEFT
-	return
-
-Route112_CableCarStation_OnFrame:
-	map_script_2 VAR_CABLE_CAR_STATION_STATE, 2, Route112_CableCarStation_EventScript_ExitCableCar
-	.2byte 0
-
-Route112_CableCarStation_EventScript_ExitCableCar::
-	lockall
-	applymovement LOCALID_PLAYER, Route112_CableCarStation_Movement_ExitCableCar
-	applymovement LOCALID_ROUTE112_CABLE_CAR_ATTENDANT, Route112_CableCarStation_Movement_FollowPlayerOutFromCableCar
-	waitmovement 0
-	setvar VAR_CABLE_CAR_STATION_STATE, 0
-	setobjectxyperm LOCALID_ROUTE112_CABLE_CAR_ATTENDANT, 6, 7
-	setobjectmovementtype LOCALID_ROUTE112_CABLE_CAR_ATTENDANT, MOVEMENT_TYPE_FACE_DOWN
-	releaseall
-	end
-
+	.ifndef Route112_CableCarStation_EventScript_Attendant
 Route112_CableCarStation_EventScript_Attendant::
-	lock
-	faceplayer
-	msgbox Route112_CableCarStation_Text_CableCarReadyGetOn, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route112_CableCarStation_EventScript_RideCableCar
-	goto_if_eq VAR_RESULT, NO, Route112_CableCarStation_EventScript_DeclineRide
-	end
+	.byte 0
+	.endif
 
-Route112_CableCarStation_EventScript_RideCableCar::
-	msgbox Route112_CableCarStation_Text_StepThisWay, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ROUTE112_CABLE_CAR_ATTENDANT, Route112_CableCarStation_Movement_LeadPlayerToCableCar
-	applymovement LOCALID_PLAYER, Route112_CableCarStation_Movement_BoardCableCar
-	waitmovement 0
-	setvar VAR_0x8004, FALSE  @ Going up
-	setvar VAR_CABLE_CAR_STATION_STATE, 1
-	incrementgamestat GAME_STAT_RODE_CABLE_CAR
-	special CableCarWarp
-	special CableCar
-	release
-	end
-
+	.ifndef Route112_CableCarStation_EventScript_DeclineRide
 Route112_CableCarStation_EventScript_DeclineRide::
-	msgbox Route112_CableCarStation_Text_RideAnotherTime, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-Route112_CableCarStation_Movement_LeadPlayerToCableCar:
-	walk_up
-	walk_up
-	walk_right
-	walk_in_place_faster_left
-	step_end
+	.ifndef Route112_CableCarStation_EventScript_ExitCableCar
+Route112_CableCarStation_EventScript_ExitCableCar::
+	.byte 0
+	.endif
 
-Route112_CableCarStation_Movement_FollowPlayerOutFromCableCar:
-	delay_16
-	walk_left
-	walk_down
-	walk_down
-	step_end
+	.ifndef Route112_CableCarStation_EventScript_MoveAttendantAside
+Route112_CableCarStation_EventScript_MoveAttendantAside::
+	.byte 0
+	.endif
 
-Route112_CableCarStation_Movement_BoardCableCar:
-	walk_up
-	walk_up
-	walk_up
-	delay_16
-	step_end
+	.ifndef Route112_CableCarStation_EventScript_RideCableCar
+Route112_CableCarStation_EventScript_RideCableCar::
+	.byte 0
+	.endif
 
-Route112_CableCarStation_Movement_ExitCableCar:
-	walk_down
-	walk_down
-	walk_down
-	delay_16
-	step_end
+	.ifndef Route112_CableCarStation_MapScripts
+Route112_CableCarStation_MapScripts::
+	.byte 0
+	.endif
 
-Route112_CableCarStation_Text_CableCarReadyGetOn:
-    .string "登山缆车即将发车。\n您要乘坐吗？$"
+	.ifndef Route112_CableCarStation_Movement_BoardCableCar
+Route112_CableCarStation_Movement_BoardCableCar::
+	.byte 0
+	.endif
 
-Route112_CableCarStation_Text_StepThisWay:
-    .string "这边请。$"
+	.ifndef Route112_CableCarStation_Movement_ExitCableCar
+Route112_CableCarStation_Movement_ExitCableCar::
+	.byte 0
+	.endif
 
-Route112_CableCarStation_Text_RideAnotherTime:
-    .string "欢迎再次乘坐。$"
+	.ifndef Route112_CableCarStation_Movement_FollowPlayerOutFromCableCar
+Route112_CableCarStation_Movement_FollowPlayerOutFromCableCar::
+	.byte 0
+	.endif
 
+	.ifndef Route112_CableCarStation_Movement_LeadPlayerToCableCar
+Route112_CableCarStation_Movement_LeadPlayerToCableCar::
+	.byte 0
+	.endif
+
+	.ifndef Route112_CableCarStation_OnFrame
+Route112_CableCarStation_OnFrame::
+	.byte 0
+	.endif
+
+	.ifndef Route112_CableCarStation_OnTransition
+Route112_CableCarStation_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef Route112_CableCarStation_Text_CableCarReadyGetOn
+Route112_CableCarStation_Text_CableCarReadyGetOn::
+	.byte 0
+	.endif
+
+	.ifndef Route112_CableCarStation_Text_RideAnotherTime
+Route112_CableCarStation_Text_RideAnotherTime::
+	.byte 0
+	.endif
+
+	.ifndef Route112_CableCarStation_Text_StepThisWay
+Route112_CableCarStation_Text_StepThisWay::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_Cameraman_EventScript
+Route212_SouthEntrance_Cameraman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_Cameraman_EventScript_Text_0
+Route212_SouthEntrance_Cameraman_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_Cowgirl_EventScript
+Route212_SouthEntrance_Cowgirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_Cowgirl_EventScript_Text_0
+Route212_SouthEntrance_Cowgirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_FatMan_EventScript
+Route212_SouthEntrance_FatMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_FatMan_EventScript_Text_0
+Route212_SouthEntrance_FatMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_Reporter_EventScript
+Route212_SouthEntrance_Reporter_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route212_SouthEntrance_Reporter_EventScript_Text_0
+Route212_SouthEntrance_Reporter_EventScript_Text_0::
+	.byte 0
+	.endif

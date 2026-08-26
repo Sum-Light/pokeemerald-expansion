@@ -1,7 +1,41 @@
-CaveOfOrigin_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, CaveOfOrigin_1F_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-CaveOfOrigin_1F_OnTransition:
-	call_if_set FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE, CaveOfOrigin_EventScript_DisableTriggers
-	end
+	.ifndef AmitySquare_WestEntrance_Attendant_EventScript
+AmitySquare_WestEntrance_Attendant_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef AmitySquare_WestEntrance_Attendant_EventScript_Text_0
+AmitySquare_WestEntrance_Attendant_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef AmitySquare_WestEntrance_Beauty_EventScript
+AmitySquare_WestEntrance_Beauty_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef AmitySquare_WestEntrance_Beauty_EventScript_Text_0
+AmitySquare_WestEntrance_Beauty_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef AmitySquare_WestEntrance_Pikachu_EventScript
+AmitySquare_WestEntrance_Pikachu_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef AmitySquare_WestEntrance_Pikachu_EventScript_Text_0
+AmitySquare_WestEntrance_Pikachu_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef CaveOfOrigin_1F_MapScripts
+CaveOfOrigin_1F_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef CaveOfOrigin_1F_OnTransition
+CaveOfOrigin_1F_OnTransition::
+	.byte 0
+	.endif

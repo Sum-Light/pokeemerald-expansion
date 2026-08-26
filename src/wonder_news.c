@@ -48,13 +48,13 @@ void WonderNews_Reset(void)
     data->sentRewardCounter = 0;
     data->rewardCounter = 0;
     data->berry = 0;
-    VarSet(VAR_WONDER_NEWS_STEP_COUNTER, 0);
+    VarSet(VAR_TEMP_0                  , 0);
 }
 
 // Only used in FRLG
 void WonderNews_IncrementStepCounter(void)
 {
-    u16 *stepCounter = GetVarPointer(VAR_WONDER_NEWS_STEP_COUNTER);
+    u16 *stepCounter = GetVarPointer(VAR_TEMP_0                  );
     struct WonderNewsMetadata *data = GetSavedWonderNewsMetadata();
 
     // If the player has reached the reward limit, start counting steps.

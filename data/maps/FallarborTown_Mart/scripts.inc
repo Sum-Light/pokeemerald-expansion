@@ -1,56 +1,81 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FallarborTown_Mart_EventScript_Clerk
+FallarborTown_Mart_EventScript_Clerk::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_Mart_EventScript_PokefanM
+FallarborTown_Mart_EventScript_PokefanM::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_Mart_EventScript_Skitty
+FallarborTown_Mart_EventScript_Skitty::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_Mart_EventScript_Woman
+FallarborTown_Mart_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_Mart_MapScripts
 FallarborTown_Mart_MapScripts::
 	.byte 0
+	.endif
 
-FallarborTown_Mart_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart FallarborTown_Mart_Pokemart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_Mart_Pokemart
+FallarborTown_Mart_Pokemart::
+	.byte 0
+	.endif
 
-	.align 2
-FallarborTown_Mart_Pokemart:
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_SUPER_REPEL
-	.2byte ITEM_X_SP_ATK
-	.2byte ITEM_X_SPEED
-	.2byte ITEM_X_ATTACK
-	.2byte ITEM_X_DEFENSE
-	.2byte ITEM_DIRE_HIT
-	.2byte ITEM_GUARD_SPEC
-	pokemartlistend
+	.ifndef FallarborTown_Mart_Text_DecidingSkittyEvolve
+FallarborTown_Mart_Text_DecidingSkittyEvolve::
+	.byte 0
+	.endif
 
-FallarborTown_Mart_EventScript_Woman::
-	msgbox FallarborTown_Mart_Text_DecidingSkittyEvolve, MSGBOX_NPC
-	end
+	.ifndef FallarborTown_Mart_Text_SellNuggetIFound
+FallarborTown_Mart_Text_SellNuggetIFound::
+	.byte 0
+	.endif
 
-FallarborTown_Mart_EventScript_PokefanM::
-	msgbox FallarborTown_Mart_Text_SellNuggetIFound, MSGBOX_NPC
-	end
+	.ifndef FallarborTown_Mart_Text_Skitty
+FallarborTown_Mart_Text_Skitty::
+	.byte 0
+	.endif
 
-FallarborTown_Mart_EventScript_Skitty::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
-	msgbox FallarborTown_Mart_Text_Skitty, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
+	.ifndef FloaromaTown_Mart_Beauty_EventScript
+FloaromaTown_Mart_Beauty_EventScript::
+	.byte 0
+	.endif
 
-FallarborTown_Mart_Text_DecidingSkittyEvolve:
-    .string "我一直在犹豫该不该\n让我的向尾喵进化。\p只要使用这个月之石就可以了，\n但我还没下定决心……\p它进化后当然会\n变得更强，\p但看上去会完全不同了。$"
+	.ifndef FloaromaTown_Mart_Beauty_EventScript_Text_0
+FloaromaTown_Mart_Beauty_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FallarborTown_Mart_Text_Skitty:
-    .string "向尾喵：喵——夭？$"
+	.ifndef FloaromaTown_Mart_MartClerkF_EventScript
+FloaromaTown_Mart_MartClerkF_EventScript::
+	.byte 0
+	.endif
 
-FallarborTown_Mart_Text_SellNuggetIFound:
-    .string "我在这儿找到的金珠……\n好像没什么用，\l我想该卖掉它。$"
+	.ifndef FloaromaTown_Mart_MartClerkM_EventScript
+FloaromaTown_Mart_MartClerkM_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef FloaromaTown_Mart_Pokemart_Specialty
+FloaromaTown_Mart_Pokemart_Specialty::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Mart_SchoolKidF_EventScript
+FloaromaTown_Mart_SchoolKidF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Mart_SchoolKidF_EventScript_Text_0
+FloaromaTown_Mart_SchoolKidF_EventScript_Text_0::
+	.byte 0
+	.endif

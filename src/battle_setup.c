@@ -395,7 +395,7 @@ void DoStandardWildBattle_Debug(void)
     gBattleTypeFlags = 0;
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
     {
-        VarSet(VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0);
+        VarSet(VAR_TEMP_0                    , 0);
         gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
     }
     CreateBattleStartTask_Debug(GetWildBattleTransition(), 0);
@@ -1342,7 +1342,7 @@ void BattleSetup_StartTrainerBattle(void)
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
     {
-        VarSet(VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0);
+        VarSet(VAR_TEMP_0                    , 0);
         gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
 
         if (gNoOfApproachingTrainers == 2)
@@ -1783,7 +1783,7 @@ static inline bool32 DoesCurrentMapMatchRematchTrainerMap(s32 i, const struct Re
 
 bool32 TrainerIsMatchCallRegistered(s32 i)
 {
-    return FlagGet(TRAINER_REGISTERED_FLAGS_START + i);
+    return FlagGet(FLAG_MATCH_CALL_REGISTERED     + i);
 }
 
 #if FREE_MATCH_CALL == FALSE
@@ -1955,7 +1955,7 @@ static u32 GetTrainerMatchCallFlag(u32 trainerId)
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
         if (gRematchTable[i].trainerIds[0] == trainerId)
-            return TRAINER_REGISTERED_FLAGS_START + i;
+            return FLAG_MATCH_CALL_REGISTERED     + i;
     }
 
     return 0xFFFF;

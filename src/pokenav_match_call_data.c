@@ -1148,5 +1148,5 @@ void SetMatchCallRegisteredFlag(void)
 {
     int index = GetRematchIdxByTrainerIdx(gSpecialVar_0x8004);
     if (index >= 0)
-        FlagSet(TRAINER_REGISTERED_FLAGS_START + index);
+        FlagSet(FLAG_MATCH_CALL_REGISTERED     + index);
 }

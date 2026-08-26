@@ -1,39 +1,36 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef SootopolisCity_House1_EventScript_BrickBreakBlackBelt
+SootopolisCity_House1_EventScript_BrickBreakBlackBelt::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House1_EventScript_Kecleon
+SootopolisCity_House1_EventScript_Kecleon::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House1_EventScript_ReceivedBrickBreak
+SootopolisCity_House1_EventScript_ReceivedBrickBreak::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House1_MapScripts
 SootopolisCity_House1_MapScripts::
 	.byte 0
+	.endif
 
-SootopolisCity_House1_EventScript_BrickBreakBlackBelt::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_TM_BRICK_BREAK, SootopolisCity_House1_EventScript_ReceivedBrickBreak
-	msgbox SootopolisCity_House1_Text_DevelopedThisTM, MSGBOX_DEFAULT
-	giveitem ITEM_TM_BRICK_BREAK
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_TM_BRICK_BREAK
-	msgbox SootopolisCity_House1_Text_ExplainBrickBreak, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef SootopolisCity_House1_Text_DevelopedThisTM
+SootopolisCity_House1_Text_DevelopedThisTM::
+	.byte 0
+	.endif
 
-SootopolisCity_House1_EventScript_ReceivedBrickBreak::
-	msgbox SootopolisCity_House1_Text_ExplainBrickBreak, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef SootopolisCity_House1_Text_ExplainBrickBreak
+SootopolisCity_House1_Text_ExplainBrickBreak::
+	.byte 0
+	.endif
 
-SootopolisCity_House1_EventScript_Kecleon::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_KECLEON, CRY_MODE_NORMAL
-	msgbox SootopolisCity_House1_Text_Kecleon, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-SootopolisCity_House1_Text_DevelopedThisTM:
-    .string "我在琉璃市\n磨练了30年，\p制作出了这个强大的招式学习器。\n我传授给你吧！$"
-
-SootopolisCity_House1_Text_ExplainBrickBreak:
-    .string "招式学习器31的内容是劈瓦！这是一种\n无法描述的恐怖招式。$"
-
-SootopolisCity_House1_Text_Kecleon:
-    .string "变隐龙：噗噗噗呀。$"
-
+	.ifndef SootopolisCity_House1_Text_Kecleon
+SootopolisCity_House1_Text_Kecleon::
+	.byte 0
+	.endif

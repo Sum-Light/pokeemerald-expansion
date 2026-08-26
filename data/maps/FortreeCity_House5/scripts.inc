@@ -1,30 +1,36 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FortreeCity_House5_EventScript_Man
+FortreeCity_House5_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House5_EventScript_PokefanF
+FortreeCity_House5_EventScript_PokefanF::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House5_EventScript_Zigzagoon
+FortreeCity_House5_EventScript_Zigzagoon::
+	.byte 0
+	.endif
+
+	.ifndef FortreeCity_House5_MapScripts
 FortreeCity_House5_MapScripts::
 	.byte 0
+	.endif
 
-FortreeCity_House5_EventScript_PokefanF::
-	msgbox FortreeCity_House5_Text_TreeHousesAreGreat, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_House5_Text_AdaptedToNature
+FortreeCity_House5_Text_AdaptedToNature::
+	.byte 0
+	.endif
 
-FortreeCity_House5_EventScript_Man::
-	msgbox FortreeCity_House5_Text_AdaptedToNature, MSGBOX_NPC
-	end
+	.ifndef FortreeCity_House5_Text_TreeHousesAreGreat
+FortreeCity_House5_Text_TreeHousesAreGreat::
+	.byte 0
+	.endif
 
-FortreeCity_House5_EventScript_Zigzagoon::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
-	msgbox FortreeCity_House5_Text_Zigzagoon, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-FortreeCity_House5_Text_TreeHousesAreGreat:
-    .string "茵郁市的树屋很棒！\p我想这里是和宝可梦\n共同生活的最好的地方。$"
-
-FortreeCity_House5_Text_AdaptedToNature:
-    .string "为了生存，人类和宝可梦\n适应了自然，\p因此我们没必要\n让自然遵循我们的规则。$"
-
-FortreeCity_House5_Text_Zigzagoon:
-    .string "蛇纹熊：噗噗噗！$"
-
+	.ifndef FortreeCity_House5_Text_Zigzagoon
+FortreeCity_House5_Text_Zigzagoon::
+	.byte 0
+	.endif

@@ -1,59 +1,111 @@
-LilycoveCity_PokemonCenter_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_PokemonCenter_1F_OnTransition
-	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef HearthomeCity_PokemonCenter_1F_Boy_EventScript
+HearthomeCity_PokemonCenter_1F_Boy_EventScript::
 	.byte 0
+	.endif
 
-LilycoveCity_PokemonCenter_1F_OnTransition:
-	setrespawn HEAL_LOCATION_LILYCOVE_CITY
-	goto LilycoveCity_PokemonCenter_1F_EventScript_SetLilycoveLadyGfx
-	end
+	.ifndef HearthomeCity_PokemonCenter_1F_Boy_EventScript_Text_0
+HearthomeCity_PokemonCenter_1F_Boy_EventScript_Text_0::
+	.byte 0
+	.endif
 
-@ SetLilycoveLadyGfx returns TRUE if its the Contest Lady
-LilycoveCity_PokemonCenter_1F_EventScript_SetLilycoveLadyGfx::
-	special SetLilycoveLadyGfx
-	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_PokemonCenter_1F_EventScript_HideContestLadyMon
-	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_PokemonCenter_1F_EventScript_ShowContestLadyMon
-	end
+	.ifndef HearthomeCity_PokemonCenter_1F_Guitarist_EventScript
+HearthomeCity_PokemonCenter_1F_Guitarist_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_PokemonCenter_1F_EventScript_HideContestLadyMon::
-	setflag FLAG_HIDE_LILYCOVE_POKEMON_CENTER_CONTEST_LADY_MON
-	end
+	.ifndef HearthomeCity_PokemonCenter_1F_Guitarist_EventScript_1
+HearthomeCity_PokemonCenter_1F_Guitarist_EventScript_1::
+	.byte 0
+	.endif
 
-LilycoveCity_PokemonCenter_1F_EventScript_ShowContestLadyMon::
-	clearflag FLAG_HIDE_LILYCOVE_POKEMON_CENTER_CONTEST_LADY_MON
-	end
+	.ifndef HearthomeCity_PokemonCenter_1F_Guitarist_EventScript_Text_0
+HearthomeCity_PokemonCenter_1F_Guitarist_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_LILYCOVE_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
-	release
-	end
+	.ifndef HearthomeCity_PokemonCenter_1F_Guitarist_EventScript_Text_1
+HearthomeCity_PokemonCenter_1F_Guitarist_EventScript_Text_1::
+	.byte 0
+	.endif
 
+	.ifndef HearthomeCity_PokemonCenter_1F_Madame_EventScript
+HearthomeCity_PokemonCenter_1F_Madame_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PokemonCenter_1F_Madame_EventScript_Text_0
+HearthomeCity_PokemonCenter_1F_Madame_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PokemonCenter_1F_Nurse_EventScript
+HearthomeCity_PokemonCenter_1F_Nurse_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PokemonCenter_1F_OnTransition
+HearthomeCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_PokemonCenter_1F_EventScript_Boy
 LilycoveCity_PokemonCenter_1F_EventScript_Boy::
-	msgbox LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_PokemonCenter_1F_EventScript_HideContestLadyMon
+LilycoveCity_PokemonCenter_1F_EventScript_HideContestLadyMon::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_PokemonCenter_1F_EventScript_Maniac
 LilycoveCity_PokemonCenter_1F_EventScript_Maniac::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
-	msgbox LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
 LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone::
-	msgbox LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon:
-    .string "我想知道世界上\n有多少种宝可梦。\p穿越海洋和远方的人\n交换宝可梦一定不错。$"
+	.ifndef LilycoveCity_PokemonCenter_1F_EventScript_Nurse
+LilycoveCity_PokemonCenter_1F_EventScript_Nurse::
+	.byte 0
+	.endif
 
-LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels:
-    .string "我听说过那些\n偷宝可梦抢陨石的\l恶徒的事情。$"
+	.ifndef LilycoveCity_PokemonCenter_1F_EventScript_SetLilycoveLadyGfx
+LilycoveCity_PokemonCenter_1F_EventScript_SetLilycoveLadyGfx::
+	.byte 0
+	.endif
 
-LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels:
-    .string "那些偷宝可梦\n抢陨石的恶徒……\p最近在这附近没看到他们。$"
+	.ifndef LilycoveCity_PokemonCenter_1F_EventScript_ShowContestLadyMon
+LilycoveCity_PokemonCenter_1F_EventScript_ShowContestLadyMon::
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_PokemonCenter_1F_MapScripts
+LilycoveCity_PokemonCenter_1F_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_PokemonCenter_1F_OnTransition
+LilycoveCity_PokemonCenter_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels
+LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels
+LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon
+LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon::
+	.byte 0
+	.endif

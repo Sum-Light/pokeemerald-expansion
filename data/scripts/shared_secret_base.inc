@@ -1,215 +1,176 @@
-SecretBase_MapScripts::
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SecretBase_OnWarp
-	map_script MAP_SCRIPT_ON_TRANSITION, SecretBase_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, SecretBase_OnFrame
-	map_script MAP_SCRIPT_ON_RESUME, SecretBase_OnResume
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-SecretBase_OnWarp:
-	map_script_2 VAR_SECRET_BASE_INITIALIZED, 0, SecretBase_EventScript_InitDecorations
-	.2byte 0
-
-SecretBase_OnTransition:
-	call SecretBase_EventScript_SetDecorationFlags
-	special SetSecretBaseOwnerGfxId
-	special InitSecretBaseVars
-	end
-
-SecretBase_OnFrame:
-	map_script_2 VAR_INIT_SECRET_BASE, 0, SecretBase_EventScript_FirstEntrance
-	.2byte 0
-
-SecretBase_OnResume:
-	setstepcallback STEP_CB_SECRET_BASE
-	end
-
-SecretBase_EventScript_PC::
-	lockall
-	playse SE_PC_LOGIN
-	message SecretBase_Text_BootUpPC
-	dofieldeffect FLDEFF_PCTURN_ON
-	waitstate
-	waitmessage
-	waitbuttonpress
-	playse SE_SELECT
-	goto SecretBase_EventScript_PCShowMainMenu
-	end
-
-SecretBase_EventScript_PCShowMainMenu::
-	message SecretBase_Text_WhatWouldYouLikeToDo
-	waitmessage
-	goto_if_set FLAG_SECRET_BASE_REGISTRY_ENABLED, SecretBase_EventScript_PCMainMenuWithRegister
-	goto SecretBase_EventScript_PCMainMenuWithoutRegister
-	end
-
-SecretBase_EventScript_PCCancel::
-	lockall
-	goto SecretBase_EventScript_PCShowMainMenu
-	end
-
-SecretBase_EventScript_PCMainMenuWithRegister::
-	multichoice 0, 0, MULTI_BASE_PC_WITH_REGISTRY, FALSE
-	switch VAR_RESULT
-	case 0, SecretBase_EventScript_PCDecorationMenu
-	case 1, SecretBase_EventScript_PCPackUp
-	case 2, SecretBase_EventScript_PCRegistryMenu
-	case 3, SecretBase_EventScript_PCTurnOff
-	case MULTI_B_PRESSED, SecretBase_EventScript_PCTurnOff
-	end
-
-SecretBase_EventScript_PCMainMenuWithoutRegister::
-	multichoice 0, 0, MULTI_BASE_PC_NO_REGISTRY, FALSE
-	switch VAR_RESULT
-	case 0, SecretBase_EventScript_PCDecorationMenu
-	case 1, SecretBase_EventScript_PCPackUp
-	case 2, SecretBase_EventScript_PCTurnOff
-	case MULTI_B_PRESSED, SecretBase_EventScript_PCTurnOff
-	end
-
-SecretBase_EventScript_PCPackUp::
-	msgbox SecretBase_Text_AllDecorationsWillBeReturned, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_PCShowMainMenu
-	closemessage
-	special MoveOutOfSecretBase
-	releaseall
-	end
-
-SecretBase_EventScript_PCDecorationMenu::
-	special ShowSecretBaseDecorationMenu
-	end
-
-SecretBase_EventScript_PCRegistryMenu::
-	special ShowSecretBaseRegistryMenu
-	end
-
-SecretBase_EventScript_RecordMixingPC::
-	lockall
-	message SecretBase_Text_BootUpPC
-	playse SE_PC_LOGIN
-	dofieldeffect FLDEFF_PCTURN_ON
-	waitstate
-	waitmessage
-	waitbuttonpress
-	playse SE_SELECT
-	goto SecretBase_EventScript_PCRegisterMenu
-	end
-
-SecretBase_EventScript_PCRegisterMenu::
-	message SecretBase_Text_WhatWouldYouLikeToDo
-	waitmessage
-	multichoice 0, 0, MULTI_REGISTER_MENU, FALSE
-	switch VAR_RESULT
-	case 0, SecretBase_EventScript_PCRegister
-	case 1, SecretBase_EventScript_PCRegistryMenu
-	case 2, SecretBase_EventScript_PCRegistryInfo
-	case 3, SecretBase_EventScript_PCTurnOff
-	case MULTI_B_PRESSED, SecretBase_EventScript_PCTurnOff
-	end
-
-SecretBase_EventScript_ShowRegisterMenu::
-	lockall
-	goto SecretBase_EventScript_PCRegisterMenu
-	end
-
-SecretBase_EventScript_PCRegister::
-	special GetCurSecretBaseRegistrationValidity
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_AlreadyRegistered
-	goto_if_eq VAR_RESULT, 2, SecretBase_EventScript_CantRegisterTooManyBases
-	special CopyCurSecretBaseOwnerName_StrVar1
-	msgbox SecretBase_Text_WantToRegisterSecretBase, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_PCRegisterMenu
-	msgbox SecretBase_Text_RegistrationCompleted, MSGBOX_SIGN
-	special ToggleCurSecretBaseRegistry
-	special DoSecretBasePCTurnOffEffect
-	releaseall
-	end
-
+	.ifndef SecretBase_EventScript_AlreadyRegistered
 SecretBase_EventScript_AlreadyRegistered::
-	msgbox SecretBase_Text_AlreadyRegisteredDelete, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_PCRegisterMenu
-	msgbox SecretBase_Text_DataUnregistered, MSGBOX_SIGN
-	special ToggleCurSecretBaseRegistry
-	special DoSecretBasePCTurnOffEffect
-	releaseall
-	end
+	.byte 0
+	.endif
 
-SecretBase_EventScript_CantRegisterTooManyBases::
-	msgbox SecretBase_Text_TooManyBasesDeleteSome, MSGBOX_SIGN
-	special DoSecretBasePCTurnOffEffect
-	closemessage
-	releaseall
-	end
-
-SecretBase_EventScript_PCRegistryInfo::
-	msgbox SecretBase_Text_RegistryInfo, MSGBOX_DEFAULT
-	goto SecretBase_EventScript_PCRegisterMenu
-	end
-
-SecretBase_EventScript_PCTurnOff::
-	special DoSecretBasePCTurnOffEffect
-	closemessage
-	releaseall
-	end
-
-@ Unused
-SecretBase_EventScript_Poster::
-	special CheckInteractedWithFriendsPosterDecor
-	end
-
-@ Unused
-SecretBase_EventScript_FurnitureBottom::
-	special CheckInteractedWithFriendsFurnitureBottom
-	end
-
-@ Unused
-SecretBase_EventScript_FurnitureMiddle::
-	special CheckInteractedWithFriendsFurnitureMiddle
-	end
-
-@ Unused
-SecretBase_EventScript_FurnitureTop::
-	special CheckInteractedWithFriendsFurnitureTop
-	end
-
-SecretBase_EventScript_SandOrnament::
-	special CheckInteractedWithFriendsSandOrnament
-	dofieldeffect FLDEFF_SAND_PILLAR
-	waitstate
-	end
-
-SecretBase_EventScript_ShieldOrToyTV::
-	special InteractWithShieldOrTVDecoration
-	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_BattleTowerShield
-	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_ToyTV
-	goto_if_eq VAR_RESULT, 2, SecretBase_EventScript_SeedotTV
-	goto_if_eq VAR_RESULT, 3, SecretBase_EventScript_SkittyTV
-	end
-
+	.ifndef SecretBase_EventScript_BattleTowerShield
 SecretBase_EventScript_BattleTowerShield::
-	msgbox SecretBase_Text_BattleTowerShield, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
-SecretBase_EventScript_ToyTV::
-	msgbox SecretBase_Text_ToyTV, MSGBOX_SIGN
-	end
+	.ifndef SecretBase_EventScript_CantRegisterTooManyBases
+SecretBase_EventScript_CantRegisterTooManyBases::
+	.byte 0
+	.endif
 
+	.ifndef SecretBase_EventScript_FurnitureBottom
+SecretBase_EventScript_FurnitureBottom::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_FurnitureMiddle
+SecretBase_EventScript_FurnitureMiddle::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_FurnitureTop
+SecretBase_EventScript_FurnitureTop::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PC
+SecretBase_EventScript_PC::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCCancel
+SecretBase_EventScript_PCCancel::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCDecorationMenu
+SecretBase_EventScript_PCDecorationMenu::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCMainMenuWithoutRegister
+SecretBase_EventScript_PCMainMenuWithoutRegister::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCMainMenuWithRegister
+SecretBase_EventScript_PCMainMenuWithRegister::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCPackUp
+SecretBase_EventScript_PCPackUp::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCRegister
+SecretBase_EventScript_PCRegister::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCRegisterMenu
+SecretBase_EventScript_PCRegisterMenu::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCRegistryInfo
+SecretBase_EventScript_PCRegistryInfo::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCRegistryMenu
+SecretBase_EventScript_PCRegistryMenu::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCShowMainMenu
+SecretBase_EventScript_PCShowMainMenu::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_PCTurnOff
+SecretBase_EventScript_PCTurnOff::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_Poster
+SecretBase_EventScript_Poster::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_RecordMixingPC
+SecretBase_EventScript_RecordMixingPC::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_SandOrnament
+SecretBase_EventScript_SandOrnament::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_SeedotTV
 SecretBase_EventScript_SeedotTV::
-	msgbox SecretBase_Text_SeedotTV, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
+	.ifndef SecretBase_EventScript_ShieldOrToyTV
+SecretBase_EventScript_ShieldOrToyTV::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_ShowRegisterMenu
+SecretBase_EventScript_ShowRegisterMenu::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_EventScript_SkittyTV
 SecretBase_EventScript_SkittyTV::
-	msgbox SecretBase_Text_SkittyTV, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
-SecretBase_Text_SmallIndentInWall::
-	.string "墙上有个凹洞。$"
+	.ifndef SecretBase_EventScript_ToyTV
+SecretBase_EventScript_ToyTV::
+	.byte 0
+	.endif
 
-SecretBase_Text_IndentUseSecretPower::
-	.string "墙上有个凹洞。\p"
-	.string "使用秘密之力吗？$"
+	.ifndef SecretBase_MapScripts
+SecretBase_MapScripts::
+	.byte 0
+	.endif
 
+	.ifndef SecretBase_OnFrame
+SecretBase_OnFrame::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_OnResume
+SecretBase_OnResume::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_OnTransition
+SecretBase_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_OnWarp
+SecretBase_OnWarp::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_Text_DiscoveredSmallCavern
 SecretBase_Text_DiscoveredSmallCavern::
-	.string "发现一个小洞穴！$"
+	.byte 0
+	.endif
 
-SecretBase_Text_WantToMakeYourSecretBaseHere:
-	.string "想在这里建造秘密基地吗？$"
+	.ifndef SecretBase_Text_IndentUseSecretPower
+SecretBase_Text_IndentUseSecretPower::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_Text_SmallIndentInWall
+SecretBase_Text_SmallIndentInWall::
+	.byte 0
+	.endif
+
+	.ifndef SecretBase_Text_WantToMakeYourSecretBaseHere
+SecretBase_Text_WantToMakeYourSecretBaseHere::
+	.byte 0
+	.endif

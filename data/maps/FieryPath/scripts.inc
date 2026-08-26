@@ -1,14 +1,36 @@
-FieryPath_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, FieryPath_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-FieryPath_OnTransition:
-	call_if_unset FLAG_LANDMARK_FIERY_PATH, FieryPath_EventScript_MoveScottToFallarbor
-	setflag FLAG_LANDMARK_FIERY_PATH
-	end
-
+	.ifndef FieryPath_EventScript_MoveScottToFallarbor
 FieryPath_EventScript_MoveScottToFallarbor::
-	setflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
-	clearflag FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT
-	return
+	.byte 0
+	.endif
 
+	.ifndef FieryPath_MapScripts
+FieryPath_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef FieryPath_OnTransition
+FieryPath_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef VerityLakefront_Sign_EventScript
+VerityLakefront_Sign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VerityLakefront_Sign_Text
+VerityLakefront_Sign_Text::
+	.byte 0
+	.endif
+
+	.ifndef VerityLakefront_Trap_EventScript
+VerityLakefront_Trap_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VerityLakefront_Trap_EventScript_Text_0
+VerityLakefront_Trap_EventScript_Text_0::
+	.byte 0
+	.endif

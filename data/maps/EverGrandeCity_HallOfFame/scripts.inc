@@ -1,87 +1,56 @@
-EverGrandeCity_HallOfFame_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_HallOfFame_OnFrame
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_HallOfFame_OnWarp
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-EverGrandeCity_HallOfFame_OnWarp:
-	map_script_2 VAR_TEMP_1, 0, EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth
-	.2byte 0
-
-EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth::
-	turnobject LOCALID_PLAYER, DIR_NORTH
-	end
-
-EverGrandeCity_HallOfFame_OnFrame:
-	map_script_2 VAR_TEMP_1, 0, EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame
-	.2byte 0
-
+	.ifndef EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame
 EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
-	lockall
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
-	applymovement LOCALID_PLAYER, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
-	waitmovement 0
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, Common_Movement_WalkInPlaceFasterRight
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2
-	applymovement LOCALID_PLAYER, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2
-	waitmovement 0
-	delay 20
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, Common_Movement_WalkInPlaceFasterRight
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, Common_Movement_WalkInPlaceFasterUp
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	delay 20
-	dofieldeffect FLDEFF_HALL_OF_FAME_RECORD
-	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD
-	delay 40
-	setvar VAR_TEMP_1, 1
-	call EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, EverGrandeCity_HallOfFame_EventScript_GameClearMale
-	goto_if_eq VAR_RESULT, FEMALE, EverGrandeCity_HallOfFame_EventScript_GameClearFemale
-	end
+	.byte 0
+	.endif
 
-EverGrandeCity_HallOfFame_EventScript_GameClearMale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
-	fadescreenspeed FADE_TO_BLACK, 24
-	special GameClear
-	releaseall
-	end
-
+	.ifndef EverGrandeCity_HallOfFame_EventScript_GameClearFemale
 EverGrandeCity_HallOfFame_EventScript_GameClearFemale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
-	fadescreenspeed FADE_TO_BLACK, 24
-	special GameClear
-	releaseall
-	end
+	.byte 0
+	.endif
 
-EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
+	.ifndef EverGrandeCity_HallOfFame_EventScript_GameClearMale
+EverGrandeCity_HallOfFame_EventScript_GameClearMale::
+	.byte 0
+	.endif
 
-EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
+	.ifndef EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth
+EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth::
+	.byte 0
+	.endif
 
-EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions:
-    .string "米可利：这个房间……\p这是我们记载那些在严峻的战斗中\n脱颖而出的宝可梦。\p这里也是赞誉联盟冠军的地方。$"
+	.ifndef EverGrandeCity_HallOfFame_MapScripts
+EverGrandeCity_HallOfFame_MapScripts::
+	.byte 0
+	.endif
 
-EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames:
-    .string "米可利：来吧，作为称霸宝可梦联盟的\n训练家，让我们记录下你和与你一同\l作战的伙伴们的名字吧。$"
+	.ifndef EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
+EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1::
+	.byte 0
+	.endif
 
+	.ifndef EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2
+EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2::
+	.byte 0
+	.endif
+
+	.ifndef EverGrandeCity_HallOfFame_OnFrame
+EverGrandeCity_HallOfFame_OnFrame::
+	.byte 0
+	.endif
+
+	.ifndef EverGrandeCity_HallOfFame_OnWarp
+EverGrandeCity_HallOfFame_OnWarp::
+	.byte 0
+	.endif
+
+	.ifndef EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions
+EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions::
+	.byte 0
+	.endif
+
+	.ifndef EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames
+EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames::
+	.byte 0
+	.endif

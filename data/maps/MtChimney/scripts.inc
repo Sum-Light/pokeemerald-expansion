@@ -1,723 +1,796 @@
-MtChimney_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, MtChimney_OnResume
-	map_script MAP_SCRIPT_ON_TRANSITION, MtChimney_OnTransition
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FloaromaMeadow_HoneySeller_EventScript
+FloaromaMeadow_HoneySeller_EventScript::
 	.byte 0
+	.endif
 
-MtChimney_OnTransition:
-	setvar VAR_JAGGED_PASS_ASH_WEATHER, 1
-	end
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_12
+FloaromaMeadow_HoneySeller_EventScript_12::
+	.byte 0
+	.endif
 
-MtChimney_OnResume:
-	setstepcallback STEP_CB_ASH
-	end
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_15
+FloaromaMeadow_HoneySeller_EventScript_15::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_Archie::
-	lock
-	faceplayer
-	call_if_unset FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_EventScript_ArchieGoStopTeamMagma
-	call_if_set FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_EventScript_ArchieBusyFighting
-	closemessage
-	applymovement LOCALID_MT_CHIMNEY_ARCHIE, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	setflag FLAG_EVIL_LEADER_PLEASE_STOP
-	release
-	end
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_2
+FloaromaMeadow_HoneySeller_EventScript_2::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_ArchieGoStopTeamMagma::
-	msgbox MtChimney_Text_ArchieGoStopTeamMagma, MSGBOX_DEFAULT
-	return
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_3
+FloaromaMeadow_HoneySeller_EventScript_3::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_ArchieBusyFighting::
-	msgbox MtChimney_Text_ArchieIHaveMyHandsFull, MSGBOX_DEFAULT
-	return
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_4
+FloaromaMeadow_HoneySeller_EventScript_4::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_Maxie::
-	lockall
-	playbgm MUS_ENCOUNTER_MAGMA, FALSE
-	msgbox MtChimney_Text_MeteoriteWillActivateVolcano, MSGBOX_DEFAULT
-	applymovement LOCALID_MT_CHIMNEY_MAXIE, Common_Movement_FacePlayer
-	waitmovement 0
-	playse SE_PIN
-	applymovement LOCALID_MT_CHIMNEY_MAXIE, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_MT_CHIMNEY_MAXIE, Common_Movement_Delay48
-	waitmovement 0
-	msgbox MtChimney_Text_MaxieIntro, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_MAXIE_MT_CHIMNEY, MtChimney_Text_MaxieDefeat
-	msgbox MtChimney_Text_MaxieYouHaventSeenLastOfMagma, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	fadescreenswapbuffers FADE_TO_BLACK
-	removeobject LOCALID_MT_CHIMNEY_MAXIE
-	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_1
-	removeobject LOCALID_MT_CHIMNEY_TABITHA
-	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_2
-	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA
-	fadescreenswapbuffers FADE_FROM_BLACK
-	setobjectxyperm LOCALID_MT_CHIMNEY_ARCHIE, 10, 12
-	addobject LOCALID_MT_CHIMNEY_ARCHIE
-	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_ArchieApproachPlayerEast
-	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieApproachPlayerNorth
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox MtChimney_Text_ArchieThankYou, MSGBOX_DEFAULT
-	closemessage
-	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_ArchieExitEast
-	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieExitNorth
-	removeobject LOCALID_MT_CHIMNEY_ARCHIE
-	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA
-	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
-	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
-	setflag FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO
-	clearflag FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY
-	releaseall
-	end
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_6
+FloaromaMeadow_HoneySeller_EventScript_6::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_ArchieApproachPlayerEast::
-	applymovement LOCALID_MT_CHIMNEY_ARCHIE, MtChimney_Movement_ArchieApproachPlayerEast
-	waitmovement 0
-	return
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_9
+FloaromaMeadow_HoneySeller_EventScript_9::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_ArchieApproachPlayerNorth::
-	applymovement LOCALID_MT_CHIMNEY_ARCHIE, MtChimney_Movement_ArchieApproachPlayerNorth
-	waitmovement 0
-	return
+	.ifndef FloaromaMeadow_HoneySeller_EventScript_Text_0
+FloaromaMeadow_HoneySeller_EventScript_Text_0::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_ArchieExitEast::
-	applymovement LOCALID_MT_CHIMNEY_ARCHIE, MtChimney_Movement_ArchieExitEast
-	waitmovement 0
-	return
+	.ifndef FloaromaMeadow_HoneySeller_Text1
+FloaromaMeadow_HoneySeller_Text1::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_ArchieExitNorth::
-	applymovement LOCALID_MT_CHIMNEY_ARCHIE, MtChimney_Movement_ArchieExitNorth
-	waitmovement 0
-	return
+	.ifndef FloaromaMeadow_HoneySeller_Text2
+FloaromaMeadow_HoneySeller_Text2::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_LavaCookieLady::
-	lock
-	faceplayer
-	showmoneybox 0, 0
-	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_DeclineLavaCookie
-	checkmoney 200
-	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_NotEnoughMoney
-	msgbox MtChimney_Text_ThankYouDear, MSGBOX_DEFAULT
-	checkitemspace ITEM_LAVA_COOKIE
-	call_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_RemoveMoney
-.if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_OFF
-	giveitem ITEM_LAVA_COOKIE
-	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_BagIsFull
-	hidemoneybox
-	release
-	end
+	.ifndef FloaromaMeadow_HoneySeller_Text3
+FloaromaMeadow_HoneySeller_Text3::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_BagIsFull::
-	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
-	hidemoneybox
-	release
-	end
-.else
-	hidemoneybox
-	giveitem ITEM_LAVA_COOKIE
-	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_BagIsFull
-	release
-	end
+	.ifndef FloaromaMeadow_Trap_EventScript
+FloaromaMeadow_Trap_EventScript::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_BagIsFull::
-	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
-	release
-	end
-.endif @ OW_SHOW_ITEM_DESCRIPTIONS
+	.ifndef FloaromaMeadow_Trap_EventScript_1
+FloaromaMeadow_Trap_EventScript_1::
+	.byte 0
+	.endif
 
+	.ifndef FloaromaMeadow_Trap_EventScript_3
+FloaromaMeadow_Trap_EventScript_3::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_RemoveMoney::
-	removemoney 200
-	updatemoneybox
-	return
+	.ifndef FloaromaMeadow_Trap_EventScript_4
+FloaromaMeadow_Trap_EventScript_4::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_DeclineLavaCookie::
-	msgbox MtChimney_Text_OhFineThen, MSGBOX_DEFAULT
-	hidemoneybox
-	release
-	end
+	.ifndef FloaromaMeadow_Trap_EventScript_6
+FloaromaMeadow_Trap_EventScript_6::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_NotEnoughMoney::
-	msgbox MtChimney_Text_YouveNotGotTheMoney, MSGBOX_DEFAULT
-	hidemoneybox
-	release
-	end
+	.ifndef FloaromaMeadow_Trap_EventScript_7
+FloaromaMeadow_Trap_EventScript_7::
+	.byte 0
+	.endif
 
-MtChimney_Movement_ArchieApproachPlayerEast:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	step_end
+	.ifndef FloaromaMeadow_Trap_EventScript_8
+FloaromaMeadow_Trap_EventScript_8::
+	.byte 0
+	.endif
 
-MtChimney_Movement_ArchieExitEast:
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_EventScript_9
+FloaromaMeadow_Trap_EventScript_9::
+	.byte 0
+	.endif
 
-MtChimney_Movement_ArchieApproachPlayerNorth:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	step_end
+	.ifndef FloaromaMeadow_Trap_EventScript_Text_0
+FloaromaMeadow_Trap_EventScript_Text_0::
+	.byte 0
+	.endif
 
-MtChimney_Movement_ArchieExitNorth:
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_EventScript_Text_1
+FloaromaMeadow_Trap_EventScript_Text_1::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused1:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_EventScript_Text_2
+FloaromaMeadow_Trap_EventScript_Text_2::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused2:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_EventScript_Text_3
+FloaromaMeadow_Trap_EventScript_Text_3::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused3:
-	walk_right
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_EventScript_Text_4
+FloaromaMeadow_Trap_EventScript_Text_4::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused4:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Movement_HoneySeller1
+FloaromaMeadow_Trap_Movement_HoneySeller1::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused5:
-	delay_16
-	delay_16
-	delay_16
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Movement_HoneySeller2
+FloaromaMeadow_Trap_Movement_HoneySeller2::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused6:
-	delay_16
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Text_GruntM1
+FloaromaMeadow_Trap_Text_GruntM1::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused7:
-	delay_16
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Text_GruntM2
+FloaromaMeadow_Trap_Text_GruntM2::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused8:
-	delay_16
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_in_place_faster_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Text_GruntM3
+FloaromaMeadow_Trap_Text_GruntM3::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused9:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Text_GruntM4
+FloaromaMeadow_Trap_Text_GruntM4::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused10:
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Text_HoneySeller1
+FloaromaMeadow_Trap_Text_HoneySeller1::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused11:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Text_HoneySeller2
+FloaromaMeadow_Trap_Text_HoneySeller2::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused12:
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	delay_16
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Text_HoneySeller3
+FloaromaMeadow_Trap_Text_HoneySeller3::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused13:
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_in_place_faster_left
-	delay_16
-	walk_down
-	walk_down
-	step_end
+	.ifndef FloaromaMeadow_Trap_Trigger1
+FloaromaMeadow_Trap_Trigger1::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused14:
-	lock_facing_direction
-	walk_fast_left
-	unlock_facing_direction
-	face_right
-	step_end
+	.ifndef FloaromaMeadow_Trap_Trigger2
+FloaromaMeadow_Trap_Trigger2::
+	.byte 0
+	.endif
 
-MtChimney_Movement_Unused15:
-	walk_left
-	walk_in_place_faster_right
-	delay_16
-	step_end
-
-MtChimney_EventScript_BusyAquaGrunt1::
-	msgbox MtChimney_Text_MagmaOutnumbersUs, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_BusyAquaGrunt2::
-	msgbox MtChimney_Text_LessHabitatForWaterPokemon, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_BusyAquaGrunt3::
-	msgbox MtChimney_Text_MagmasNameSimilar, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_Tabitha::
-	trainerbattle_single TRAINER_TABITHA_MT_CHIMNEY, MtChimney_Text_TabithaIntro, MtChimney_Text_TabithaDefeat
-	msgbox MtChimney_Text_TabithaPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MtChimney_EventScript_Grunt2::
-	trainerbattle_single TRAINER_GRUNT_MT_CHIMNEY_2, MtChimney_Text_Grunt2Intro, MtChimney_Text_Grunt2Defeat
-	msgbox MtChimney_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MtChimney_EventScript_BusyMagmaGrunt1::
-	msgbox MtChimney_Text_TeamAquaAlwaysMessingWithPlans, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_BusyMagmaGrunt2::
-	msgbox MtChimney_Text_MeteoritesPackAmazingPower, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_BusyMagmaGrunt3::
-	msgbox MtChimney_Text_YouBetterNotMessWithUs, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_BusyMagmaGrunt4::
-	msgbox MtChimney_Text_AquasNameSimilar, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_BusyMagmaGrunt5::
-	msgbox MtChimney_Text_DouseThemInFire, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_BusyMagmaGrunt6::
-	msgbox MtChimney_Text_KeepMakingMoreLand, MSGBOX_SIGN
-	end
-
-MtChimney_EventScript_MagmaPoochyena::
-	msgbox MtChimney_Text_Bufoh, MSGBOX_SIGN
-	end
-
+	.ifndef MtChimney_EventScript_AquaPoochyena
 MtChimney_EventScript_AquaPoochyena::
-	msgbox MtChimney_Text_Bushaa, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
-MtChimney_EventScript_MeteoriteMachine::
-	lockall
-	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, MtChimney_EventScript_MachineOn
-	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_EventScript_MachineOff
-	msgbox MtChimney_Text_RemoveTheMeteorite, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_LeaveMeteoriteAlone
-	msgbox MtChimney_Text_PlayerRemovedMeteorite, MSGBOX_DEFAULT
-	giveitem ITEM_METEORITE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_METEORITE
-	releaseall
-	end
+	.ifndef MtChimney_EventScript_Archie
+MtChimney_EventScript_Archie::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_LeaveMeteoriteAlone::
-	msgbox MtChimney_Text_PlayerLeftMeteorite, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef MtChimney_EventScript_ArchieApproachPlayerEast
+MtChimney_EventScript_ArchieApproachPlayerEast::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_MachineOff::
-	msgbox MtChimney_Text_MachineMakesNoResponse, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef MtChimney_EventScript_ArchieApproachPlayerNorth
+MtChimney_EventScript_ArchieApproachPlayerNorth::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_MachineOn::
-	msgbox MtChimney_Text_MeteoriteFittedOnMachine, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef MtChimney_EventScript_ArchieBusyFighting
+MtChimney_EventScript_ArchieBusyFighting::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_RouteSign::
-	msgbox MtChimney_Text_RouteSign, MSGBOX_SIGN
-	end
+	.ifndef MtChimney_EventScript_ArchieExitEast
+MtChimney_EventScript_ArchieExitEast::
+	.byte 0
+	.endif
 
-MtChimney_EventScript_Shelby::
-	trainerbattle_single TRAINER_SHELBY_1, MtChimney_Text_ShelbyIntro, MtChimney_Text_ShelbyDefeat, MtChimney_EventScript_DefeatedShelby
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_RematchShelby
-	msgbox MtChimney_Text_ShelbyPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MtChimney_EventScript_ArchieExitNorth
+MtChimney_EventScript_ArchieExitNorth::
+	.byte 0
+	.endif
 
+	.ifndef MtChimney_EventScript_ArchieGoStopTeamMagma
+MtChimney_EventScript_ArchieGoStopTeamMagma::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BagIsFull
+MtChimney_EventScript_BagIsFull::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyAquaGrunt1
+MtChimney_EventScript_BusyAquaGrunt1::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyAquaGrunt2
+MtChimney_EventScript_BusyAquaGrunt2::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyAquaGrunt3
+MtChimney_EventScript_BusyAquaGrunt3::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyMagmaGrunt1
+MtChimney_EventScript_BusyMagmaGrunt1::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyMagmaGrunt2
+MtChimney_EventScript_BusyMagmaGrunt2::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyMagmaGrunt3
+MtChimney_EventScript_BusyMagmaGrunt3::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyMagmaGrunt4
+MtChimney_EventScript_BusyMagmaGrunt4::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyMagmaGrunt5
+MtChimney_EventScript_BusyMagmaGrunt5::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_BusyMagmaGrunt6
+MtChimney_EventScript_BusyMagmaGrunt6::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_DeclineLavaCookie
+MtChimney_EventScript_DeclineLavaCookie::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_DefeatedShelby
 MtChimney_EventScript_DefeatedShelby::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox MtChimney_Text_ShelbyRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_SHELBY_1
-	release
-	end
+	.byte 0
+	.endif
 
-MtChimney_EventScript_RematchShelby::
-	trainerbattle_rematch TRAINER_SHELBY_1, MtChimney_Text_ShelbyRematchIntro, MtChimney_Text_ShelbyRematchDefeat
-	msgbox MtChimney_Text_ShelbyPostRematch, MSGBOX_AUTOCLOSE
-	end
-
-MtChimney_EventScript_Melissa::
-	trainerbattle_single TRAINER_MELISSA, MtChimney_Text_MelissaIntro, MtChimney_Text_MelissaDefeat
-	msgbox MtChimney_Text_MelissaPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MtChimney_EventScript_Sheila::
-	trainerbattle_single TRAINER_SHEILA, MtChimney_Text_SheilaIntro, MtChimney_Text_SheilaDefeat
-	msgbox MtChimney_Text_SheilaPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MtChimney_EventScript_Shirley::
-	trainerbattle_single TRAINER_SHIRLEY, MtChimney_Text_ShirleyIntro, MtChimney_Text_ShirleyDefeat
-	msgbox MtChimney_Text_ShirleyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
+	.ifndef MtChimney_EventScript_Grunt1
 MtChimney_EventScript_Grunt1::
-	trainerbattle_single TRAINER_GRUNT_MT_CHIMNEY_1, MtChimney_Text_Grunt1Intro, MtChimney_Text_Grunt1Defeat
-	msgbox MtChimney_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
+	.ifndef MtChimney_EventScript_Grunt2
+MtChimney_EventScript_Grunt2::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_LavaCookieLady
+MtChimney_EventScript_LavaCookieLady::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_LeaveMeteoriteAlone
+MtChimney_EventScript_LeaveMeteoriteAlone::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_MachineOff
+MtChimney_EventScript_MachineOff::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_MachineOn
+MtChimney_EventScript_MachineOn::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_MagmaPoochyena
+MtChimney_EventScript_MagmaPoochyena::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_Maxie
+MtChimney_EventScript_Maxie::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_Melissa
+MtChimney_EventScript_Melissa::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_MeteoriteMachine
+MtChimney_EventScript_MeteoriteMachine::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_NotEnoughMoney
+MtChimney_EventScript_NotEnoughMoney::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_RematchShelby
+MtChimney_EventScript_RematchShelby::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_RemoveMoney
+MtChimney_EventScript_RemoveMoney::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_RouteSign
+MtChimney_EventScript_RouteSign::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_EventScript_Sawyer
 MtChimney_EventScript_Sawyer::
-	trainerbattle_single TRAINER_SAWYER_1, MtChimney_Text_SawyerIntro, MtChimney_Text_SawyerDefeat, MtChimney_EventScript_SawyerDefeated
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_SawyerRematch
-	msgbox MtChimney_Text_SawyerPostBattle, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef MtChimney_EventScript_SawyerDefeated
 MtChimney_EventScript_SawyerDefeated::
-	special PlayerFaceTrainerAfterBattle
-	waitmovement 0
-	msgbox MtChimney_Text_SawyerRegister, MSGBOX_DEFAULT
-	register_matchcall TRAINER_SAWYER_1
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef MtChimney_EventScript_SawyerRematch
 MtChimney_EventScript_SawyerRematch::
-	trainerbattle_rematch TRAINER_SAWYER_1, MtChimney_Text_SawyerRematchIntro, MtChimney_Text_SawyerRematchDefeat
-	msgbox MtChimney_Text_SawyerPostRematch, MSGBOX_AUTOCLOSE
-	end
+	.byte 0
+	.endif
 
-MtChimney_Text_MeteoriteWillActivateVolcano:
-    .string "蕴含在陨石中的能量……\p用这机器放大的话，\n烟囱山的火山活动\l瞬间就会加剧……\p这能量会在火山口深处积聚，\n然后……\l呵呵呵……$"
+	.ifndef MtChimney_EventScript_Sheila
+MtChimney_EventScript_Sheila::
+	.byte 0
+	.endif
 
-MtChimney_Text_MaxieIntro:
-    .string "赤焰松：嗯？\n你是谁？\p…… …… ……\n…… …… ……\p我听水梧桐那家伙在抱怨说\n有个孩子把海洋队的行动\l全都搅乱了，\p看来说的一定就是你吧。\p哼！你莫非还想\n妨碍我们熔岩队吗？\p听好了！远古时代，\n生物都是依赖陆地生存繁衍的。\p因此陆地至关重要！\n它是万物的摇篮！\p也正因此熔岩队才会\n致力于拓展大地。\p这是为了人类和宝可梦\n长远发展！\p为此，我们才需要在这座山里\n沉睡的力量……\p哦！没必要告诉你\n这么多。\p不过无所谓！\n我让你明白你妨碍我们的\l伟大计划会有什么下场！$"
+	.ifndef MtChimney_EventScript_Shelby
+MtChimney_EventScript_Shelby::
+	.byte 0
+	.endif
 
-MtChimney_Text_MaxieDefeat:
-    .string "什么？！\p我，赤焰松，居然大意了？！$"
+	.ifndef MtChimney_EventScript_Shirley
+MtChimney_EventScript_Shirley::
+	.byte 0
+	.endif
 
-MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
-    .string "赤焰松：哼，罢了。\n这次暂且撤退。\p但别以为我们熔岩队\n会就此罢休。\p呵呵呵……\p哪怕没有陨石，\n只要能得到那个宝珠……哼哼哼……$"
+	.ifndef MtChimney_EventScript_Tabitha
+MtChimney_EventScript_Tabitha::
+	.byte 0
+	.endif
 
-MtChimney_Text_TabithaIntro:
-    .string "嘿嘿嘿！\p你总算是来了！\p可惜太迟了！\n我已经把流星瀑布的\l陨石交给老大了！$"
+	.ifndef MtChimney_MapScripts
+MtChimney_MapScripts::
+	.byte 0
+	.endif
 
-MtChimney_Text_TabithaDefeat:
-    .string "嘿嘿嘿……\p我输了不要紧，只要我们的老大\n能唤醒那家伙……$"
+	.ifndef MtChimney_Movement_ArchieApproachPlayerEast
+MtChimney_Movement_ArchieApproachPlayerEast::
+	.byte 0
+	.endif
 
-MtChimney_Text_TabithaPostBattle:
-    .string "老大，快！\n把陨石的能量输送给它！\p嘿嘿嘿……$"
+	.ifndef MtChimney_Movement_ArchieApproachPlayerNorth
+MtChimney_Movement_ArchieApproachPlayerNorth::
+	.byte 0
+	.endif
 
-MtChimney_Text_Grunt2Intro:
-    .string "我们熔岩队可是为了大家\n而努力工作的！\p比如，如果那家伙的力量能造出更多的\n陆地，人们就有更多地方可住。\p大家都会很高兴的！$"
+	.ifndef MtChimney_Movement_ArchieExitEast
+MtChimney_Movement_ArchieExitEast::
+	.byte 0
+	.endif
 
-MtChimney_Text_Grunt2Defeat:
-    .string "哎？\n你说我输了是什么意思？$"
+	.ifndef MtChimney_Movement_ArchieExitNorth
+MtChimney_Movement_ArchieExitNorth::
+	.byte 0
+	.endif
 
-MtChimney_Text_Grunt2PostBattle:
-    .string "我们的老大说过，\n“这会让所有人都幸福。”\p但为什么大家总是要\n来妨碍我们呢？$"
+	.ifndef MtChimney_Movement_Unused1
+MtChimney_Movement_Unused1::
+	.byte 0
+	.endif
 
-MtChimney_Text_Grunt1Intro:
-    .string "如果有更多陆地，\n我就能有一栋自己的大房子了！\p我要把它建在凝固的岩浆上！$"
+	.ifndef MtChimney_Movement_Unused10
+MtChimney_Movement_Unused10::
+	.byte 0
+	.endif
 
-MtChimney_Text_Grunt1Defeat:
-    .string "我大房子的梦想啊……$"
+	.ifndef MtChimney_Movement_Unused11
+MtChimney_Movement_Unused11::
+	.byte 0
+	.endif
 
-MtChimney_Text_Grunt1PostBattle:
-    .string "像你这样的孩子，\n应该去海边玩水才对！$"
+	.ifndef MtChimney_Movement_Unused12
+MtChimney_Movement_Unused12::
+	.byte 0
+	.endif
 
-MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
-    .string "可恶的海洋队……\n总是妨碍我们的计划！$"
+	.ifndef MtChimney_Movement_Unused13
+MtChimney_Movement_Unused13::
+	.byte 0
+	.endif
 
-MtChimney_Text_MeteoritesPackAmazingPower:
-    .string "陨石蕴含着巨大的力量！$"
+	.ifndef MtChimney_Movement_Unused14
+MtChimney_Movement_Unused14::
+	.byte 0
+	.endif
 
-MtChimney_Text_YouBetterNotMessWithUs:
-    .string "你最好别妨碍我们！\p我们要唤醒那家伙，\n这是为了所有人的利益！$"
+	.ifndef MtChimney_Movement_Unused15
+MtChimney_Movement_Unused15::
+	.byte 0
+	.endif
 
-MtChimney_Text_AquasNameSimilar:
-    .string "我们是熔岩队！\p他们叫海洋队！\p居然用跟我们相似的名字，\n真让人生气！$"
+	.ifndef MtChimney_Movement_Unused2
+MtChimney_Movement_Unused2::
+	.byte 0
+	.endif
 
-MtChimney_Text_DouseThemInFire:
-    .string "好！\n烧了它们！$"
+	.ifndef MtChimney_Movement_Unused3
+MtChimney_Movement_Unused3::
+	.byte 0
+	.endif
 
-MtChimney_Text_KeepMakingMoreLand:
-    .string "我们要继续制造更多的土地！$"
+	.ifndef MtChimney_Movement_Unused4
+MtChimney_Movement_Unused4::
+	.byte 0
+	.endif
 
-MtChimney_Text_Bufoh:
-    .string "呼喔！$"
+	.ifndef MtChimney_Movement_Unused5
+MtChimney_Movement_Unused5::
+	.byte 0
+	.endif
 
-MtChimney_Text_ArchieGoStopTeamMagma:
-    .string "水梧桐：唔唔，{PLAYER}！\n早该猜到你会来！\p亲眼看看熔岩队\n的所作所为吧！\p他们居然想把偷来的陨石\n的能量注入火山里！\p这样会引发\n火山爆发的！$"
+	.ifndef MtChimney_Movement_Unused6
+MtChimney_Movement_Unused6::
+	.byte 0
+	.endif
 
-MtChimney_Text_ArchieIHaveMyHandsFull:
-    .string "水梧桐：唔唔……\p我想要阻止赤焰松，\n但做不到！\p同时对付三个对手\n已经让我分身乏术了！$"
+	.ifndef MtChimney_Movement_Unused7
+MtChimney_Movement_Unused7::
+	.byte 0
+	.endif
 
-MtChimney_Text_ArchieThankYou:
-    .string "水梧桐：{PLAYER}！\n谢谢！\p多亏你帮忙，我们才能挫败\n熔岩队的破坏计划！\p不过……你……\n到底站在哪边？\p算了，无所谓。\p我们会保持警惕\n继续追击熔岩队的。\p{PLAYER}，后会有期！$"
+	.ifndef MtChimney_Movement_Unused8
+MtChimney_Movement_Unused8::
+	.byte 0
+	.endif
 
-MtChimney_Text_MagmaOutnumbersUs:
-    .string "可恶……熔岩队比我们人多！\n我们阻止不了他们！$"
+	.ifndef MtChimney_Movement_Unused9
+MtChimney_Movement_Unused9::
+	.byte 0
+	.endif
 
-MtChimney_Text_LessHabitatForWaterPokemon:
-    .string "如果任他们拓展陆地，\n水属性宝可梦的生存空间就会减少了！$"
+	.ifndef MtChimney_OnResume
+MtChimney_OnResume::
+	.byte 0
+	.endif
 
-MtChimney_Text_MagmasNameSimilar:
-    .string "我们是海洋队！\p他们是熔岩队！\p他们居然用这么容易混淆的名字，\n真气死我了！$"
+	.ifndef MtChimney_OnTransition
+MtChimney_OnTransition::
+	.byte 0
+	.endif
 
-MtChimney_Text_Bushaa:
-    .string "扑沙！$"
+	.ifndef MtChimney_Text_AquasNameSimilar
+MtChimney_Text_AquasNameSimilar::
+	.byte 0
+	.endif
 
-MtChimney_Text_LavaCookiesJust200:
-    .string "釜炎仙贝是\n烟囱山的特产。\p尝尝看吧，只卖¥200。$"
+	.ifndef MtChimney_Text_ArchieGoStopTeamMagma
+MtChimney_Text_ArchieGoStopTeamMagma::
+	.byte 0
+	.endif
 
-MtChimney_Text_ThankYouDear:
-    .string "谢谢惠顾，孩子！$"
+	.ifndef MtChimney_Text_ArchieIHaveMyHandsFull
+MtChimney_Text_ArchieIHaveMyHandsFull::
+	.byte 0
+	.endif
 
-MtChimney_Text_YouveNotGotTheMoney:
-    .string "哎呀，没钱的话可是\n买不了东西的。$"
+	.ifndef MtChimney_Text_ArchieThankYou
+MtChimney_Text_ArchieThankYou::
+	.byte 0
+	.endif
 
-MtChimney_Text_OhFineThen:
-    .string "啊，那就算了。$"
+	.ifndef MtChimney_Text_Bufoh
+MtChimney_Text_Bufoh::
+	.byte 0
+	.endif
 
-MtChimney_Text_MeteoriteFittedOnMachine:
-    .string "一个奇异的机器上面\n安装了一块陨石……\p这台机器似乎能储存\n陨石的能量。$"
+	.ifndef MtChimney_Text_Bushaa
+MtChimney_Text_Bushaa::
+	.byte 0
+	.endif
 
-MtChimney_Text_RemoveTheMeteorite:
-    .string "一个奇异的机器上面\n安装了一块陨石……\p要拿走陨石吗？$"
+	.ifndef MtChimney_Text_DouseThemInFire
+MtChimney_Text_DouseThemInFire::
+	.byte 0
+	.endif
 
-MtChimney_Text_PlayerRemovedMeteorite:
-    .string "{PLAYER}把陨石从\n奇异的机器上拿了下来。$"
+	.ifndef MtChimney_Text_Grunt1Defeat
+MtChimney_Text_Grunt1Defeat::
+	.byte 0
+	.endif
 
-MtChimney_Text_PlayerLeftMeteorite:
-    .string "{PLAYER}把陨石\n留在了原处。$"
+	.ifndef MtChimney_Text_Grunt1Intro
+MtChimney_Text_Grunt1Intro::
+	.byte 0
+	.endif
 
-MtChimney_Text_MachineMakesNoResponse:
-    .string "是一台奇异的机器……\n什么反应也没有。$"
+	.ifndef MtChimney_Text_Grunt1PostBattle
+MtChimney_Text_Grunt1PostBattle::
+	.byte 0
+	.endif
 
-MtChimney_Text_RouteSign:
-    .string "{DOWN_ARROW}凹凸山道\n前方为釜炎镇$"
+	.ifndef MtChimney_Text_Grunt2Defeat
+MtChimney_Text_Grunt2Defeat::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShelbyIntro:
-    .string "泡过温泉后，\n筋骨都舒展开了。\l现在我精神焕发！$"
+	.ifndef MtChimney_Text_Grunt2Intro
+MtChimney_Text_Grunt2Intro::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShelbyDefeat:
-    .string "哦，我的天啊，\n你可不是一般人！$"
+	.ifndef MtChimney_Text_Grunt2PostBattle
+MtChimney_Text_Grunt2PostBattle::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShelbyPostBattle:
-    .string "好吧，好吧，我输了，\n现在不能自称高手了。$"
+	.ifndef MtChimney_Text_KeepMakingMoreLand
+MtChimney_Text_KeepMakingMoreLand::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShelbyRegister:
-    .string "谢谢你，孩子，我很高兴，\n好像我在和自己的孙子对战一样。\p以后一定要再回来\n和我对战啊。$"
+	.ifndef MtChimney_Text_LavaCookiesJust200
+MtChimney_Text_LavaCookiesJust200::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShelbyRematchIntro:
-    .string "如果你能够把自己的心\n与你的宝可梦融合在一起，\l一定会有非凡的成就。$"
+	.ifndef MtChimney_Text_LessHabitatForWaterPokemon
+MtChimney_Text_LessHabitatForWaterPokemon::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShelbyRematchDefeat:
-    .string "哦，我的天啊，\n你可不是一般人！$"
+	.ifndef MtChimney_Text_MachineMakesNoResponse
+MtChimney_Text_MachineMakesNoResponse::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShelbyPostRematch:
-    .string "也许你的心已经与宝可梦的\n合为一体了。$"
+	.ifndef MtChimney_Text_MagmaOutnumbersUs
+MtChimney_Text_MagmaOutnumbersUs::
+	.byte 0
+	.endif
 
-MtChimney_Text_MelissaIntro:
-    .string "我的热血在沸腾！\n忍不住了！我要战斗！$"
+	.ifndef MtChimney_Text_MagmasNameSimilar
+MtChimney_Text_MagmasNameSimilar::
+	.byte 0
+	.endif
 
-MtChimney_Text_MelissaDefeat:
-    .string "喔喔，真是场激烈的比赛！$"
+	.ifndef MtChimney_Text_MaxieDefeat
+MtChimney_Text_MaxieDefeat::
+	.byte 0
+	.endif
 
-MtChimney_Text_MelissaPostBattle:
-    .string "烟囱山的炽热\n点燃了我的心！$"
+	.ifndef MtChimney_Text_MaxieIntro
+MtChimney_Text_MaxieIntro::
+	.byte 0
+	.endif
 
-MtChimney_Text_SheilaIntro:
-    .string "我终于到了烟囱山了。\n我想让自己的宝可梦战斗！$"
+	.ifndef MtChimney_Text_MaxieYouHaventSeenLastOfMagma
+MtChimney_Text_MaxieYouHaventSeenLastOfMagma::
+	.byte 0
+	.endif
 
-MtChimney_Text_SheilaDefeat:
-    .string "你战斗的方式……\n好像烟囱山的喷发一般！$"
+	.ifndef MtChimney_Text_MelissaDefeat
+MtChimney_Text_MelissaDefeat::
+	.byte 0
+	.endif
 
-MtChimney_Text_SheilaPostBattle:
-    .string "正如我说的，我终于到达了\n烟囱山，如果只是看看风景\l就真是太可惜了……\p我想来几场对战，\n再买些煎饼当作纪念品。$"
+	.ifndef MtChimney_Text_MelissaIntro
+MtChimney_Text_MelissaIntro::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShirleyIntro:
-    .string "在温泉泡过后，\n感觉好极了！\l我一定能赢！$"
+	.ifndef MtChimney_Text_MelissaPostBattle
+MtChimney_Text_MelissaPostBattle::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShirleyDefeat:
-    .string "阿嚏！\n出浴后有点发冷呢。$"
+	.ifndef MtChimney_Text_MeteoritesPackAmazingPower
+MtChimney_Text_MeteoritesPackAmazingPower::
+	.byte 0
+	.endif
 
-MtChimney_Text_ShirleyPostBattle:
-    .string "我要去温泉里再泡一下。\n一起来吗？\p开玩笑啦！$"
+	.ifndef MtChimney_Text_MeteoriteWillActivateVolcano
+MtChimney_Text_MeteoriteWillActivateVolcano::
+	.byte 0
+	.endif
 
-MtChimney_Text_SawyerIntro:
-    .string "真是座好山啊！\n有许多热情的人呢！$"
+	.ifndef MtChimney_Text_MetoriteFittedOnMachine
+MtChimney_Text_MetoriteFittedOnMachine::
+	.byte 0
+	.endif
 
-MtChimney_Text_SawyerDefeat:
-    .string "哦，你的激情也很火热啊！$"
+	.ifndef MtChimney_Text_OhFineThen
+MtChimney_Text_OhFineThen::
+	.byte 0
+	.endif
 
-MtChimney_Text_SawyerPostBattle:
-    .string "我想我应该和这里的人一起\n到釜炎镇温泉深处去！$"
+	.ifndef MtChimney_Text_PlayerLeftMeteorite
+MtChimney_Text_PlayerLeftMeteorite::
+	.byte 0
+	.endif
 
-MtChimney_Text_SawyerRegister:
-    .string "我喜欢你这样热情的训练家，\n让我把你登记到宝可导航吧。$"
+	.ifndef MtChimney_Text_PlayerRemovedMeteorite
+MtChimney_Text_PlayerRemovedMeteorite::
+	.byte 0
+	.endif
 
-MtChimney_Text_SawyerRematchIntro:
-    .string "我喜欢跟这里热情的人们\n呆在一起。我不会输的！$"
+	.ifndef MtChimney_Text_RemoveTheMeteorite
+MtChimney_Text_RemoveTheMeteorite::
+	.byte 0
+	.endif
 
-MtChimney_Text_SawyerRematchDefeat:
-    .string "喔喔，你还是与以前\n一样的火热！$"
+	.ifndef MtChimney_Text_RouteSign
+MtChimney_Text_RouteSign::
+	.byte 0
+	.endif
 
-MtChimney_Text_SawyerPostRematch:
-    .string "这里真是热，\n我确实穿的太多了。$"
+	.ifndef MtChimney_Text_SawyerDefeat
+MtChimney_Text_SawyerDefeat::
+	.byte 0
+	.endif
 
+	.ifndef MtChimney_Text_SawyerIntro
+MtChimney_Text_SawyerIntro::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SawyerPostBattle
+MtChimney_Text_SawyerPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SawyerPostRematch
+MtChimney_Text_SawyerPostRematch::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SawyerRegister
+MtChimney_Text_SawyerRegister::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SawyerRematchDefeat
+MtChimney_Text_SawyerRematchDefeat::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SawyerRematchIntro
+MtChimney_Text_SawyerRematchIntro::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SheilaDefeat
+MtChimney_Text_SheilaDefeat::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SheilaIntro
+MtChimney_Text_SheilaIntro::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_SheilaPostBattle
+MtChimney_Text_SheilaPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShelbyDefeat
+MtChimney_Text_ShelbyDefeat::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShelbyIntro
+MtChimney_Text_ShelbyIntro::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShelbyPostBattle
+MtChimney_Text_ShelbyPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShelbyPostRematch
+MtChimney_Text_ShelbyPostRematch::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShelbyRegister
+MtChimney_Text_ShelbyRegister::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShelbyRematchDefeat
+MtChimney_Text_ShelbyRematchDefeat::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShelbyRematchIntro
+MtChimney_Text_ShelbyRematchIntro::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShirleyDefeat
+MtChimney_Text_ShirleyDefeat::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShirleyIntro
+MtChimney_Text_ShirleyIntro::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ShirleyPostBattle
+MtChimney_Text_ShirleyPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_TabithaDefeat
+MtChimney_Text_TabithaDefeat::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_TabithaIntro
+MtChimney_Text_TabithaIntro::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_TabithaPostBattle
+MtChimney_Text_TabithaPostBattle::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_TeamAquaAlwaysMessingWithPlans
+MtChimney_Text_TeamAquaAlwaysMessingWithPlans::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_ThankYouDear
+MtChimney_Text_ThankYouDear::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_YouBetterNotMessWithUs
+MtChimney_Text_YouBetterNotMessWithUs::
+	.byte 0
+	.endif
+
+	.ifndef MtChimney_Text_YouveNotGotTheMoney
+MtChimney_Text_YouveNotGotTheMoney::
+	.byte 0
+	.endif

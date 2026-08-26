@@ -239,6 +239,7 @@ done < "$sync_log"
 # included header.  Invalidate the object cache when a header, build rule,
 # asset, or generated-data input changed.
 needs_clean="$clean"
+refresh_object_sprites=0
 if [[ "$bootstrap" == 1 ]]; then
     needs_clean=1
 fi
@@ -254,9 +255,25 @@ while IFS='|' read -r change path; do
             needs_clean=1
             ;;
     esac
+    if [[ "$path" == spritesheet_rules.mk ]]; then
+        refresh_object_sprites=1
+    fi
 done < "$sync_log"
 
 cd "$dst"
+
+# INCBIN object sheets are generated beside their PNG sources. Make does not
+# consider a changed recipe sufficient to rebuild an existing target, so a
+# spritesheet-rule update must invalidate those generated tiles explicitly.
+if [[ "$refresh_object_sprites" == 1 ]]; then
+    object_sprite_dir="$(realpath -m "$dst/graphics/object_events/pics")"
+    if [[ "$object_sprite_dir" != "$dst/graphics/object_events/pics" ]]; then
+        printf 'Refusing unsafe object sprite cache path: %s\n' "$object_sprite_dir" >&2
+        exit 2
+    fi
+    find "$object_sprite_dir" -type f -name '*.4bpp' -delete
+    touch src/event_object_movement.c
+fi
 
 # Refresh only the 3D model runtime graph. This consumes scene.json and model
 # catalog inputs; it intentionally does not generate map.bin, layouts, or maps.

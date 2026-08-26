@@ -2,8 +2,7 @@
   "id": "MAP_MIRAGE_TOWER_2F",
   "name": "MirageTower_2F",
   "layout": "LAYOUT_MIRAGE_TOWER_2F",
-  "music": "MUS_MT_CHIMNEY",
-  "region": "REGION_HOENN",
+  "music": "MUS_DP_OREBURGH_GATE",
   "region_map_section": "MAPSEC_MIRAGE_TOWER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -13,8 +12,10 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
-  "object_events": [],
+  "connections": 0,
+  "object_events": [
+
+  ],
   "warp_events": [
     {
       "x": 18,
@@ -31,6 +32,10 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+
+  ],
+  "bg_events": [
+
+  ]
 }

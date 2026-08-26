@@ -1,77 +1,276 @@
-FallarborTown_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, FallarborTown_OnTransition
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-FallarborTown_OnTransition:
-	setflag FLAG_VISITED_FALLARBOR_TOWN
-	setvar VAR_CONTEST_HALL_STATE, 0
-	clearflag FLAG_CONTEST_SKETCH_CREATED
-	end
-
-FallarborTown_EventScript_ExpertM::
-	lock
-	faceplayer
-	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, FallarborTown_EventScript_ExpertMNormal
-	msgbox FallarborTown_Text_ShadyCharactersCozmosHome, MSGBOX_DEFAULT
-	release
-	end
-
-FallarborTown_EventScript_ExpertMNormal::
-	msgbox FallarborTown_Text_RegionKnownForMeteors, MSGBOX_DEFAULT
-	release
-	end
-
-FallarborTown_EventScript_Girl::
-	msgbox FallarborTown_Text_MyPreciousAzurill, MSGBOX_NPC
-	end
-
-FallarborTown_EventScript_Gentleman::
-	msgbox FallarborTown_Text_HaveYouChallengedFlannery, MSGBOX_NPC
-	end
-
+	.ifndef FallarborTown_EventScript_Azurill
 FallarborTown_EventScript_Azurill::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_AZURILL, CRY_MODE_NORMAL
-	msgbox FallarborTown_Text_Azurill, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef FallarborTown_EventScript_BattleTentSign
 FallarborTown_EventScript_BattleTentSign::
-	msgbox FallarborTown_Text_BattleTentSign, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
-FallarborTown_EventScript_TownSign::
-	msgbox FallarborTown_Text_TownSign, MSGBOX_SIGN
-	end
+	.ifndef FallarborTown_EventScript_ExpertM
+FallarborTown_EventScript_ExpertM::
+	.byte 0
+	.endif
 
+	.ifndef FallarborTown_EventScript_ExpertMNormal
+FallarborTown_EventScript_ExpertMNormal::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_EventScript_Gentleman
+FallarborTown_EventScript_Gentleman::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_EventScript_Girl
+FallarborTown_EventScript_Girl::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_EventScript_MoveTutorSign
 FallarborTown_EventScript_MoveTutorSign::
-	msgbox FallarborTown_Text_MoveTutorSign, MSGBOX_SIGN
-	end
+	.byte 0
+	.endif
 
-FallarborTown_Text_ShadyCharactersCozmosHome:
-    .string "发生了些\n很讨厌的事！\p我总是看到鬼鬼祟祟的家伙\n在索蓝斯博士家进进出出……$"
+	.ifndef FallarborTown_EventScript_TownSign
+FallarborTown_EventScript_TownSign::
+	.byte 0
+	.endif
 
-FallarborTown_Text_RegionKnownForMeteors:
-    .string "自古这片地区\n就以陨石而闻名，\p据说流星瀑布就是很久以前\n一颗陨石掉下来砸成的。$"
+	.ifndef FallarborTown_MapScripts
+FallarborTown_MapScripts::
+	.byte 0
+	.endif
 
-FallarborTown_Text_MyPreciousAzurill:
-    .string "来啊！来看看！\n这是我珍贵的露力丽！\p滑滑软软的，多漂亮！$"
+	.ifndef FallarborTown_OnTransition
+FallarborTown_OnTransition::
+	.byte 0
+	.endif
 
-FallarborTown_Text_Azurill:
-    .string "露力丽：露力露。$"
+	.ifndef FallarborTown_Text_Azurill
+FallarborTown_Text_Azurill::
+	.byte 0
+	.endif
 
-FallarborTown_Text_HaveYouChallengedFlannery:
-    .string "你挑战过釜炎镇道馆的馆主\n亚莎了吗？\p那女孩的爷爷非常出名，\n他曾是宝可梦联盟的\l四天王之一，\p如今亚莎也成长为一个\n出色的训练家\l并不让我感到奇怪。$"
+	.ifndef FallarborTown_Text_BattleTentSign
+FallarborTown_Text_BattleTentSign::
+	.byte 0
+	.endif
 
-FallarborTown_Text_BattleTentSign:
-    .string "对战帐篷秋叶镇分址\n“最强战队，在此集结！”$"
+	.ifndef FallarborTown_Text_HaveYouChallengedFlannery
+FallarborTown_Text_HaveYouChallengedFlannery::
+	.byte 0
+	.endif
 
-FallarborTown_Text_TownSign:
-    .string "这里是秋叶镇。\n“有着小型田野的农村。”$"
+	.ifndef FallarborTown_Text_MoveTutorSign
+FallarborTown_Text_MoveTutorSign::
+	.byte 0
+	.endif
 
-FallarborTown_Text_MoveTutorSign:
-    .string "招式爱好者的家\n“教会宝可梦新的招式。”$"
+	.ifndef FallarborTown_Text_MyPreciousAzurill
+FallarborTown_Text_MyPreciousAzurill::
+	.byte 0
+	.endif
 
+	.ifndef FallarborTown_Text_RegionKnownForMeteors
+FallarborTown_Text_RegionKnownForMeteors::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_Text_ShadyCharactersCozmosHome
+FallarborTown_Text_ShadyCharactersCozmosHome::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_Text_TownSign
+FallarborTown_Text_TownSign::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_AromaLady_EventScript
+FloaromaTown_AromaLady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_AromaLady_EventScript_Text_0
+FloaromaTown_AromaLady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_BattleGirl_EventScript
+FloaromaTown_BattleGirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_BattleGirl_EventScript_Text_0
+FloaromaTown_BattleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Beauty_EventScript
+FloaromaTown_Beauty_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Beauty_EventScript_1
+FloaromaTown_Beauty_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Beauty_EventScript_5
+FloaromaTown_Beauty_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Beauty_Text_DoYouKnowGracidea
+FloaromaTown_Beauty_Text_DoYouKnowGracidea::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Beauty_Text_GracideaGivenToExpressGratitude
+FloaromaTown_Beauty_Text_GracideaGivenToExpressGratitude::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Beauty_Text_OhAShaymin
+FloaromaTown_Beauty_Text_OhAShaymin::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Camper_EventScript
+FloaromaTown_Camper_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Camper_EventScript_Text_0
+FloaromaTown_Camper_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_FlowerShopSign_EventScript
+FloaromaTown_FlowerShopSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_FlowerShopSign_EventScript_Text_0
+FloaromaTown_FlowerShopSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Girl_EventScript
+FloaromaTown_Girl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Girl_EventScript_Text_0
+FloaromaTown_Girl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_GruntM1_EventScript
+FloaromaTown_GruntM1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_GruntM1_EventScript_Text_0
+FloaromaTown_GruntM1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_GruntM2_EventScript
+FloaromaTown_GruntM2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_GruntM2_EventScript_Text_0
+FloaromaTown_GruntM2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Man_EventScript
+FloaromaTown_Man_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Man_EventScript_1
+FloaromaTown_Man_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Man_EventScript_Text_0
+FloaromaTown_Man_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_Man_EventScript_Text_1
+FloaromaTown_Man_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_MeadowSign_EventScript
+FloaromaTown_MeadowSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_MeadowSign_EventScript_Text_0
+FloaromaTown_MeadowSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_OnTransition
+FloaromaTown_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript
+FloaromaTown_SchoolKidM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript_1
+FloaromaTown_SchoolKidM_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript_5
+FloaromaTown_SchoolKidM_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript_6
+FloaromaTown_SchoolKidM_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript_Text_0
+FloaromaTown_SchoolKidM_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript_Text_1
+FloaromaTown_SchoolKidM_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript_Text_2
+FloaromaTown_SchoolKidM_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_SchoolKidM_EventScript_Text_3
+FloaromaTown_SchoolKidM_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_TownSign_EventScript
+FloaromaTown_TownSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_TownSign_EventScript_Text_0
+FloaromaTown_TownSign_EventScript_Text_0::
+	.byte 0
+	.endif

@@ -1,571 +1,1111 @@
-LilycoveCity_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_OnTransition
-	map_script MAP_SCRIPT_ON_LOAD, LilycoveCity_OnLoad
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef HearthomeCity_AromaLady1_EventScript
+HearthomeCity_AromaLady1_EventScript::
 	.byte 0
+	.endif
 
-LilycoveCity_OnTransition:
-	setflag FLAG_VISITED_LILYCOVE_CITY
-	setvar VAR_CONTEST_HALL_STATE, 0
-	setflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
-	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
-	call Common_EventScript_SetupRivalGfxId
-	end
+	.ifndef HearthomeCity_AromaLady1_EventScript_Text_0
+HearthomeCity_AromaLady1_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_OnLoad:
-	call_if_unset FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_SetWailmerMetatiles
-	end
+	.ifndef HearthomeCity_AromaLady2_EventScript
+HearthomeCity_AromaLady2_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_SetWailmerMetatiles::
-	setmetatile 76, 12, METATILE_Lilycove_Wailmer0, TRUE
-	setmetatile 77, 12, METATILE_Lilycove_Wailmer1, TRUE
-	setmetatile 76, 13, METATILE_Lilycove_Wailmer2, TRUE
-	setmetatile 77, 13, METATILE_Lilycove_Wailmer3, TRUE
-	setmetatile 76, 14, METATILE_Lilycove_Wailmer0_Alt, TRUE
-	setmetatile 77, 14, METATILE_Lilycove_Wailmer1_Alt, TRUE
-	setmetatile 76, 15, METATILE_Lilycove_Wailmer2, TRUE
-	setmetatile 77, 15, METATILE_Lilycove_Wailmer3, TRUE
-	setmetatile 77, 16, METATILE_Lilycove_Wailmer0_Alt, TRUE
-	setmetatile 78, 16, METATILE_Lilycove_Wailmer1_Alt, TRUE
-	setmetatile 77, 17, METATILE_Lilycove_Wailmer2, TRUE
-	setmetatile 78, 17, METATILE_Lilycove_Wailmer3, TRUE
-	return
+	.ifndef HearthomeCity_AromaLady2_EventScript_Text_0
+HearthomeCity_AromaLady2_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_BerryGentleman::
-	lock
-	faceplayer
-	dotimebasedevents
-	goto_if_set FLAG_DAILY_LILYCOVE_RECEIVED_BERRY, LilycoveCity_EventScript_ReceivedBerry
-	msgbox LilycoveCity_Text_BerrySuitsYou, MSGBOX_DEFAULT
-	giverandomberry BERRY_ID_CHERI, BERRY_ID_SITRUS
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_DAILY_LILYCOVE_RECEIVED_BERRY
-	msgbox LilycoveCity_Text_BecauseYoureTrainer, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_Artist_EventScript
+HearthomeCity_Artist_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_ReceivedBerry::
-	msgbox LilycoveCity_Text_PokeblocksSuitPokemon, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_Artist_EventScript_Text_0
+HearthomeCity_Artist_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Man3::
-	msgbox LilycoveCity_Text_ContestHallInTown, MSGBOX_NPC
-	end
+	.ifndef HearthomeCity_Baby1_EventScript
+HearthomeCity_Baby1_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Girl::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_GirlAquaGone
-	msgbox LilycoveCity_Text_StrangeCaveInCove, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_Baby1_EventScript_Text_0
+HearthomeCity_Baby1_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_GirlAquaGone::
-	msgbox LilycoveCity_Text_GoingToMoveDeleterForHMs, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_Baby2_EventScript
+HearthomeCity_Baby2_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_RichBoy::
-	msgbox LilycoveCity_Text_ImFromKanto, MSGBOX_NPC
-	end
+	.ifndef HearthomeCity_Baby2_EventScript_Text_0
+HearthomeCity_Baby2_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Sailor2::
-	lock
-	faceplayer
-	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_Sailor2AquaGone
-	msgbox LilycoveCity_Text_TeamAquaBeenTrainingWailmer, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_BattleGirl_EventScript
+HearthomeCity_BattleGirl_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Sailor2AquaGone::
-	msgbox LilycoveCity_Text_SomeonePuntedTeamAquaOut, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_BattleGirl_EventScript_Text_0
+HearthomeCity_BattleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Woman2::
-	lock
-	faceplayer
-	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_Woman2AquaGone
-	msgbox LilycoveCity_Text_SomeoneStoleMyPokemon, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_Beauty_EventScript
+HearthomeCity_Beauty_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Woman2AquaGone::
-	msgbox LilycoveCity_Text_MissingPokemonCameBack, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_Beauty_EventScript_Text_0
+HearthomeCity_Beauty_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Man2::
-	msgbox LilycoveCity_Text_ImArtDealer, MSGBOX_NPC
-	end
+	.ifndef HearthomeCity_BebeHouseSign_EventScript
+HearthomeCity_BebeHouseSign_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_ExpertM1::
-	msgbox LilycoveCity_Text_SeaRemainsForeverYoung, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_BebeHouseSign_EventScript_Text_0
+HearthomeCity_BebeHouseSign_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_ExpertF::
-	msgbox LilycoveCity_Text_SixtyYearsAgoHusbandProposed, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_BlackBelt1_EventScript
+HearthomeCity_BlackBelt1_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_ExpertM2::
-	lock
-	faceplayer
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_ExpertM2AquaGone
-	msgbox LilycoveCity_Text_TeamAquaRenovatedCavern, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_BlackBelt1_EventScript_Text_0
+HearthomeCity_BlackBelt1_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_ExpertM2AquaGone::
-	msgbox LilycoveCity_Text_TeamAquaLotGoneForGood, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef HearthomeCity_BlackBelt2_EventScript
+HearthomeCity_BlackBelt2_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Sailor1::
-	msgbox LilycoveCity_Text_HeardTowerCalledSkyPillar, MSGBOX_NPC
-	end
+	.ifndef HearthomeCity_BlackBelt2_EventScript_Text_0
+HearthomeCity_BlackBelt2_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_FatMan::
-	msgbox LilycoveCity_Text_SawTallTowerOnRoute131, MSGBOX_NPC
-	end
+	.ifndef HearthomeCity_CitySign_EventScript
+HearthomeCity_CitySign_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Man1::
-	lockall
-	msgbox LilycoveCity_Text_JustArrivedAndSawRarePokemon, MSGBOX_NPC
-	applymovement LOCALID_LILYCOVE_MAN_1, Common_Movement_FaceOriginalDirection
-	end
+	.ifndef HearthomeCity_CitySign_EventScript_Text_0
+HearthomeCity_CitySign_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Woman1::
-	lockall
-	msgbox LilycoveCity_Text_HoneymoonVowToSeeRarePokemon, MSGBOX_NPC
-	applymovement LOCALID_LILYCOVE_WOMAN_1, Common_Movement_FaceOriginalDirection
-	end
+	.ifndef HearthomeCity_ContestHallSign_EventScript
+HearthomeCity_ContestHallSign_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_CitySign::
-	msgbox LilycoveCity_Text_CitySign, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_ContestHallSign_EventScript_Text_0
+HearthomeCity_ContestHallSign_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_ContestHallSign::
-	msgbox LilycoveCity_Text_ContestHallSign, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_Guide_EventScript
+HearthomeCity_Guide_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MotelSign::
-	msgbox LilycoveCity_Text_MotelSign, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_Guide_EventScript_10
+HearthomeCity_Guide_EventScript_10::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MuseumSign::
-	lockall
-	specialvar VAR_0x8004, CountPlayerMuseumPaintings
-	switch VAR_0x8004
-	case 0, LilycoveCity_EventScript_MuseumSignNoPaintings
-	msgbox LilycoveCity_Text_MuseumSignPlayersExhibit, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef HearthomeCity_Guide_EventScript_11
+HearthomeCity_Guide_EventScript_11::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MuseumSignNoPaintings::
-	msgbox LilycoveCity_Text_MuseumSign, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef HearthomeCity_Guide_EventScript_12
+HearthomeCity_Guide_EventScript_12::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_HarborSign::
-	lockall
-	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_HarborSignFerryReady
-	msgbox LilycoveCity_Text_HarborSignUnderConstruction, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef HearthomeCity_Guide_EventScript_2
+HearthomeCity_Guide_EventScript_2::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_HarborSignFerryReady::
-	msgbox LilycoveCity_Text_HarborSign, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef HearthomeCity_Guide_EventScript_4
+HearthomeCity_Guide_EventScript_4::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_TrainerFanClubSign::
-	msgbox LilycoveCity_Text_TrainerFanClubSign, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_Guide_EventScript_7
+HearthomeCity_Guide_EventScript_7::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_DepartmentStoreSign::
-	msgbox LilycoveCity_Text_DepartmentStoreSign, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_Guide_EventScript_9
+HearthomeCity_Guide_EventScript_9::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MoveDeletersHouseSign::
-	msgbox LilycoveCity_Text_MoveDeletersHouseSign, MSGBOX_SIGN
-	end
+	.ifndef HearthomeCity_Guide_EventScript_Text_0
+HearthomeCity_Guide_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_WailmerTrainerGrunt::
-	lockall
-	goto_if_set FLAG_MET_WAILMER_TRAINER, LilycoveCity_EventScript_MetWailmerTrainer
-	msgbox LilycoveCity_Text_WailmerLeapOutOfWater, MSGBOX_DEFAULT
-	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox LilycoveCity_Text_GetLostMessingUpTraining, MSGBOX_DEFAULT
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	setflag FLAG_MET_WAILMER_TRAINER
-	releaseall
-	end
+	.ifndef HearthomeCity_Guide_EventScript_Text_1
+HearthomeCity_Guide_EventScript_Text_1::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MetWailmerTrainer::
-	msgbox LilycoveCity_Text_WailmerLeapOutOfWater, MSGBOX_DEFAULT
-	releaseall
-	end
+	.ifndef HearthomeCity_Guide_EventScript_Text_2
+HearthomeCity_Guide_EventScript_Text_2::
+	.byte 0
+	.endif
 
+	.ifndef HearthomeCity_Guide_EventScript_Text_3
+HearthomeCity_Guide_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Movement_Guide1
+HearthomeCity_Guide_Movement_Guide1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Movement_Guide2
+HearthomeCity_Guide_Movement_Guide2::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Movement_Guide3
+HearthomeCity_Guide_Movement_Guide3::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Movement_Player1
+HearthomeCity_Guide_Movement_Player1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Movement_Player2
+HearthomeCity_Guide_Movement_Player2::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Movement_Player3
+HearthomeCity_Guide_Movement_Player3::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Movement_Player4
+HearthomeCity_Guide_Movement_Player4::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Guide_Text_ImFromHoenn
+HearthomeCity_Guide_Text_ImFromHoenn::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_GymSign_EventScript
+HearthomeCity_GymSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_GymSign_EventScript_Text_0
+HearthomeCity_GymSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hiker1_EventScript
+HearthomeCity_Hiker1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hiker1_EventScript_Text_0
+HearthomeCity_Hiker1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hiker2_EventScript
+HearthomeCity_Hiker2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hiker2_Text
+HearthomeCity_Hiker2_Text::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Man_EventScript
+HearthomeCity_Man_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Man_EventScript_Text_0
+HearthomeCity_Man_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_MiddleMan_EventScript
+HearthomeCity_MiddleMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_MiddleMan_EventScript_Text_0
+HearthomeCity_MiddleMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_MiddleWoman_EventScript
+HearthomeCity_MiddleWoman_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_MiddleWoman_EventScript_Text_0
+HearthomeCity_MiddleWoman_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_MrGoods_EventScript
+HearthomeCity_MrGoods_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_MrGoods_EventScript_Text_0
+HearthomeCity_MrGoods_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_OnTransition
+HearthomeCity_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Pachirisu_EventScript
+HearthomeCity_Pachirisu_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Pachirisu_EventScript_Text_0
+HearthomeCity_Pachirisu_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouseSign_EventScript
+HearthomeCity_PoffinHouseSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PoffinHouseSign_EventScript_Text_0
+HearthomeCity_PoffinHouseSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PokeBreederM_EventScript
+HearthomeCity_PokeBreederM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PokeBreederM_EventScript_Text_0
+HearthomeCity_PokeBreederM_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PokemonFanClubSign_EventScript
+HearthomeCity_PokemonFanClubSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_PokemonFanClubSign_EventScript_Text_0
+HearthomeCity_PokemonFanClubSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_RouteSignEast_EventScript
+HearthomeCity_RouteSignEast_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_RouteSignEast_EventScript_Text_0
+HearthomeCity_RouteSignEast_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_RouteSignWest_EventScript
+HearthomeCity_RouteSignWest_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_RouteSignWest_EventScript_Text_0
+HearthomeCity_RouteSignWest_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_SquareEastGateSign_EventScript
+HearthomeCity_SquareEastGateSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_SquareEastGateSign_EventScript_Text_0
+HearthomeCity_SquareEastGateSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_SquareWestGateSign_EventScript
+HearthomeCity_SquareWestGateSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_SquareWestGateSign_EventScript_Text_0
+HearthomeCity_SquareWestGateSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_TrainerFanClubSign_EventScript
+HearthomeCity_TrainerFanClubSign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_TrainerFanClubSign_EventScript_Text_0
+HearthomeCity_TrainerFanClubSign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript
+HearthomeCity_Trap_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_1
+HearthomeCity_Trap_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_10
+HearthomeCity_Trap_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_11
+HearthomeCity_Trap_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_12
+HearthomeCity_Trap_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_13
+HearthomeCity_Trap_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_14
+HearthomeCity_Trap_EventScript_14::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_3
+HearthomeCity_Trap_EventScript_3::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_4
+HearthomeCity_Trap_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_5
+HearthomeCity_Trap_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_6
+HearthomeCity_Trap_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_7
+HearthomeCity_Trap_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_8
+HearthomeCity_Trap_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_Text_0
+HearthomeCity_Trap_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_EventScript_Text_1
+HearthomeCity_Trap_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Movement_Buneary
+HearthomeCity_Trap_Movement_Buneary::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Movement_Keira1
+HearthomeCity_Trap_Movement_Keira1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Movement_Keira2
+HearthomeCity_Trap_Movement_Keira2::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Trigger1
+HearthomeCity_Trap_Trigger1::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Trigger2
+HearthomeCity_Trap_Trigger2::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Trigger3
+HearthomeCity_Trap_Trigger3::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Trigger4
+HearthomeCity_Trap_Trigger4::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Trap_Trigger5
+HearthomeCity_Trap_Trigger5::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_AquaGrunt1
 LilycoveCity_EventScript_AquaGrunt1::
-	msgbox LilycoveCity_Text_MovedLootIntoHideoutToday, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_EventScript_AquaGrunt2
 LilycoveCity_EventScript_AquaGrunt2::
-	msgbox LilycoveCity_Text_ChanceToDoBigThings, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_EventScript_AquaGrunt3
 LilycoveCity_EventScript_AquaGrunt3::
-	msgbox LilycoveCity_Text_DontGoNearCaveInCove, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_EventScript_AquaGrunt4
 LilycoveCity_EventScript_AquaGrunt4::
-	msgbox LilycoveCity_Text_IfWorldBecomesOurs, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_Rival::
-	lock
-	faceplayer
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, LilycoveCity_EventScript_May
-	goto_if_eq VAR_RESULT, FEMALE, LilycoveCity_EventScript_Brendan
-	end
-
-LilycoveCity_EventScript_May::
-	playbgm MUS_ENCOUNTER_MAY, TRUE
-	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattleAgain
-	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattle
-	goto_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DeclineMayBattle
-	msgbox LilycoveCity_Text_MayWontBeBeaten, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, LilycoveCity_EventScript_BattleMayTreecko
-	case 1, LilycoveCity_EventScript_BattleMayTorchic
-	case 2, LilycoveCity_EventScript_BattleMayMudkip
-	end
-
-LilycoveCity_EventScript_MayAskToBattleAgain::
-	msgbox LilycoveCity_Text_MayBattleMe, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_MayAskToBattle::
-	msgbox LilycoveCity_Text_MayShoppingLetsBattle, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_DeclineMayBattle::
-	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
-	msgbox LilycoveCity_Text_MayNotRaisingPokemon, MSGBOX_DEFAULT
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	release
-	end
-
-LilycoveCity_EventScript_Brendan::
-	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattleAgain
-	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattle
-	goto_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DeclineBrendanBattle
-	msgbox LilycoveCity_Text_BrendanWontBeBeaten, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, LilycoveCity_EventScript_BattleBrendanTreecko
-	case 1, LilycoveCity_EventScript_BattleBrendanTorchic
-	case 2, LilycoveCity_EventScript_BattleBrendanMudkip
-	end
-
-LilycoveCity_EventScript_BrendanAskToBattleAgain::
-	msgbox LilycoveCity_Text_BrendanBattleMe, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_BrendanAskToBattle::
-	msgbox LilycoveCity_Text_BrendanShoppingLetsBattle, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_DeclineBrendanBattle::
-	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
-	msgbox LilycoveCity_Text_BrendanNoConfidence, MSGBOX_DEFAULT
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	release
-	end
-
-LilycoveCity_EventScript_BattleMayTreecko::
-	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TREECKO, LilycoveCity_Text_MayDefeat
-	goto LilycoveCity_EventScript_DefeatedMay
-	end
-
-LilycoveCity_EventScript_BattleMayTorchic::
-	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TORCHIC, LilycoveCity_Text_MayDefeat
-	goto LilycoveCity_EventScript_DefeatedMay
-	end
-
-LilycoveCity_EventScript_BattleMayMudkip::
-	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_MUDKIP, LilycoveCity_Text_MayDefeat
-	goto LilycoveCity_EventScript_DefeatedMay
-	end
-
-LilycoveCity_EventScript_BattleBrendanTreecko::
-	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TREECKO, LilycoveCity_Text_BrendanDefeat
-	goto LilycoveCity_EventScript_DefeatedBrendan
-	end
-
-LilycoveCity_EventScript_BattleBrendanTorchic::
-	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TORCHIC, LilycoveCity_Text_BrendanDefeat
-	goto LilycoveCity_EventScript_DefeatedBrendan
-	end
-
+	.ifndef LilycoveCity_EventScript_BattleBrendanMudkip
 LilycoveCity_EventScript_BattleBrendanMudkip::
-	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_MUDKIP, LilycoveCity_Text_BrendanDefeat
-	goto LilycoveCity_EventScript_DefeatedBrendan
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_DefeatedMay::
-	msgbox LilycoveCity_Text_MayGoingBackToLittleroot, MSGBOX_DEFAULT
-	setvar VAR_RESULT, FALSE
-	call_if_set FLAG_BADGE06_GET, LilycoveCity_EventScript_CheckFinalBadge
-	call_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_MayCollectBadges
-	call_if_eq VAR_RESULT, TRUE, LilycoveCity_EventScript_MayPokemonLeague
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_PICHU_DOLL
-	goto LilycoveCity_EventScript_RivalFlyAway
-	end
+	.ifndef LilycoveCity_EventScript_BattleBrendanTorchic
+LilycoveCity_EventScript_BattleBrendanTorchic::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_CheckFinalBadge::
-	goto_if_set FLAG_BADGE08_GET, LilycoveCity_EventScript_HasFinalBadge
-	return
+	.ifndef LilycoveCity_EventScript_BattleBrendanTreecko
+LilycoveCity_EventScript_BattleBrendanTreecko::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_HasFinalBadge::
-	setvar VAR_RESULT, TRUE
-	return
+	.ifndef LilycoveCity_EventScript_BattleMayMudkip
+LilycoveCity_EventScript_BattleMayMudkip::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MayCollectBadges::
-	msgbox LilycoveCity_Text_MayYouGoingToCollectBadges, MSGBOX_DEFAULT
-	return
+	.ifndef LilycoveCity_EventScript_BattleMayTorchic
+LilycoveCity_EventScript_BattleMayTorchic::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MayPokemonLeague::
-	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_MayBattleFrontier
-	msgbox LilycoveCity_Text_MayYouGoingToPokemonLeague, MSGBOX_DEFAULT
-	return
+	.ifndef LilycoveCity_EventScript_BattleMayTreecko
+LilycoveCity_EventScript_BattleMayTreecko::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_MayBattleFrontier::
-	msgbox LilycoveCity_Text_MayYouGoingToBattleFrontier, MSGBOX_DEFAULT
-	return
+	.ifndef LilycoveCity_EventScript_BerryGentleman
+LilycoveCity_EventScript_BerryGentleman::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_DefeatedBrendan::
-	msgbox LilycoveCity_Text_BrendanGoingBackToLittleroot, MSGBOX_DEFAULT
-	setvar VAR_RESULT, FALSE
-	call_if_set FLAG_BADGE06_GET, LilycoveCity_EventScript_CheckFinalBadge
-	call_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_BrendanCollectBadges
-	call_if_eq VAR_RESULT, TRUE, LilycoveCity_EventScript_BrendanPokemonLeague
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_SWABLU_DOLL
-	goto LilycoveCity_EventScript_RivalFlyAway
-	end
+	.ifndef LilycoveCity_EventScript_Brendan
+LilycoveCity_EventScript_Brendan::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_BrendanCollectBadges::
-	msgbox LilycoveCity_Text_BrendanYouGoingToCollectBadges, MSGBOX_DEFAULT
-	return
+	.ifndef LilycoveCity_EventScript_BrendanAskToBattle
+LilycoveCity_EventScript_BrendanAskToBattle::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_BrendanPokemonLeague::
-	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_BrendanBattleFrontier
-	msgbox LilycoveCity_Text_BrendanYouGoingToPokemonLeague, MSGBOX_DEFAULT
-	return
+	.ifndef LilycoveCity_EventScript_BrendanAskToBattleAgain
+LilycoveCity_EventScript_BrendanAskToBattleAgain::
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_EventScript_BrendanBattleFrontier
 LilycoveCity_EventScript_BrendanBattleFrontier::
-	msgbox LilycoveCity_Text_BrendanYouGoingToBattleFrontier, MSGBOX_DEFAULT
-	return
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_RivalFlyAway::
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	delay 50
-	setfieldeffectargument 0, 1
-	dofieldeffect FLDEFF_NPCFLY_OUT
-	delay 15
-	removeobject VAR_LAST_TALKED
-	waitfieldeffect FLDEFF_NPCFLY_OUT
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	setflag FLAG_MET_RIVAL_LILYCOVE
-	release
-	end
+	.ifndef LilycoveCity_EventScript_BrendanCollectBadges
+LilycoveCity_EventScript_BrendanCollectBadges::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_SchoolKidM::
-	lock
-	faceplayer
-	msgbox LilycoveCity_Text_DoYouKnowAboutBerryBlender, MSGBOX_YESNO
-	call_if_eq VAR_RESULT, YES, LilycoveCity_EventScript_KnowAboutBerryBlender
-	call_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DontKnowAboutBerryBlender
-	release
-	end
+	.ifndef LilycoveCity_EventScript_BrendanPokemonLeague
+LilycoveCity_EventScript_BrendanPokemonLeague::
+	.byte 0
+	.endif
 
-LilycoveCity_EventScript_KnowAboutBerryBlender::
-	msgbox LilycoveCity_Text_FasterSpinBetterPokeblocks, MSGBOX_DEFAULT
-	return
+	.ifndef LilycoveCity_EventScript_CheckFinalBadge
+LilycoveCity_EventScript_CheckFinalBadge::
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_EventScript_CitySign
+LilycoveCity_EventScript_CitySign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_ContestHallSign
+LilycoveCity_EventScript_ContestHallSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_DeclineBrendanBattle
+LilycoveCity_EventScript_DeclineBrendanBattle::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_DeclineMayBattle
+LilycoveCity_EventScript_DeclineMayBattle::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_DefeatedBrendan
+LilycoveCity_EventScript_DefeatedBrendan::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_DefeatedMay
+LilycoveCity_EventScript_DefeatedMay::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_DepartmentStoreSign
+LilycoveCity_EventScript_DepartmentStoreSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_EventScript_DontKnowAboutBerryBlender
 LilycoveCity_EventScript_DontKnowAboutBerryBlender::
-	msgbox LilycoveCity_Text_ExplainBerryBlender, MSGBOX_DEFAULT
-	return
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayShoppingLetsBattle:
-    .string "小遥：嗨，你好啊？\n{PLAYER}{KUN}，你也来购物吗？\p我买了好多的\n玩偶和海报呢！\p当然，我也捕捉了不少宝可梦，\n而且也有好好培育它们哦。\p不如说，我反而更担心你有没有认真\n培养你的宝可梦，{PLAYER}{KUN}。\p来和我对战吧，{PLAYER}{KUN}，\n给看看你的宝可梦！$"
+	.ifndef LilycoveCity_EventScript_ExpertF
+LilycoveCity_EventScript_ExpertF::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayNotRaisingPokemon:
-    .string "小遥：哎——为什么？{PLAYER}{KUN}，\n你没好好培育你的宝可梦吗？\p作为一个训练家\n这样可不行呢……$"
+	.ifndef LilycoveCity_EventScript_ExpertM1
+LilycoveCity_EventScript_ExpertM1::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayBattleMe:
-    .string "小遥：来和我对战吧，\n给看看你的宝可梦！$"
+	.ifndef LilycoveCity_EventScript_ExpertM2
+LilycoveCity_EventScript_ExpertM2::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayWontBeBeaten:
-    .string "小遥：我培育的宝可梦才不会\n输给你呢，{PLAYER}{KUN}！$"
+	.ifndef LilycoveCity_EventScript_ExpertM2AquaGone
+LilycoveCity_EventScript_ExpertM2AquaGone::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayDefeat:
-    .string "…… …… …… ……\p想起我们之前在103号道路的\n对战了，{PLAYER}{KUN}。\p那场对战让你变得这么强了，\n是吗，{PLAYER}{KUN}？$"
+	.ifndef LilycoveCity_EventScript_FatMan
+LilycoveCity_EventScript_FatMan::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayGoingBackToLittleroot:
-    .string "小遥：我打算不久后\n回未白镇了。\p我已经捕捉了不少宝可梦，\n宝可梦图鉴也进展顺利，\l我想回家给爸爸看。$"
+	.ifndef LilycoveCity_EventScript_Girl
+LilycoveCity_EventScript_Girl::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayYouGoingToCollectBadges:
-    .string "{PLAYER}{KUN}，你接下来打算做什么？\p收集所有的道馆徽章，\n然后去挑战宝可梦联盟吗？\p不过你收集徽章的时候，\n我可要努力完成宝可梦图鉴了。\l我会比你先完成的！\p再见了！$"
+	.ifndef LilycoveCity_EventScript_GirlAquaGone
+LilycoveCity_EventScript_GirlAquaGone::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayYouGoingToPokemonLeague:
-    .string "{PLAYER}{KUN}，你接下来打算做什么？\p想挑战宝可梦联盟吗？\p或者你想完成\n宝可梦图鉴？\p也许对战上我会输给你，\n但我会比你先完成宝可梦图鉴的！\p再见了！$"
+	.ifndef LilycoveCity_EventScript_HarborSign
+LilycoveCity_EventScript_HarborSign::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MayYouGoingToBattleFrontier:
-    .string "{PLAYER}{KUN}，你接下来打算做什么？\p你要挑战\n对战开拓区吗？\p或者你想完成\n宝可梦图鉴？\p也许对战上我会输给你，\n但我会比你先完成宝可梦图鉴的！\p再见了！$"
+	.ifndef LilycoveCity_EventScript_HarborSignFerryReady
+LilycoveCity_EventScript_HarborSignFerryReady::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanShoppingLetsBattle:
-    .string "小悠：嗨，这不是{PLAYER}吗！\p我来帮爸爸跑腿买东西。\n……才没打算买玩偶呢！\p总之，离上次我们见面\n已经有段时间了，\p要不要来场对战比比看\n谁培育的宝可梦更好？$"
+	.ifndef LilycoveCity_EventScript_HasFinalBadge
+LilycoveCity_EventScript_HasFinalBadge::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanNoConfidence:
-    .string "小悠：哦，怎么了？\n没信心吗？$"
+	.ifndef LilycoveCity_EventScript_KnowAboutBerryBlender
+LilycoveCity_EventScript_KnowAboutBerryBlender::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanBattleMe:
-    .string "小悠：要不要来场对战比比看\n谁培育的宝可梦更好？$"
+	.ifndef LilycoveCity_EventScript_Man1
+LilycoveCity_EventScript_Man1::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanWontBeBeaten:
-    .string "小悠：好，不过我是不会\n输给{PLAYER}的！$"
+	.ifndef LilycoveCity_EventScript_Man2
+LilycoveCity_EventScript_Man2::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanDefeat:
-    .string "唔……\n你的宝可梦培育得不错。\p明明我才是前辈训练家……\n有点不甘心啊。$"
+	.ifndef LilycoveCity_EventScript_Man3
+LilycoveCity_EventScript_Man3::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanGoingBackToLittleroot:
-    .string "小悠：我……\n我打算回未白镇了。\p你也知道我在帮爸爸收集宝可梦图鉴，\n现在进展得还挺不错，\l我要回去给他看看。$"
+	.ifndef LilycoveCity_EventScript_May
+LilycoveCity_EventScript_May::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanYouGoingToCollectBadges:
-    .string "{PLAYER}，你接下来打算做什么？\p收集所有的道馆徽章，\n然后去挑战宝可梦联盟吗？\p也许我也会试试……\p好了，无论如何，加油吧！$"
+	.ifndef LilycoveCity_EventScript_MayAskToBattle
+LilycoveCity_EventScript_MayAskToBattle::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanYouGoingToPokemonLeague:
-    .string "{PLAYER}，你接下来打算做什么？\p你变得这么强了，\n试试挑战宝可梦联盟去吗？\p呵呵，就算我——如果能再\n努力训练一下，\l也许会比你更强的，{PLAYER}。\p好了，无论如何，加油吧！$"
+	.ifndef LilycoveCity_EventScript_MayAskToBattleAgain
+LilycoveCity_EventScript_MayAskToBattleAgain::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_BrendanYouGoingToBattleFrontier:
-    .string "{PLAYER}，你接下来打算做什么？\p想去对战开拓区\n挑战吗？\p或者你想完成\n宝可梦图鉴？\p既然你已经这么强了，\n考虑一下去对战开拓区吧。\p呵呵，如果我更努力训练的话，\n也许就会比你更强了，{PLAYER}。\p可能我也该去对战开拓区看看。\p好了，无论如何，加油吧！$"
+	.ifndef LilycoveCity_EventScript_MayBattleFrontier
+LilycoveCity_EventScript_MayBattleFrontier::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MovedLootIntoHideoutToday:
-    .string "哼哼哼……\p我们今天往基地里\n搬了不少战利品……\p你……你是谁？！\n我只是在自言自语而已！$"
+	.ifndef LilycoveCity_EventScript_MayCollectBadges
+LilycoveCity_EventScript_MayCollectBadges::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_ChanceToDoBigThings:
-    .string "我只不过是个小兵，\n根本不知道老大在想什么……\p但我知道，只要加入海洋队，\n我总有机会做些大事的！\p你……你是谁？！\n我只是在自言自语而已！$"
+	.ifndef LilycoveCity_EventScript_MayPokemonLeague
+LilycoveCity_EventScript_MayPokemonLeague::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_DontGoNearCaveInCove:
-    .string "喂，说你呢！\p别靠近海湾那儿的洞窟！\p为什么？我凭啥要告诉你！\n我是大人，所以你得听我的！$"
+	.ifndef LilycoveCity_EventScript_MetWailmerTrainer
+LilycoveCity_EventScript_MetWailmerTrainer::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_IfWorldBecomesOurs:
-    .string "如果这广阔的世界都归属于我们\n海洋队，那么世上的\l宝可梦会生活得更快乐的。$"
+	.ifndef LilycoveCity_EventScript_MotelSign
+LilycoveCity_EventScript_MotelSign::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_WailmerLeapOutOfWater:
-    .string "这里！吼吼鲸！\n跳出水来！$"
+	.ifndef LilycoveCity_EventScript_MoveDeletersHouseSign
+LilycoveCity_EventScript_MoveDeletersHouseSign::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_GetLostMessingUpTraining:
-    .string "嗯？你想干什么？\p你打扰了我们训练了，\n所以你能不能，那个，赶紧消失啊？$"
+	.ifndef LilycoveCity_EventScript_MuseumSign
+LilycoveCity_EventScript_MuseumSign::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_ContestHallInTown:
-    .string "这个城镇里就有个\n宝可梦华丽大赛会场，\p全国的悉心培育的宝可梦\n都会在这里聚集。\p我已经激动得心跳加速了！$"
+	.ifndef LilycoveCity_EventScript_MuseumSignNoPaintings
+LilycoveCity_EventScript_MuseumSignNoPaintings::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_StrangeCaveInCove:
-    .string "你看到镇子边缘的海湾里\n那个可疑的洞窟了吗？$"
+	.ifndef LilycoveCity_EventScript_ReceivedBerry
+LilycoveCity_EventScript_ReceivedBerry::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_GoingToMoveDeleterForHMs:
-    .string "我打算教我的宝可梦\n一些新的招式去参加比赛，\p但我得先去遗忘爷爷那儿\n让它忘记秘传招式。$"
+	.ifndef LilycoveCity_EventScript_RichBoy
+LilycoveCity_EventScript_RichBoy::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_ImFromKanto:
-    .string "我是从关都来的。\p有着青山碧水的丰缘地区\n真的很美。\p呃？等等……\p也许会有只在这片地区生活的\n稀有宝可梦吧？$"
+	.ifndef LilycoveCity_EventScript_Rival
+LilycoveCity_EventScript_Rival::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_TeamAquaBeenTrainingWailmer:
-    .string "海洋队一直在海湾\n训练他们的吼吼鲸。\p他们挡着路，\n我们水手根本没法驾船出海！$"
+	.ifndef LilycoveCity_EventScript_RivalFlyAway
+LilycoveCity_EventScript_RivalFlyAway::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_SomeonePuntedTeamAquaOut:
-    .string "喂，知道吗？\p有人替我们\n赶走了海洋队！\p海湾那边的那些吼吼鲸也因此离开了，\n我们的船又能出海了。$"
+	.ifndef LilycoveCity_EventScript_Sailor1
+LilycoveCity_EventScript_Sailor1::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_SomeoneStoleMyPokemon:
-    .string "刚才我在海边的民宿里\n听着潮声睡了一觉……\p有人却趁机偷了我的宝可梦！\p是谁干的？\n海洋队？是海洋队吗？$"
+	.ifndef LilycoveCity_EventScript_Sailor2
+LilycoveCity_EventScript_Sailor2::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MissingPokemonCameBack:
-    .string "我那失踪的宝可梦……\n在我没注意时自己回来了！$"
+	.ifndef LilycoveCity_EventScript_Sailor2AquaGone
+LilycoveCity_EventScript_Sailor2AquaGone::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_ImArtDealer:
-    .string "我是一名艺术品商人。\p我的工作是买卖艺术品，\n尤其是绘画。\p我听说这里的美术馆\n正在展出美妙绝伦的艺术品……$"
+	.ifndef LilycoveCity_EventScript_SchoolKidM
+LilycoveCity_EventScript_SchoolKidM::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_SeaRemainsForeverYoung:
-    .string "时间在我们的脸上刻下了皱纹，\n而大海却还是一如既往地年轻，\l充满了生命的活力……\p呼呵呵呵呵……$"
+	.ifndef LilycoveCity_EventScript_SetWailmerMetatiles
+LilycoveCity_EventScript_SetWailmerMetatiles::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_SixtyYearsAgoHusbandProposed:
-    .string "老伴提议到这儿来居住\n已经是六十年前的事了，\l而大海却依旧那样年轻美丽。\p呼呵呵呵呵……$"
+	.ifndef LilycoveCity_EventScript_TrainerFanClubSign
+LilycoveCity_EventScript_TrainerFanClubSign::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_TeamAquaRenovatedCavern:
-    .string "你知道这个海湾那里\n奇怪的山洞吗？\p那里原来是个天然洞窟，\n后来海洋队来到这里，\l整修了那个山洞。\p他们自称\n“热爱自然的海洋队”！\p但他们说的跟做的\n完全背道而驰！$"
+	.ifndef LilycoveCity_EventScript_WailmerTrainerGrunt
+LilycoveCity_EventScript_WailmerTrainerGrunt::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_TeamAquaLotGoneForGood:
-    .string "那个海湾的洞窟……\p一开始我没注意，\n但它现在已经空了。\p那些海洋队一定是\n全体卷铺盖跑路了。$"
+	.ifndef LilycoveCity_EventScript_Woman1
+LilycoveCity_EventScript_Woman1::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_CitySign:
-    .string "这里是水静市。\n“陆地止息，大海起始之地。”$"
+	.ifndef LilycoveCity_EventScript_Woman2
+LilycoveCity_EventScript_Woman2::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_ContestHallSign:
-    .string "宝可梦华丽大赛会场\n“训练家聚集的地方！”$"
+	.ifndef LilycoveCity_EventScript_Woman2AquaGone
+LilycoveCity_EventScript_Woman2AquaGone::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MotelSign:
-    .string "静水民宿\p“请记住我们——\n水静市的静水。”$"
+	.ifndef LilycoveCity_MapScripts
+LilycoveCity_MapScripts::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MuseumSign:
-    .string "水静市美术馆\p“大量宝可梦名作\n正在展出！”$"
+	.ifndef LilycoveCity_OnLoad
+LilycoveCity_OnLoad::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MuseumSignPlayersExhibit:
-    .string "水静市美术馆\p“{PLAYER}的宝可梦收藏品\n正在展出！”$"
+	.ifndef LilycoveCity_OnTransition
+LilycoveCity_OnTransition::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_HarborSignUnderConstruction:
-    .string "水静市港口\p“破浪号渡轮正在\n凯那市建造中，\p预计近期\n即可通航。”$"
+	.ifndef LilycoveCity_Text_BrendanBattleMe
+LilycoveCity_Text_BrendanBattleMe::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_HarborSign:
-    .string "水静市港口\p“愿破浪号渡轮\n能为您带来最快乐的旅行体验。”$"
+	.ifndef LilycoveCity_Text_BrendanDefeat
+LilycoveCity_Text_BrendanDefeat::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_TrainerFanClubSign:
-    .string "宝可梦训练家俱乐部\p牌子上潦草地写着一些\n训练家的名字……$"
+	.ifndef LilycoveCity_Text_BrendanGoingBackToLittleroot
+LilycoveCity_Text_BrendanGoingBackToLittleroot::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_DepartmentStoreSign:
-    .string "水静百货\p“满载着商品\n和快乐回家！”\p“寻找你所需要的物品的\n最佳地点！”$"
+	.ifndef LilycoveCity_Text_BrendanNoConfidence
+LilycoveCity_Text_BrendanNoConfidence::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_MoveDeletersHouseSign:
-    .string "遗忘爷爷的家\p“让宝可梦忘记不需要的招式。”$"
+	.ifndef LilycoveCity_Text_BrendanShoppingLetsBattle
+LilycoveCity_Text_BrendanShoppingLetsBattle::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_DoYouKnowAboutBerryBlender:
-    .string "你知道叫做树果混合器\n的机器吗？$"
+	.ifndef LilycoveCity_Text_BrendanWontBeBeaten
+LilycoveCity_Text_BrendanWontBeBeaten::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_FasterSpinBetterPokeblocks:
-    .string "大家要齐心合力\n让它转得更快。\p据说它转得越快，\n得到的宝可方块就越好。$"
+	.ifndef LilycoveCity_Text_BrendanYouGoingToBattleFrontier
+LilycoveCity_Text_BrendanYouGoingToBattleFrontier::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_ExplainBerryBlender:
-    .string "它是用来制作一种\n叫做宝可方块的糖果的。\p如果给宝可梦吃优质宝可方块，\n它的状态会有很大的提升。$"
+	.ifndef LilycoveCity_Text_BrendanYouGoingToCollectBadges
+LilycoveCity_Text_BrendanYouGoingToCollectBadges::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_HeardTowerCalledSkyPillar:
-    .string "据说水路某处\n有座塔，\p叫做天空之柱。$"
+	.ifndef LilycoveCity_Text_BrendanYouGoingToPokemonLeague
+LilycoveCity_Text_BrendanYouGoingToPokemonLeague::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_SawTallTowerOnRoute131:
-    .string "我在130号水路的附近\n看到过一座高高的塔，\p那会不会是……？$"
+	.ifndef LilycoveCity_Text_ChanceToDoBigThings
+LilycoveCity_Text_ChanceToDoBigThings::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_JustArrivedAndSawRarePokemon:
-    .string "我们刚刚来这里\n蜜月旅行，\p却偶然看到一只龙属性\n宝可梦从天空飞过。\p丰缘有生活着\n那么厉害的宝可梦吗？$"
+	.ifndef LilycoveCity_Text_CitySign
+LilycoveCity_Text_CitySign::
+	.byte 0
+	.endif
 
-LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
-    .string "我们曾许愿要在蜜月中\n看到很多很多稀有宝可梦，\p并且我们一到这儿\n就看到了稀有宝可梦。\p我是说，我真的很高兴！$"
+	.ifndef LilycoveCity_Text_ContestHallInTown
+LilycoveCity_Text_ContestHallInTown::
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_Text_ContestHallSign
+LilycoveCity_Text_ContestHallSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_DepartmentStoreSign
+LilycoveCity_Text_DepartmentStoreSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_DontGoNearCaveInCove
+LilycoveCity_Text_DontGoNearCaveInCove::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_DoYouKnowAboutBerryBlender
+LilycoveCity_Text_DoYouKnowAboutBerryBlender::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_ExplainBerryBlender
+LilycoveCity_Text_ExplainBerryBlender::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_FasterSpinBetterPokeblocks
+LilycoveCity_Text_FasterSpinBetterPokeblocks::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_GetLostMessingUpTraining
+LilycoveCity_Text_GetLostMessingUpTraining::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_GoingToMoveDeleterForHMs
+LilycoveCity_Text_GoingToMoveDeleterForHMs::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_HarborSign
+LilycoveCity_Text_HarborSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_HarborSignUnderConstruction
+LilycoveCity_Text_HarborSignUnderConstruction::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_HeardTowerCalledSkyPillar
+LilycoveCity_Text_HeardTowerCalledSkyPillar::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_HoneymoonVowToSeeRarePokemon
+LilycoveCity_Text_HoneymoonVowToSeeRarePokemon::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_IfWorldBecomesOurs
+LilycoveCity_Text_IfWorldBecomesOurs::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_ImArtDealer
+LilycoveCity_Text_ImArtDealer::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_ImFromKanto
+LilycoveCity_Text_ImFromKanto::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_JustArrivedAndSawRarePokemon
+LilycoveCity_Text_JustArrivedAndSawRarePokemon::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayBattleMe
+LilycoveCity_Text_MayBattleMe::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayDefeat
+LilycoveCity_Text_MayDefeat::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayGoingBackToLittleroot
+LilycoveCity_Text_MayGoingBackToLittleroot::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayNotRaisingPokemon
+LilycoveCity_Text_MayNotRaisingPokemon::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayShoppingLetsBattle
+LilycoveCity_Text_MayShoppingLetsBattle::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayWontBeBeaten
+LilycoveCity_Text_MayWontBeBeaten::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayYouGoingToBattleFrontier
+LilycoveCity_Text_MayYouGoingToBattleFrontier::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayYouGoingToCollectBadges
+LilycoveCity_Text_MayYouGoingToCollectBadges::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MayYouGoingToPokemonLeague
+LilycoveCity_Text_MayYouGoingToPokemonLeague::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MissingPokemonCameBack
+LilycoveCity_Text_MissingPokemonCameBack::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MotelSign
+LilycoveCity_Text_MotelSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MoveDeletersHouseSign
+LilycoveCity_Text_MoveDeletersHouseSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MovedLootIntoHideoutToday
+LilycoveCity_Text_MovedLootIntoHideoutToday::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MuseumSign
+LilycoveCity_Text_MuseumSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_MuseumSignPlayersExhibit
+LilycoveCity_Text_MuseumSignPlayersExhibit::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_SawTallTowerOnRoute131
+LilycoveCity_Text_SawTallTowerOnRoute131::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_SeaRemainsForeverYoung
+LilycoveCity_Text_SeaRemainsForeverYoung::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_SixtyYearsAgoHusbandProposed
+LilycoveCity_Text_SixtyYearsAgoHusbandProposed::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_SomeonePuntedTeamAquaOut
+LilycoveCity_Text_SomeonePuntedTeamAquaOut::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_SomeoneStoleMyPokemon
+LilycoveCity_Text_SomeoneStoleMyPokemon::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_StrangeCaveInCove
+LilycoveCity_Text_StrangeCaveInCove::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_TeamAquaBeenTrainingWailmer
+LilycoveCity_Text_TeamAquaBeenTrainingWailmer::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_TeamAquaLotGoneForGood
+LilycoveCity_Text_TeamAquaLotGoneForGood::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_TeamAquaRenovatedCavern
+LilycoveCity_Text_TeamAquaRenovatedCavern::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_TrainerFanClubSign
+LilycoveCity_Text_TrainerFanClubSign::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_Text_WailmerLeapOutOfWater
+LilycoveCity_Text_WailmerLeapOutOfWater::
+	.byte 0
+	.endif

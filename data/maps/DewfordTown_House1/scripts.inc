@@ -1,30 +1,36 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef DewfordTown_House1_EventScript_Man
+DewfordTown_House1_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef DewfordTown_House1_EventScript_Woman
+DewfordTown_House1_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef DewfordTown_House1_EventScript_Zigzagoon
+DewfordTown_House1_EventScript_Zigzagoon::
+	.byte 0
+	.endif
+
+	.ifndef DewfordTown_House1_MapScripts
 DewfordTown_House1_MapScripts::
 	.byte 0
+	.endif
 
-DewfordTown_House1_EventScript_Man::
-	msgbox DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland, MSGBOX_NPC
-	end
+	.ifndef DewfordTown_House1_Text_LifeGoesSlowlyOnIsland
+DewfordTown_House1_Text_LifeGoesSlowlyOnIsland::
+	.byte 0
+	.endif
 
-DewfordTown_House1_EventScript_Woman::
-	msgbox DewfordTown_House1_Text_LifeGoesSlowlyOnIsland, MSGBOX_NPC
-	end
+	.ifndef DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland
+DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland::
+	.byte 0
+	.endif
 
-DewfordTown_House1_EventScript_Zigzagoon::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
-	msgbox DewfordTown_House1_Text_Zigzagoon, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland:
-    .string "住在这样的小岛上，\n与家人、宝可梦和睦共处，\l多么美妙！$"
-
-DewfordTown_House1_Text_LifeGoesSlowlyOnIsland:
-    .string "我跟丈夫结婚后就离开了\n凯那市的港口。\p在小岛上的时光过得很缓慢，\n但被美丽的大海环绕着——\l感觉真的很幸福。$"
-
-DewfordTown_House1_Text_Zigzagoon:
-    .string "蛇纹熊：咕咕！$"
-
+	.ifndef DewfordTown_House1_Text_Zigzagoon
+DewfordTown_House1_Text_Zigzagoon::
+	.byte 0
+	.endif

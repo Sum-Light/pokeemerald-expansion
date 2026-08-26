@@ -1,17 +1,66 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef EternaCity_Flat_3F_BugCatcher_EventScript
+EternaCity_Flat_3F_BugCatcher_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_Flat_3F_BugCatcher_EventScript_Text_0
+EternaCity_Flat_3F_BugCatcher_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_Flat_3F_LittleBoy_EventScript
+EternaCity_Flat_3F_LittleBoy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_Flat_3F_LittleBoy_EventScript_Text_0
+EternaCity_Flat_3F_LittleBoy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_Flat_3F_MiddleMan_EventScript
+EternaCity_Flat_3F_MiddleMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_Flat_3F_MiddleMan_EventScript_Text_0
+EternaCity_Flat_3F_MiddleMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_Flat_3F_SchoolKidM_EventScript
+EternaCity_Flat_3F_SchoolKidM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef EternaCity_Flat_3F_SchoolKidM_EventScript_Text_0
+EternaCity_Flat_3F_SchoolKidM_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_Flat2_3F_EventScript_DevonEmployee
+RustboroCity_Flat2_3F_EventScript_DevonEmployee::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_Flat2_3F_EventScript_Woman
+RustboroCity_Flat2_3F_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef RustboroCity_Flat2_3F_MapScripts
 RustboroCity_Flat2_3F_MapScripts::
 	.byte 0
+	.endif
 
-RustboroCity_Flat2_3F_EventScript_DevonEmployee::
-	msgbox RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones, MSGBOX_NPC
-	end
+	.ifndef RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones
+RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones::
+	.byte 0
+	.endif
 
-RustboroCity_Flat2_3F_EventScript_Woman::
-	msgbox RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones, MSGBOX_NPC
-	end
-
-RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones:
-    .string "得文的社长喜欢收集\n稀有的石头。$"
-
-RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones:
-    .string "我想社长的儿子\n也喜欢收集稀有石头。$"
-
+	.ifndef RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones
+RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones::
+	.byte 0
+	.endif

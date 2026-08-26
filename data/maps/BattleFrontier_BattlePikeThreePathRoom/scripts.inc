@@ -1,337 +1,306 @@
-BattleFrontier_BattlePikeThreePathRoom_MapScripts::
-	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_BattlePikeRoom_OnResume
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeThreePathRoom_OnFrame
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeThreePathRoom_OnWarp
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef BattleFrontier_BattlePike_Text_PathBlockedNoTurningBack
+BattleFrontier_BattlePike_Text_PathBlockedNoTurningBack::
 	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_OnFrame:
-	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattlePikeThreePathRoom_EventScript_GetChallengeStatus
-	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING, BattleFrontier_BattlePikeThreePathRoom_EventScript_WarpToLobby
-	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_PAUSED, BattleFrontier_BattlePikeThreePathRoom_EventScript_ResumeChallenge
-	map_script_2 VAR_TEMP_5, 0, BattleFrontier_BattlePikeThreePathRoom_EventScript_SetHintRoom
-	map_script_2 VAR_TEMP_5, 1, BattleFrontier_BattlePikeThreePathRoom_EventScript_GivePikeQueenHint
-	.2byte 0
-
-BattleFrontier_BattlePikeThreePathRoom_OnWarp:
-	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePikeThreePathRoom_EventScript_TurnPlayerNorth
-	.2byte 0
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_TurnPlayerNorth::
-	setvar VAR_TEMP_4, 1
-	turnobject LOCALID_PLAYER, DIR_NORTH
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_GetChallengeStatus::
-	frontier_getstatus
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_WarpToLobby::
-	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 6
-	waitstate
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_ResumeChallenge::
-	lockall
-	message BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume
-	waitmessage
-	pike_save CHALLENGE_STATUS_SAVING
-	playse SE_SAVE
-	waitse
-	frontier_set FRONTIER_DATA_PAUSED, FALSE
-	setvar VAR_TEMP_CHALLENGE_STATUS, 255
-	special SavePlayerParty
-	frontier_setpartyorder FRONTIER_PARTY_SIZE
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_PleaseEnjoyChallenge, MSGBOX_DEFAULT
-	closemessage
-	releaseall
-	frontier_settrainers
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 99
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_Attendant::
-	frontier_get FRONTIER_DATA_BATTLE_NUM  @ Room number
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom1
-	case 3, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom3
-	case 5, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom5
-	case 7, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom7
-	case 9, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom9
-	case 11, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom11
-	case 13, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom13
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom1::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom1, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom3::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom3, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom5::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom5, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom7::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom7, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom9::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom9, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom11::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom11, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom13::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom13, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_ContinueWithChallenge, MSGBOX_YESNO
-	switch VAR_RESULT
-	case NO, BattleFrontier_BattlePikeThreePathRoom_EventScript_AskSaveChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattlePikeThreePathRoom_EventScript_AskSaveChallenge
-	release
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_PauseChallenge::
-	frontier_saveparty
-	message BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData
-	waitmessage
-	special LoadPlayerParty
-	pike_save CHALLENGE_STATUS_PAUSED
-	playse SE_SAVE
-	waitse
-	fadescreen FADE_TO_BLACK
-	frontier_reset
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AskSaveChallenge::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SaveChallengeAndQuit, MSGBOX_YESNO
-	switch VAR_RESULT
-	case YES, BattleFrontier_BattlePikeThreePathRoom_EventScript_PauseChallenge
-	case NO, BattleFrontier_BattlePikeThreePathRoom_EventScript_AskRetireChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattlePikeThreePathRoom_EventScript_AskRetireChallenge
-	release
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_AskRetireChallenge::
-	message BattleFrontier_BattlePikeThreePathRoom_Text_RetireFromChallenge
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattlePike_EventScript_Retire
-	release
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_SetHintRoom::
-	pike_sethintroom
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeThreePathRoom_EventScript_SetPikeQueenHint
-	setvar VAR_TEMP_5, 255
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_SetPikeQueenHint::
-	setvar VAR_TEMP_5, 1
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_GivePikeQueenHint::
-	applymovement LOCALID_PIKE_HINT_GIVER, BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverApproachPlayer
-	waitmovement 0
-	lockall
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_TerrifyingEvent, MSGBOX_DEFAULT
-	releaseall
-	applymovement LOCALID_PIKE_HINT_GIVER, BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverReturnToPos
-	waitmovement 0
-	setvar VAR_TEMP_5, 255
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_HintGiver::
-	pike_gethint
-	goto_if_eq VAR_RESULT, PIKE_HINT_BRAIN, BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveBrainHint
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_FindingItDifficultToChoose, MSGBOX_YESNO
-	switch VAR_RESULT
-	case YES, BattleFrontier_BattlePikeThreePathRoom_EventScript_AcceptHint
-	case NO, BattleFrontier_BattlePikeThreePathRoom_EventScript_DeclineHint
-	case MULTI_B_PRESSED, BattleFrontier_BattlePikeThreePathRoom_EventScript_DeclineHint
-	release
-	end
-
-BattleFrontier_BattlePikeThreePathRoom_EventScript_DeclineHint::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_ApologizeForImpertinence, MSGBOX_DEFAULT
-	release
-	end
-
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AcceptHint
 BattleFrontier_BattlePikeThreePathRoom_EventScript_AcceptHint::
-	pike_gethintroomid
-	switch VAR_RESULT
-	case PIKE_ROOM_LEFT, BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveLeftRoomHint
-	case PIKE_ROOM_CENTER, BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveCenterRoomHint
-	case PIKE_ROOM_RIGHT, BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveRightRoomHint
-	end
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveLeftRoomHint::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutLeftPath, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveCenterRoomHint::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutCenterPath, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AskRetireChallenge
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AskRetireChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveRightRoomHint::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutRightPath, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AskSaveChallenge
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AskSaveChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint::
-	pike_gethint
-	switch VAR_RESULT
-	case PIKE_HINT_NOSTALGIA, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintNostalgia
-	case PIKE_HINT_WHISPERING, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintWhispering
-	case PIKE_HINT_POKEMON, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPokemon
-	case PIKE_HINT_PEOPLE, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPeople
-	end
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_Attendant
+BattleFrontier_BattlePikeThreePathRoom_EventScript_Attendant::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_HintNostalgia::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_WaveOfNostaliga, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom1
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom1::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_HintWhispering::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_HeardWhispering, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom11
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom11::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPokemon::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_AromaOfPokemon, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom13
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom13::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPeople::
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_PresenceOfPeople, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom3
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom3::
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom5
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom5::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom7
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom7::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom9
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom9::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_DeclineHint
+BattleFrontier_BattlePikeThreePathRoom_EventScript_DeclineHint::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_GetChallengeStatus
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GetChallengeStatus::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveBrainHint
 BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveBrainHint::
-	lock
-	faceplayer
-	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_DreadfulPresence, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverApproachPlayer:
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveCenterRoomHint
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveCenterRoomHint::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverReturnToPos:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	face_down
-	step_end
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom1:
-    .string "您现在在\n1号房间……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveLeftRoomHint
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveLeftRoomHint::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom3:
-    .string "您现在在\n3号房间……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_GivePikeQueenHint
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GivePikeQueenHint::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom5:
-    .string "您现在在\n5号房间……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveRightRoomHint
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveRightRoomHint::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom7:
-    .string "您现在在\n7号房间……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_HintGiver
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintGiver::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom9:
-    .string "您现在在\n9号房间……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_HintNostalgia
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintNostalgia::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom11:
-    .string "您现在在\n11号房间……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPeople
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPeople::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom13:
-    .string "您现在在\n13号房间……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPokemon
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPokemon::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_ContinueWithChallenge:
-    .string "您要继续\n您的挑战吗？$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_HintWhispering
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintWhispering::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_SaveChallengeAndQuit:
-    .string "要写入记录\n并且暂停吗？$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_PauseChallenge
+BattleFrontier_BattlePikeThreePathRoom_EventScript_PauseChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_RetireFromChallenge:
-    .string "要结束选择式对战的挑战吗？$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_ResumeChallenge
+BattleFrontier_BattlePikeThreePathRoom_EventScript_ResumeChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume:
-    .string "我们已经恭候多时……\p在继续您的选择式对战\n挑战前，请让我先写入记录……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_SetHintRoom
+BattleFrontier_BattlePikeThreePathRoom_EventScript_SetHintRoom::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_PleaseEnjoyChallenge:
-    .string "请好好享受您的选择式对战\n挑战吧……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_SetPikeQueenHint
+BattleFrontier_BattlePikeThreePathRoom_EventScript_SetPikeQueenHint::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData:
-    .string "正在写入记录……\n请稍等……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_TurnPlayerNorth
+BattleFrontier_BattlePikeThreePathRoom_EventScript_TurnPlayerNorth::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePike_Text_PathBlockedNoTurningBack:
-    .string "道路被阻断了！\n没有退路了……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_EventScript_WarpToLobby
+BattleFrontier_BattlePikeThreePathRoom_EventScript_WarpToLobby::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_FindingItDifficultToChoose:
-    .string "冒昧打扰，但……\p您是否觉得有些难以\n选择道路？$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_MapScripts
+BattleFrontier_BattlePikeThreePathRoom_MapScripts::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_ApologizeForImpertinence:
-    .string "原来如此……\n抱歉失礼了……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverApproachPlayer
+BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverApproachPlayer::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutRightPath:
-    .string "哦，让我看看……有一些关于\n右边道路的事……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverReturnToPos
+BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverReturnToPos::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutCenterPath:
-    .string "哦，让我看看……有一些关于\n中间道路的事……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_OnFrame
+BattleFrontier_BattlePikeThreePathRoom_OnFrame::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutLeftPath:
-    .string "哦，让我看看……有一些关于\n左边道路的事……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_OnWarp
+BattleFrontier_BattlePikeThreePathRoom_OnWarp::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_AromaOfPokemon:
-    .string "似乎有宝可梦在里面的感觉……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_ApologizeForImpertinence
+BattleFrontier_BattlePikeThreePathRoom_Text_ApologizeForImpertinence::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_PresenceOfPeople:
-    .string "是……训练家吗？\n感觉到好像有人在里面……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_AromaOfPokemon
+BattleFrontier_BattlePikeThreePathRoom_Text_AromaOfPokemon::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_HeardWhispering:
-    .string "好像听得到轻声细语般的声音……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume
+BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_WaveOfNostaliga:
-    .string "不知道为什么，\n有股熟悉的氛围……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_ContinueWithChallenge
+BattleFrontier_BattlePikeThreePathRoom_Text_ContinueWithChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_TerrifyingEvent:
-    .string "我很抱歉地说……\p一件可怕的事，没错，一件恐怖的事，\n将要降临到您头上……\p我劝您要万分小心\n做好最坏的打算。$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom1
+BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom1::
+	.byte 0
+	.endif
 
-BattleFrontier_BattlePikeThreePathRoom_Text_DreadfulPresence:
-    .string "无论哪道门后都有一股很可怕的感觉……$"
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom11
+BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom11::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom13
+BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom13::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom3
+BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom3::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom5
+BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom5::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom7
+BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom7::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom9
+BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom9::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_DreadfulPresence
+BattleFrontier_BattlePikeThreePathRoom_Text_DreadfulPresence::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_FindingItDifficultToChoose
+BattleFrontier_BattlePikeThreePathRoom_Text_FindingItDifficultToChoose::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_HeardWhispering
+BattleFrontier_BattlePikeThreePathRoom_Text_HeardWhispering::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_PleaseEnjoyChallenge
+BattleFrontier_BattlePikeThreePathRoom_Text_PleaseEnjoyChallenge::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_PresenceOfPeople
+BattleFrontier_BattlePikeThreePathRoom_Text_PresenceOfPeople::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_RetireFromChallenge
+BattleFrontier_BattlePikeThreePathRoom_Text_RetireFromChallenge::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_SaveChallengeAndQuit
+BattleFrontier_BattlePikeThreePathRoom_Text_SaveChallengeAndQuit::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData
+BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutCenterPath
+BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutCenterPath::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutLeftPath
+BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutLeftPath::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutRightPath
+BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutRightPath::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_TerrifyingEvent
+BattleFrontier_BattlePikeThreePathRoom_Text_TerrifyingEvent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattlePikeThreePathRoom_Text_WaveOfNostaliga
+BattleFrontier_BattlePikeThreePathRoom_Text_WaveOfNostaliga::
+	.byte 0
+	.endif

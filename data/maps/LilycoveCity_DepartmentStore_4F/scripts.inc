@@ -1,60 +1,126 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef LilycoveCity_DepartmentStore_4F_EventScript_ClerkLeft
+LilycoveCity_DepartmentStore_4F_EventScript_ClerkLeft::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight
+LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_4F_EventScript_Gentleman
+LilycoveCity_DepartmentStore_4F_EventScript_Gentleman::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_4F_EventScript_Woman
+LilycoveCity_DepartmentStore_4F_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_4F_EventScript_Youngster
+LilycoveCity_DepartmentStore_4F_EventScript_Youngster::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_DepartmentStore_4F_MapScripts
 LilycoveCity_DepartmentStore_4F_MapScripts::
 	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_EventScript_Gentleman::
-	msgbox LilycoveCity_DepartmentStore_4F_Text_AttackOrDefenseTM, MSGBOX_NPC
-	end
+	.ifndef LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs
+LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_EventScript_Woman::
-	msgbox LilycoveCity_DepartmentStore_4F_Text_FiftyDifferentTMs, MSGBOX_NPC
-	end
+	.ifndef LilycoveCity_DepartmentStore_4F_Pokemart_DefenseTMs
+LilycoveCity_DepartmentStore_4F_Pokemart_DefenseTMs::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_EventScript_Youngster::
-	msgbox LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves, MSGBOX_NPC
-	end
+	.ifndef LilycoveCity_DepartmentStore_4F_Text_AttackOrDefenseTM
+LilycoveCity_DepartmentStore_4F_Text_AttackOrDefenseTM::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_EventScript_ClerkLeft::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef LilycoveCity_DepartmentStore_4F_Text_FiftyDifferentTMs
+LilycoveCity_DepartmentStore_4F_Text_FiftyDifferentTMs::
+	.byte 0
+	.endif
 
-	.align 2
-LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
-	.2byte ITEM_TM_FIRE_BLAST
-	.2byte ITEM_TM_THUNDER
-	.2byte ITEM_TM_BLIZZARD
-	.2byte ITEM_TM_HYPER_BEAM
-	pokemartlistend
+	.ifndef LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves
+LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart LilycoveCity_DepartmentStore_4F_Pokemart_DefenseTMs
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef VeilstoneCity_DepartmentStore_4F_AceTrainerF_EventScript
+VeilstoneCity_DepartmentStore_4F_AceTrainerF_EventScript::
+	.byte 0
+	.endif
 
-	.align 2
-LilycoveCity_DepartmentStore_4F_Pokemart_DefenseTMs:
-	.2byte ITEM_TM_PROTECT
-	.2byte ITEM_TM_SAFEGUARD
-	.2byte ITEM_TM_REFLECT
-	.2byte ITEM_TM_LIGHT_SCREEN
-	pokemartlistend
+	.ifndef VeilstoneCity_DepartmentStore_4F_AceTrainerF_EventScript_Text_0
+VeilstoneCity_DepartmentStore_4F_AceTrainerF_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_Text_AttackOrDefenseTM:
-    .string "唔……\p攻击招式……\n防御招式……\p决定教给宝可梦\n什么招式真是困难……$"
+	.ifndef VeilstoneCity_DepartmentStore_4F_Collector_EventScript
+VeilstoneCity_DepartmentStore_4F_Collector_EventScript::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_Text_FiftyDifferentTMs:
-    .string "有许多不同种类的\n招式学习器呢，\p我读过的图鉴上说\n一共有50种不同的类型。$"
+	.ifndef VeilstoneCity_DepartmentStore_4F_Collector_EventScript_Text_0
+VeilstoneCity_DepartmentStore_4F_Collector_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves:
-    .string "我想要所有的招式学习器，\n但1只宝可梦只能学4种招式。$"
+	.ifndef VeilstoneCity_DepartmentStore_4F_Guitarist_EventScript
+VeilstoneCity_DepartmentStore_4F_Guitarist_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef VeilstoneCity_DepartmentStore_4F_Guitarist_EventScript_Text_0
+VeilstoneCity_DepartmentStore_4F_Guitarist_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_LayoutBoard_EventScript
+VeilstoneCity_DepartmentStore_4F_LayoutBoard_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_LayoutBoard_Text
+VeilstoneCity_DepartmentStore_4F_LayoutBoard_Text::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_LittleGirl_EventScript
+VeilstoneCity_DepartmentStore_4F_LittleGirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_LittleGirl_EventScript_Text_0
+VeilstoneCity_DepartmentStore_4F_LittleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_MartClerkF_EventScript
+VeilstoneCity_DepartmentStore_4F_MartClerkF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_MartClerkM_EventScript
+VeilstoneCity_DepartmentStore_4F_MartClerkM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_Pokemart_AttackTMs
+VeilstoneCity_DepartmentStore_4F_Pokemart_AttackTMs::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_DepartmentStore_4F_Pokemart_DefenseTMs
+VeilstoneCity_DepartmentStore_4F_Pokemart_DefenseTMs::
+	.byte 0
+	.endif

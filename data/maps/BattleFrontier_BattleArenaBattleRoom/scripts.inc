@@ -1,583 +1,456 @@
-@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
-@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_ARENA_BATTLE_PLAYER).
-@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_1.
-@ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by tower_setopponent.
-BattleFrontier_BattleArenaBattleRoom_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleArenaBattleRoom_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleArenaBattleRoom_OnFrame
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleArenaBattleRoom_OnWarp
-	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_BattleArenaBattleRoom_OnResume
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-BattleFrontier_BattleArenaBattleRoom_OnResume:
-	special OffsetCameraForBattle
-	end
-
-BattleFrontier_BattleArenaBattleRoom_OnTransition:
-	frontier_settrainers
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfx
-	end
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfx::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxMale
-	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxFemale
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxMale::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxFemale::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
-	return
-
-BattleFrontier_BattleArenaBattleRoom_OnFrame:
-	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_EnterRoom
-	.2byte 0
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_EnterRoom::
-	lockall
-	showobjectat LOCALID_ARENA_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter
-	waitmovement 0
-	frontier_get FRONTIER_DATA_BATTLE_NUM
-	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_AnnounceTrainers
-	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft
-	setvar VAR_TEMP_2, 1
-	frontier_set FRONTIER_DATA_RECORD_DISABLED, TRUE
-	goto BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AnnounceTrainers
 BattleFrontier_BattleArenaBattleRoom_EventScript_AnnounceTrainers::
-	tower_setopponent
-	addobject LOCALID_ARENA_BATTLE_OPPONENT
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentEnter
-	waitmovement 0
-	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	playse SE_M_BELLY_DRUM
-	waitse
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward
-	waitmovement 0
-	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	playse SE_M_BELLY_DRUM
-	waitse
-	waitmovement 0
-	arena_gettrainername
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_OpponentStepForward, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward
-	waitmovement 0
-	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	playse SE_M_BELLY_DRUM
-	waitse
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward
-	waitmovement 0
-	palace_getopponentintro
-	msgbox gStringVar4, MSGBOX_DEFAULT
-	waitmessage
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedOpponent
-BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner::
-	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_1, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_2, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_3, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_4, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-	playse SE_M_SNORE
-	waitse
-	waitmovement 0
-	arena_gettrainername
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent, MSGBOX_DEFAULT
-BattleFrontier_BattleArenaBattleRoom_EventScript_WarpToLobbyLost::
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
-	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 8
-	waitstate
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedOpponent::
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner
-	frontier_get FRONTIER_DATA_BATTLE_NUM
-	addvar VAR_RESULT, 1
-	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
-	switch VAR_RESULT
-	case 7, BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerWalkBackToLine
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentExit
-	waitmovement 0
-	removeobject LOCALID_ARENA_BATTLE_OPPONENT
-	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored, MSGBOX_DEFAULT
-	special LoadPlayerParty
-	special SavePlayerParty
-	frontier_setpartyorder FRONTIER_PARTY_SIZE
-	playfanfare MUS_HEAL
-	waitfanfare
-	special HealPlayerParty
-BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent::
-	frontier_getbrainstatus
-	copyvar VAR_TEMP_F, VAR_RESULT
-	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleArenaBattleRoom_EventScript_TycoonUpNext
-	frontier_get FRONTIER_DATA_BATTLE_NUM
-	call_if_eq VAR_RESULT, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor2ndOpponent
-	call_if_eq VAR_RESULT, 2, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor3rdOpponent
-	call_if_eq VAR_RESULT, 3, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor4thOpponent
-	call_if_eq VAR_RESULT, 4, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor5thOpponent
-	call_if_eq VAR_RESULT, 5, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor6thOpponent
-	call_if_eq VAR_RESULT, 6, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor7thOpponent
-	call BattleFrontier_EventScript_GetCantRecordBattle
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponentNoRecord
-	multichoice 19, 4, MULTI_GO_ON_RECORD_REST_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge
-	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle
-	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-	case 3, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponentNoRecord::
-	multichoice 20, 6, MULTI_GO_ON_REST_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge
-	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle::
-	message BattleFrontier_BattleArenaBattleRoom_Text_RecordLastBattle
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_RecordBattle
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_RecordBattle::
-	call BattleFrontier_EventScript_SaveBattle
-	goto BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge::
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown, MSGBOX_YESNO
-	switch VAR_RESULT
-	case NO, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-	case YES, BattleFrontier_BattleArenaBattleRoom_EventScript_PauseChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge::
-	message BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge
-	waitmessage
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-	switch VAR_RESULT
-	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_WarpToLobbyLost
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge::
-	closemessage
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-	waitmovement 0
-	goto BattleFrontier_BattleArenaBattleRoom_EventScript_AnnounceTrainers
-	waitstate
-BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon::
-	delay 60
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_WON
-	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 8
-	waitstate
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponentNoRecord
+BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponentNoRecord::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor2ndOpponent::
-	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent
-	waitmessage
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor3rdOpponent::
-	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent
-	waitmessage
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor4thOpponent::
-	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor4thOpponent
-	waitmessage
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor5thOpponent::
-	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor5thOpponent
-	waitmessage
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor6thOpponent::
-	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor6thOpponent
-	waitmessage
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor7thOpponent::
-	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor7thOpponent
-	waitmessage
-	return
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_PauseChallenge::
-	message BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait
-	waitmessage
-	arena_save CHALLENGE_STATUS_PAUSED
-	playse SE_SAVE
-	waitse
-	fadescreen FADE_TO_BLACK
-	frontier_reset
-	end
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_TycoonUpNext::
-	goto_if_eq VAR_TEMP_2, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon, MSGBOX_DEFAULT
-	setvar VAR_TEMP_2, 1
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon::
-	message BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon
-	waitmessage
-	call BattleFrontier_EventScript_GetCantRecordBattle
-	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoonNoRecord
-	multichoice 19, 4, MULTI_GO_ON_RECORD_REST_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGreta
-	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle
-	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-	case 3, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoonNoRecord
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoonNoRecord::
-	multichoice 20, 6, MULTI_GO_ON_REST_RETIRE, TRUE
-	switch VAR_RESULT
-	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGreta
-	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle
+BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
+BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGreta
 BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGreta::
-	call BattleFrontier_EventScript_SetBrainObjectGfx
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-	waitmovement 0
-	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	playse SE_M_BELLY_DRUM
-	waitse
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForwardLong
-	waitmovement 0
-	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	playse SE_M_BELLY_DRUM
-	waitse
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta, MSGBOX_DEFAULT
-	closemessage
-	addobject LOCALID_ARENA_BATTLE_OPPONENT
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaEnter
-	waitmovement 0
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward
-	waitmovement 0
-	switch VAR_TEMP_F
-	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleArenaBattleRoom_EventScript_IntroGretaGold
-	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver
-	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaGold
-	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
-	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger, MSGBOX_DEFAULT
-	closemessage
-	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy, MSGBOX_DEFAULT
-BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver::
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle, MSGBOX_DEFAULT
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle
-	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaSilver
-	goto BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaSilver::
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner
-	frontier_getsymbols
-	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_SYMBOL
-	message BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol
-	waitmessage
-	waitfanfare
-	frontier_givesymbol
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime, MSGBOX_DEFAULT
-	goto BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-
-BattleFrontier_BattleArenaBattleRoom_EventScript_IntroGretaGold::
-	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
-	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaGold
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain, MSGBOX_DEFAULT
-	closemessage
-	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort, MSGBOX_DEFAULT
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaGold
 BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaGold::
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted, MSGBOX_DEFAULT
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle
-	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaGold
-	goto BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaGold::
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner
-	frontier_getsymbols
-	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_SYMBOL
-	message BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine
-	waitmessage
-	waitfanfare
-	frontier_givesymbol
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose, MSGBOX_DEFAULT
-	goto BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver
+BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle::
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin, MSGBOX_DEFAULT
-	call BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle
-	return
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge
+BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle::
-	closemessage
-	setvar VAR_TEMP_2, 0
-	frontier_set FRONTIER_DATA_RECORD_DISABLED, FALSE
-	special HealPlayerParty
-	dofacilitytrainerbattle FACILITY_BATTLE_ARENA
-	waitstate
-	frontier_restorehelditems
-	special HealPlayerParty
-	frontier_resetsketch
-	return
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner
+BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner::
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner
 BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner::
-	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_1, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_2, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_3, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_4, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-	playse SE_BANG
-	waitse
-	waitmovement 0
-	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer, MSGBOX_DEFAULT
-	closemessage
-	call BattleFrontier_EventScript_IncrementWinStreak
-	return
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter:
-	walk_right
-	walk_right
-BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForwardLong:
-	walk_right
-BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward:
-	walk_right
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaGold
+BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaGold::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_PlayerWalkBackToLine:
-	walk_left
-	walk_left
-	walk_in_place_faster_right
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaSilver
+BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaSilver::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft:
-	walk_in_place_faster_up
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedOpponent::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight:
-	walk_in_place_faster_right
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle
+BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_OpponentEnter:
-	walk_left
-	walk_left
-BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong:
-	walk_left
-BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward:
-	walk_left
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_EnterRoom
+BattleFrontier_BattleArenaBattleRoom_EventScript_EnterRoom::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_GretaEnter:
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_IntroGretaGold
+BattleFrontier_BattleArenaBattleRoom_EventScript_IntroGretaGold::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_OpponentExit:
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_PauseChallenge
+BattleFrontier_BattleArenaBattleRoom_EventScript_PauseChallenge::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown:
-	disable_jump_landing_ground_effect
-	jump_in_place_down
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor2ndOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor2ndOpponent::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp:
-	disable_jump_landing_ground_effect
-	jump_in_place_up
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor3rdOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor3rdOpponent::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown:
-	walk_in_place_faster_down
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor4thOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor4thOpponent::
+	.byte 0
+	.endif
 
-@ Unused, redundant
-BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight2:
-	walk_in_place_faster_right
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor5thOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor5thOpponent::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_OnWarp:
-	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_SetUpRoomObjects
-	.2byte 0
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor6thOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor6thOpponent::
+	.byte 0
+	.endif
 
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor7thOpponent
+BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor7thOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_RecordBattle
+BattleFrontier_BattleArenaBattleRoom_EventScript_RecordBattle::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
+BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfx
+BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfx::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxFemale
+BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxFemale::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxMale
+BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxMale::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_SetUpRoomObjects
 BattleFrontier_BattleArenaBattleRoom_EventScript_SetUpRoomObjects::
-	hideobjectat LOCALID_ARENA_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM
-	removeobject LOCALID_ARENA_BATTLE_OPPONENT
-	call BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfx
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_SetInvisible
-	setvar VAR_TEMP_1, 1
-	end
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer:
-	walk_down
-	walk_in_place_faster_left
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_up
-	walk_up
-	walk_in_place_faster_left
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle
+BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter:
-	walk_down
-	walk_in_place_faster_left
-	step_end
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_TycoonUpNext
+BattleFrontier_BattleArenaBattleRoom_EventScript_TycoonUpNext::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward:
-    .string "裁判：训练家{PLAYER}！\n请上前一步！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_EventScript_WarpToLobbyLost
+BattleFrontier_BattleArenaBattleRoom_EventScript_WarpToLobbyLost::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_OpponentStepForward:
-    .string "裁判：训练家{STR_VAR_1}！\n请上前一步！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_MapScripts
+BattleFrontier_BattleArenaBattleRoom_MapScripts::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin:
-    .string "裁判：三回合定胜负锦标赛！\n开始！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_GretaEnter
+BattleFrontier_BattleArenaBattleRoom_Movement_GretaEnter::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer:
-    .string "裁判：胜者是{PLAYER}！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer
+BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent:
-    .string "裁判：胜者是{STR_VAR_1}！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter
+BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored:
-    .string "我来帮您的宝可梦\n回复体力。$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
+BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent:
-    .string "接下来是您的第2个对手！\n准备好开始了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
+BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent:
-    .string "接下来是您的第3个对手！\n准备好开始了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_OpponentEnter
+BattleFrontier_BattleArenaBattleRoom_Movement_OpponentEnter::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor4thOpponent:
-    .string "接下来是您的第4个对手！\n准备好开始了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_OpponentExit
+BattleFrontier_BattleArenaBattleRoom_Movement_OpponentExit::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor5thOpponent:
-    .string "接下来是您的第5个对手！\n准备好开始了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward
+BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor6thOpponent:
-    .string "接下来是您的第6个对手！\n准备好开始了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong
+BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor7thOpponent:
-    .string "接下来是您的第7个对手！\n准备好开始了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter
+BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown:
-    .string "要写入记录\n并且暂停吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward
+BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge:
-    .string "要结束三回合定胜负\n锦标赛的挑战吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForwardLong
+BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForwardLong::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait:
-    .string "正在写入记录……\n请稍等。$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_PlayerWalkBackToLine
+BattleFrontier_BattleArenaBattleRoom_Movement_PlayerWalkBackToLine::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_RecordLastBattle:
-    .string "您要把您上次的对战记录在您的\n开拓通行证吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown
+BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon:
-    .string "尊敬的挑战者！\p您的实力十分惊人！\p希望您能见见我们的大将，\n竞技场主将！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft
+BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon:
-    .string "同竞技场主将的对战！\n准备好了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
+BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta:
-    .string "裁判：竞技场主将！\n给黄瓜香让路！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight2
+BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight2::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger:
-    .string "黄瓜香：嗨哟！\n你好！\p……等等，你就是挑战者？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_OnFrame
+BattleFrontier_BattleArenaBattleRoom_OnFrame::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight:
-    .string "没有搞错吗？哈……\n哈哈……$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_OnResume
+BattleFrontier_BattleArenaBattleRoom_OnResume::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy:
-    .string "但该怎么说呢……\n老实说，我觉得你好像非常弱哎。\l你确定你招架得住吗？\p哈……\p那么，好吧！\n我们慢慢来！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_OnTransition
+BattleFrontier_BattleArenaBattleRoom_OnTransition::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle:
-    .string "好！看你能不能点燃\n我的斗志！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_OnWarp
+BattleFrontier_BattleArenaBattleRoom_OnWarp::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll:
-    .string "哦，等一下！\n你还挺强的！\p我喜欢你！\n把你的开拓通行证给我吧！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime
+BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol:
-    .string "毅力象征被印在了\n开拓通行证上！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway
+BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime:
-    .string "哈……\p下次会更有趣！\n我很期待！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain
+BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain:
-    .string "黄瓜香：嗨哟！你好！\n你终于赢得了我对你的考验！\p你来得还真慢，让我好担心啊！\n我很期待能\l再见到你喔！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger
+BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady:
-    .string "…… ……\n那么，你准备好了吗？$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll
+BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort:
-    .string "我决不允许三心二意！\n准备接招吧！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine
+BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted:
-    .string "来吧，裁判！\n让我们开始吧！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose
+BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway:
-    .string "黄瓜香：嘎啊！被击倒了！\n把你的开拓通行证给我吧！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle
+BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine:
-    .string "毅力象征闪耀着\n金色的光芒！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight
+BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight::
+	.byte 0
+	.endif
 
-BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose:
-    .string "啊！好气啊！\n真不甘心！\p如果下次再交手，\n到时候我绝对不会输的！\l你要记好了！再见！$"
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted
+BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta
+BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored
+BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon
+BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_OpponentStepForward
+BattleFrontier_BattleArenaBattleRoom_Text_OpponentStepForward::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward
+BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon
+BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent
+BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent
+BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor4thOpponent
+BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor4thOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor5thOpponent
+BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor5thOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor6thOpponent
+BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor6thOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor7thOpponent
+BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor7thOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol
+BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_RecordLastBattle
+BattleFrontier_BattleArenaBattleRoom_Text_RecordLastBattle::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge
+BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown
+BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait
+BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin
+BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady
+BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent
+BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer
+BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort
+BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort::
+	.byte 0
+	.endif
+
+	.ifndef BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy
+BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy::
+	.byte 0
+	.endif

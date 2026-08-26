@@ -1,93 +1,161 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_AskForMeteorite
+FallarborTown_CozmosHouse_EventScript_AskForMeteorite::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_CozmoIsHappy
+FallarborTown_CozmosHouse_EventScript_CozmoIsHappy::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_CozmoIsSad
+FallarborTown_CozmosHouse_EventScript_CozmoIsSad::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_CozmosWife
+FallarborTown_CozmosHouse_EventScript_CozmosWife::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite
+FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_GaveMeteorite
+FallarborTown_CozmosHouse_EventScript_GaveMeteorite::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_NoticeMeteorite
+FallarborTown_CozmosHouse_EventScript_NoticeMeteorite::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite
+FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_EventScript_ProfCozmo
+FallarborTown_CozmosHouse_EventScript_ProfCozmo::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_CozmosHouse_MapScripts
 FallarborTown_CozmosHouse_MapScripts::
 	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_ProfCozmo::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_TM_RETURN, FallarborTown_CozmosHouse_EventScript_GaveMeteorite
-	checkitem ITEM_METEORITE
-	goto_if_eq VAR_RESULT, TRUE, FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite
-	msgbox FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_CozmosHouse_Text_CozmoIsSoHappy
+FallarborTown_CozmosHouse_Text_CozmoIsSoHappy::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_PlayerHasMeteorite::
-	call_if_unset FLAG_TEMP_2, FallarborTown_CozmosHouse_EventScript_NoticeMeteorite
-	call_if_set FLAG_TEMP_2, FallarborTown_CozmosHouse_EventScript_AskForMeteorite
-	goto_if_eq VAR_RESULT, NO, FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite
-	msgbox FallarborTown_CozmosHouse_Text_PleaseUseThisTM, MSGBOX_DEFAULT
-	giveitem ITEM_TM_RETURN
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setvar VAR_0x8004, ITEM_METEORITE
-	call Common_EventScript_PlayerHandedOverTheItem
-	setflag FLAG_RECEIVED_TM_RETURN
-	msgbox FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls
+FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_NoticeMeteorite::
-	msgbox FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow, MSGBOX_DEFAULT
-	msgbox FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt, MSGBOX_YESNO
-	return
+	.ifndef FallarborTown_CozmosHouse_Text_CrushedWithDisappointment
+FallarborTown_CozmosHouse_Text_CrushedWithDisappointment::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_AskForMeteorite::
-	msgbox FallarborTown_CozmosHouse_Text_MayIHaveMeteorite, MSGBOX_YESNO
-	return
+	.ifndef FallarborTown_CozmosHouse_Text_FeelSorryForCozmo
+FallarborTown_CozmosHouse_Text_FeelSorryForCozmo::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_DeclineGiveMeteorite::
-	setflag FLAG_TEMP_2
-	msgbox FallarborTown_CozmosHouse_Text_CrushedWithDisappointment, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt
+FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_GaveMeteorite::
-	msgbox FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_CozmosHouse_Text_MayIHaveMeteorite
+FallarborTown_CozmosHouse_Text_MayIHaveMeteorite::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_CozmosWife::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_TM_RETURN, FallarborTown_CozmosHouse_EventScript_CozmoIsHappy
-	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, FallarborTown_CozmosHouse_EventScript_CozmoIsSad
-	msgbox FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow
+FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_CozmoIsSad::
-	msgbox FallarborTown_CozmosHouse_Text_FeelSorryForCozmo, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_CozmosHouse_Text_PleaseUseThisTM
+FallarborTown_CozmosHouse_Text_PleaseUseThisTM::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_EventScript_CozmoIsHappy::
-	msgbox FallarborTown_CozmosHouse_Text_CozmoIsSoHappy, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch
+FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow:
-    .string "索蓝斯博士：唉……\n真后悔被熔岩队\l骗着说出了陨石的下落……\p流星瀑布的陨石……\n再也不会属于我了……$"
+	.ifndef FloaromaTown_House1_AromaLady_EventScript
+FloaromaTown_House1_AromaLady_EventScript::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt:
-    .string "啊！\n咦？\p那个东西……\p难道是？\p那是熔岩队从流星瀑布\n抢走的陨石吗？\p拜托给我好吗？\p我不会白要的，\n用这个招式学习器跟你换好吗？$"
+	.ifndef FloaromaTown_House1_AromaLady_Text
+FloaromaTown_House1_AromaLady_Text::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_PleaseUseThisTM:
-    .string "索蓝斯博士：这个招式学习器\n表示我的谢意。\l请好好使用吧！$"
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript
+FloaromaTown_House1_LittleGirl_EventScript::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch:
-    .string "索蓝斯博士：啊，简直不敢相信，\n真是太棒了！\p这对我的研究会有巨大帮助的！$"
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_1
+FloaromaTown_House1_LittleGirl_EventScript_1::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_CrushedWithDisappointment:
-    .string "索蓝斯博士：哎，可是……\n太让人绝望了……$"
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_4
+FloaromaTown_House1_LittleGirl_EventScript_4::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_MayIHaveMeteorite:
-    .string "索蓝斯博士：拜托了！\n把那个陨石给我好吗？\p我不会白要的，\n用这个招式学习器跟你换好吗？$"
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_7
+FloaromaTown_House1_LittleGirl_EventScript_7::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls:
-    .string "索蓝斯博士和一些熔岩队的人\n去了114号道路上的\l流星瀑布。$"
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_8
+FloaromaTown_House1_LittleGirl_EventScript_8::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_FeelSorryForCozmo:
-    .string "可怜的索蓝斯博士……\n他一回来就很沮丧……真为他难过。$"
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_Text_0
+FloaromaTown_House1_LittleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
 
-FallarborTown_CozmosHouse_Text_CozmoIsSoHappy:
-    .string "看看索蓝斯博士……\n他完全高兴起来了！那样子真可爱。$"
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_Text_1
+FloaromaTown_House1_LittleGirl_EventScript_Text_1::
+	.byte 0
+	.endif
 
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_Text_2
+FloaromaTown_House1_LittleGirl_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_House1_LittleGirl_EventScript_Text_3
+FloaromaTown_House1_LittleGirl_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_House1_Starly_EventScript
+FloaromaTown_House1_Starly_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef FloaromaTown_House1_Starly_EventScript_Text_0
+FloaromaTown_House1_Starly_EventScript_Text_0::
+	.byte 0
+	.endif

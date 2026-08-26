@@ -1,123 +1,151 @@
-LilycoveCity_House3_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_House3_OnTransition
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef HearthomeCity_Flat1_1F_Shroomish_EventScript
+HearthomeCity_Flat1_1F_Shroomish_EventScript::
 	.byte 0
+	.endif
 
-LilycoveCity_House3_OnTransition:
-	random 4
-	copyvar VAR_TEMP_1, VAR_RESULT
-	end
+	.ifndef HearthomeCity_Flat1_1F_Shroomish_EventScript_Text_0
+HearthomeCity_Flat1_1F_Shroomish_EventScript_Text_0::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_EventScript_PokefanF::
-	lock
-	faceplayer
-	msgbox LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, LilycoveCity_House3_EventScript_DeclinePokeblockLearn
-	msgbox LilycoveCity_House3_Text_ExplainPokeblocks, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
+	.ifndef HearthomeCity_Hotel_1F_Boss_EventScript
+HearthomeCity_Hotel_1F_Boss_EventScript::
+	.byte 0
+	.endif
 
+	.ifndef HearthomeCity_Hotel_1F_Boss_EventScript_Text_0
+HearthomeCity_Hotel_1F_Boss_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hotel_1F_Lady_EventScript
+HearthomeCity_Hotel_1F_Lady_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hotel_1F_Lady_EventScript_Text_0
+HearthomeCity_Hotel_1F_Lady_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hotel_1F_LittleGirl_EventScript
+HearthomeCity_Hotel_1F_LittleGirl_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hotel_1F_LittleGirl_EventScript_Text_0
+HearthomeCity_Hotel_1F_LittleGirl_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Hotel_1F_OnTransition
+HearthomeCity_Hotel_1F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_House3_EventScript_DeclinePokeblockLearn
 LilycoveCity_House3_EventScript_DeclinePokeblockLearn::
-	msgbox LilycoveCity_House3_Text_OhAreYouSure, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_House3_EventScript_Man::
-	lock
-	faceplayer
-	msgbox LilycoveCity_House3_Text_HappyToHaveQuadruplets, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
+	.ifndef LilycoveCity_House3_EventScript_GameBoyKid1
 LilycoveCity_House3_EventScript_GameBoyKid1::
-	lock
-	faceplayer
-	switch VAR_TEMP_1
-	case 0, LilycoveCity_House3_EventScript_WereDoingMultiBattle
-	case 1, LilycoveCity_House3_EventScript_WereMixingRecords
-	case 2, LilycoveCity_House3_EventScript_WereBlendingBerries
-	case 3, LilycoveCity_House3_EventScript_WereDoingContest
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_House3_EventScript_GameBoyKid2
 LilycoveCity_House3_EventScript_GameBoyKid2::
-	lock
-	faceplayer
-	switch VAR_TEMP_1
-	case 0, LilycoveCity_House3_EventScript_WereDoingMultiBattle
-	case 1, LilycoveCity_House3_EventScript_WereMixingRecords
-	case 2, LilycoveCity_House3_EventScript_WereBlendingBerries
-	case 3, LilycoveCity_House3_EventScript_WereDoingContest
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_House3_EventScript_GameBoyKid3
 LilycoveCity_House3_EventScript_GameBoyKid3::
-	lock
-	faceplayer
-	switch VAR_TEMP_1
-	case 0, LilycoveCity_House3_EventScript_WereDoingMultiBattle
-	case 1, LilycoveCity_House3_EventScript_WereMixingRecords
-	case 2, LilycoveCity_House3_EventScript_WereBlendingBerries
-	case 3, LilycoveCity_House3_EventScript_WereDoingContest
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_House3_EventScript_GameBoyKid4
 LilycoveCity_House3_EventScript_GameBoyKid4::
-	lock
-	faceplayer
-	switch VAR_TEMP_1
-	case 0, LilycoveCity_House3_EventScript_WereDoingMultiBattle
-	case 1, LilycoveCity_House3_EventScript_WereMixingRecords
-	case 2, LilycoveCity_House3_EventScript_WereBlendingBerries
-	case 3, LilycoveCity_House3_EventScript_WereDoingContest
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_House3_EventScript_WereDoingMultiBattle::
-	msgbox LilycoveCity_House3_Text_GoingToWinMultiBattles, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef LilycoveCity_House3_EventScript_Man
+LilycoveCity_House3_EventScript_Man::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_EventScript_WereMixingRecords::
-	msgbox LilycoveCity_House3_Text_LikeMixingAtRecordCorner, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef LilycoveCity_House3_EventScript_PokefanF
+LilycoveCity_House3_EventScript_PokefanF::
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_House3_EventScript_WereBlendingBerries
 LilycoveCity_House3_EventScript_WereBlendingBerries::
-	msgbox LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_House3_EventScript_WereDoingContest
 LilycoveCity_House3_EventScript_WereDoingContest::
-	msgbox LilycoveCity_House3_Text_GoingToEnterContest, MSGBOX_DEFAULT
-	release
-	end
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks:
-    .string "哎呀呀，你是一个人旅行吗？\n明明你才这么年轻！真了不起！\p我的孩子也该\n好好向你学习！\p我？我可是宝可方块专家。\p只要稍微认真一些，\n我就能混合出顶级的宝可方块。\p想不想向我这个宝可方块大师\n学习学习呀？$"
+	.ifndef LilycoveCity_House3_EventScript_WereDoingMultiBattle
+LilycoveCity_House3_EventScript_WereDoingMultiBattle::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_OhAreYouSure:
-    .string "哦？是吗？\p不要总是试图\n独自面对一切，亲爱的！$"
+	.ifndef LilycoveCity_House3_EventScript_WereMixingRecords
+LilycoveCity_House3_EventScript_WereMixingRecords::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_ExplainPokeblocks:
-    .string "啊，太好了！你是聪明人！\n接下来可能有点长，但请仔细听好！\p准备好了吗？\p查看宝可方块的时候，\n你会发现它们都有一个细腻度。\p这个数值越小，\n说明品质越好，要牢牢记住！\p优质宝可方块的特点是\n细腻度低，而等级高。\p而且比起普通的宝可方块，宝可梦\n能吃下更多优质的宝可方块哦！\p还有一点很重要：\p如果想制作细腻的宝可方块，\n就得使用不同种类的树果。\p不要吝啬——树果的种类\n会影响到宝可方块细腻度。\p另外还有一点：\p混合树果的人越多，\n宝可方块就越细腻，\p因此你要多和其他人交流，\n一起来制作宝可方块。\p掌握这些诀窍，\n就能做出优质宝可方块啦。\p如果每个人都有喜爱的宝可梦，\n细腻的宝可方块和幸福的家庭，\l世界该多美好啊！\p加油哦，亲爱的！$"
+	.ifndef LilycoveCity_House3_MapScripts
+LilycoveCity_House3_MapScripts::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_HappyToHaveQuadruplets:
-    .string "妻子生下四胞胎的时候，\n我真的吓了一跳。\p但现在看着他们一起玩耍，\n我觉得很幸福。$"
+	.ifndef LilycoveCity_House3_OnTransition
+LilycoveCity_House3_OnTransition::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_GoingToWinMultiBattles:
-    .string "我们在进行多人对战，\n我肯定会赢的。$"
+	.ifndef LilycoveCity_House3_Text_ExplainPokeblocks
+LilycoveCity_House3_Text_ExplainPokeblocks::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_LikeMixingAtRecordCorner:
-    .string "我们喜欢在记录角\n进行混合了，\p不过到底混合的是什么呢？$"
+	.ifndef LilycoveCity_House3_Text_GoingToEnterContest
+LilycoveCity_House3_Text_GoingToEnterContest::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender:
-    .string "我们要用树果混合器\n制作出超级宝可方块！$"
+	.ifndef LilycoveCity_House3_Text_GoingToWinMultiBattles
+LilycoveCity_House3_Text_GoingToWinMultiBattles::
+	.byte 0
+	.endif
 
-LilycoveCity_House3_Text_GoingToEnterContest:
-    .string "我要让大家看看我的宝可梦有多强壮，\n所以我们打算一起参加华丽大赛。$"
+	.ifndef LilycoveCity_House3_Text_HappyToHaveQuadruplets
+LilycoveCity_House3_Text_HappyToHaveQuadruplets::
+	.byte 0
+	.endif
 
+	.ifndef LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks
+LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_House3_Text_LikeMixingAtRecordCorner
+LilycoveCity_House3_Text_LikeMixingAtRecordCorner::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender
+LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_House3_Text_OhAreYouSure
+LilycoveCity_House3_Text_OhAreYouSure::
+	.byte 0
+	.endif

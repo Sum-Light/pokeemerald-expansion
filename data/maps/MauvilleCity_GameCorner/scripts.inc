@@ -1,729 +1,1341 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Buy500Coins
+MauvilleCity_GameCorner_EventScript_Buy500Coins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Buy50Coins
+MauvilleCity_GameCorner_EventScript_Buy50Coins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyMudkipDoll
+MauvilleCity_GameCorner_EventScript_BuyMudkipDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam
+MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower
+MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyTMIceBeam
+MauvilleCity_GameCorner_EventScript_BuyTMIceBeam::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyTMPsychic
+MauvilleCity_GameCorner_EventScript_BuyTMPsychic::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt
+MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyTorchicDoll
+MauvilleCity_GameCorner_EventScript_BuyTorchicDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_BuyTreeckoDoll
+MauvilleCity_GameCorner_EventScript_BuyTreeckoDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_CancelBuyCoins
+MauvilleCity_GameCorner_EventScript_CancelBuyCoins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_CancelDollSelect
+MauvilleCity_GameCorner_EventScript_CancelDollSelect::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_CancelTMSelect
+MauvilleCity_GameCorner_EventScript_CancelTMSelect::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50
+MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault500
+MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault500::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ChooseDollPrize
+MauvilleCity_GameCorner_EventScript_ChooseDollPrize::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage
+MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ChooseTMPrize
+MauvilleCity_GameCorner_EventScript_ChooseTMPrize::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage
+MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_CoinsClerk
+MauvilleCity_GameCorner_EventScript_CoinsClerk::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ConfirmDollPrize
+MauvilleCity_GameCorner_EventScript_ConfirmDollPrize::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
+MauvilleCity_GameCorner_EventScript_ConfirmTMPrize::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Cook
+MauvilleCity_GameCorner_EventScript_Cook::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_DeclineStarterDoll
+MauvilleCity_GameCorner_EventScript_DeclineStarterDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Gentleman
+MauvilleCity_GameCorner_EventScript_Gentleman::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Girl
+MauvilleCity_GameCorner_EventScript_Girl::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_GiveMudkipDoll
+MauvilleCity_GameCorner_EventScript_GiveMudkipDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_GiveTorchicDoll
+MauvilleCity_GameCorner_EventScript_GiveTorchicDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_GiveTreeckoDoll
+MauvilleCity_GameCorner_EventScript_GiveTreeckoDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Man
+MauvilleCity_GameCorner_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Maniac
+MauvilleCity_GameCorner_EventScript_Maniac::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_MudkipDoll
+MauvilleCity_GameCorner_EventScript_MudkipDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NeedCoinCase
+MauvilleCity_GameCorner_EventScript_NeedCoinCase::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NoCoinCase
+MauvilleCity_GameCorner_EventScript_NoCoinCase::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NoRoomForCoins
+MauvilleCity_GameCorner_EventScript_NoRoomForCoins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NoRoomForDoll
+MauvilleCity_GameCorner_EventScript_NoRoomForDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
+MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NoRoomForTM
+MauvilleCity_GameCorner_EventScript_NoRoomForTM::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll
+MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
+MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NotEnoughMoney
+MauvilleCity_GameCorner_EventScript_NotEnoughMoney::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
+MauvilleCity_GameCorner_EventScript_NPCReturnToSlots::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_OldMan
+MauvilleCity_GameCorner_EventScript_OldMan::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_PokefanM
+MauvilleCity_GameCorner_EventScript_PokefanM::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_PokefanMNormal
+MauvilleCity_GameCorner_EventScript_PokefanMNormal::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_PrizeCornerDolls
+MauvilleCity_GameCorner_EventScript_PrizeCornerDolls::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_PrizeCornerTMs
+MauvilleCity_GameCorner_EventScript_PrizeCornerTMs::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
+MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
+MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
+MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine0
+MauvilleCity_GameCorner_EventScript_SlotMachine0::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine1
+MauvilleCity_GameCorner_EventScript_SlotMachine1::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine10
+MauvilleCity_GameCorner_EventScript_SlotMachine10::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine11
+MauvilleCity_GameCorner_EventScript_SlotMachine11::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine2
+MauvilleCity_GameCorner_EventScript_SlotMachine2::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine3
+MauvilleCity_GameCorner_EventScript_SlotMachine3::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine4
+MauvilleCity_GameCorner_EventScript_SlotMachine4::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine5
+MauvilleCity_GameCorner_EventScript_SlotMachine5::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine6
+MauvilleCity_GameCorner_EventScript_SlotMachine6::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine7
+MauvilleCity_GameCorner_EventScript_SlotMachine7::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine8
+MauvilleCity_GameCorner_EventScript_SlotMachine8::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_SlotMachine9
+MauvilleCity_GameCorner_EventScript_SlotMachine9::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TMDoubleTeam
+MauvilleCity_GameCorner_EventScript_TMDoubleTeam::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TMFlamethrower
+MauvilleCity_GameCorner_EventScript_TMFlamethrower::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TMIceBeam
+MauvilleCity_GameCorner_EventScript_TMIceBeam::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TMPsychic
+MauvilleCity_GameCorner_EventScript_TMPsychic::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TMThunderbolt
+MauvilleCity_GameCorner_EventScript_TMThunderbolt::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TorchicDoll
+MauvilleCity_GameCorner_EventScript_TorchicDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TreeckoDoll
+MauvilleCity_GameCorner_EventScript_TreeckoDoll::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_TryGive20Coins
+MauvilleCity_GameCorner_EventScript_TryGive20Coins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Woman
+MauvilleCity_GameCorner_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_EventScript_Woman2
+MauvilleCity_GameCorner_EventScript_Woman2::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_MapScripts
 MauvilleCity_GameCorner_MapScripts::
 	.byte 0
-
-	@ Game Corner prices
-	.set TM_DOUBLE_TEAM_COINS, 1500
-	.set TM_PSYCHIC_COINS, 3500
-	.set TM_FLAMETHROWER_COINS, 4000
-	.set TM_THUNDERBOLT_COINS, 4000
-	.set TM_ICE_BEAM_COINS, 4000
-	.set DOLL_COINS, 1000
-
-	.set COINS_PRICE_50,  1000
-	.set COINS_PRICE_500, 10000
-
-MauvilleCity_GameCorner_EventScript_CoinsClerk::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner, MSGBOX_DEFAULT
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NeedCoinCase
-	message MauvilleCity_GameCorner_Text_WereYouLookingForCoins
-	waitmessage
-	showmoneybox 0, 0
-	showcoinsbox 1, 6
-	goto MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50
-
-MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50::
-	multichoicedefault 15, 0, MULTI_GAME_CORNER_COINS, 0, FALSE
-	switch VAR_RESULT
-	case 0, MauvilleCity_GameCorner_EventScript_Buy50Coins
-	case 1, MauvilleCity_GameCorner_EventScript_Buy500Coins
-	goto MauvilleCity_GameCorner_EventScript_CancelBuyCoins
-	end
-
-@ Unused
-MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault500::
-	multichoicedefault 15, 0, MULTI_GAME_CORNER_COINS, 1, FALSE
-	switch VAR_RESULT
-	case 0, MauvilleCity_GameCorner_EventScript_Buy50Coins
-	case 1, MauvilleCity_GameCorner_EventScript_Buy500Coins
-	goto MauvilleCity_GameCorner_EventScript_CancelBuyCoins
-	end
-
-MauvilleCity_GameCorner_EventScript_Buy50Coins::
-	checkcoins VAR_TEMP_1
-	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1 - 50), MauvilleCity_GameCorner_EventScript_NoRoomForCoins
-	checkmoney COINS_PRICE_50
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NotEnoughMoney
-	addcoins 50
-	removemoney COINS_PRICE_50
-	updatemoneybox
-	updatecoinsbox 1, 6
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins, MSGBOX_DEFAULT
-	hidemoneybox
-	hidecoinsbox 0, 5
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_Buy500Coins::
-	checkcoins VAR_TEMP_1
-	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1 - 500), MauvilleCity_GameCorner_EventScript_NoRoomForCoins
-	checkmoney COINS_PRICE_500
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NotEnoughMoney
-	addcoins 500
-	removemoney COINS_PRICE_500
-	updatemoneybox
-	updatecoinsbox 1, 6
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins, MSGBOX_DEFAULT
-	hidemoneybox
-	hidecoinsbox 0, 5
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_NeedCoinCase::
-	msgbox MauvilleCity_GameCorner_Text_NeedCoinCaseForCoins, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_NotEnoughMoney::
-	msgbox MauvilleCity_GameCorner_Text_DontHaveEnoughMoney, MSGBOX_DEFAULT
-	hidemoneybox
-	hidecoinsbox 0, 5
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_CancelBuyCoins::
-	msgbox MauvilleCity_GameCorner_Text_DontNeedCoinsThen, MSGBOX_DEFAULT
-	hidemoneybox
-	hidecoinsbox 0, 5
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_NoRoomForCoins::
-	msgbox MauvilleCity_GameCorner_Text_CoinCaseIsFull, MSGBOX_DEFAULT
-	hidemoneybox
-	hidecoinsbox 0, 5
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_PrizeCornerDolls::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes, MSGBOX_DEFAULT
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_ChooseDollPrizeMessage::
-	message MauvilleCity_GameCorner_Text_WhichPrize
-	waitmessage
-	setvar VAR_TEMP_1, 0
-	showcoinsbox 1, 1
-	goto MauvilleCity_GameCorner_EventScript_ChooseDollPrize
-
-MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize::
-	message MauvilleCity_GameCorner_Text_WhichPrize
-	waitmessage
-	goto MauvilleCity_GameCorner_EventScript_ChooseDollPrize
-
-MauvilleCity_GameCorner_EventScript_ChooseDollPrize::
-	multichoice 12, 0, MULTI_GAME_CORNER_DOLLS, FALSE
-	switch VAR_RESULT
-	case 0, MauvilleCity_GameCorner_EventScript_TreeckoDoll
-	case 1, MauvilleCity_GameCorner_EventScript_TorchicDoll
-	case 2, MauvilleCity_GameCorner_EventScript_MudkipDoll
-	case 3, MauvilleCity_GameCorner_EventScript_CancelDollSelect
-	goto MauvilleCity_GameCorner_EventScript_CancelDollSelect
-	end
-
-MauvilleCity_GameCorner_EventScript_TreeckoDoll::
-	setvar VAR_TEMP_1, 1
-	bufferdecorationname STR_VAR_1, DECOR_TREECKO_DOLL
-	goto MauvilleCity_GameCorner_EventScript_ConfirmDollPrize
-
-MauvilleCity_GameCorner_EventScript_TorchicDoll::
-	setvar VAR_TEMP_1, 2
-	bufferdecorationname STR_VAR_1, DECOR_TORCHIC_DOLL
-	goto MauvilleCity_GameCorner_EventScript_ConfirmDollPrize
-
-MauvilleCity_GameCorner_EventScript_MudkipDoll::
-	setvar VAR_TEMP_1, 3
-	bufferdecorationname STR_VAR_1, DECOR_MUDKIP_DOLL
-	goto MauvilleCity_GameCorner_EventScript_ConfirmDollPrize
-
-MauvilleCity_GameCorner_EventScript_ConfirmDollPrize::
-	msgbox MauvilleCity_GameCorner_Text_SoYourChoiceIsX, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_GameCorner_EventScript_CancelDollSelect
-	switch VAR_TEMP_1
-	case 1, MauvilleCity_GameCorner_EventScript_BuyTreeckoDoll
-	case 2, MauvilleCity_GameCorner_EventScript_BuyTorchicDoll
-	case 3, MauvilleCity_GameCorner_EventScript_BuyMudkipDoll
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTreeckoDoll::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, DOLL_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll
-	bufferdecorationname STR_VAR_2, DECOR_TREECKO_DOLL
-	checkdecorspace DECOR_TREECKO_DOLL
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForDoll
-	removecoins DOLL_COINS
-	adddecoration DECOR_TREECKO_DOLL
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_SendToYourHomePC, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTorchicDoll::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, DOLL_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll
-	bufferdecorationname STR_VAR_2, DECOR_TORCHIC_DOLL
-	checkdecorspace DECOR_TORCHIC_DOLL
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForDoll
-	removecoins DOLL_COINS
-	adddecoration DECOR_TORCHIC_DOLL
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_SendToYourHomePC, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyMudkipDoll::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, DOLL_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll
-	bufferdecorationname STR_VAR_2, DECOR_MUDKIP_DOLL
-	checkdecorspace DECOR_MUDKIP_DOLL
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForDoll
-	removecoins DOLL_COINS
-	adddecoration DECOR_MUDKIP_DOLL
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_SendToYourHomePC, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForDoll::
-	msgbox MauvilleCity_GameCorner_Text_NotEnoughCoins, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_NoRoomForDoll::
-	call Common_EventScript_NoRoomForDecor
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseDollPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_CancelDollSelect::
-	msgbox MauvilleCity_GameCorner_Text_OhIsThatSo, MSGBOX_DEFAULT
-	hidecoinsbox 0, 0
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_PrizeCornerTMs::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes, MSGBOX_DEFAULT
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_ChooseTMPrizeMessage::
-	message MauvilleCity_GameCorner_Text_WhichPrize
-	waitmessage
-	setvar VAR_TEMP_1, 0
-	showcoinsbox 1, 1
-	goto MauvilleCity_GameCorner_EventScript_ChooseTMPrize
-
-MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize::
-	message MauvilleCity_GameCorner_Text_WhichPrize
-	waitmessage
-	goto MauvilleCity_GameCorner_EventScript_ChooseTMPrize
-
-MauvilleCity_GameCorner_EventScript_ChooseTMPrize::
-	multichoice 12, 0, MULTI_GAME_CORNER_TMS, FALSE
-	switch VAR_RESULT
-	case 0, MauvilleCity_GameCorner_EventScript_TMDoubleTeam
-	case 1, MauvilleCity_GameCorner_EventScript_TMPsychic
-	case 2, MauvilleCity_GameCorner_EventScript_TMFlamethrower
-	case 3, MauvilleCity_GameCorner_EventScript_TMThunderbolt
-	case 4, MauvilleCity_GameCorner_EventScript_TMIceBeam
-	case 5, MauvilleCity_GameCorner_EventScript_CancelTMSelect
-	goto MauvilleCity_GameCorner_EventScript_CancelTMSelect
-	end
-
-MauvilleCity_GameCorner_EventScript_TMDoubleTeam::
-	setvar VAR_TEMP_1, 1
-	bufferitemname STR_VAR_1, ITEM_TM_DOUBLE_TEAM
-	setvar VAR_0x8004, ITEM_TM_DOUBLE_TEAM
-	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
-
-MauvilleCity_GameCorner_EventScript_TMPsychic::
-	setvar VAR_TEMP_1, 2
-	bufferitemname STR_VAR_1, ITEM_TM_PSYCHIC
-	setvar VAR_0x8004, ITEM_TM_PSYCHIC
-	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
-
-MauvilleCity_GameCorner_EventScript_TMFlamethrower::
-	setvar VAR_TEMP_1, 3
-	bufferitemname STR_VAR_1, ITEM_TM_FLAMETHROWER
-	setvar VAR_0x8004, ITEM_TM_FLAMETHROWER
-	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
-
-MauvilleCity_GameCorner_EventScript_TMThunderbolt::
-	setvar VAR_TEMP_1, 4
-	bufferitemname STR_VAR_1, ITEM_TM_THUNDERBOLT
-	setvar VAR_0x8004, ITEM_TM_THUNDERBOLT
-	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
-
-MauvilleCity_GameCorner_EventScript_TMIceBeam::
-	setvar VAR_TEMP_1, 5
-	bufferitemname STR_VAR_1, ITEM_TM_ICE_BEAM
-	setvar VAR_0x8004, ITEM_TM_ICE_BEAM
-	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
-
-MauvilleCity_GameCorner_EventScript_ConfirmTMPrize::
-	special BufferTMHMMoveName
-	msgbox MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_GameCorner_EventScript_CancelTMSelect
-	switch VAR_TEMP_1
-	case 1, MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam
-	case 2, MauvilleCity_GameCorner_EventScript_BuyTMPsychic
-	case 3, MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower
-	case 4, MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt
-	case 5, MauvilleCity_GameCorner_EventScript_BuyTMIceBeam
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, TM_DOUBLE_TEAM_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
-	checkitemspace ITEM_TM_DOUBLE_TEAM
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForTM
-	removecoins TM_DOUBLE_TEAM_COINS
-	additem ITEM_TM_DOUBLE_TEAM
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTMPsychic::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, TM_PSYCHIC_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
-	checkitemspace ITEM_TM_PSYCHIC
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForTM
-	removecoins TM_PSYCHIC_COINS
-	additem ITEM_TM_PSYCHIC
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, TM_FLAMETHROWER_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
-	checkitemspace ITEM_TM_FLAMETHROWER
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForTM
-	removecoins TM_FLAMETHROWER_COINS
-	additem ITEM_TM_FLAMETHROWER
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTMThunderbolt::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, TM_THUNDERBOLT_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
-	checkitemspace ITEM_TM_THUNDERBOLT
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForTM
-	removecoins TM_THUNDERBOLT_COINS
-	additem ITEM_TM_THUNDERBOLT
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTMIceBeam::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, TM_ICE_BEAM_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
-	checkitemspace ITEM_TM_ICE_BEAM
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForTM
-	removecoins TM_ICE_BEAM_COINS
-	additem ITEM_TM_ICE_BEAM
-	updatecoinsbox 1, 1
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM::
-	msgbox MauvilleCity_GameCorner_Text_NotEnoughCoins, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_NoRoomForTM::
-	call Common_EventScript_BagIsFull
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
-	end
-
-MauvilleCity_GameCorner_EventScript_CancelTMSelect::
-	msgbox MauvilleCity_GameCorner_Text_OhIsThatSo, MSGBOX_DEFAULT
-	hidecoinsbox 0, 0
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_Woman2::
-	msgbox MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay, MSGBOX_NPC
-	end
-
-MauvilleCity_GameCorner_EventScript_Gentleman::
-	msgbox MauvilleCity_GameCorner_Text_RouletteOnlyLuck, MSGBOX_NPC
-	end
-
-MauvilleCity_GameCorner_EventScript_Girl::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_STARTER_DOLL, MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
-	msgbox MauvilleCity_GameCorner_Text_GotTwoOfSameDollWantOne, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_GameCorner_EventScript_DeclineStarterDoll
-	switch VAR_STARTER_MON
-	case 0, MauvilleCity_GameCorner_EventScript_GiveTreeckoDoll
-	case 1, MauvilleCity_GameCorner_EventScript_GiveTorchicDoll
-	case 2, MauvilleCity_GameCorner_EventScript_GiveMudkipDoll
-	end
-
-MauvilleCity_GameCorner_EventScript_GiveTreeckoDoll::
-	bufferdecorationname STR_VAR_2, DECOR_TREECKO_DOLL
-	checkdecorspace DECOR_TREECKO_DOLL
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo2, MSGBOX_DEFAULT
-	givedecoration DECOR_TREECKO_DOLL
-	setflag FLAG_RECEIVED_STARTER_DOLL
-	goto MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
-	end
-
-MauvilleCity_GameCorner_EventScript_GiveTorchicDoll::
-	bufferdecorationname STR_VAR_2, DECOR_TORCHIC_DOLL
-	checkdecorspace DECOR_TORCHIC_DOLL
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo2, MSGBOX_DEFAULT
-	givedecoration DECOR_TORCHIC_DOLL
-	setflag FLAG_RECEIVED_STARTER_DOLL
-	goto MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
-	end
-
-MauvilleCity_GameCorner_EventScript_GiveMudkipDoll::
-	bufferdecorationname STR_VAR_2, DECOR_MUDKIP_DOLL
-	checkdecorspace DECOR_MUDKIP_DOLL
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo2, MSGBOX_DEFAULT
-	givedecoration DECOR_MUDKIP_DOLL
-	setflag FLAG_RECEIVED_STARTER_DOLL
-	goto MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll
-	end
-
-MauvilleCity_GameCorner_EventScript_NoRoomForStarterDoll::
-	call Common_EventScript_NoRoomForDecor
-	msgbox MauvilleCity_GameCorner_Text_YouWantItButNotNow, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_DeclineStarterDoll::
-	msgbox MauvilleCity_GameCorner_Text_DontBeNegative, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_ReceivedStarterDoll::
-	msgbox MauvilleCity_GameCorner_Text_CantWinJackpot, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_PokefanM::
-	lock
-	faceplayer
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_GameCorner_EventScript_TryGive20Coins
-	msgbox MauvilleCity_GameCorner_Text_NeedCoinCaseGoNextDoor, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
-	end
-
-MauvilleCity_GameCorner_EventScript_TryGive20Coins::
-	goto_if_set FLAG_RECEIVED_20_COINS, MauvilleCity_GameCorner_EventScript_PokefanMNormal
-	checkcoins VAR_TEMP_1
-	goto_if_ge VAR_TEMP_1, 1, MauvilleCity_GameCorner_EventScript_PokefanMNormal @ Only give 20 coins if player has no coins
-	setflag FLAG_RECEIVED_20_COINS
-	addcoins 20
-	msgbox MauvilleCity_GameCorner_Text_LuckOnlyLastSoLongTakeCoins, MSGBOX_DEFAULT
-	playse SE_SHOP
-	goto MauvilleCity_GameCorner_EventScript_PokefanMNormal
-	end
-
-MauvilleCity_GameCorner_EventScript_PokefanMNormal::
-	msgbox MauvilleCity_GameCorner_Text_MauvilleSomethingForEveryone, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
-	end
-
-MauvilleCity_GameCorner_EventScript_OldMan::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
-	end
-
-MauvilleCity_GameCorner_EventScript_Cook::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
-	end
-
-MauvilleCity_GameCorner_EventScript_Man::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_UpTo3CoinsCanBeUsed, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
-	end
-
-MauvilleCity_GameCorner_EventScript_NPCReturnToSlots::
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
-MauvilleCity_GameCorner_EventScript_Maniac::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_DifficultToStopOn7, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
-	end
-
-MauvilleCity_GameCorner_EventScript_Woman::
-	lock
-	faceplayer
-	msgbox MauvilleCity_GameCorner_Text_HeresSomeSlotsInfo, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_NPCReturnToSlots
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine0::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 0
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine1::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 1
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine2::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 2
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine3::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 3
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine4::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 4
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine5::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 5
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine6::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 6
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine7::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 7
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine8::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 8
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine9::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 9
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine10::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 10
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_SlotMachine11::
-	lockall
-	checkitem ITEM_COIN_CASE
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
-	setvar VAR_0x8004, 11
-	specialvar VAR_RESULT, GetSlotMachineId
-	playslotmachine VAR_RESULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_EventScript_NoCoinCase::
-	msgbox MauvilleCity_GameCorner_Text_CantPlayWithNoCoinCase, MSGBOX_DEFAULT
-	releaseall
-	end
-
-MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner:
-    .string "这里是紫堇游戏城。$"
-
-MauvilleCity_GameCorner_Text_NeedCoinCaseForCoins:
-    .string "您想要些代币\n玩游戏吗？\p但您还没有装代币的\n代币盒。$"
-
-MauvilleCity_GameCorner_Text_WereYouLookingForCoins:
-    .string "您要买代币吗？\p¥1000可以买50枚。\n您要买一些吗？$"
-
-MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins:
-    .string "谢谢惠顾！\n这是您的代币！$"
-
-MauvilleCity_GameCorner_Text_DontHaveEnoughMoney:
-    .string "呃……您的现金\n似乎不够……$"
-
-MauvilleCity_GameCorner_Text_CoinCaseIsFull:
-    .string "嗯？\n您的代币盒满了。$"
-
-MauvilleCity_GameCorner_Text_DontNeedCoinsThen:
-    .string "哦……您现在不需要代币吗？\n那么，祝您旅途愉快！$"
-
-MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes:
-    .string "欢迎！\p您可以在这里\n把代币换成奖品。$"
-
-MauvilleCity_GameCorner_Text_WhichPrize:
-    .string "您想换什么奖品？$"
-
-MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX:
-    .string "您要换\n{STR_VAR_1}{STR_VAR_2}吗？$"
-
-MauvilleCity_GameCorner_Text_SendToYourHomePC:
-    .string "谢谢惠顾！您的物品\n已经送到您家的电脑中了。$"
-
-MauvilleCity_GameCorner_Text_NotEnoughCoins:
-    .string "您的代币不够。$"
-
-@ Unused
-MauvilleCity_GameCorner_Text_NoRoomForPlacingDecor:
-    .string "没有足够的地方\n放下{STR_VAR_1}。$"
-
-MauvilleCity_GameCorner_Text_OhIsThatSo:
-    .string "噢，是吗？\n多积攒一些代币\l再来吧。$"
-
-MauvilleCity_GameCorner_Text_SoYourChoiceIsX:
-    .string "您想换{STR_VAR_1}吗？$"
-
-MauvilleCity_GameCorner_Text_HereYouGo:
-    .string "请拿好！$"
-
-@ Unused
-MauvilleCity_GameCorner_Text_CantCarryAnyMore:
-    .string "噢，您不能再拿更多了。$"
-
-MauvilleCity_GameCorner_Text_GotTwoOfSameDollWantOne:
-    .string "我不小心弄错了，\n拿了两只一样的玩偶。\p你想要一个吗？$"
-
-MauvilleCity_GameCorner_Text_HereYouGo2:
-    .string "请拿好！$"
-
-MauvilleCity_GameCorner_Text_YouWantItButNotNow:
-    .string "嗯？\n你现在还不想要？$"
-
-MauvilleCity_GameCorner_Text_DontBeNegative:
-    .string "哎，别急着拒绝！\n你可以拿啊！$"
-
-MauvilleCity_GameCorner_Text_CantWinJackpot:
-    .string "有个奖品我很想要，\n但我总不能连胜。$"
-
-MauvilleCity_GameCorner_Text_NeedCoinCaseGoNextDoor:
-    .string "喂，孩子，你要想在这儿玩\n就得有个代币盒。\p我想隔壁的年轻女孩\n有一个，去找她吧！$"
-
-MauvilleCity_GameCorner_Text_LuckOnlyLastSoLongTakeCoins:
-    .string "我的运气大概到此为止了，\n已经得到太多东西了。\l给你一些代币吧！$"
-
-MauvilleCity_GameCorner_Text_MauvilleSomethingForEveryone:
-    .string "每个人都能在紫堇市\n找到快乐，\p对我来说，快乐就是游戏城。$"
-
-MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates:
-    .string "轮盘机那边有不同的\n赔率，\p决定选择哪张桌之前先\n看看你剩下多少代币吧。$"
-
-MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime:
-    .string "在这儿很快就消磨了大把的时间，\n我该回去工作了。$"
-
-MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay:
-    .string "在游戏城这儿玩\n要使用代币。$"
-
-MauvilleCity_GameCorner_Text_RouletteOnlyLuck:
-    .string "这种轮盘机……\n要求太高了，\p胜负全凭运气。$"
-
-MauvilleCity_GameCorner_Text_UpTo3CoinsCanBeUsed:
-    .string "玩老虎机最多\n可以用3枚代币。$"
-
-MauvilleCity_GameCorner_Text_DifficultToStopOn7:
-    .string "要让它正好停在“7”上\n实在太难了。\p如果转盘时正好停在“7”上，\n就能得到额外的代币奖励。$"
-
-MauvilleCity_GameCorner_Text_HeresSomeSlotsInfo:
-    .string "给你些关于\n老虎机的建议吧。\p储存的闪电次数越多，\n转盘的机会就越多\p1回最多可以有5次\n转盘的机会……\p有可能得到4次小奖\n和1次大奖，\p这样总共660枚代币，\n但那太难了。$"
-
-MauvilleCity_GameCorner_Text_CantPlayWithNoCoinCase:
-    .string "如果没有代币盒\n就没法在这儿玩。$"
-
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_CantCarryAnyMore
+MauvilleCity_GameCorner_Text_CantCarryAnyMore::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_CantPlayWithNoCoinCase
+MauvilleCity_GameCorner_Text_CantPlayWithNoCoinCase::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_CantWinJackpot
+MauvilleCity_GameCorner_Text_CantWinJackpot::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_CoinCaseIsFull
+MauvilleCity_GameCorner_Text_CoinCaseIsFull::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay
+MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_DifficultToStopOn7
+MauvilleCity_GameCorner_Text_DifficultToStopOn7::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_DontBeNegative
+MauvilleCity_GameCorner_Text_DontBeNegative::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_DontHaveEnoughMoney
+MauvilleCity_GameCorner_Text_DontHaveEnoughMoney::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_DontNeedCoinsThen
+MauvilleCity_GameCorner_Text_DontNeedCoinsThen::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime
+MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes
+MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_GotTwoOfSameDollWantOne
+MauvilleCity_GameCorner_Text_GotTwoOfSameDollWantOne::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_HeresSomeSlotsInfo
+MauvilleCity_GameCorner_Text_HeresSomeSlotsInfo::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_HereYouGo
+MauvilleCity_GameCorner_Text_HereYouGo::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_HereYouGo2
+MauvilleCity_GameCorner_Text_HereYouGo2::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_LuckOnlyLastSoLongTakeCoins
+MauvilleCity_GameCorner_Text_LuckOnlyLastSoLongTakeCoins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_MauvilleSomethingForEveryone
+MauvilleCity_GameCorner_Text_MauvilleSomethingForEveryone::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_NeedCoinCaseForCoins
+MauvilleCity_GameCorner_Text_NeedCoinCaseForCoins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_NeedCoinCaseGoNextDoor
+MauvilleCity_GameCorner_Text_NeedCoinCaseGoNextDoor::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_NoRoomForPlacingDecor
+MauvilleCity_GameCorner_Text_NoRoomForPlacingDecor::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_NotEnoughCoins
+MauvilleCity_GameCorner_Text_NotEnoughCoins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_OhIsThatSo
+MauvilleCity_GameCorner_Text_OhIsThatSo::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_RouletteOnlyLuck
+MauvilleCity_GameCorner_Text_RouletteOnlyLuck::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates
+MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_SendToYourHomePC
+MauvilleCity_GameCorner_Text_SendToYourHomePC::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX
+MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_SoYourChoiceIsX
+MauvilleCity_GameCorner_Text_SoYourChoiceIsX::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins
+MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner
+MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_UpTo3CoinsCanBeUsed
+MauvilleCity_GameCorner_Text_UpTo3CoinsCanBeUsed::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_WereYouLookingForCoins
+MauvilleCity_GameCorner_Text_WereYouLookingForCoins::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_WhichPrize
+MauvilleCity_GameCorner_Text_WhichPrize::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_GameCorner_Text_YouWantItButNotNow
+MauvilleCity_GameCorner_Text_YouWantItButNotNow::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Beauty1_EventScript
+VeilstoneCity_GameCorner_Beauty1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Beauty1_EventScript_Text_0
+VeilstoneCity_GameCorner_Beauty1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Beauty2_EventScript
+VeilstoneCity_GameCorner_Beauty2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Beauty2_Text_HeresSomeSlotsInfo
+VeilstoneCity_GameCorner_Beauty2_Text_HeresSomeSlotsInfo::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript
+VeilstoneCity_GameCorner_CoinsClerk_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_10
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_13
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_16
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_16::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_18
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_19
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_2
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_22
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_22::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_25
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_25::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_5
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_6
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_7
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_8
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_9
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_0
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_1
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_2
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_3
+VeilstoneCity_GameCorner_CoinsClerk_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_Text_CoinCaseIsFull
+VeilstoneCity_GameCorner_CoinsClerk_Text_CoinCaseIsFull::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_Text_DontHaveEnoughMoney
+VeilstoneCity_GameCorner_CoinsClerk_Text_DontHaveEnoughMoney::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_CoinsClerk_Text_ThankYouHereAreYourCoins
+VeilstoneCity_GameCorner_CoinsClerk_Text_ThankYouHereAreYourCoins::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_EventScript_NPCReturnToSlots
+VeilstoneCity_GameCorner_EventScript_NPCReturnToSlots::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_EventScript_ReceivedCoinFanfare
+VeilstoneCity_GameCorner_EventScript_ReceivedCoinFanfare::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_EventScript_ReceivedCoinFanfare_Text_0
+VeilstoneCity_GameCorner_EventScript_ReceivedCoinFanfare_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_EventScript_ReceivedCoinFanfare_Text_1
+VeilstoneCity_GameCorner_EventScript_ReceivedCoinFanfare_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_FatMan_EventScript
+VeilstoneCity_GameCorner_FatMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_FatMan_EventScript_1
+VeilstoneCity_GameCorner_FatMan_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_FatMan_EventScript_5
+VeilstoneCity_GameCorner_FatMan_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_FatMan_EventScript_8
+VeilstoneCity_GameCorner_FatMan_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_FatMan_Text_IfYouHadCoinCase
+VeilstoneCity_GameCorner_FatMan_Text_IfYouHadCoinCase::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_FatMan_Text_LetMeImpartAdvice
+VeilstoneCity_GameCorner_FatMan_Text_LetMeImpartAdvice::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_FatMan_Text_ShareSomeJoyWithYou
+VeilstoneCity_GameCorner_FatMan_Text_ShareSomeJoyWithYou::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Guitarist_EventScript
+VeilstoneCity_GameCorner_Guitarist_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Guitarist_Text
+VeilstoneCity_GameCorner_Guitarist_Text::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Looker_EventScript
+VeilstoneCity_GameCorner_Looker_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Looker_Text
+VeilstoneCity_GameCorner_Looker_Text::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_MayleneDad_EventScript
+VeilstoneCity_GameCorner_MayleneDad_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_MayleneDad_EventScript_Text_0
+VeilstoneCity_GameCorner_MayleneDad_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_MiddleMan_Text_IfYouWantPlayHere
+VeilstoneCity_GameCorner_MiddleMan_Text_IfYouWantPlayHere::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_MiddleMan_Text_LetMeImpartAdvice
+VeilstoneCity_GameCorner_MiddleMan_Text_LetMeImpartAdvice::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_NoCoinCase_EventScript
+VeilstoneCity_GameCorner_NoCoinCase_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_NoCoinCase_EventScript_Text_0
+VeilstoneCity_GameCorner_NoCoinCase_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_OldMan_EventScript
+VeilstoneCity_GameCorner_OldMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_OldMan_EventScript_Text_0
+VeilstoneCity_GameCorner_OldMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_PI_EventScript
+VeilstoneCity_GameCorner_PI_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_PI_EventScript_1
+VeilstoneCity_GameCorner_PI_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_PI_EventScript_5
+VeilstoneCity_GameCorner_PI_EventScript_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_PI_EventScript_8
+VeilstoneCity_GameCorner_PI_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_PI_EventScript_Text_0
+VeilstoneCity_GameCorner_PI_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Sign_EventScript
+VeilstoneCity_GameCorner_Sign_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Sign_EventScript_Text_0
+VeilstoneCity_GameCorner_Sign_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine0_EventScript
+VeilstoneCity_GameCorner_SlotMachine0_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine0_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine0_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine0_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine0_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine1_EventScript
+VeilstoneCity_GameCorner_SlotMachine1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine1_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine1_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine1_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine1_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine10_EventScript
+VeilstoneCity_GameCorner_SlotMachine10_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine10_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine10_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine10_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine10_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine11_EventScript
+VeilstoneCity_GameCorner_SlotMachine11_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine11_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine11_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine11_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine11_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine2_EventScript
+VeilstoneCity_GameCorner_SlotMachine2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine2_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine2_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine2_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine2_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine3_EventScript
+VeilstoneCity_GameCorner_SlotMachine3_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine3_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine3_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine3_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine3_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine4_EventScript
+VeilstoneCity_GameCorner_SlotMachine4_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine4_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine4_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine4_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine4_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine5_EventScript
+VeilstoneCity_GameCorner_SlotMachine5_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine5_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine5_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine5_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine5_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine6_EventScript
+VeilstoneCity_GameCorner_SlotMachine6_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine6_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine6_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine6_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine6_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine7_EventScript
+VeilstoneCity_GameCorner_SlotMachine7_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine7_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine7_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine7_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine7_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine8_EventScript
+VeilstoneCity_GameCorner_SlotMachine8_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine8_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine8_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine8_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine8_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine9_EventScript
+VeilstoneCity_GameCorner_SlotMachine9_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine9_EventScript_1
+VeilstoneCity_GameCorner_SlotMachine9_EventScript_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_SlotMachine9_EventScript_2
+VeilstoneCity_GameCorner_SlotMachine9_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Worker_EventScript
+VeilstoneCity_GameCorner_Worker_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_GameCorner_Worker_EventScript_Text_0
+VeilstoneCity_GameCorner_Worker_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_Clerk_EventScript_CancelSelect
+VeilstoneCity_PrizeExchange_Clerk_EventScript_CancelSelect::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_Clerk_EventScript_CancelSelect_Text_0
+VeilstoneCity_PrizeExchange_Clerk_EventScript_CancelSelect_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_Clerk_Text_HereYouGo
+VeilstoneCity_PrizeExchange_Clerk_Text_HereYouGo::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_Clerk_Text_NotEnoughCoins
+VeilstoneCity_PrizeExchange_Clerk_Text_NotEnoughCoins::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_10
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_11
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_12
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_13
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_15
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_17
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_17::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_18
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_19
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_2
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_20
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_20::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_21
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_21::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_23
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_23::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_26
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_26::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_29
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_29::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_32
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_32::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_35
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_35::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_38
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_38::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_4
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_41
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_41::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_44
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_44::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_47
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_47::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_50
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_50::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_6
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_7
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_8
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_9
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_ItemClerk_EventScript_Text_0
+VeilstoneCity_PrizeExchange_ItemClerk_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript
+VeilstoneCity_PrizeExchange_TMClerk_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_10
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_10::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_11
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_12
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_12::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_13
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_13::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_15
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_15::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_17
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_17::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_18
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_18::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_19
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_19::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_2
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_20
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_20::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_21
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_21::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_23
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_23::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_26
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_26::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_29
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_29::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_32
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_32::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_35
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_35::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_38
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_38::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_4
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_41
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_41::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_44
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_44::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_47
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_47::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_50
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_50::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_53
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_53::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_56
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_56::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_59
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_59::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_6
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_62
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_62::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_65
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_65::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_7
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_8
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_9
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_9::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_Text_0
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_Text_1
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_WhichPrize
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_WhichPrize::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_EventScript_WhichPrize_Text_0
+VeilstoneCity_PrizeExchange_TMClerk_EventScript_WhichPrize_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_PrizeExchange_TMClerk_Text_PlayerHasTM
+VeilstoneCity_PrizeExchange_TMClerk_Text_PlayerHasTM::
+	.byte 0
+	.endif

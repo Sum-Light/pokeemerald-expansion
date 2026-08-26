@@ -43,6 +43,13 @@ static void TilesetAnim_MauvilleGym(u16);
 static void TilesetAnim_BikeShop(u16);
 static void TilesetAnim_BattlePyramid(u16);
 static void TilesetAnim_BattleDome(u16);
+// 新增部分
+static void TilesetAnim_Petalburg(u16);
+static void TilesetAnim_Mauville_t1_partB(u16);
+static void TilesetAnim_Fortree(u16);
+static void TilesetAnim_Windworks_Outside(u16);
+static void TilesetAnim_Windworks_Inside(u16);
+
 static void QueueAnimTiles_General_Flower(u16);
 static void QueueAnimTiles_General_Water(u16);
 static void QueueAnimTiles_General_SandWaterEdge(u16);
@@ -73,17 +80,31 @@ static void QueueAnimTiles_MauvilleGym_ElectricGates(u16);
 static void QueueAnimTiles_SootopolisGym_Waterfalls(u16);
 static void QueueAnimTiles_EliteFour_GroundLights(u16);
 static void QueueAnimTiles_EliteFour_WallLights(u16);
+// 新增部分
+static void QueueAnimTiles_General_Pond(u16);
+static void QueueAnimTiles_Slateport_SandWaterEdge(u16);
+static void QueueAnimTiles_Slateport_BigStoneWaterEdge(u16);
+static void QueueAnimTiles_Mauville_Fountain(u16);
+static void QueueAnimTiles_Mauville_TVStation(u16);
+static void QueueAnimTiles_Fortree_RedFlower(u16);
+static void QueueAnimTiles_Fortree_YelloFlower(u16);
+static void QueueAnimTiles_Fortree_BlueFlower(u16);
+static void QueueAnimTiles_Fortree_PurpleFlower(u16);
+static void QueueAnimTiles_Windworks_Outside_Windmill(u16);
+static void QueueAnimTiles_Windworks_Inside_Instrument1(u16);
+
 
 const u16 gTilesetAnims_General_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/1.png", ".4bpp");
 const u16 gTilesetAnims_General_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/0.png", ".4bpp");
 const u16 gTilesetAnims_General_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/2.png", ".4bpp");
+const u16 gTilesetAnims_General_Flower_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/3.png", ".4bpp");
 const u16 tileset_anims_space_0[16] = {};
 
 const u16 *const gTilesetAnims_General_Flower[] = {
     gTilesetAnims_General_Flower_Frame0,
     gTilesetAnims_General_Flower_Frame1,
-    gTilesetAnims_General_Flower_Frame0,
-    gTilesetAnims_General_Flower_Frame2
+    gTilesetAnims_General_Flower_Frame2,
+    gTilesetAnims_General_Flower_Frame3
 };
 
 const u16 gTilesetAnims_General_Water_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/water/0.png", ".4bpp");
@@ -544,6 +565,218 @@ static const u16 *const sTilesetAnims_BattleDomeFloorLightPals[] = {
     gTilesetAnims_BattleDomePals0_3,
 };
 
+// 池塘的水面
+const u16 gTilesetAnims_General_Pond_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/0.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/1.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame2[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/2.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame3[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/3.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame4[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/4.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame5[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/5.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame6[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/6.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame7[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/7.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame8[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/8.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame9[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/9.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame10[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/10.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame11[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/11.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame12[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/12.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame13[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/13.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame14[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/14.png", ".4bpp");
+const u16 gTilesetAnims_General_Pond_Frame15[] = INCGFX_U16("data/tilesets/primary/general/anim/pond/15.png", ".4bpp");
+
+const u16 *const gTilesetAnims_General_Pond[] = {
+    gTilesetAnims_General_Pond_Frame0,
+    gTilesetAnims_General_Pond_Frame1,
+    gTilesetAnims_General_Pond_Frame2,
+    gTilesetAnims_General_Pond_Frame3,
+    gTilesetAnims_General_Pond_Frame4,
+    gTilesetAnims_General_Pond_Frame5,
+    gTilesetAnims_General_Pond_Frame6,
+    gTilesetAnims_General_Pond_Frame7,
+    gTilesetAnims_General_Pond_Frame8,
+    gTilesetAnims_General_Pond_Frame9,
+    gTilesetAnims_General_Pond_Frame10,
+    gTilesetAnims_General_Pond_Frame11,
+    gTilesetAnims_General_Pond_Frame12,
+    gTilesetAnims_General_Pond_Frame13,
+    gTilesetAnims_General_Pond_Frame14,
+    gTilesetAnims_General_Pond_Frame15
+};
+
+// 沙滩
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame0[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/0.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame1[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/1.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame2[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/2.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame3[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/3.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame4[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/4.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame5[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/5.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame6[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/6.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_SandWaterEdge_Frame7[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/sand_water_edge/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Slateport_SandWaterEdge[] = {
+    gTilesetAnims_Slateport_SandWaterEdge_Frame0,
+    gTilesetAnims_Slateport_SandWaterEdge_Frame1,
+    gTilesetAnims_Slateport_SandWaterEdge_Frame2,
+    gTilesetAnims_Slateport_SandWaterEdge_Frame3,
+    gTilesetAnims_Slateport_SandWaterEdge_Frame4,
+    gTilesetAnims_Slateport_SandWaterEdge_Frame5,
+    gTilesetAnims_Slateport_SandWaterEdge_Frame6,
+    gTilesetAnims_Slateport_SandWaterEdge_Frame7
+};
+
+// 海面大石头
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame0[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/0.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame1[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/1.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame2[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/2.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame3[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/3.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame4[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/4.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame5[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/5.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame6[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/6.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame7[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/7.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame8[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/8.png", ".4bpp");
+const u16 gTilesetAnims_Slateport_BigStoneWaterEdge_Frame9[] = INCGFX_U16("data/tilesets/secondary/slateport/anim/big_stone_water_edge/9.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Slateport_BigStoneWaterEdge[] = {
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame0,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame1,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame2,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame3,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame4,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame5,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame6,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame7,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame8,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame9,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame0,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame1,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame2,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame3,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame2,
+    gTilesetAnims_Slateport_BigStoneWaterEdge_Frame1
+};
+
+// 祝庆市喷泉
+const u16 gTilesetAnims_Mauville_Fountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/fountain/0.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Fountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/fountain/1.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Fountain_Frame2[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/fountain/2.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_Fountain_Frame3[] = INCGFX_U16("data/tilesets/secondary/mauville/anim/fountain/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Mauville_Fountain[] = {
+    gTilesetAnims_Mauville_Fountain_Frame0,
+    gTilesetAnims_Mauville_Fountain_Frame1,
+    gTilesetAnims_Mauville_Fountain_Frame2,
+    gTilesetAnims_Mauville_Fountain_Frame3
+};
+
+// 祝庆电视台大屏幕
+const u16 gTilesetAnims_Mauville_TVStation_Frame0[] = INCGFX_U16("data/tilesets/secondary/petalburg_north/anim/tv_station/0.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_TVStation_Frame1[] = INCGFX_U16("data/tilesets/secondary/petalburg_north/anim/tv_station/1.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_TVStation_Frame2[] = INCGFX_U16("data/tilesets/secondary/petalburg_north/anim/tv_station/2.png", ".4bpp");
+const u16 gTilesetAnims_Mauville_TVStation_Frame3[] = INCGFX_U16("data/tilesets/secondary/petalburg_north/anim/tv_station/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Mauville_TVStation[] = {
+    gTilesetAnims_Mauville_TVStation_Frame0,
+    gTilesetAnims_Mauville_TVStation_Frame0,
+    gTilesetAnims_Mauville_TVStation_Frame0,
+    gTilesetAnims_Mauville_TVStation_Frame1,
+    gTilesetAnims_Mauville_TVStation_Frame1,
+    gTilesetAnims_Mauville_TVStation_Frame1,
+    gTilesetAnims_Mauville_TVStation_Frame2,
+    gTilesetAnims_Mauville_TVStation_Frame2,
+    gTilesetAnims_Mauville_TVStation_Frame2,
+    gTilesetAnims_Mauville_TVStation_Frame0,
+    gTilesetAnims_Mauville_TVStation_Frame1,
+    gTilesetAnims_Mauville_TVStation_Frame2,
+    gTilesetAnims_Mauville_TVStation_Frame3,
+    gTilesetAnims_Mauville_TVStation_Frame3,
+    gTilesetAnims_Mauville_TVStation_Frame3,
+    gTilesetAnims_Mauville_TVStation_Frame3
+};
+
+// 花苑镇的红花
+const u16 gTilesetAnims_Fortree_RedFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/red_flower/0.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_RedFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/red_flower/1.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_RedFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/red_flower/2.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_RedFlower_Frame3[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/red_flower/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Fortree_RedFlower[] = {
+    gTilesetAnims_Fortree_RedFlower_Frame0,
+    gTilesetAnims_Fortree_RedFlower_Frame1,
+    gTilesetAnims_Fortree_RedFlower_Frame2,
+    gTilesetAnims_Fortree_RedFlower_Frame3
+};
+
+// 花苑镇的黄花
+const u16 gTilesetAnims_Fortree_YellowFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/yellow_flower/0.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_YellowFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/yellow_flower/1.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_YellowFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/yellow_flower/2.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_YellowFlower_Frame3[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/yellow_flower/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Fortree_YellowFlower[] = {
+    gTilesetAnims_Fortree_YellowFlower_Frame0,
+    gTilesetAnims_Fortree_YellowFlower_Frame1,
+    gTilesetAnims_Fortree_YellowFlower_Frame2,
+    gTilesetAnims_Fortree_YellowFlower_Frame3
+};
+
+// 花苑镇的蓝花
+const u16 gTilesetAnims_Fortree_BlueFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/blue_flower/0.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_BlueFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/blue_flower/1.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_BlueFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/blue_flower/2.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_BlueFlower_Frame3[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/blue_flower/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Fortree_BlueFlower[] = {
+    gTilesetAnims_Fortree_BlueFlower_Frame0,
+    gTilesetAnims_Fortree_BlueFlower_Frame1,
+    gTilesetAnims_Fortree_BlueFlower_Frame2,
+    gTilesetAnims_Fortree_BlueFlower_Frame3
+};
+
+// 花苑镇的紫花
+const u16 gTilesetAnims_Fortree_PurpleFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/purple_flower/0.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_PurpleFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/purple_flower/1.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_PurpleFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/purple_flower/2.png", ".4bpp");
+const u16 gTilesetAnims_Fortree_PurpleFlower_Frame3[] = INCGFX_U16("data/tilesets/secondary/fortree/anim/purple_flower/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Fortree_PurpleFlower[] = {
+    gTilesetAnims_Fortree_PurpleFlower_Frame0,
+    gTilesetAnims_Fortree_PurpleFlower_Frame1,
+    gTilesetAnims_Fortree_PurpleFlower_Frame2,
+    gTilesetAnims_Fortree_PurpleFlower_Frame3
+};
+
+// 山谷发电厂外部的风车
+const u16 gTilesetAnims_Windworks_Outside_Windmill_Frame0[] = INCGFX_U16("data/tilesets/secondary/windworks_outside/anim/windmill/0.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Outside_Windmill_Frame1[] = INCGFX_U16("data/tilesets/secondary/windworks_outside/anim/windmill/1.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Outside_Windmill_Frame2[] = INCGFX_U16("data/tilesets/secondary/windworks_outside/anim/windmill/2.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Windworks_Outside_Windmill[] = {
+    gTilesetAnims_Windworks_Outside_Windmill_Frame0,
+    gTilesetAnims_Windworks_Outside_Windmill_Frame1,
+    gTilesetAnims_Windworks_Outside_Windmill_Frame2
+};
+
+// 山谷发电厂内部的仪器
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame0[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/0.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame1[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/1.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame2[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/2.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame3[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/3.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame4[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/4.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame5[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/5.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame6[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/6.png", ".4bpp");
+const u16 gTilesetAnims_Windworks_Inside_Instrument1_Frame7[] = INCGFX_U16("data/tilesets/secondary/island_harbor/anim/instrument1/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_Windworks_Inside_Instrument1[] = {
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame0,
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame1,
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame2,
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame3,
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame4,
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame5,
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame6,
+    gTilesetAnims_Windworks_Inside_Instrument1_Frame7
+};
+
+
 static void ResetTilesetAnimBuffer(void)
 {
     sTilesetDMA3TransferBufferSize = 0;
@@ -631,16 +864,21 @@ void InitTilesetAnim_Building(void)
 
 static void TilesetAnim_General(u16 timer)
 {
-    if (timer % 16 == 0)
-        QueueAnimTiles_General_Flower(timer / 16);
-    if (timer % 16 == 1)
-        QueueAnimTiles_General_Water(timer / 16);
+    // if (timer % 16 == 0)
+    //     QueueAnimTiles_General_Flower(timer / 16);
+    // if (timer % 16 == 1)
+    // {
+    //     QueueAnimTiles_General_Water(timer / 16);
+    //     QueueAnimTiles_General_Pond(timer / 16);
+    // }
+    /*
     if (timer % 16 == 2)
         QueueAnimTiles_General_SandWaterEdge(timer / 16);
     if (timer % 16 == 3)
         QueueAnimTiles_General_Waterfall(timer / 16);
     if (timer % 16 == 4)
         QueueAnimTiles_General_LandWaterEdge(timer / 16);
+    */
 }
 
 static void TilesetAnim_Building(u16 timer)
@@ -658,7 +896,7 @@ static void QueueAnimTiles_General_Flower(u16 timer)
 static void QueueAnimTiles_General_Water(u16 timer)
 {
     u8 i = timer % ARRAY_COUNT(gTilesetAnims_General_Water);
-    AppendTilesetAnimToBuffer(gTilesetAnims_General_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(432)), 30 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(gTilesetAnims_General_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(432)), 4 * TILE_SIZE_4BPP);
 }
 
 static void QueueAnimTiles_General_SandWaterEdge(u16 timer)
@@ -673,11 +911,18 @@ static void QueueAnimTiles_General_Waterfall(u16 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_General_Waterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(496)), 6 * TILE_SIZE_4BPP);
 }
 
+// 池塘的水面
+static void QueueAnimTiles_General_Pond(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_General_Pond);
+    AppendTilesetAnimToBuffer(gTilesetAnims_General_Pond[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(436)), 4 * TILE_SIZE_4BPP);
+}
+
 void InitTilesetAnim_Petalburg(void)
 {
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
-    sSecondaryTilesetAnimCallback = NULL;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Petalburg;
 }
 
 void InitTilesetAnim_Rustboro(void)
@@ -703,8 +948,8 @@ void InitTilesetAnim_Slateport(void)
 
 void InitTilesetAnim_Mauville(void)
 {
-    sSecondaryTilesetAnimCounter = sPrimaryTilesetAnimCounter;
-    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
     sSecondaryTilesetAnimCallback = TilesetAnim_Mauville;
 }
 
@@ -726,7 +971,7 @@ void InitTilesetAnim_Fortree(void)
 {
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
-    sSecondaryTilesetAnimCallback = NULL;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Fortree;
 }
 
 void InitTilesetAnim_Lilycove(void)
@@ -834,27 +1079,33 @@ void InitTilesetAnim_BattleDome(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_BattleDome;
 }
 
+// 祝庆市
+void InitTilesetAnim_Mauville_t1_partB(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Mauville_t1_partB;
+}
+
+// 山谷发电厂外部
+void InitTilesetAnim_Windworks_Outside(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Windworks_Outside;
+}
+
+// 山谷发电厂内部
+void InitTilesetAnim_Windworks_Inside(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Windworks_Inside;
+}
+
 static void TilesetAnim_Rustboro(u16 timer)
 {
-    if (timer % 8 == 0)
-    {
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 0);
-        QueueAnimTiles_Rustboro_Fountain(timer / 8);
-    }
-    if (timer % 8 == 1)
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 1);
-    if (timer % 8 == 2)
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 2);
-    if (timer % 8 == 3)
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 3);
-    if (timer % 8 == 4)
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 4);
-    if (timer % 8 == 5)
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 5);
-    if (timer % 8 == 6)
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 6);
-    if (timer % 8 == 7)
-        QueueAnimTiles_Rustboro_WindyWater(timer / 8, 7);
+    return;
 }
 
 static void TilesetAnim_Dewford(u16 timer)
@@ -863,14 +1114,19 @@ static void TilesetAnim_Dewford(u16 timer)
         QueueAnimTiles_Dewford_Flag(timer / 8);
 }
 
+// 真砂镇
 static void TilesetAnim_Slateport(u16 timer)
 {
     if (timer % 16 == 0)
-        QueueAnimTiles_Slateport_Balloons(timer / 16);
+        QueueAnimTiles_Slateport_SandWaterEdge(timer / 16);
+    if (timer % 16 == 1)
+        QueueAnimTiles_Slateport_BigStoneWaterEdge(timer / 16);
 }
 
+// 祝庆市
 static void TilesetAnim_Mauville(u16 timer)
 {
+    /*
     if (timer % 8 == 0)
         QueueAnimTiles_Mauville_Flowers(timer / 8, 0);
     if (timer % 8 == 1)
@@ -887,6 +1143,9 @@ static void TilesetAnim_Mauville(u16 timer)
         QueueAnimTiles_Mauville_Flowers(timer / 8, 6);
     if (timer % 8 == 7)
         QueueAnimTiles_Mauville_Flowers(timer / 8, 7);
+    */
+    if (timer % 16 == 0)
+        QueueAnimTiles_Mauville_Fountain(timer / 16);
 }
 
 static void TilesetAnim_Lavaridge(u16 timer)
@@ -953,6 +1212,67 @@ static void TilesetAnim_BattleFrontierOutsideEast(u16 timer)
 {
     if (timer % 8 == 0)
         QueueAnimTiles_BattleFrontierOutsideEast_Flag(timer / 8);
+}
+
+// <script type="module" src="/src/main.js"></script>
+
+// 真砂镇
+static void TilesetAnim_Petalburg(u16 timer)
+{
+    /*
+    if (timer % 16 == 0)
+        QueueAnimTiles_Slateport_SandWaterEdge(timer / 16);
+    if (timer % 16 == 1)
+        QueueAnimTiles_Slateport_BigStoneWaterEdge(timer / 16);
+    */
+}
+
+// 祝庆市
+static void TilesetAnim_Mauville_t1_partB(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_Mauville_Fountain(timer / 16);
+    if (timer % 16 == 1)
+        QueueAnimTiles_Mauville_TVStation(timer / 16);
+}
+
+// 花苑镇
+static void TilesetAnim_Fortree(u16 timer)
+{
+    /*
+    if (timer % 16 == 0)
+        QueueAnimTiles_Fortree_RedFlower(timer / 16);
+    if (timer % 16 == 1)
+        QueueAnimTiles_Fortree_YelloFlower(timer / 16);
+    if (timer % 16 == 2)
+        QueueAnimTiles_Fortree_BlueFlower(timer / 16);
+    if (timer % 16 == 3)
+        QueueAnimTiles_Fortree_PurpleFlower(timer / 16);
+    */
+}
+
+// 山谷发电厂外部
+static void TilesetAnim_Windworks_Outside(u16 timer)
+{
+    /*
+    if (timer % 16 == 0)
+        QueueAnimTiles_Fortree_RedFlower(timer / 16);
+    if (timer % 16 == 1)
+        QueueAnimTiles_Fortree_YelloFlower(timer / 16);
+    if (timer % 16 == 2)
+        QueueAnimTiles_Fortree_BlueFlower(timer / 16);
+    if (timer % 16 == 3)
+        QueueAnimTiles_Fortree_PurpleFlower(timer / 16);
+    if (timer % 16 == 4)
+        QueueAnimTiles_Windworks_Outside_Windmill(timer / 16);
+    */
+}
+
+// 山谷发电厂内部
+static void TilesetAnim_Windworks_Inside(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_Windworks_Inside_Instrument1(timer / 16);
 }
 
 static void QueueAnimTiles_General_LandWaterEdge(u16 timer)
@@ -1167,8 +1487,8 @@ static void QueueAnimTiles_BattlePyramid_StatueShadow(u16 timer)
 
 static void BlendAnimPalette_BattleDome_FloorLights(u16 timer)
 {
-    CpuCopy16(sTilesetAnims_BattleDomeFloorLightPals[timer % ARRAY_COUNT(sTilesetAnims_BattleDomeFloorLightPals)], &gPlttBufferUnfaded[BG_PLTT_ID(8)], PLTT_SIZE_4BPP);
-    BlendPalette(BG_PLTT_ID(8), 16, gPaletteFade.y, gPaletteFade.blendColor & 0x7FFF);
+    CpuCopy16(sTilesetAnims_BattleDomeFloorLightPals[timer % ARRAY_COUNT(sTilesetAnims_BattleDomeFloorLightPals)], &gPlttBufferUnfaded[0x80], 32);
+    BlendPalette(0x80, 16, gPaletteFade.y, gPaletteFade.blendColor & 0x7FFF);
     if ((u8)FindTaskIdByFunc(Task_BattleTransition_Intro) != TASK_NONE)
     {
         sSecondaryTilesetAnimCallback = TilesetAnim_BattleDome2;
@@ -1178,257 +1498,81 @@ static void BlendAnimPalette_BattleDome_FloorLights(u16 timer)
 
 static void BlendAnimPalette_BattleDome_FloorLightsNoBlend(u16 timer)
 {
-    CpuCopy16(sTilesetAnims_BattleDomeFloorLightPals[timer % ARRAY_COUNT(sTilesetAnims_BattleDomeFloorLightPals)], &gPlttBufferUnfaded[BG_PLTT_ID(8)], PLTT_SIZE_4BPP);
+    CpuCopy16(sTilesetAnims_BattleDomeFloorLightPals[timer % ARRAY_COUNT(sTilesetAnims_BattleDomeFloorLightPals)], &gPlttBufferUnfaded[0x80], 32);
     if ((u8)FindTaskIdByFunc(Task_BattleTransition_Intro) == TASK_NONE)
     {
-        BlendPalette(BG_PLTT_ID(8), 16, gPaletteFade.y, gPaletteFade.blendColor & 0x7FFF);
+        BlendPalette(0x80, 16, gPaletteFade.y, gPaletteFade.blendColor & 0x7FFF);
         if (!--sSecondaryTilesetAnimCounterMax)
             sSecondaryTilesetAnimCallback = NULL;
     }
 }
 
-// FRLG anims
-
-// palette: general 00
-static const u16 sTilesetAnims_General_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/flower/0.png", ".4bpp");
-static const u16 sTilesetAnims_General_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/flower/1.png", ".4bpp");
-static const u16 sTilesetAnims_General_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/flower/2.png", ".4bpp");
-static const u16 sTilesetAnims_General_Flower_Frame3[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/flower/3.png", ".4bpp");
-static const u16 sTilesetAnims_General_Flower_Frame4[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/flower/4.png", ".4bpp");
-
-static const u16 *const sTilesetAnims_General_Flower[] = {
-    sTilesetAnims_General_Flower_Frame0,
-    sTilesetAnims_General_Flower_Frame1,
-    sTilesetAnims_General_Flower_Frame2,
-    sTilesetAnims_General_Flower_Frame3,
-    sTilesetAnims_General_Flower_Frame4
-};
-
-// palette: general 04
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/0.png", ".4bpp");
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/1.png", ".4bpp");
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/2.png", ".4bpp");
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/3.png", ".4bpp");
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame4[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/4.png", ".4bpp");
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/5.png", ".4bpp");
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/6.png", ".4bpp");
-static const u16 sTilesetAnims_General_Water_Current_LandWatersEdge_Frame7[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/water_current_landwatersedge/7.png", ".4bpp");
-
-static const u16 *const sTilesetAnims_General_Water_Current_LandWatersEdge[] = {
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame0,
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame1,
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame2,
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame3,
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame4,
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame5,
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame6,
-    sTilesetAnims_General_Water_Current_LandWatersEdge_Frame7
-};
-
-// palette: general 04
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/0.png", ".4bpp");
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/1.png", ".4bpp");
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/2.png", ".4bpp");
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/3.png", ".4bpp");
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame4[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/4.png", ".4bpp");
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/5.png", ".4bpp");
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/6.png", ".4bpp");
-static const u16 sTilesetAnims_General_SandWatersEdge_Frame7[] = INCGFX_U16("data/tilesets/primary/general_frlg/anim/sandwatersedge/7.png", ".4bpp");
-
-static const u16 *const sTilesetAnims_General_SandWatersEdge[] = {
-    sTilesetAnims_General_SandWatersEdge_Frame0,
-    sTilesetAnims_General_SandWatersEdge_Frame1,
-    sTilesetAnims_General_SandWatersEdge_Frame2,
-    sTilesetAnims_General_SandWatersEdge_Frame3,
-    sTilesetAnims_General_SandWatersEdge_Frame4,
-    sTilesetAnims_General_SandWatersEdge_Frame5,
-    sTilesetAnims_General_SandWatersEdge_Frame6,
-    sTilesetAnims_General_SandWatersEdge_Frame7
-};
-
-// palette: general 00
-static const u16 sTilesetAnims_CeladonCity_Fountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/celadon_city_frlg/anim/fountain/0.png", ".4bpp");
-static const u16 sTilesetAnims_CeladonCity_Fountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/celadon_city_frlg/anim/fountain/1.png", ".4bpp");
-static const u16 sTilesetAnims_CeladonCity_Fountain_Frame2[] = INCGFX_U16("data/tilesets/secondary/celadon_city_frlg/anim/fountain/2.png", ".4bpp");
-static const u16 sTilesetAnims_CeladonCity_Fountain_Frame3[] = INCGFX_U16("data/tilesets/secondary/celadon_city_frlg/anim/fountain/3.png", ".4bpp");
-static const u16 sTilesetAnims_CeladonCity_Fountain_Frame4[] = INCGFX_U16("data/tilesets/secondary/celadon_city_frlg/anim/fountain/4.png", ".4bpp");
-static const u16 sTilesetAnims_CeladonCity_Fountain_Empty[16] = {};
-
-static const u16 *const sTilesetAnims_CeladonCity_Fountain[] = {
-    sTilesetAnims_CeladonCity_Fountain_Frame0,
-    sTilesetAnims_CeladonCity_Fountain_Frame1,
-    sTilesetAnims_CeladonCity_Fountain_Frame2,
-    sTilesetAnims_CeladonCity_Fountain_Frame3,
-    sTilesetAnims_CeladonCity_Fountain_Frame4
-};
-
-static const u16 sTilesetAnims_SilphCo_Fountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/silph_co_frlg/anim/fountain/0.png", ".4bpp");
-static const u16 sTilesetAnims_SilphCo_Fountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/silph_co_frlg/anim/fountain/1.png", ".4bpp");
-static const u16 sTilesetAnims_SilphCo_Fountain_Frame2[] = INCGFX_U16("data/tilesets/secondary/silph_co_frlg/anim/fountain/2.png", ".4bpp");
-static const u16 sTilesetAnims_SilphCo_Fountain_Frame3[] = INCGFX_U16("data/tilesets/secondary/silph_co_frlg/anim/fountain/3.png", ".4bpp");
-static const u16 sTilesetAnims_SilphCo_Fountain_Empty[16] = {};
-
-static const u16 *const sTilesetAnims_SilphCo_Fountain[] = {
-    sTilesetAnims_SilphCo_Fountain_Frame0,
-    sTilesetAnims_SilphCo_Fountain_Frame1,
-    sTilesetAnims_SilphCo_Fountain_Frame2,
-    sTilesetAnims_SilphCo_Fountain_Frame3
-};
-
-static const u16 sTilesetAnims_MtEmber_Steam_Frame0[] = INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/anim/steam/0.png", ".4bpp");
-static const u16 sTilesetAnims_MtEmber_Steam_Frame1[] = INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/anim/steam/1.png", ".4bpp");
-static const u16 sTilesetAnims_MtEmber_Steam_Frame2[] = INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/anim/steam/2.png", ".4bpp");
-static const u16 sTilesetAnims_MtEmber_Steam_Frame3[] = INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/anim/steam/3.png", ".4bpp");
-
-static const u16 *const sTilesetAnims_MtEmber_Steam[] = {
-    sTilesetAnims_MtEmber_Steam_Frame0,
-    sTilesetAnims_MtEmber_Steam_Frame1,
-    sTilesetAnims_MtEmber_Steam_Frame2,
-    sTilesetAnims_MtEmber_Steam_Frame3
-};
-
-static const u16 sTilesetAnims_VermilionGym_MotorizedDoor_Frame0[] = INCGFX_U16("data/tilesets/secondary/vermilion_gym_frlg/anim/motorizeddoor/0.png", ".4bpp");
-static const u16 sTilesetAnims_VermilionGym_MotorizedDoor_Frame1[] = INCGFX_U16("data/tilesets/secondary/vermilion_gym_frlg/anim/motorizeddoor/1.png", ".4bpp");
-
-static const u16 *const sTilesetAnims_VermilionGym_MotorizedDoor[] = {
-    sTilesetAnims_VermilionGym_MotorizedDoor_Frame0,
-    sTilesetAnims_VermilionGym_MotorizedDoor_Frame1
-};
-
-static const u16 sTilesetAnims_CeladonGym_Flowers_Frame0[] = INCGFX_U16("data/tilesets/secondary/celadon_gym_frlg/anim/flowers/0.png", ".4bpp");
-static const u16 sTilesetAnims_CeladonGym_Flowers_Frame1[] = INCGFX_U16("data/tilesets/secondary/celadon_gym_frlg/anim/flowers/1.png", ".4bpp");
-static const u16 sTilesetAnims_CeladonGym_Flowers_Frame2[] = INCGFX_U16("data/tilesets/secondary/celadon_gym_frlg/anim/flowers/2.png", ".4bpp");
-
-static const u16 *const sTilesetAnims_CeladonGym_Flowers[] = {
-    sTilesetAnims_CeladonGym_Flowers_Frame0,
-    sTilesetAnims_CeladonGym_Flowers_Frame1,
-    sTilesetAnims_CeladonGym_Flowers_Frame2,
-    sTilesetAnims_CeladonGym_Flowers_Frame1
-};
-
-static void QueueAnimTiles_General_Frlg_Flower(u16 timer)
+// 沙滩
+static void QueueAnimTiles_Slateport_SandWaterEdge(u16 timer)
 {
-    AppendTilesetAnimToBuffer(sTilesetAnims_General_Flower[timer % ARRAY_COUNT(sTilesetAnims_General_Flower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Slateport_SandWaterEdge);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Slateport_SandWaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(976)), 6 * TILE_SIZE_4BPP);
 }
 
-static void QueueAnimTiles_General_Water_Current_LandWatersEdge(u16 timer)
+// 海面大岩石
+static void QueueAnimTiles_Slateport_BigStoneWaterEdge(u16 timer)
 {
-    AppendTilesetAnimToBuffer(sTilesetAnims_General_Water_Current_LandWatersEdge[timer % ARRAY_COUNT(sTilesetAnims_General_Water_Current_LandWatersEdge)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(416)), 48 * TILE_SIZE_4BPP);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Slateport_BigStoneWaterEdge);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Slateport_BigStoneWaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1008)), 16 * TILE_SIZE_4BPP);
 }
 
-static void QueueAnimTiles_General_SandWatersEdge(u16 timer)
+// 祝庆市喷泉
+static void QueueAnimTiles_Mauville_Fountain(u16 timer)
 {
-    AppendTilesetAnimToBuffer(sTilesetAnims_General_SandWatersEdge[timer % ARRAY_COUNT(sTilesetAnims_General_SandWatersEdge)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(464)), 18 * TILE_SIZE_4BPP);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Mauville_Fountain);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_Fountain[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(0x3B0)), 32 * TILE_SIZE_4BPP);
 }
 
-static void TilesetAnim_General_Frlg(u16 timer)
+// 祝庆电视台大屏幕
+static void QueueAnimTiles_Mauville_TVStation(u16 timer)
 {
-    if (timer % 8 == 0)
-        QueueAnimTiles_General_SandWatersEdge(timer / 8);
-    if (timer % 16 == 1)
-        QueueAnimTiles_General_Water_Current_LandWatersEdge(timer / 16);
-    if (timer % 16 == 2)
-        QueueAnimTiles_General_Frlg_Flower(timer / 16);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Mauville_TVStation);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Mauville_TVStation[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(661)), 1 * TILE_SIZE_4BPP);
 }
 
-void InitTilesetAnim_General_Frlg(void)
+// 花苑镇的红花
+static void QueueAnimTiles_Fortree_RedFlower(u16 timer)
 {
-    sPrimaryTilesetAnimCounter = 0;
-    sPrimaryTilesetAnimCounterMax = 640;
-    sPrimaryTilesetAnimCallback = TilesetAnim_General_Frlg;
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Fortree_RedFlower);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Fortree_RedFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(516)), 4 * TILE_SIZE_4BPP);
 }
 
-static void QueueAnimTiles_CeladonCity_Fountain(u16 timer)
+// 花苑镇的黄花
+static void QueueAnimTiles_Fortree_YelloFlower(u16 timer)
 {
-    AppendTilesetAnimToBuffer(sTilesetAnims_CeladonCity_Fountain[timer % ARRAY_COUNT(sTilesetAnims_CeladonCity_Fountain)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(744)), 8 * TILE_SIZE_4BPP);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Fortree_YellowFlower);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Fortree_YellowFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(532)), 4 * TILE_SIZE_4BPP);
 }
 
-static void TilesetAnim_CeladonCity(u16 timer)
+// 花苑镇的蓝花
+static void QueueAnimTiles_Fortree_BlueFlower(u16 timer)
 {
-    if (timer % 12 == 0)
-        QueueAnimTiles_CeladonCity_Fountain(timer / 12);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Fortree_BlueFlower);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Fortree_BlueFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(548)), 4 * TILE_SIZE_4BPP);
 }
 
-void InitTilesetAnim_CeladonCity(void)
+// 花苑镇的紫花
+static void QueueAnimTiles_Fortree_PurpleFlower(u16 timer)
 {
-    sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 120;
-    sSecondaryTilesetAnimCallback = TilesetAnim_CeladonCity;
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Fortree_PurpleFlower);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Fortree_PurpleFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(564)), 4 * TILE_SIZE_4BPP);
 }
 
-static void QueueAnimTiles_SilphCo_Fountain(u16 timer)
+// 山谷发电厂外部的风车
+static void QueueAnimTiles_Windworks_Outside_Windmill(u16 timer)
 {
-    AppendTilesetAnimToBuffer(sTilesetAnims_SilphCo_Fountain[timer % ARRAY_COUNT(sTilesetAnims_SilphCo_Fountain)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(976)), 8 * TILE_SIZE_4BPP);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Windworks_Outside_Windmill);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Windworks_Outside_Windmill[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(768)), 30 * TILE_SIZE_4BPP);
 }
 
-static void TilesetAnim_SilphCo(u16 timer)
+// 山谷发电厂内部的仪器
+static void QueueAnimTiles_Windworks_Inside_Instrument1(u16 timer)
 {
-    if (timer % 10 == 0)
-        QueueAnimTiles_SilphCo_Fountain(timer / 10);
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Windworks_Inside_Instrument1);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Windworks_Inside_Instrument1[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(616)), 2 * TILE_SIZE_4BPP);
 }
-
-void InitTilesetAnim_SilphCo(void)
-{
-    sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 160;
-    sSecondaryTilesetAnimCallback = TilesetAnim_SilphCo;
-}
-
-static void QueueAnimTiles_MtEmber_Steam(u16 timer)
-{
-    AppendTilesetAnimToBuffer(sTilesetAnims_MtEmber_Steam[timer % ARRAY_COUNT(sTilesetAnims_MtEmber_Steam)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(896)), 8 * TILE_SIZE_4BPP);
-}
-
-static void TilesetAnim_MtEmber(u16 timer)
-{
-    if (timer % 16 == 0)
-        QueueAnimTiles_MtEmber_Steam(timer / 16);
-}
-
-void InitTilesetAnim_MtEmber(void)
-{
-    sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 256;
-    sSecondaryTilesetAnimCallback = TilesetAnim_MtEmber;
-}
-
-static void QueueAnimTiles_VermilionGym_MotorizedDoor(u16 timer)
-{
-    u16 i = timer % ARRAY_COUNT(sTilesetAnims_VermilionGym_MotorizedDoor);
-
-    AppendTilesetAnimToBuffer(sTilesetAnims_VermilionGym_MotorizedDoor[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(880)), 7 * TILE_SIZE_4BPP);
-}
-
-static void TilesetAnim_VermilionGym(u16 timer)
-{
-    if (timer % 2 == 0)
-        QueueAnimTiles_VermilionGym_MotorizedDoor(timer / 2);
-}
-
-void InitTilesetAnim_VermilionGym(void)
-{
-    sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 240;
-    sSecondaryTilesetAnimCallback = TilesetAnim_VermilionGym;
-}
-
-static void QueueAnimTiles_CeladonGym_Flowers(u16 timer)
-{
-    u16 i = timer % ARRAY_COUNT(sTilesetAnims_CeladonGym_Flowers);
-    
-    AppendTilesetAnimToBuffer(sTilesetAnims_CeladonGym_Flowers[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(739)), 4 * TILE_SIZE_4BPP);
-}
-
-static void TilesetAnim_CeladonGym(u16 timer)
-{
-    if (timer % 16 == 0)
-        QueueAnimTiles_CeladonGym_Flowers(timer / 16);
-}
-
-void InitTilesetAnim_CeladonGym(void)
-{
-    sSecondaryTilesetAnimCounter = 0;
-    sSecondaryTilesetAnimCounterMax = 256;
-    sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
-}
-

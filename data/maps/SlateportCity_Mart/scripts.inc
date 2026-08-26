@@ -1,40 +1,71 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef OreburghCity_Mart_FatMan_EventScript
+OreburghCity_Mart_FatMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_Mart_FatMan_EventScript_Text_0
+OreburghCity_Mart_FatMan_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_Mart_Hiker_EventScript
+OreburghCity_Mart_Hiker_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_Mart_Hiker_EventScript_Text_0
+OreburghCity_Mart_Hiker_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_Mart_MartClerkF_EventScript
+OreburghCity_Mart_MartClerkF_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_Mart_MartClerkM_EventScript
+OreburghCity_Mart_MartClerkM_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef OreburghCity_Mart_Pokemart_Specialty
+OreburghCity_Mart_Pokemart_Specialty::
+	.byte 0
+	.endif
+
+	.ifndef SlateportCity_Mart_EventScript_BlackBelt
+SlateportCity_Mart_EventScript_BlackBelt::
+	.byte 0
+	.endif
+
+	.ifndef SlateportCity_Mart_EventScript_Clerk
+SlateportCity_Mart_EventScript_Clerk::
+	.byte 0
+	.endif
+
+	.ifndef SlateportCity_Mart_EventScript_Man
+SlateportCity_Mart_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef SlateportCity_Mart_MapScripts
 SlateportCity_Mart_MapScripts::
 	.byte 0
+	.endif
 
-SlateportCity_Mart_EventScript_Clerk::
-	lock
-	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart SlateportCity_Mart_Pokemart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef SlateportCity_Mart_Pokemart
+SlateportCity_Mart_Pokemart::
+	.byte 0
+	.endif
 
-	.align 2
-SlateportCity_Mart_Pokemart:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_ESCAPE_ROPE
-	.2byte ITEM_REPEL
-	.2byte ITEM_HARBOR_MAIL
-	pokemartlistend
+	.ifndef SlateportCity_Mart_Text_GreatBallIsBetter
+SlateportCity_Mart_Text_GreatBallIsBetter::
+	.byte 0
+	.endif
 
-SlateportCity_Mart_EventScript_BlackBelt::
-	msgbox SlateportCity_Mart_Text_SomeItemsOnlyAtMart, MSGBOX_NPC
-	end
-
-SlateportCity_Mart_EventScript_Man::
-	msgbox SlateportCity_Mart_Text_GreatBallIsBetter, MSGBOX_NPC
-	end
-
-SlateportCity_Mart_Text_SomeItemsOnlyAtMart:
-    .string "市场里有些很有趣的\n商品，\p但有些东西只有\n在友好商店才能买到。$"
-
-SlateportCity_Mart_Text_GreatBallIsBetter:
-    .string "用超级球比精灵球\n更容易捕捉宝可梦。\p我可以用它捕捉那些\n比较难捕捉的宝可梦……$"
-
+	.ifndef SlateportCity_Mart_Text_SomeItemsOnlyAtMart
+SlateportCity_Mart_Text_SomeItemsOnlyAtMart::
+	.byte 0
+	.endif

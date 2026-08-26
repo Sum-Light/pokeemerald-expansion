@@ -1,8 +1,11 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef TerraCave_Entrance_MapScripts
 TerraCave_Entrance_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, TerraCave_Entrance_OnTransition
 	.byte 0
+	.endif
 
-TerraCave_Entrance_OnTransition:
-	setflag FLAG_ARRIVED_AT_TERRA_CAVE_ENTRANCE
-	end
-
+	.ifndef TerraCave_Entrance_OnTransition
+TerraCave_Entrance_OnTransition::
+	.byte 0
+	.endif

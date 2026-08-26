@@ -1,30 +1,36 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef SootopolisCity_House4_EventScript_Azumarill
+SootopolisCity_House4_EventScript_Azumarill::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House4_EventScript_Man
+SootopolisCity_House4_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House4_EventScript_Woman
+SootopolisCity_House4_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef SootopolisCity_House4_MapScripts
 SootopolisCity_House4_MapScripts::
 	.byte 0
+	.endif
 
-SootopolisCity_House4_EventScript_Man::
-	msgbox SootopolisCity_House4_Text_AncientTreasuresWaitingInSea, MSGBOX_NPC
-	end
+	.ifndef SootopolisCity_House4_Text_AncientTreasuresWaitingInSea
+SootopolisCity_House4_Text_AncientTreasuresWaitingInSea::
+	.byte 0
+	.endif
 
-SootopolisCity_House4_EventScript_Woman::
-	msgbox SootopolisCity_House4_Text_StrollUnderwaterWithPokemon, MSGBOX_NPC
-	end
+	.ifndef SootopolisCity_House4_Text_Azumarill
+SootopolisCity_House4_Text_Azumarill::
+	.byte 0
+	.endif
 
-SootopolisCity_House4_EventScript_Azumarill::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_AZUMARILL, CRY_MODE_NORMAL
-	msgbox SootopolisCity_House4_Text_Azumarill, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-SootopolisCity_House4_Text_AncientTreasuresWaitingInSea:
-    .string "听着，我要告诉你\n一些好事。\p据说这附近的海里\n有一座古代遗迹，\p那里面一定有\n等待被发掘的宝藏。$"
-
-SootopolisCity_House4_Text_StrollUnderwaterWithPokemon:
-    .string "古代的宝藏……\p如果真的有当然好，\n但就算没有，\l和宝可梦一起进行一次\l海底旅行也不错。$"
-
-SootopolisCity_House4_Text_Azumarill:
-    .string "玛力露丽：马鹿马鹿。$"
-
+	.ifndef SootopolisCity_House4_Text_StrollUnderwaterWithPokemon
+SootopolisCity_House4_Text_StrollUnderwaterWithPokemon::
+	.byte 0
+	.endif

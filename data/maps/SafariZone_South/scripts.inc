@@ -1,150 +1,146 @@
-SafariZone_South_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, SafariZone_South_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, SafariZone_South_OnFrame
-	.byte 0
+@ Project-DP script stub; behavior intentionally disabled.
 
-SafariZone_South_OnFrame:
-	map_script_2 VAR_SAFARI_ZONE_STATE, 2, SafariZone_South_EventScript_EnterSafariZone
-	.2byte 0
-
-SafariZone_South_EventScript_EnterSafariZone::
-	lockall
-	applymovement LOCALID_PLAYER, SafariZone_South_Movement_PlayerEnter
-	waitmovement 0
-	applymovement LOCALID_SAFARI_EXIT_ATTENDANT, SafariZone_South_Movement_ExitAttendantBlockDoor
-	waitmovement 0
-	setobjectxyperm LOCALID_SAFARI_EXIT_ATTENDANT, 32, 34
-	setvar VAR_SAFARI_ZONE_STATE, 0
-	releaseall
-	end
-
-SafariZone_South_OnTransition:
-	call_if_eq VAR_SAFARI_ZONE_STATE, 2, SafariZone_South_EventScript_SetExitAttendantAside
-	end
-
-SafariZone_South_EventScript_SetExitAttendantAside::
-	setobjectxyperm LOCALID_SAFARI_EXIT_ATTENDANT, 31, 34
-	return
-
-SafariZone_South_Movement_PlayerEnter:
-	walk_down
-	step_end
-
-SafariZone_South_Movement_ExitAttendantBlockDoor:
-	walk_right
-	walk_in_place_faster_down
-	step_end
-
-SafariZone_South_EventScript_Boy::
-	msgbox SafariZone_South_Text_Boy, MSGBOX_NPC
-	end
-
-SafariZone_South_EventScript_Man::
-	msgbox SafariZone_South_Text_Man, MSGBOX_NPC
-	end
-
-SafariZone_South_EventScript_Youngster::
-	msgbox SafariZone_South_Text_Youngster, MSGBOX_NPC
-	end
-
-SafariZone_South_EventScript_ExitAttendant::
-	lock
-	faceplayer
-	goto_if_unset FLAG_GOOD_LUCK_SAFARI_ZONE, SafariZone_South_EventScript_GoodLuck
-	msgbox SafariZone_South_Text_StillHaveTimeExit, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, SafariZone_South_EventScript_ExitEarly
-	msgbox SafariZone_South_Text_EnjoyTheRestOfYourAdventure, MSGBOX_DEFAULT
-	release
-	end
-
-SafariZone_South_EventScript_GoodLuck::
-	setflag FLAG_GOOD_LUCK_SAFARI_ZONE
-	msgbox SafariZone_South_Text_GoodLuck, MSGBOX_DEFAULT
-	release
-	end
-
-SafariZone_South_EventScript_ExitEarly::
-	msgbox SafariZone_South_Text_ExitEarlyThankYouForPlaying, MSGBOX_DEFAULT
-	closemessage
-	switch VAR_FACING
-	case DIR_NORTH, SafariZone_South_EventScript_ExitEarlyNorth
-	case DIR_EAST, SafariZone_South_EventScript_ExitEarlyEast
-	end
-
-SafariZone_South_EventScript_ExitEarlyNorth::
-	applymovement LOCALID_SAFARI_EXIT_ATTENDANT, SafariZone_South_Movement_MoveExitAttendantNorth
-	waitmovement 0
-	applymovement LOCALID_PLAYER, SafariZone_South_Movement_PlayerExitNorth
-	waitmovement 0
-	goto SafariZone_South_EventScript_Exit
-	end
-
-SafariZone_South_EventScript_ExitEarlyEast::
-	applymovement LOCALID_SAFARI_EXIT_ATTENDANT, SafariZone_South_Movement_MoveExitAttendantEast
-	waitmovement 0
-	applymovement LOCALID_PLAYER, SafariZone_South_Movement_PlayerExitEast
-	waitmovement 0
-	goto SafariZone_South_EventScript_Exit
-	end
-
-SafariZone_South_EventScript_Exit::
-	setvar VAR_SAFARI_ZONE_STATE, 1
-	special ExitSafariMode
-	warpdoor MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, 2, 5
-	waitstate
-	end
-
-SafariZone_South_Movement_PlayerExitNorth:
-	walk_up
-	step_end
-
-SafariZone_South_Movement_PlayerExitEast:
-	walk_right
-	walk_in_place_faster_up
-	step_end
-
-SafariZone_South_Movement_MoveExitAttendantNorth:
-	walk_left
-	walk_in_place_faster_right
-	step_end
-
-SafariZone_South_Movement_MoveExitAttendantEast:
-	walk_down
-	walk_in_place_faster_up
-	step_end
-
-SafariZone_South_EventScript_ConstructionWorker1::
-	msgbox SafariZone_South_Text_AreaOffLimits1, MSGBOX_NPC
-	end
-
-SafariZone_Southeast_EventScript_ExpansionZoneAttendant::
-	msgbox SafariZone_Southeast_Text_ExpansionIsFinished, MSGBOX_NPC
-	end
-
-SafariZone_South_EventScript_ConstructionWorker2::
-	msgbox SafariZone_South_Text_AreaOffLimits2, MSGBOX_NPC
-	end
-
-SafariZone_Southeast_EventScript_LittleGirl::
-	msgbox SafariZone_Southeast_Text_LittleGirl, MSGBOX_NPC
-	end
-
-SafariZone_Southeast_EventScript_FatMan::
-	msgbox SafariZone_Southeast_Text_FatMan, MSGBOX_NPC
-	end
-
-SafariZone_Southeast_EventScript_RichBoy::
-	msgbox SafariZone_Southeast_Text_RichBoy, MSGBOX_NPC
-	end
-
+	.ifndef SafariZone_Northeast_EventScript_Boy
 SafariZone_Northeast_EventScript_Boy::
-	msgbox SafariZone_Northeast_Text_Boy, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
 
-SafariZone_Northeast_EventScript_Woman::
-	msgbox SafariZone_Northeast_Text_Woman, MSGBOX_NPC
-	end
-
+	.ifndef SafariZone_Northeast_EventScript_Girl
 SafariZone_Northeast_EventScript_Girl::
-	msgbox SafariZone_Northeast_Text_Girl, MSGBOX_NPC
-	end
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_Northeast_EventScript_Woman
+SafariZone_Northeast_EventScript_Woman::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_Boy
+SafariZone_South_EventScript_Boy::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_ConstructionWorker1
+SafariZone_South_EventScript_ConstructionWorker1::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_ConstructionWorker2
+SafariZone_South_EventScript_ConstructionWorker2::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_EnterSafariZone
+SafariZone_South_EventScript_EnterSafariZone::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_Exit
+SafariZone_South_EventScript_Exit::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_ExitAttendant
+SafariZone_South_EventScript_ExitAttendant::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_ExitEarly
+SafariZone_South_EventScript_ExitEarly::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_ExitEarlyEast
+SafariZone_South_EventScript_ExitEarlyEast::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_ExitEarlyNorth
+SafariZone_South_EventScript_ExitEarlyNorth::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_GoodLuck
+SafariZone_South_EventScript_GoodLuck::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_Man
+SafariZone_South_EventScript_Man::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_SetExitAttendantAside
+SafariZone_South_EventScript_SetExitAttendantAside::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_EventScript_Youngster
+SafariZone_South_EventScript_Youngster::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_MapScripts
+SafariZone_South_MapScripts::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_Movement_ExitAttendantBlockDoor
+SafariZone_South_Movement_ExitAttendantBlockDoor::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_Movement_MoveExitAttendantEast
+SafariZone_South_Movement_MoveExitAttendantEast::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_Movement_MoveExitAttendantNorth
+SafariZone_South_Movement_MoveExitAttendantNorth::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_Movement_PlayerEnter
+SafariZone_South_Movement_PlayerEnter::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_Movement_PlayerExitEast
+SafariZone_South_Movement_PlayerExitEast::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_Movement_PlayerExitNorth
+SafariZone_South_Movement_PlayerExitNorth::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_OnFrame
+SafariZone_South_OnFrame::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_South_OnTransition
+SafariZone_South_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_Southeast_EventScript_ExpansionZoneAttendant
+SafariZone_Southeast_EventScript_ExpansionZoneAttendant::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_Southeast_EventScript_FatMan
+SafariZone_Southeast_EventScript_FatMan::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_Southeast_EventScript_LittleGirl
+SafariZone_Southeast_EventScript_LittleGirl::
+	.byte 0
+	.endif
+
+	.ifndef SafariZone_Southeast_EventScript_RichBoy
+SafariZone_Southeast_EventScript_RichBoy::
+	.byte 0
+	.endif

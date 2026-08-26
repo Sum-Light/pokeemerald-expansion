@@ -1,25 +1,71 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef HearthomeCity_Flat1_2F_OldMan1_EventScript
+HearthomeCity_Flat1_2F_OldMan1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OldMan1_EventScript_Text_0
+HearthomeCity_Flat1_2F_OldMan1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OldMan2_EventScript
+HearthomeCity_Flat1_2F_OldMan2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OldMan2_EventScript_Text_0
+HearthomeCity_Flat1_2F_OldMan2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OldWoman1_EventScript
+HearthomeCity_Flat1_2F_OldWoman1_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OldWoman1_EventScript_Text_0
+HearthomeCity_Flat1_2F_OldWoman1_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OldWoman2_EventScript
+HearthomeCity_Flat1_2F_OldWoman2_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OldWoman2_EventScript_Text_0
+HearthomeCity_Flat1_2F_OldWoman2_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef HearthomeCity_Flat1_2F_OnTransition
+HearthomeCity_Flat1_2F_OnTransition::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_House2_EventScript_FatMan
+LilycoveCity_House2_EventScript_FatMan::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_House2_EventScript_ReceivedRest
+LilycoveCity_House2_EventScript_ReceivedRest::
+	.byte 0
+	.endif
+
+	.ifndef LilycoveCity_House2_MapScripts
 LilycoveCity_House2_MapScripts::
 	.byte 0
+	.endif
 
-LilycoveCity_House2_EventScript_FatMan::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_TM_REST, LilycoveCity_House2_EventScript_ReceivedRest
-	msgbox LilycoveCity_House2_Text_NotAwakeYetHaveThis, MSGBOX_DEFAULT
-	giveitem ITEM_TM_REST
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_TM_REST
-	msgbox LilycoveCity_House2_Text_SleepIsEssential, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef LilycoveCity_House2_Text_NotAwakeYetHaveThis
+LilycoveCity_House2_Text_NotAwakeYetHaveThis::
+	.byte 0
+	.endif
 
-LilycoveCity_House2_EventScript_ReceivedRest::
-	msgbox LilycoveCity_House2_Text_SleepIsEssential, MSGBOX_DEFAULT
-	release
-	end
-
-LilycoveCity_House2_Text_NotAwakeYetHaveThis:
-    .string "嗯？什么？那是什么？\p我还想睡……\n这个给你吧……$"
-
-LilycoveCity_House2_Text_SleepIsEssential:
-    .string "呵欠……\p睡得好才会身体好……\n睡觉让身体恢复……$"
+	.ifndef LilycoveCity_House2_Text_SleepIsEssential
+LilycoveCity_House2_Text_SleepIsEssential::
+	.byte 0
+	.endif

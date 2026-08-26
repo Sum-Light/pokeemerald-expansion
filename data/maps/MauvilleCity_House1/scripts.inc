@@ -1,29 +1,116 @@
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef MauvilleCity_House1_EventScript_ReceivedRockSmash
+MauvilleCity_House1_EventScript_ReceivedRockSmash::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_House1_EventScript_RockSmashDude
+MauvilleCity_House1_EventScript_RockSmashDude::
+	.byte 0
+	.endif
+
+	.ifndef MauvilleCity_House1_MapScripts
 MauvilleCity_House1_MapScripts::
 	.byte 0
+	.endif
 
-MauvilleCity_House1_EventScript_RockSmashDude::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, MauvilleCity_House1_EventScript_ReceivedRockSmash
-	msgbox MauvilleCity_House1_Text_ImRockSmashDudeTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_HM_ROCK_SMASH
-	setflag FLAG_RECEIVED_HM_ROCK_SMASH
-	setflag FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY
-	msgbox MauvilleCity_House1_Text_ExplainRockSmash, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MauvilleCity_House1_Text_ExplainRockSmash
+MauvilleCity_House1_Text_ExplainRockSmash::
+	.byte 0
+	.endif
 
-MauvilleCity_House1_EventScript_ReceivedRockSmash::
-	msgbox MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock, MSGBOX_DEFAULT
-	release
-	end
+	.ifndef MauvilleCity_House1_Text_ImRockSmashDudeTakeThis
+MauvilleCity_House1_Text_ImRockSmashDudeTakeThis::
+	.byte 0
+	.endif
 
-MauvilleCity_House1_Text_ImRockSmashDudeTakeThis:
-    .string "呀嗬！\p人们叫我碎岩大叔，\n但我不喜欢被这么叫，\p我应该有个更棒的称呼，\n比如碎岩小哥什么的。\p呀嗬！\p不管怎样，\n你的宝可梦似乎很强。\p我喜欢！\n那，这个秘传学习器给你！$"
+	.ifndef MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock
+MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock::
+	.byte 0
+	.endif
 
-MauvilleCity_House1_Text_ExplainRockSmash:
-    .string "那个秘传学习器的内容是\n碎岩，\p如果你碰到有巨石\n挡了你的路……\p那么，就用这秘传\n学习器把它们打得粉碎！\p是的！我说，把巨岩打碎！\n呀嗬！$"
+	.ifndef VeilstoneCity_House1_Beauty_EventScript
+VeilstoneCity_House1_Beauty_EventScript::
+	.byte 0
+	.endif
 
-MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock:
-    .string "哦，对了，如果你打碎了岩石，\n藏在里面的宝可梦可能会跳出来。\p呀嗬！$"
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_1
+VeilstoneCity_House1_Beauty_EventScript_1::
+	.byte 0
+	.endif
 
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_11
+VeilstoneCity_House1_Beauty_EventScript_11::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_4
+VeilstoneCity_House1_Beauty_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_8
+VeilstoneCity_House1_Beauty_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_Text_0
+VeilstoneCity_House1_Beauty_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_Text_1
+VeilstoneCity_House1_Beauty_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_Text_2
+VeilstoneCity_House1_Beauty_EventScript_Text_2::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_Text_3
+VeilstoneCity_House1_Beauty_EventScript_Text_3::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_Text_4
+VeilstoneCity_House1_Beauty_EventScript_Text_4::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_Text_5
+VeilstoneCity_House1_Beauty_EventScript_Text_5::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_EventScript_Text_6
+VeilstoneCity_House1_Beauty_EventScript_Text_6::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Beauty_Text_ImNotDoingAnythingShady
+VeilstoneCity_House1_Beauty_Text_ImNotDoingAnythingShady::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Boy_EventScript
+VeilstoneCity_House1_Boy_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Boy_EventScript_Text_0
+VeilstoneCity_House1_Boy_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Pachirisu_EventScript
+VeilstoneCity_House1_Pachirisu_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef VeilstoneCity_House1_Pachirisu_EventScript_Text_0
+VeilstoneCity_House1_Pachirisu_EventScript_Text_0::
+	.byte 0
+	.endif

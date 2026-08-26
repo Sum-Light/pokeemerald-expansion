@@ -1,152 +1,76 @@
-.set LOCAL_VAR_SPRAY, VAR_0x8004
-.set LOCAL_VAR_NUM_SPRAY_STRENGTH, VAR_0x8005
-.set LOCAL_VAR_SPRAY_TYPE, VAR_0x8009
-.set LOCAL_VAR_NEW_SPRAY, VAR_0x8007
+@ Project-DP script stub; behavior intentionally disabled.
 
-EventScript_BufferSprayName::
-.if VAR_LAST_REPEL_LURE_USED != 0
-	bufferitemname STR_VAR_1, VAR_LAST_REPEL_LURE_USED
-	return
-.endif
-	specialvar LOCAL_VAR_SPRAY_TYPE, GetLastUsedSprayType
-	compare LOCAL_VAR_SPRAY_TYPE, ITEM_REPEL
-	goto_if_eq EventScript_BufferSprayName_2
-	bufferitemname STR_VAR_1, ITEM_LURE
-EventScript_BufferSprayName_1:
-	return
+	.ifndef EventScript_LureUseAnother
+EventScript_LureUseAnother::
+	.byte 0
+	.endif
 
-EventScript_BufferSprayName_2:
-	bufferitemname STR_VAR_1, ITEM_REPEL
-	goto EventScript_BufferSprayName_1
+	.ifndef EventScript_LureWoreOff
+EventScript_LureWoreOff::
+	.byte 0
+	.endif
 
+	.ifndef EventScript_LureWoreOff_Chose
+EventScript_LureWoreOff_Chose::
+	.byte 0
+	.endif
 
-EventScript_SprayWoreOff::
-	lock
-	call EventScript_BufferSprayName
-	specialvar LOCAL_VAR_NUM_SPRAY_STRENGTH, GetNumberSprayStrength
-	switch LOCAL_VAR_NUM_SPRAY_STRENGTH
-	case 0, EventScript_SprayWoreOffMessage
-	case 1, EventScript_UseSingleSpray
-	goto EventScript_HandleMultipleSprays
-	return
+	.ifndef EventScript_LureWoreOff_End
+EventScript_LureWoreOff_End::
+	.byte 0
+	.endif
 
-EventScript_HandleMultipleSprays::
-.if I_REPEL_LURE_MENU == TRUE
-	goto EventScript_ChooseWhichSpray
-.else
-	goto EventScript_UseSingleSpray
-.endif
-	return
+	.ifndef EventScript_RepelUseAnother
+EventScript_RepelUseAnother::
+	.byte 0
+	.endif
 
+	.ifndef EventScript_RepelWoreOff
+EventScript_RepelWoreOff::
+	.byte 0
+	.endif
 
-EventScript_SprayWoreOffMessage::
-	msgbox Text_SprayWoreOff, MSGBOX_SIGN
-	releaseall
-	end
+	.ifndef EventScript_RepelWoreOff_Chose
+EventScript_RepelWoreOff_Chose::
+	.byte 0
+	.endif
 
+	.ifndef EventScript_RepelWoreOff_End
+EventScript_RepelWoreOff_End::
+	.byte 0
+	.endif
 
-EventScript_UseSingleSpray::
-.if VAR_LAST_REPEL_LURE_USED == 0
-	call EventScript_UseDifferentSpray
-.else
-	checkitem VAR_LAST_REPEL_LURE_USED, 1
-	compare VAR_RESULT, TRUE
-	goto_if_eq EventScript_UseSingleSpray_2
-	call EventScript_UseDifferentSpray
-.endif
-EventScript_UseSingleSpray_1:
-	closemessage
-	releaseall
-	end
+	.ifndef EventScript_UsedLure
+EventScript_UsedLure::
+	.byte 0
+	.endif
 
-.if VAR_LAST_REPEL_LURE_USED != 0
-EventScript_UseSingleSpray_2:
-	call EventScript_UseLastUsedSpray
-	goto EventScript_UseSingleSpray_1
-.endif
+	.ifndef EventScript_UsedRepel
+EventScript_UsedRepel::
+	.byte 0
+	.endif
 
+	.ifndef Text_LureWoreOff
+Text_LureWoreOff::
+	.byte 0
+	.endif
 
-EventScript_SetSingleSprayAndUse::
-	setvar VAR_RESULT, 0
-	call EventScript_UseSpray
-	return
+	.ifndef Text_RepelWoreOff
+Text_RepelWoreOff::
+	.byte 0
+	.endif
 
+	.ifndef Text_UseAnotherLure
+Text_UseAnotherLure::
+	.byte 0
+	.endif
 
-EventScript_UseDifferentSpray::
-	specialvar LOCAL_VAR_NEW_SPRAY, GetSprayId
-	bufferitemname STR_VAR_2, LOCAL_VAR_NEW_SPRAY
-	msgbox Text_SprayWoreOffAskUseX, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq EventScript_UseDifferentSpray_2
-EventScript_UseDifferentSpray_1:
-	return
+	.ifndef Text_UseAnotherRepel
+Text_UseAnotherRepel::
+	.byte 0
+	.endif
 
-EventScript_UseDifferentSpray_2:
-	copyvar LOCAL_VAR_SPRAY, LOCAL_VAR_NEW_SPRAY
-	call EventScript_SetSingleSprayAndUse
-	goto EventScript_UseDifferentSpray_1
-
-
-.if VAR_LAST_REPEL_LURE_USED != 0
-EventScript_UseLastUsedSpray::
-	msgbox Text_SprayWoreOffAskUseAnother, MSGBOX_YESNO
-	compare VAR_RESULT, YES
-	goto_if_eq EventScript_UseLastUsedSpray_2
-EventScript_UseLastUsedSpray_1:
-	return
-
-EventScript_UseLastUsedSpray_2:
-	copyvar LOCAL_VAR_SPRAY, VAR_LAST_REPEL_LURE_USED
-	call EventScript_SetSingleSprayAndUse
-	goto EventScript_UseLastUsedSpray_1
-.endif
-
-
-.if I_REPEL_LURE_MENU == TRUE
-EventScript_ChooseWhichSpray::
-	message Text_SprayWoreOffAskUseAnother
-	waitmessage
-	callnative DrawSprayMenu
-	waitstate
-	compare VAR_RESULT, MULTI_B_PRESSED
-	goto_if_ne EventScript_ChooseWhichSpray_3
-EventScript_ChooseWhichSpray_1:
-	closemessage
-	releaseall
-	end
-
-EventScript_ChooseWhichSpray_2:
-	call EventScript_UseSpray
-	goto EventScript_ChooseWhichSpray_1
-
-EventScript_ChooseWhichSpray_3:
-	compare VAR_RESULT, VAR_0x8003
-	goto_if_ne EventScript_ChooseWhichSpray_2
-	goto EventScript_ChooseWhichSpray_1
-.endif
-
-
-EventScript_UseSpray::
-	playse SE_REPEL
-	waitse
-	callnative HandleSprayMenuChoice
-	removeitem LOCAL_VAR_SPRAY, 1
-	bufferitemname STR_VAR_2, LOCAL_VAR_SPRAY
-	msgbox Text_SprayWoreOffUseX, MSGBOX_SIGN
-	return
-
-
-Text_SprayWoreOff::
-	.string "{STR_VAR_1}的效果消失了……$"
-
-Text_SprayWoreOffAskUseAnother::
-	.string "{STR_VAR_1}的效果消失了！\n"
-	.string "要再使用一个吗？$"
-
-Text_SprayWoreOffAskUseX::
-	.string "{STR_VAR_1}的效果消失了！\n"
-	.string "要使用{STR_VAR_2}吗？$"
-
-Text_SprayWoreOffUseX::
-	.string "{PLAYER}使用了\n"
-	.string "{STR_VAR_2}。$"
+	.ifndef Text_UsedNewRepelLure
+Text_UsedNewRepelLure::
+	.byte 0
+	.endif

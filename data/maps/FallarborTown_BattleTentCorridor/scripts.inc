@@ -1,58 +1,126 @@
-FallarborTown_BattleTentCorridor_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, FallarborTown_BattleTentCorridor_OnFrame
+@ Project-DP script stub; behavior intentionally disabled.
+
+	.ifndef Common_FishingTip_EventScript
+Common_FishingTip_EventScript::
 	.byte 0
+	.endif
 
-FallarborTown_BattleTentCorridor_OnFrame:
-	map_script_2 VAR_TEMP_0, 0, FallarborTown_BattleTentCorridor_EventScript_EnterCorridor
-	.2byte 0
+	.ifndef Common_FishingTip_EventScript_1
+Common_FishingTip_EventScript_1::
+	.byte 0
+	.endif
 
+	.ifndef Common_FishingTip_Text_DidYouNeedTips
+Common_FishingTip_Text_DidYouNeedTips::
+	.byte 0
+	.endif
+
+	.ifndef Common_FishingTip_Text_FishingGivesMuchFun
+Common_FishingTip_Text_FishingGivesMuchFun::
+	.byte 0
+	.endif
+
+	.ifndef Common_FishingTip_Text_FishingTip
+Common_FishingTip_Text_FishingTip::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_BattleTentCorridor_EventScript_EnterCorridor
 FallarborTown_BattleTentCorridor_EventScript_EnterCorridor::
-	lockall
-	setvar VAR_TEMP_0, 1
-	applymovement LOCALID_FALLARBOR_TENT_CORRIDOR_ATTENDANT, FallarborTown_BattleTentCorridor_Movement_WalkToDoor
-	applymovement LOCALID_PLAYER, FallarborTown_BattleTentCorridor_Movement_WalkToDoor
-	waitmovement 0
-	opendoor 2, 1
-	waitdooranim
-	applymovement LOCALID_FALLARBOR_TENT_CORRIDOR_ATTENDANT, FallarborTown_BattleTentCorridor_Movement_AttendantEnterDoor
-	applymovement LOCALID_PLAYER, FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor
-	waitmovement 0
-	closedoor 2, 1
-	waitdooranim
-	setvar VAR_0x8006, 0
-	warp MAP_FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM, 4, 4
-	waitstate
-	releaseall
-	end
+	.byte 0
+	.endif
 
-FallarborTown_BattleTentCorridor_Movement_WalkToDoor:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
+	.ifndef FallarborTown_BattleTentCorridor_MapScripts
+FallarborTown_BattleTentCorridor_MapScripts::
+	.byte 0
+	.endif
 
-FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor:
-	walk_up
-FallarborTown_BattleTentCorridor_Movement_AttendantEnterDoor:
-	walk_up
-	set_invisible
-	step_end
+	.ifndef FallarborTown_BattleTentCorridor_Movement_AttendantEnterDoor
+FallarborTown_BattleTentCorridor_Movement_AttendantEnterDoor::
+	.byte 0
+	.endif
 
-@ Leftover text from when this was a Contest Hall in R/S
-@ Unused
-FallarborTown_ContestHall_Text_DoAllRightInPreliminary:
-    .string "我们在预选赛中确实做得很好，\n但是我们丝毫没有赢得吸引力……\p也许这意味着我不得不去观看\n其他对手是如何做的……$"
+	.ifndef FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor
+FallarborTown_BattleTentCorridor_Movement_PlayerEnterDoor::
+	.byte 0
+	.endif
 
-@ Unused
-FallarborTown_ContestHall_Text_MonAllTheseRibbons:
-    .string "看吧！\n我的宝可梦赢得了所有的奖章！\p你的宝可梦赢到过奖章吗？\n你可以在你的宝可导航中查看。$"
+	.ifndef FallarborTown_BattleTentCorridor_Movement_WalkToDoor
+FallarborTown_BattleTentCorridor_Movement_WalkToDoor::
+	.byte 0
+	.endif
 
-@ Unused
-FallarborTown_ContestHall_Text_CantWinEverywhere:
-    .string "我赢不了道馆馆主……\p我赢不了任何华丽大赛……\p我去过这里，那里和所有地方，\n但这都是徒劳的……$"
+	.ifndef FallarborTown_BattleTentCorridor_OnFrame
+FallarborTown_BattleTentCorridor_OnFrame::
+	.byte 0
+	.endif
 
-@ Unused
-FallarborTown_ContestHall_Text_SuperRankStage:
-    .string "宝可梦华丽大赛\n超级会场！$"
+	.ifndef FallarborTown_ContestHall_Text_CantWinEverywhere
+FallarborTown_ContestHall_Text_CantWinEverywhere::
+	.byte 0
+	.endif
 
+	.ifndef FallarborTown_ContestHall_Text_DoAllRightInPreliminary
+FallarborTown_ContestHall_Text_DoAllRightInPreliminary::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_ContestHall_Text_MonAllTheseRibbons
+FallarborTown_ContestHall_Text_MonAllTheseRibbons::
+	.byte 0
+	.endif
+
+	.ifndef FallarborTown_ContestHall_Text_SuperRankStage
+FallarborTown_ContestHall_Text_SuperRankStage::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_EventScript
+Route218_EastEntrance_OldRodFisher_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_EventScript_2
+Route218_EastEntrance_OldRodFisher_EventScript_2::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_EventScript_4
+Route218_EastEntrance_OldRodFisher_EventScript_4::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_EventScript_7
+Route218_EastEntrance_OldRodFisher_EventScript_7::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_EventScript_8
+Route218_EastEntrance_OldRodFisher_EventScript_8::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_EventScript_Text_0
+Route218_EastEntrance_OldRodFisher_EventScript_Text_0::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_EventScript_Text_1
+Route218_EastEntrance_OldRodFisher_EventScript_Text_1::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_OldRodFisher_Text_YouDontLikeToFish
+Route218_EastEntrance_OldRodFisher_Text_YouDontLikeToFish::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_PoliceMan_EventScript
+Route218_EastEntrance_PoliceMan_EventScript::
+	.byte 0
+	.endif
+
+	.ifndef Route218_EastEntrance_PoliceMan_EventScript_Text_0
+Route218_EastEntrance_PoliceMan_EventScript_Text_0::
+	.byte 0
+	.endif
