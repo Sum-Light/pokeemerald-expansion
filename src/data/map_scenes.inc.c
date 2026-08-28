@@ -8,9 +8,9 @@ static const char *const sMapSceneAssetPaths[MAP_SCENE_ASSET_COUNT] =
     "assets/81c428460143527f4f210b0ea123f7abc10186a21a8509c3395b9a6e6caab1da.glb",
 };
 
-static const u16 sMapSceneBatchAssets[MAP_SCENE_BATCH_COUNT] =
+static const struct MapSceneBatch sMapSceneBatches[MAP_SCENE_BATCH_COUNT] =
 {
-    0,
+    {0, 0, 0},
 };
 
 static const struct MapScene sMapScenes[MAP_SCENE_COUNT] =

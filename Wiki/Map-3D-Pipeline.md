@@ -1,5 +1,19 @@
 # 3D Map Pipeline
 
+## Project-DP desktop integration
+
+Project-DP owns the migrated desktop 3D pipeline. Its model catalog is
+`resources/map_models/model_catalog.json`, with building assets under
+`resources/map_models/buildings/` and imported tile assets under
+`resources/map_models/tiles/`. Porymap scene edits remain source data in
+`data/maps/*/scene.json`.
+
+Every `Makefile_pc` host build runs the `map-scenes` target before compiling
+the renderer. That target regenerates `resources/maps/runtime/`,
+`src/data/map_scenes.inc.c`, and `src/data/map_3d_collision.inc.c`, so saved
+3D placement, layer, collision, behavior, elevation, and occlusion changes are
+included in the next Windows executable build.
+
 桌面宿主支持把普通 Emerald 地图与仓库内的 GLB 建筑模型组合显示。地图碰撞、事件和
 连接仍由原有 `map.bin` 与 `map.json` 控制；3D 场景只负责视觉表现。
 

@@ -1,0 +1,2295 @@
+{
+  "schema_version": 1,
+  "coordinate_system": "+x_right,+y_up,+z_down",
+  "archived": true,
+  "models": [
+    {
+      "id": "map_0000_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0000_tex_0006/map03_27c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "65ae39f5e65c72e2cb96bc6f62411bac68c80076b752bf9cb2ecb28edffd7956"
+    },
+    {
+      "id": "map_0001_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0001_tex_0006/map01_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "1096184193ac3a9865c70dfb4c65d05f61e26cd340d5e96b3262111ac94da049"
+    },
+    {
+      "id": "map_0002_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0002_tex_0006/map01_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "5793ee5d940955f8e4d2ad4cc596eb88f7dab8af73f2e02190d31fe0e142f58f"
+    },
+    {
+      "id": "map_0003_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0003_tex_0006/map02_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8fff8d83fce9bd2fd20eaa9a3f9703fdedb2ae4e82a041b374d404b565f6486d"
+    },
+    {
+      "id": "map_0004_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0004_tex_0006/map02_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8c43e6cc0324b2fea2a33f6e8d7b60a3d9ab2ab22f6135862e5e91748f1f1318"
+    },
+    {
+      "id": "map_0005_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0005_tex_0006/map03_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "735570beb417f5d3dd130336eb6465e23c07309c817c61624c4d11e05113463a"
+    },
+    {
+      "id": "map_0006_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0006_tex_0006/map04_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8ddba9f2e79cd7972299f5f0dfc743105becd56b2a588359ab3ad3bb76c8eeee"
+    },
+    {
+      "id": "map_0007_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0007_tex_0006/map05_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b93590063bb08afb30fbe9a2938cd97bedd807727859b234d1ab134f6fac3475"
+    },
+    {
+      "id": "map_0008_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0008_tex_0006/map05_27c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "f43311ea5aea382c4d901a4a36cc29f4c75e6b80f7aa59dd880373312e36f137"
+    },
+    {
+      "id": "map_0009_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0009_tex_0006/map05_28c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "fa5a14a74c0fb794c26686a8f2da4e0ac5846756c7a5409861fcfa7b02ce8b24"
+    },
+    {
+      "id": "map_0010_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0010_tex_0006/map06_28c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7fdf0a0dd518993eeb8ea13d1d266bebfbf6ebb3abf56781d4855015c6c31ad4"
+    },
+    {
+      "id": "map_0011_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0011_tex_0006/map07_28c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8c7a2973357df9baf66bb4411ed79e3649707ad27fca43dc7b12de0f989af828"
+    },
+    {
+      "id": "map_0012_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0012_tex_0006/map08_28c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "bccd1af10d2871f2601e7b989402dbac567d55e51c3faf39556f2768e9994f2e"
+    },
+    {
+      "id": "map_0013_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0013_tex_0006/map09_28c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "14b045d878b4dcf2fc02620e49b02ea800c5ce30a54ba9c15665999c76e61a58"
+    },
+    {
+      "id": "map_0014_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0014_tex_0006/map05_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "d84b61be37df83e9c8d1bf1dba29948b611cc41f74982e3684879aeb8b939ea7"
+    },
+    {
+      "id": "map_0015_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0015_tex_0006/map05_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "c5a02873f959a356353ba6f0931a82eb367db95038cb106aeea239f82bead29c"
+    },
+    {
+      "id": "map_0016_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0016_tex_0006/map05_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a4b7e6371db9e04ed08e4ab7717caa4b69dbe6b8285a04aeb0f0ad11f32f6af8"
+    },
+    {
+      "id": "map_0017_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0017_tex_0006/map04_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "f90f267da7b9b7889f65959e86d5dcccbe1791e79d689d15c1bf61bf83f7f8bf"
+    },
+    {
+      "id": "map_0018_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0018_tex_0006/map04_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e300f1d1ee72fa5f1ab53efc53a65cea68b63298f7da07b513e0b8e905378860"
+    },
+    {
+      "id": "map_0019_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0019_tex_0006/map06_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8012dee899f40c27451f87b1c1bbb54593e52649eb5386bee5dd757d5f296932"
+    },
+    {
+      "id": "map_0020_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0020_tex_0006/map07_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b4194e59c05f0514bad1395b1ac39873130746c959351a82da6d01fd8785fc43"
+    },
+    {
+      "id": "map_0021_tex_0006",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0021_tex_0006/map05_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "ccb82ad02567d3be7f64876fbe884cfb9e814be660ec59fd3fff4a12c90c050a"
+    },
+    {
+      "id": "map_0022_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0022_tex_0007/map08_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8d34e2afcda7b84cf3ae1b5a2aca2928717e8c43f3dd2bb097c540294b38c35a"
+    },
+    {
+      "id": "map_0023_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0023_tex_0007/map09_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "d2279743cece9a349fdbb56dfe0bbdee483ce3cbf661a24fe675b441b6cb8ad7"
+    },
+    {
+      "id": "map_0024_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0024_tex_0007/map09_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8f36e220e29c5522370ad5fde9afa40c27fd73831ece427bcecc0ef8e5d33814"
+    },
+    {
+      "id": "map_0025_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0025_tex_0007/map09_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8bb8356aa2d45573f3425ec8f8d6ed0d91ea47d237aa790eaa58a2b406a963ee"
+    },
+    {
+      "id": "map_0026_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0026_tex_0007/map10_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "dc5c0c8d76ab9dd9c19ca6ad2279203e1383e6da680f5a7907b2a301cee2c2c4"
+    },
+    {
+      "id": "map_0027_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0027_tex_0007/map09_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "860e0edaadc1afb499224ad91d69a66ac5eb924b74303dd65270f1ed548c2ef9"
+    },
+    {
+      "id": "map_0028_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0028_tex_0007/map09_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "bdc6ac470d1ea4155a5c25b8523b593d3edd719dc6ae1864abda3266e7f0261c"
+    },
+    {
+      "id": "map_0029_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0029_tex_0007/map09_19c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "2432b300fc4fb0360dd2dd00f48d0dc5dd4a13c506b8e0834c79644d562ae1d8"
+    },
+    {
+      "id": "map_0030_tex_0007",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0030_tex_0007/map09_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7e36cff6862536094f0820e9d50cc42632a13413ff3b7708f5355750a20a357c"
+    },
+    {
+      "id": "map_0031_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0031_tex_0008/map05_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "eb192feea2f5907dfa0b6c3095a470d20ddc8bbdca100b4a5594b9d954660ebe"
+    },
+    {
+      "id": "map_0032_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0032_tex_0008/map05_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "4c5cc6f178441be2d6a6266fe9d98eb8a000d9b0a9ed6754751be4d69c49ec38"
+    },
+    {
+      "id": "map_0033_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0033_tex_0008/map05_19c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e9ed125be227726be69eb5b49dbf743797093270a998f577014df9b12d57cdc9"
+    },
+    {
+      "id": "map_0034_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0034_tex_0008/map06_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "fb1fe519119813e0fc6f81a6660f33f28016323084558ca8875b7f84e38740ce"
+    },
+    {
+      "id": "map_0035_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0035_tex_0008/map06_19c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "241a2fe59820e636710285dd7743cd7b057c2f362ee35f768d31d1dfc25fa356"
+    },
+    {
+      "id": "map_0036_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0036_tex_0008/map07_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e4a796055a3f221bb69f602f10ee043ec8cb0327bc76f6e35a2555fb965ae08f"
+    },
+    {
+      "id": "map_0037_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0037_tex_0008/map06_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "277dae199775f8885e827f05491a3829cc1ce4145c095ca05b6358bf5bd93926"
+    },
+    {
+      "id": "map_0038_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0038_tex_0008/map06_17c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "52a2d870b113f92a26970a0a348fcbd1b9a6e280dfb59c8df2a8010a6cdc334c"
+    },
+    {
+      "id": "map_0039_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0039_tex_0008/map06_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "894f92698aa47bda44c93fcb5d17f2a3aab1eef78121f46fd10817381bba34ca"
+    },
+    {
+      "id": "map_0040_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0040_tex_0008/map07_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a6158e91adee3367776741ab022048180e32eb79b555c7640194f8f21c17f58f"
+    },
+    {
+      "id": "map_0041_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0041_tex_0008/map07_17c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a15452a9faf8de20150f79fb8bdb3f8834bcff67fbfd36759f09eab5d654a02d"
+    },
+    {
+      "id": "map_0042_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0042_tex_0008/map05_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "bbb1cac45fbb49fbafe51aaeab7b3cd725988cadf587ce1e00f87b7d25f30932"
+    },
+    {
+      "id": "map_0043_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0043_tex_0008/map08_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e193bf3251e295ee141ac9526424155d0548cc975f98894ed88e06c01cd5195c"
+    },
+    {
+      "id": "map_0044_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0044_tex_0008/map09_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "1ee95bc351d1d474743a529bbba4ec6424e65d9facdb642bf7352502fc029f4d"
+    },
+    {
+      "id": "map_0045_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0045_tex_0008/map09_17c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "0103229d763e1f1bb8040389e70ab1ab1f23022dd0404ede5663131e10c0d988"
+    },
+    {
+      "id": "map_0046_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0046_tex_0008/map10_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "40c4d7aa5def5c253b91a095e4b64a73f1a5c24aac916a1ab0eba1a567119254"
+    },
+    {
+      "id": "map_0047_tex_0008",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0047_tex_0008/map11_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "d8b37746714c139ba816e84719c6cec06b4b4514063006e5af14550989eb4e37"
+    },
+    {
+      "id": "map_0048_tex_0015",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0048_tex_0015/map01_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "6dec2b202f315c7cfb825d5e9c192672555abdbdd7eebf787ae32a08ba907359"
+    },
+    {
+      "id": "map_0049_tex_0015",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0049_tex_0015/map01_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "cd7b8875128f88618d32aa87f0581cc281477fa2fc94ed161e67b81a209925ef"
+    },
+    {
+      "id": "map_0050_tex_0015",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0050_tex_0015/map02_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7b88f9d26f1b9abdf98d401966c76fdd58cac49a6492cfe8aeae0a5463cdecda"
+    },
+    {
+      "id": "map_0051_tex_0015",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0051_tex_0015/map03_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "85661a0f5a8a22500fa322a27abf597b7ee13166d92a2206d70e70ee7bec4225"
+    },
+    {
+      "id": "map_0052_tex_0015",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0052_tex_0015/map01_08c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "3f4bb45311d7723353be6fd02cb8520b091f6b6c8bce73f1d6acfb0d69b58542"
+    },
+    {
+      "id": "map_0053_tex_0015",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0053_tex_0015/map04_08c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "917432af8fadcec8a646459a1cd94bf0fcfab67c98f234059a0aeb5ab572f642"
+    },
+    {
+      "id": "map_0054_tex_0015",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0054_tex_0015/map03_15c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "203d3d13522730fa7f62632c5bfb3a80f17e6ba874ccb87bad6039ee4cac506a"
+    },
+    {
+      "id": "map_0055_tex_0009",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0055_tex_0009/map12_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "fa1a73e52a386c8695fe9474a7c532933776c528a1956a660bc142a50c8d1889"
+    },
+    {
+      "id": "map_0056_tex_0009",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0056_tex_0009/map13_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "29da4c78d373d3f55364722f2e6b7cd9fc0ceea68c8cfa4af555b2161078190e"
+    },
+    {
+      "id": "map_0057_tex_0009",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0057_tex_0009/map14_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "64d89819f2eed0521bf76bf3b345e3715521c68addd62b2b80c83904e3e9a91d"
+    },
+    {
+      "id": "map_0058_tex_0009",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0058_tex_0009/map15_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "dff7183fc386663fa3257fd989d32aebfb5c6de63f3f4908c29260bd71b43eac"
+    },
+    {
+      "id": "map_0059_tex_0009",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0059_tex_0009/map14_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "39ca3a5fe0de32a68915e732ceadee4e6a38fd2f4eba787b189562d543d67d86"
+    },
+    {
+      "id": "map_0060_tex_0009",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0060_tex_0009/map15_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "862fcc9919b2549441c95786273d38df36f9e7bf656a6c1ccccc4135b964d63b"
+    },
+    {
+      "id": "map_0061_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0061_tex_0010/map13_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "4c671aff412f041d7556423d915535f987b10706c5e5196f2aee65ef8f989c01"
+    },
+    {
+      "id": "map_0062_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0062_tex_0010/map14_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "209eab7357631e0f205e857d84a7617da8d5760651e0fae93d52c101e877955a"
+    },
+    {
+      "id": "map_0063_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0063_tex_0010/map15_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "ed2915b4346e5d435ce19443f83f8bf352cae08435aefb8a4bd4830eb4c08d6c"
+    },
+    {
+      "id": "map_0064_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0064_tex_0010/map16_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a5174e5bbb3e6003f33f0ce0c54b0ded2ee6b17ef905756049b7f1019c1e188e"
+    },
+    {
+      "id": "map_0065_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0065_tex_0010/map17_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "46a62b16fc0cb5e91900843fadf69cdbe386d1fcb1aaae694e6eb707b1a8554b"
+    },
+    {
+      "id": "map_0066_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0066_tex_0010/map17_17c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "4b5e00ddb259b6734bc0e20ba64f687a6b1b60abb8dc772e88922ac9066cc039"
+    },
+    {
+      "id": "map_0067_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0067_tex_0010/map17_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "518766ee36657b7387a24faffd3b0efc47836dcb65f555b7f14935914381e8c9"
+    },
+    {
+      "id": "map_0068_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0068_tex_0010/map17_19c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "94553dfab7cc79498e2edb6e4f4783ed55cb069f2503e266ef4a0ee88928658e"
+    },
+    {
+      "id": "map_0069_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0069_tex_0010/map18_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a65fc445c1b492607a9a83ff2f74a15940bb95a6ac46e01b6227f8d5a857e2d7"
+    },
+    {
+      "id": "map_0070_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0070_tex_0010/map19_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "166b9e7afaec959536bab91dc37d592f9fb3d2a32aadc35d04d49097c5c87ad7"
+    },
+    {
+      "id": "map_0071_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0071_tex_0010/map20_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "6d9543b74937e47945f7bf61c043d860b058817f568c3c9c5c3fbd0e906c2687"
+    },
+    {
+      "id": "map_0072_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0072_tex_0010/map17_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "f5fb3d3188b41bdf9dc3cc6c9e77b01c7b9c049dbf74c17596719873feb84367"
+    },
+    {
+      "id": "map_0073_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0073_tex_0010/map18_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "164f6f2a37a147b88bcb20c3fbc227508d16f17caaf30fb11872cbf357ba1d2a"
+    },
+    {
+      "id": "map_0074_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0074_tex_0010/map17_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "97ce98f216c9e7d3e795fdfe083761ded9bfed598b098e95ec61d60f22a31e66"
+    },
+    {
+      "id": "map_0075_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0075_tex_0010/map17_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "166a0534462de4eb5d2cd77f9f9709177436c609738f8689f9a20446424039f4"
+    },
+    {
+      "id": "map_0076_tex_0010",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0076_tex_0010/map16_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "0fee9e2f8c644adc3aa5c1225277caf1a7c0d8b1959c466d9a2c1964bc154006"
+    },
+    {
+      "id": "map_0077_tex_0011",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0077_tex_0011/map21_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "fe666d7bf312f2130f4c48af6ff0bf42da113ca1a0e10c7552b4910b43ff7857"
+    },
+    {
+      "id": "map_0078_tex_0011",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0078_tex_0011/map22_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "3008921cda0d00051cd8d1166f0fd094c34a44d651437b58bfdfdc0a6ba0611c"
+    },
+    {
+      "id": "map_0079_tex_0011",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0079_tex_0011/map21_19c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "893caef8e2fa42ba67326e59d5d1641b45d68d0b1ef2f1c3f483db09ee16ce68"
+    },
+    {
+      "id": "map_0080_tex_0011",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0080_tex_0011/map22_19c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a49c15bbc61adf387dca724bdc1a6d626fdd1a2200b3647ac82d952fab3e6a61"
+    },
+    {
+      "id": "map_0081_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0081_tex_0012/map18_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "712135969911ded72b18d06ca040284b8d814ad4df1f65d14a49dd2083c90c2a"
+    },
+    {
+      "id": "map_0082_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0082_tex_0012/map19_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "6878606deec9ef152a78a2896c6fb95aa2eeba2efd96ed23505716db36812107"
+    },
+    {
+      "id": "map_0083_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0083_tex_0012/map18_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7cdd8b636a4b02675cd748ac054194775d3596badb635e73da2dab7f9f0b9aeb"
+    },
+    {
+      "id": "map_0084_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0084_tex_0012/map19_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "9d6c7df413d77ef9788692dc9e53a031a80315b3d03c6bf08d6249a0c7f71a83"
+    },
+    {
+      "id": "map_0085_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0085_tex_0012/map14_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8bd9bb01fb473a16318429a2187ba95f40cd520b108348040eed18f6dacceb5a"
+    },
+    {
+      "id": "map_0086_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0086_tex_0012/map14_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7ec8cd9403ddf0f7ba5bd1e3d0a2eec793335c79bc017a83aa854976645134bc"
+    },
+    {
+      "id": "map_0087_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0087_tex_0012/map14_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "4917f5b7750e33a2e315534359d0962c275cb08d3dc60de3e16f84bc868d8d2d"
+    },
+    {
+      "id": "map_0088_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0088_tex_0012/map14_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "58a0ac86a8fb9f4deae8a88c1f3819b9fa0310452c757b26385aaaa416c29fbc"
+    },
+    {
+      "id": "map_0089_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0089_tex_0012/map15_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "1b7439737248f7fc7081f5fbbc29a3534407f18a46ec20ee8af5e5ca4a96b4eb"
+    },
+    {
+      "id": "map_0090_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0090_tex_0012/map16_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "2ed692501933e271d730cec9f03f594902151ebc68907bdbd64a2b9dec6d4bb4"
+    },
+    {
+      "id": "map_0091_tex_0012",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0091_tex_0012/map17_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "5e7ee2d545c14b5bc6c1603ffaba4860e3081a2c8f1d159b4bd452d86c0e73b9"
+    },
+    {
+      "id": "map_0092_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0092_tex_0013/map26_19c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "9df8e82a2d90c5c0761fd85da516b99455475215c360b895043a0cbada321db1"
+    },
+    {
+      "id": "map_0093_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0093_tex_0013/map26_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "0f48c3ac428f2a7f1811ab396be0885aa8be5a72ae7abd0164c81bc0b695817c"
+    },
+    {
+      "id": "map_0094_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0094_tex_0013/map26_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "2d9bc428d4d330a16e318615349430d8cc64ca9d7f7d0a221af7df73c6d0cf1d"
+    },
+    {
+      "id": "map_0095_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0095_tex_0013/map26_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7b4c3ecf4de411ede263eb4b1c8f5157f2d5916857c0d06ab0f80b30c813a8d8"
+    },
+    {
+      "id": "map_0096_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0096_tex_0013/map26_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "d52b90de4c53ccdf112cad2853135508e4aa3738dcdeb136fd19dacab8dc8cae"
+    },
+    {
+      "id": "map_0097_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0097_tex_0013/map27_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e90cec257e33f24b2777fa1f0d6006e95cfcf224854e3f5a8b4eb782258ce5cf"
+    },
+    {
+      "id": "map_0098_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0098_tex_0013/map26_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "ef7479793bedf0d70c42d2ca5abc6ce3d08425d5222b7889d236e5a3badb813d"
+    },
+    {
+      "id": "map_0099_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0099_tex_0013/map27_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "2a4f9965180c02926bf13ebbb022d9c3ed2474d72b8503c869518d8324c7be2c"
+    },
+    {
+      "id": "map_0100_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0100_tex_0014/map09_06c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "70149c4673e1b3708bdf11f9e05377808e89a366dfed9bd543d2de39d4cce391"
+    },
+    {
+      "id": "map_0101_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0101_tex_0014/map10_06c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "616ce428e076b82039f307fc47a215aeeb0280ed2dd9f0acd5ec8d00f68660db"
+    },
+    {
+      "id": "map_0102_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0102_tex_0014/map09_07c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b5d05253d7336a6670b0aa1261710f53e0cc0ed1fa61d09b92ee1d5d68c510be"
+    },
+    {
+      "id": "map_0103_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0103_tex_0014/map10_07c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "49400fde0301cf4f9ec526d7a85309dadc548e25b590953d2893befb57061001"
+    },
+    {
+      "id": "map_0104_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0104_tex_0014/map11_06c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a1fe3cc0137dec8d13913d414534ce128c40b9f991c7444ae65591e4c6d46ed5"
+    },
+    {
+      "id": "map_0105_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0105_tex_0014/map11_07c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "6784f6a27dcc36dcc4387bf5ae27a167092b8abb78c03e2e8574dbefb9e10545"
+    },
+    {
+      "id": "map_0106_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0106_tex_0014/map09_08c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "87e214a55ece95488db39a9c98d207bd37fc4517aa2823beb2812a3dc4759f2a"
+    },
+    {
+      "id": "map_0107_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0107_tex_0014/map09_09c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "6f4c9adfa1370fb72be0c9b636922c20bbac8d8df77cebb72458a108040833ad"
+    },
+    {
+      "id": "map_0108_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0108_tex_0014/map09_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "687d242358204cdb0734e1d5e56e4097a3a431298afbcd760a8c2a65d473bacb"
+    },
+    {
+      "id": "map_0109_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0109_tex_0014/map09_11c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "fc9650ebbd64bcfb2f8499fc9a7f47b9e006ac3188b429303dc14535e5dcae38"
+    },
+    {
+      "id": "map_0110_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0110_tex_0014/map09_12c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "d6781b015363e1a2ec15137608923674b298f2191edea7bf9d4b14a5b52ca737"
+    },
+    {
+      "id": "map_0111_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0111_tex_0014/map10_12c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "02fac87423b878fa32c5142b19c0565a3b148cdbe22068c7fd557722b026c4d7"
+    },
+    {
+      "id": "map_0112_tex_0014",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0112_tex_0014/map11_12c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "4958c35b030c747e303372a27428d31e9007820e294edf538a9bd3992155f28d"
+    },
+    {
+      "id": "map_0113_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0113_tex_0013/map26_18c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "3a3aadaa6e4a2be6889d07b231221d6908fa8c568234c2e6b2079df5eb94fe11"
+    },
+    {
+      "id": "map_0114_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0114_tex_0013/map26_17c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "145c2ab908a52386357320f67ebab25a2eb1e57b29024de2675d79db934b37ae"
+    },
+    {
+      "id": "map_0115_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0115_tex_0013/map28_15c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "467e4fa06097657abc1bc3eb18b7206450b5a1fbd6afd5b6d64477b20ac35172"
+    },
+    {
+      "id": "map_0116_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0116_tex_0013/map27_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "2e455ccc6a972bbc8965d8974d12d54b0ab268f208ac23f1fdb7fd1ffc040a73"
+    },
+    {
+      "id": "map_0117_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0117_tex_0013/map28_16c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "57e8781cf0ec82032060d34c8f1cb37dbf9231f9b32558c1380c9d67c9670f28"
+    },
+    {
+      "id": "map_0118_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0118_tex_0013/map27_17c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "64e86284f1f23068bc9c3aeb9d39e00c0dce01f3bd6e757a71fb763cf3df36fa"
+    },
+    {
+      "id": "map_0123_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0123_tex_0013/map28_06c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "c2edc7db0f0adf97e55ed9f8b7187c69154171d282af5cd3bf456f467a8fa0ef"
+    },
+    {
+      "id": "map_0124_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0124_tex_0013/map28_07c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7b8688ee44c8eef7495f6848525ab62d62bc8044a549a733dfa56ab3da4889e0"
+    },
+    {
+      "id": "map_0125_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0125_tex_0013/map28_08c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "01cd598b9998f8074a6b587a25b70f5d1190e0ab46f11cb6968a1da293a781af"
+    },
+    {
+      "id": "map_0126_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0126_tex_0013/map28_09c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "fd83d5fdb505cbac27df95ad88a7b3ac9110435b2fc8d8f0faecb362fb44f868"
+    },
+    {
+      "id": "map_0127_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0127_tex_0013/map28_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "274d396c45d5a616e3002c278aa32ac7dcf4a8fa85f112d8440950262219790b"
+    },
+    {
+      "id": "map_0128_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0128_tex_0013/map28_11c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b7bd44a73a2684c79c9cf8aa1f1c7d972721ef1918db0bef27eb33c661d24af6"
+    },
+    {
+      "id": "map_0129_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0129_tex_0013/map28_12c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b9a19e66d4c28a62297fb245e3ee205805d170339e28ff86641ef3d59c3777a7"
+    },
+    {
+      "id": "map_0130_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0130_tex_0013/map28_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "adf83e5f45c8dc5a5bafd78ffea40658fa80a086ba973c2acc9184d2b4a35445"
+    },
+    {
+      "id": "map_0131_tex_0013",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0131_tex_0013/map28_14c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "399075e5e140ee0f7d8e262bf60eda1d4b76914dabee83da6b9f9a4a175d1edf"
+    },
+    {
+      "id": "map_0132_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0132_tex_0019/map19_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7577a3950a090cf56fae516fab136e1a7ebeac88e948673aa27a844302979900"
+    },
+    {
+      "id": "map_0133_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0133_tex_0019/map20_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "99e35addb735e91cb1588badbabec22a9fe861089f855a214eb524e9982e63fa"
+    },
+    {
+      "id": "map_0134_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0134_tex_0019/map24_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b92554582e2f29e265f74a9da1c3226913aaebbaeeb096f785aa500a43672de8"
+    },
+    {
+      "id": "map_0135_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0135_tex_0019/map25_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e2939efb1f48432f4673706e6df5d9a5366d4f05397ad620b3a639640e8a5f21"
+    },
+    {
+      "id": "map_0136_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0136_tex_0019/map21_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "993a0096845fcec782183bea120b7dc573f0b7baf7c2e1fdaeec531b639fe11c"
+    },
+    {
+      "id": "map_0137_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0137_tex_0019/map22_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "82e37cafbecafce0f5d87bd5a17d95fe5b3bc594b0edfb7412dc69e2c0662f0e"
+    },
+    {
+      "id": "map_0138_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0138_tex_0019/map23_13c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "478c9fae9ae90c8a45308a698de45e8c0aae41d02f15b43efa838ce257cf42c0"
+    },
+    {
+      "id": "map_0139_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0139_tex_0019/map24_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "0ba5d9b314e1f623d1dd6030a3134109ae0c75e8b9f7a149577a1a6fbc457ad5"
+    },
+    {
+      "id": "map_0140_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0140_tex_0019/map24_11c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "6209bdf8618869202d3586112d2f24741ad04ed66a25b039711fce44cd91397c"
+    },
+    {
+      "id": "map_0141_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0141_tex_0019/map24_12c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b96f03bce9a32a0da4a283508d8168117d6b04b931472712172f223405732e3a"
+    },
+    {
+      "id": "map_0142_tex_0019",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0142_tex_0019/map25_14c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a2eb531c41c99a4969e2abe902c91f9a8efe19298f168f964e45f3b5613c5cf9"
+    },
+    {
+      "id": "map_0143_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0143_tex_0018/map20_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "c869fdf1e34ac9e20eb1e8c817a7072a31cd0c02b88afc80e7c16dd5b319a035"
+    },
+    {
+      "id": "map_0144_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0144_tex_0018/map21_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e3c6f44401b67401e5ba8afc26a1489148ea48475a49ec8a1767e44c4d8b07c7"
+    },
+    {
+      "id": "map_0145_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0145_tex_0018/map22_25c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "0ff00e86ada8c9d9178fe2fc1fb54023577444caab3cc16077379ce74843523b"
+    },
+    {
+      "id": "map_0146_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0146_tex_0018/map20_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "aaaaea772a7dce30eb063902942e7d20a0c501c9bf9c0dabf398681cc601c10c"
+    },
+    {
+      "id": "map_0147_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0147_tex_0018/map21_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "18ef07e63a990c7550545018f9962bc649eb04ec5847c54bb504ec19d96a975f"
+    },
+    {
+      "id": "map_0148_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0148_tex_0018/map22_26c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "f2cd08f3a136cff9d1b29fcfadc34b097a4095989bd160d3d3766b4be6d956c3"
+    },
+    {
+      "id": "map_0149_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0149_tex_0018/map23_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "3fa499dd20e4e3755cc092950df766a42924878c117e8e892da89c659a9f4be6"
+    },
+    {
+      "id": "map_0150_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0150_tex_0018/map24_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "dd31b906d69336b781c46a01eeb6f3cae8e1e994260f53657f2ea00a89d755a4"
+    },
+    {
+      "id": "map_0151_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0151_tex_0018/map25_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "b0d9b38c645ee564be4a49bbe6a3a4fda021f6952a3c615317c4d682d668ebb6"
+    },
+    {
+      "id": "map_0152_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0152_tex_0018/map22_20c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "61ce2094fbe61b34a7117f3c60fe5c7c9917994e99520b0e9f9b9e41b278ca50"
+    },
+    {
+      "id": "map_0153_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0153_tex_0018/map22_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "14fd8a12dd88a90d16f67497e0cb4ec8b29e022afa824daf1be6cc2a9f5d8ff3"
+    },
+    {
+      "id": "map_0154_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0154_tex_0018/map22_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "36b42f6a1152f8ab02fbc6f7c5e7141861069a8a70e1ce5aee86705460060bca"
+    },
+    {
+      "id": "map_0155_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0155_tex_0018/map21_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "df6987c4145b8d22b790baa37f287720775028da034246cb108545737da79207"
+    },
+    {
+      "id": "map_0156_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0156_tex_0018/map22_23c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "f6c5a4ed0deb54831ccddd6411f4046e8fa47af2da61981ecb820a95d2e3f3f7"
+    },
+    {
+      "id": "map_0157_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0157_tex_0018/map21_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "8f73f951be1a14f18295a983f8e1add890d696d5e2bd0f1698100194187348c5"
+    },
+    {
+      "id": "map_0158_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0158_tex_0018/map22_24c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "4c063a9ac76774115ca1c22b9bee42c1280f54ea3fb02476f6fd7e210e6fc4d2"
+    },
+    {
+      "id": "map_0159_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0159_tex_0018/map23_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "579c6b29535f424fed0e1794fa6d5b6e115f92518e01622c0a2f41af18609b06"
+    },
+    {
+      "id": "map_0160_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0160_tex_0018/map24_21c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "c0c4915db4877630fe6f85c7179794cade3c37bfe06f3aeaac65dfcb9a1212ec"
+    },
+    {
+      "id": "map_0161_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0161_tex_0018/map23_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "ecac7611aa8f37e9f5cc64694a9cffa47c0854bd9963adf34658d6e0731be3fc"
+    },
+    {
+      "id": "map_0162_tex_0018",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0162_tex_0018/map24_22c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "e722a018708c5813d9b51a461a9576aaf63e3d3f235bc2ca098018abb7ec02fb"
+    },
+    {
+      "id": "map_0163_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0163_tex_0017/map19_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "0ba797cbe7b5f63e4695ba495be7e20ee960d9d77d2bac48711ca3904f831930"
+    },
+    {
+      "id": "map_0164_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0164_tex_0017/map19_11c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "9faa5d7f1a25e7f8c6d602fe9f788152b2c878abfcff16a172f6b633f4d25d8e"
+    },
+    {
+      "id": "map_0165_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0165_tex_0017/map19_12c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "f34297a995ec815cd23c343d16056398cac9fc070bd1759ff9529317355d2942"
+    },
+    {
+      "id": "map_0166_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0166_tex_0017/map20_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "fe1ea23771d8d8841668948ad18665503faf284ef600f5a1447ecba69a85a6f8"
+    },
+    {
+      "id": "map_0167_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0167_tex_0017/map21_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "732b57a8245c62102be1223441e4bd1171ac08bfe32690f15dcfb432abdf0d1a"
+    },
+    {
+      "id": "map_0168_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0168_tex_0017/map22_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a779b2db372ae2ef1a383b63a23118f8439b8e46229d77ba0ee7cd0bfa9c89a8"
+    },
+    {
+      "id": "map_0169_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0169_tex_0017/map23_10c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "0d3a7d975b45e213e7857ab18b4d7c3e48a2800948365b0fe19200498228b22e"
+    },
+    {
+      "id": "map_0170_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0170_tex_0017/map23_08c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "db281fb57301ccae3ac7cee082d1966ad06f0876c6f062b846ccee92b137c2f1"
+    },
+    {
+      "id": "map_0171_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0171_tex_0017/map23_09c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "7dd9ac63eb384472b8d075c95416142d26fc45f0b45122706f0bceebf60d32e7"
+    },
+    {
+      "id": "map_0172_tex_0017",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0172_tex_0017/map23_07c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a1c1512e01db76c7cff7c570789810245f1a6bb9caaf991c3ac449f4c3271bbf"
+    },
+    {
+      "id": "map_0173_tex_0000",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0173_tex_0000/ro_treec.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "1113635b890915146723c852a7b766f6609c0b607828a9485f661df877cc0f5f"
+    },
+    {
+      "id": "map_0174_tex_0000",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0174_tex_0000/ro_seac.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "58fc62757a7a1c60514cb71fe1412ca13b3e5d0604990284dbe083b028aa2619"
+    },
+    {
+      "id": "map_0175_tex_0000",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0175_tex_0000/ro_mountc.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "78f76ffaadd93d689eab7741ca29f88228d55100a158e1677f855516c9dd0643"
+    },
+    {
+      "id": "map_0176_tex_0000",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0176_tex_0000/ro_tree2c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "62da741950b143298e362f55af6386eadc4a9a3fd36c9ac2a04efe8df0c727b8"
+    },
+    {
+      "id": "map_0177_tex_0000",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0177_tex_0000/ro_tree3c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "5f940cad6f1766cf09a8f91267d5cbefda54efa17a04813c9847c36b39559316"
+    },
+    {
+      "id": "map_0178_tex_0000",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0178_tex_0000/ro_snowc.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "a887a9d728d12fc3d2acf7efa21af0848b3cf573607d22eccb1f3d210ebe19cc"
+    },
+    {
+      "id": "map_0179_tex_0000",
+      "path": "resources/maps/platinum/matrix_0000/terrain/map_0179_tex_0000/ro_tree4c.glb",
+      "category": "terrain",
+      "pivot": "source_origin",
+      "source_scale": 0.0625,
+      "render_mode": "auto",
+      "placement": {
+        "snap": 1.0,
+        "rotation_step": 90.0
+      },
+      "sha256": "12b92617336b5ca9af7eb75f3d30b0f600bcfdf951517d84882c00afb9729c58"
+    }
+  ]
+}

@@ -22,6 +22,7 @@
 #include "platform/dma.h"
 #include "platform/framedraw.h"
 #include "platform/map_3d_renderer.h"
+#include "platform/map_3d_collision.h"
 
 extern void CB2_Overworld(void);
 extern void CB2_OverworldBasic(void);
@@ -761,6 +762,7 @@ void Platform_RequestQuit(void)
 
 void Platform_OnMapLoaded(u16 mapGroup, u16 mapNum)
 {
+    Map3DCollision_OnMapLoaded(mapGroup, mapNum);
     Map3DRenderer_OnMapLoaded(mapGroup, mapNum);
 }
 
@@ -1054,6 +1056,7 @@ bool Platform_PresentFrame(void)
 {
     static u16 gbaPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
     static u16 gbaOverlayPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
+    static u8 gbaObjectMask[DISPLAY_WIDTH * DISPLAY_HEIGHT];
     static uint32_t argbPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
     static uint32_t argbOverlayPixels[DISPLAY_WIDTH * DISPLAY_HEIGHT];
     SDL_Rect viewport = {0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT};
@@ -1066,7 +1069,7 @@ bool Platform_PresentFrame(void)
                 || gMain.callback2 == CB2_OverworldBasic)
                && Map3DRenderer_SyncMap();
     if (map3DActive)
-        DrawFrameLayers(gbaPixels, gbaOverlayPixels);
+        DrawFrameLayersWithObjectMask(gbaPixels, gbaOverlayPixels, gbaObjectMask);
     else
         DrawFrame(gbaPixels);
     for (int i = 0; i < DISPLAY_WIDTH * DISPLAY_HEIGHT; i++)
@@ -1090,6 +1093,7 @@ bool Platform_PresentFrame(void)
         Map3DRenderer_Render(sRenderer, &viewport);
         if (SDL_RenderCopy(sRenderer, sOverlayTexture, NULL, NULL) != 0)
             return false;
+        Map3DRenderer_RenderObjectOcclusion(sRenderer, &viewport, gbaObjectMask);
     }
     if (!DrawSpeedOverlay())
         return false;

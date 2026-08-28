@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include <string.h>
 
 #include "constants/rgb.h"
@@ -11,7 +12,6 @@
 static int sFailures;
 static int sVCountInterrupts;
 static int sHBlankInterrupts;
-
 #define CHECK(expression)                                                     \
     do                                                                        \
     {                                                                         \
@@ -116,6 +116,62 @@ static void TestLayeredFrame(void)
     DrawFrameLayers(base, overlay);
     CHECK(base[0] == RGB_WHITE);
     CHECK(overlay[0] == 0);
+}
+
+static void TestLayeredObjectBackgroundPriority(void)
+{
+    static u16 base[FRAME_PIXELS];
+    static u16 overlay[FRAME_PIXELS];
+    static u8 objectMask[FRAME_PIXELS];
+    u8 objectOam[128] = {0};
+    struct OamData *oam = (struct OamData *)OAM;
+    u16 *tilemap;
+    u8 *tile;
+
+    ResetVideoState();
+    *(u16 *)PLTT = RGB_BLUE;
+    ((u16 *)PLTT)[1] = RGB_GREEN;
+    ((u16 *)PLTT)[0x101] = RGB_RED;
+    tilemap = (u16 *)BG_SCREEN_ADDR(31);
+    tile = (u8 *)BG_CHAR_ADDR(0) + TILE_SIZE_4BPP;
+    tilemap[0] = 1;
+    memset(tile, 0x11, TILE_SIZE_4BPP);
+    ((u8 *)OBJ_VRAM0)[0] = 0x11;
+    for (int i = 0; i < 128; i++)
+        oam[i].y = DISPLAY_HEIGHT;
+    oam[0].x = 0;
+    oam[0].y = 0;
+    oam[0].shape = ST_OAM_SQUARE;
+    oam[0].size = 0;
+    oam[0].tileNum = 0;
+    oam[0].paletteNum = 0;
+    REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_BG1_ON
+                | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON;
+    objectOam[0] = 5;
+    FrameDraw_SetOamObjectEvents(objectOam, sizeof(objectOam));
+
+    // A roof/background above the object must clear it from the 3D overlay.
+    REG_BG1CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0)
+               | BGCNT_SCREENBASE(31) | BGCNT_16COLOR;
+    oam[0].priority = 2;
+    DrawFrameLayersWithObjectMask(base, overlay, objectMask);
+    CHECK((base[0] & 0x7FFF) == RGB_GREEN);
+    CHECK(overlay[0] == 0);
+    CHECK(objectMask[0] == 0);
+
+    // When the object has higher priority it remains in the foreground pass.
+    REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0)
+               | BGCNT_SCREENBASE(31) | BGCNT_16COLOR;
+    oam[0].priority = 0;
+    DrawFrameLayersWithObjectMask(base, overlay, objectMask);
+    CHECK((base[0] & 0x7FFF) == RGB_GREEN);
+    CHECK((overlay[0] & 0x7FFF) == RGB_RED);
+    CHECK(objectMask[0] == 5);
+
+    objectOam[0] = 0;
+    FrameDraw_SetOamObjectEvents(objectOam, sizeof(objectOam));
+    DrawFrameLayersWithObjectMask(base, overlay, objectMask);
+    CHECK(objectMask[0] == 0);
 }
 
 static void TestEightBitTransparency(void)
@@ -313,6 +369,7 @@ int main(void)
     TestBackdrop();
     TestTextBackground();
     TestLayeredFrame();
+    TestLayeredObjectBackgroundPriority();
     TestEightBitTransparency();
     TestWindowOneRegisters();
     TestScanlineInterrupts();

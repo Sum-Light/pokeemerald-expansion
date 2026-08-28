@@ -1,5 +1,20 @@
 # Windows WSL Build
 
+## Desktop-only build contract
+
+`tools/build_wsl_fast.ps1` builds the Windows/SDL2 executable and does not
+build or validate a GBA ROM. The persistent WSL mirror must retain the shared
+generated data and graphics cache used by the host preprocessor. The wrapper
+validates that cache, compiles the 3D scene graph, builds the Windows host, and
+copies the executable plus its matching runtime assets back to
+`build/windows/`.
+
+Use:
+
+```powershell
+.\tools\build_wsl_fast.ps1 -Jobs 4
+```
+
 `tools/build_wsl_fast.ps1` 从 Windows 管理完整的 WSL2 交叉编译。它避免直接在
 `/mnt/d` 上对数万个文件做密集编译，而是在 WSL ext4 目录维护一个可复用镜像。
 
@@ -19,7 +34,6 @@
 - `git`, `rsync`, `flock`, `bash`, `python3`, `g++`
 - `i686-w64-mingw32-gcc`, `ld`, `as`, `nm`, `objcopy`
 - i686 SDL2 header、import library 和 runtime DLL
-- 当前生成资源流程所需的 devkitARM 工具目录
 
 SDL2 的默认 MinGW 路径为：
 

@@ -10,6 +10,7 @@
 #include "global.h"
 #include "field_camera.h"
 #include "overworld.h"
+#include "platform/map_3d_collision.h"
 #include "constants/maps.h"
 #include "third_party/cJSON.h"
 
@@ -34,6 +35,13 @@ struct MapScene
     float groundHeight;
     u16 batchStart;
     u16 batchCount;
+};
+
+struct MapSceneBatch
+{
+    u16 assetIndex;
+    u16 runtimeInstanceId;
+    s32 renderLayer;
 };
 
 #include "../data/map_scenes.inc.c"
@@ -83,6 +91,8 @@ struct Map3DInstance
     float cosY;
     float sinZ;
     float cosZ;
+    u16 runtimeInstanceId;
+    s32 renderLayer;
 };
 
 static struct Map3DAsset sAssets[MAP_3D_MAX_ASSETS];
@@ -97,8 +107,12 @@ static SDL_Vertex *sProjectedVertices;
 static float *sProjectedDepths;
 static int sProjectedCapacity;
 static Uint32 *sColorBuffer;
+static Uint32 *sOcclusionColorBuffer;
 static float *sDepthBuffer;
+static u16 *sInstanceOwnerBuffer;
+static Uint32 *sPlayerOcclusionBuffer;
 static SDL_Texture *sSceneTexture;
+static SDL_Texture *sPlayerOcclusionTexture;
 static SDL_Renderer *sSceneRenderer;
 static char *sRuntimeRoot;
 static bool sSceneDirty = true;
@@ -107,6 +121,8 @@ static float sSceneAnchorX;
 static float sSceneAnchorZ;
 static float sPitchDegrees = MAP_3D_DEFAULT_PITCH;
 static bool sResidentScenes[MAP_SCENE_COUNT];
+static SDL_Rect sLastSource;
+static bool sLastSourceValid;
 
 static const struct MapScene *GetMapScene(u16 mapGroup, u16 mapNum)
 {
@@ -243,24 +259,24 @@ static char *ResolveRuntimeRoot(void)
     char *candidate;
     if (IsRuntimeRoot(override))
         return DuplicateString(override);
+    basePath = SDL_GetBasePath();
+    if (basePath)
+    {
+        candidate = JoinPath(basePath, "resources/maps/runtime");
+        if (IsRuntimeRoot(candidate))
+        {
+            SDL_free(basePath);
+            return candidate;
+        }
+        free(candidate);
+        candidate = JoinPath(basePath, "../../resources/maps/runtime");
+        SDL_free(basePath);
+        if (IsRuntimeRoot(candidate))
+            return candidate;
+        free(candidate);
+    }
     if (IsRuntimeRoot("resources/maps/runtime"))
         return DuplicateString("resources/maps/runtime");
-
-    basePath = SDL_GetBasePath();
-    if (!basePath)
-        return NULL;
-    candidate = JoinPath(basePath, "resources/maps/runtime");
-    if (IsRuntimeRoot(candidate))
-    {
-        SDL_free(basePath);
-        return candidate;
-    }
-    free(candidate);
-    candidate = JoinPath(basePath, "../../resources/maps/runtime");
-    SDL_free(basePath);
-    if (IsRuntimeRoot(candidate))
-        return candidate;
-    free(candidate);
     return NULL;
 #endif
 }
@@ -604,19 +620,32 @@ static bool AddMapScene(const char *root, const struct MapScene *scene)
         return true;
     for (i = 0; i < scene->batchCount; i++)
     {
-        u16 batchAsset = sMapSceneBatchAssets[scene->batchStart + i];
-        const char *path = GetMap3DAssetPath(batchAsset);
+        const struct MapSceneBatch *batch = &sMapSceneBatches[scene->batchStart + i];
+        const char *path = GetMap3DAssetPath(batch->assetIndex);
         int assetIndex = LoadAsset(root, path);
         if (assetIndex < 0)
             return false;
         if (!AddInstance(assetIndex,
                          scene->worldX, scene->worldY, scene->worldZ,
-                         0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f))
+                          0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f))
             return false;
+        sInstances[sInstanceCount - 1].runtimeInstanceId = batch->runtimeInstanceId;
+        sInstances[sInstanceCount - 1].renderLayer = batch->renderLayer;
     }
     if (residentSlot >= 0)
         sResidentScenes[residentSlot] = true;
     return true;
+}
+
+static int CompareInstancesByLayer(const void *leftValue, const void *rightValue)
+{
+    const struct Map3DInstance *left = leftValue;
+    const struct Map3DInstance *right = rightValue;
+    if (left->renderLayer != right->renderLayer)
+        return left->renderLayer < right->renderLayer ? 1 : -1;
+    if (left->runtimeInstanceId != right->runtimeInstanceId)
+        return left->runtimeInstanceId > right->runtimeInstanceId ? 1 : -1;
+    return left->assetIndex - right->assetIndex;
 }
 
 static bool IsMap3DResident(u16 group, u16 num)
@@ -688,15 +717,24 @@ void Map3DRenderer_Shutdown(void)
     sProjectedCapacity = 0;
     free(sColorBuffer);
     sColorBuffer = NULL;
+    free(sOcclusionColorBuffer);
+    sOcclusionColorBuffer = NULL;
     free(sDepthBuffer);
     sDepthBuffer = NULL;
+    free(sInstanceOwnerBuffer);
+    sInstanceOwnerBuffer = NULL;
+    free(sPlayerOcclusionBuffer);
+    sPlayerOcclusionBuffer = NULL;
     SDL_DestroyTexture(sSceneTexture);
     sSceneTexture = NULL;
+    SDL_DestroyTexture(sPlayerOcclusionTexture);
+    sPlayerOcclusionTexture = NULL;
     sSceneRenderer = NULL;
     free(sRuntimeRoot);
     sRuntimeRoot = NULL;
     sSceneDirty = true;
     sSceneAnchorValid = false;
+    sLastSourceValid = false;
     memset(sResidentScenes, 0, sizeof(sResidentScenes));
 }
 
@@ -776,6 +814,7 @@ bool Map3DRenderer_SyncMap(void)
         sActive = false;
         return false;
     }
+    qsort(sInstances, sInstanceCount, sizeof(*sInstances), CompareInstancesByLayer);
     sLoadedGroup = group;
     sLoadedNum = num;
     sActive = sInstanceCount > 0;
@@ -848,7 +887,8 @@ static Uint32 BlendPixel(Uint32 destination, Uint32 source)
 // the same occlusion and texture-repeat rules are used on desktop and Android.
 static void RasterizeTriangle(const struct Map3DPrimitive *primitive,
                               const SDL_Vertex *a, const SDL_Vertex *b, const SDL_Vertex *c,
-                              float depthA, float depthB, float depthC)
+                              float depthA, float depthB, float depthC, bool depthWrite,
+                              u16 ownerInstanceIndex)
 {
     float area = Edge(a->position.x, a->position.y, b->position.x, b->position.y,
                       c->position.x, c->position.y);
@@ -899,7 +939,12 @@ static void RasterizeTriangle(const struct Map3DPrimitive *primitive,
                 source |= 0xFF000000;
             sColorBuffer[pixelIndex] = primitive->alphaBlend
                 ? BlendPixel(sColorBuffer[pixelIndex], source) : source;
-            sDepthBuffer[pixelIndex] = depth;
+            if (depthWrite)
+            {
+                sDepthBuffer[pixelIndex] = depth;
+                sOcclusionColorBuffer[pixelIndex] = source;
+                sInstanceOwnerBuffer[pixelIndex] = ownerInstanceIndex;
+            }
         }
     }
 }
@@ -923,20 +968,35 @@ static bool PrepareFrameBuffers(SDL_Renderer *renderer, int projectedCapacity)
     }
     if (!sColorBuffer)
         sColorBuffer = malloc(sizeof(*sColorBuffer) * pixelCount);
+    if (!sOcclusionColorBuffer)
+        sOcclusionColorBuffer = malloc(sizeof(*sOcclusionColorBuffer) * pixelCount);
     if (!sDepthBuffer)
         sDepthBuffer = malloc(sizeof(*sDepthBuffer) * pixelCount);
+    if (!sInstanceOwnerBuffer)
+        sInstanceOwnerBuffer = malloc(sizeof(*sInstanceOwnerBuffer) * pixelCount);
+    if (!sPlayerOcclusionBuffer)
+        sPlayerOcclusionBuffer = malloc(sizeof(*sPlayerOcclusionBuffer)
+                                      * DISPLAY_WIDTH * DISPLAY_HEIGHT);
     if (sSceneRenderer != renderer)
     {
         SDL_DestroyTexture(sSceneTexture);
+        SDL_DestroyTexture(sPlayerOcclusionTexture);
         sSceneTexture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
                                           SDL_TEXTUREACCESS_STREAMING,
                                           MAP_3D_CACHE_WIDTH, MAP_3D_CACHE_HEIGHT);
+        sPlayerOcclusionTexture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
+                                                    SDL_TEXTUREACCESS_STREAMING,
+                                                    DISPLAY_WIDTH, DISPLAY_HEIGHT);
         sSceneRenderer = renderer;
         sSceneDirty = true;
         if (sSceneTexture)
             SDL_SetTextureBlendMode(sSceneTexture, SDL_BLENDMODE_BLEND);
+        if (sPlayerOcclusionTexture)
+            SDL_SetTextureBlendMode(sPlayerOcclusionTexture, SDL_BLENDMODE_BLEND);
     }
-    return sProjectedVertices && sProjectedDepths && sColorBuffer && sDepthBuffer && sSceneTexture;
+    return sProjectedVertices && sProjectedDepths && sColorBuffer
+        && sOcclusionColorBuffer && sDepthBuffer && sInstanceOwnerBuffer
+        && sPlayerOcclusionBuffer && sSceneTexture && sPlayerOcclusionTexture;
 }
 
 static void CalculateSourceRect(SDL_Rect *source, float targetX, float targetZ,
@@ -1006,43 +1066,59 @@ void Map3DRenderer_Render(SDL_Renderer *renderer, const SDL_Rect *viewport)
     if (sSceneDirty)
     {
         memset(sColorBuffer, 0, sizeof(*sColorBuffer) * MAP_3D_CACHE_WIDTH * MAP_3D_CACHE_HEIGHT);
+        memset(sOcclusionColorBuffer, 0,
+               sizeof(*sOcclusionColorBuffer) * MAP_3D_CACHE_WIDTH * MAP_3D_CACHE_HEIGHT);
         for (pixelIndex = 0; pixelIndex < MAP_3D_CACHE_WIDTH * MAP_3D_CACHE_HEIGHT; pixelIndex++)
-            sDepthBuffer[pixelIndex] = -1000000.0f;
-        for (instanceIndex = 0; instanceIndex < sInstanceCount; instanceIndex++)
         {
-            struct Map3DInstance *instance = &sInstances[instanceIndex];
-            struct Map3DAsset *asset = &sAssets[instance->assetIndex];
-            int vertexIndex, primitiveIndex;
-            for (vertexIndex = 0; vertexIndex < asset->vertexCount; vertexIndex++)
+            sDepthBuffer[pixelIndex] = -1000000.0f;
+            sInstanceOwnerBuffer[pixelIndex] = 0xFFFF;
+        }
+        int pass;
+        /* Blend materials must never contribute to the opaque depth surface.
+         * A transparent texel otherwise hides every later terrain/object
+         * sample, which appears as bright, broken strips in the map layer. */
+        for (pass = 0; pass < 2; pass++)
+        {
+            for (instanceIndex = 0; instanceIndex < sInstanceCount; instanceIndex++)
             {
-                float x = asset->positions[vertexIndex * 3] * instance->scaleX;
-                float y = asset->positions[vertexIndex * 3 + 1] * instance->scaleY;
-                float z = asset->positions[vertexIndex * 3 + 2] * instance->scaleZ;
-                float viewY;
-                RotatePoint(&x, &y, &z, instance);
-                x += instance->x; y += instance->y; z += instance->z;
-                /* Preserve the GBA map's top-down ground-plane scale so model
-                 * anchors and footprints cannot drift against their tiles. */
-                viewY = cosine * (y - 0.9f) - (z - sSceneAnchorZ);
-                vertices[vertexIndex].position.x = MAP_3D_CACHE_WIDTH * 0.5f + (x - sSceneAnchorX) * scale;
-                vertices[vertexIndex].position.y = MAP_3D_CACHE_HEIGHT * 0.5f - viewY * scale;
-                sProjectedDepths[vertexIndex] = sine * (y - 0.9f) + cosine * (z - sSceneAnchorZ);
-                vertices[vertexIndex].color.r = 255; vertices[vertexIndex].color.g = 255;
-                vertices[vertexIndex].color.b = 255; vertices[vertexIndex].color.a = 255;
-                vertices[vertexIndex].tex_coord.x = asset->uvs[vertexIndex * 2];
-                vertices[vertexIndex].tex_coord.y = asset->uvs[vertexIndex * 2 + 1];
-            }
-            for (primitiveIndex = 0; primitiveIndex < asset->primitiveCount; primitiveIndex++)
-            {
-                struct Map3DPrimitive *primitive = &asset->primitives[primitiveIndex];
-                int triangleIndex;
-                for (triangleIndex = 0; triangleIndex + 2 < primitive->indexCount; triangleIndex += 3)
+                int drawIndex = pass == 1 ? sInstanceCount - 1 - instanceIndex : instanceIndex;
+                struct Map3DInstance *instance = &sInstances[drawIndex];
+                struct Map3DAsset *asset = &sAssets[instance->assetIndex];
+                int vertexIndex, primitiveIndex;
+                for (vertexIndex = 0; vertexIndex < asset->vertexCount; vertexIndex++)
                 {
-                    int a = asset->indices[primitive->firstIndex + triangleIndex];
-                    int b = asset->indices[primitive->firstIndex + triangleIndex + 1];
-                    int c = asset->indices[primitive->firstIndex + triangleIndex + 2];
-                    RasterizeTriangle(primitive, &vertices[a], &vertices[b], &vertices[c],
-                                      sProjectedDepths[a], sProjectedDepths[b], sProjectedDepths[c]);
+                    float x = asset->positions[vertexIndex * 3] * instance->scaleX;
+                    float y = asset->positions[vertexIndex * 3 + 1] * instance->scaleY;
+                    float z = asset->positions[vertexIndex * 3 + 2] * instance->scaleZ;
+                    float viewY;
+                    RotatePoint(&x, &y, &z, instance);
+                    x += instance->x; y += instance->y; z += instance->z;
+                    /* Preserve the GBA map's top-down ground-plane scale so model
+                     * anchors and footprints cannot drift against their tiles. */
+                    viewY = cosine * (y - 0.9f) - (z - sSceneAnchorZ);
+                    vertices[vertexIndex].position.x = MAP_3D_CACHE_WIDTH * 0.5f + (x - sSceneAnchorX) * scale;
+                    vertices[vertexIndex].position.y = MAP_3D_CACHE_HEIGHT * 0.5f - viewY * scale;
+                    sProjectedDepths[vertexIndex] = sine * (y - 0.9f) + cosine * (z - sSceneAnchorZ);
+                    vertices[vertexIndex].color.r = 255; vertices[vertexIndex].color.g = 255;
+                    vertices[vertexIndex].color.b = 255; vertices[vertexIndex].color.a = 255;
+                    vertices[vertexIndex].tex_coord.x = asset->uvs[vertexIndex * 2];
+                    vertices[vertexIndex].tex_coord.y = asset->uvs[vertexIndex * 2 + 1];
+                }
+                for (primitiveIndex = 0; primitiveIndex < asset->primitiveCount; primitiveIndex++)
+                {
+                    struct Map3DPrimitive *primitive = &asset->primitives[primitiveIndex];
+                    int triangleIndex;
+                    if ((pass == 1) != primitive->alphaBlend)
+                        continue;
+                    for (triangleIndex = 0; triangleIndex + 2 < primitive->indexCount; triangleIndex += 3)
+                    {
+                        int a = asset->indices[primitive->firstIndex + triangleIndex];
+                        int b = asset->indices[primitive->firstIndex + triangleIndex + 1];
+                        int c = asset->indices[primitive->firstIndex + triangleIndex + 2];
+                        RasterizeTriangle(primitive, &vertices[a], &vertices[b], &vertices[c],
+                                          sProjectedDepths[a], sProjectedDepths[b], sProjectedDepths[c],
+                                          !primitive->alphaBlend, (u16)drawIndex);
+                    }
                 }
             }
         }
@@ -1051,7 +1127,62 @@ void Map3DRenderer_Render(SDL_Renderer *renderer, const SDL_Rect *viewport)
         sSceneDirty = false;
     }
     CalculateSourceRect(&source, targetX, targetZ, targetGroundY, cosine);
+    sLastSource = source;
+    sLastSourceValid = true;
     SDL_RenderCopy(renderer, sSceneTexture, &source, viewport);
+}
+
+void Map3DRenderer_RenderObjectOcclusion(SDL_Renderer *renderer, const SDL_Rect *viewport,
+                                        const unsigned char *objectMask)
+{
+    bool8 objectOccludes[OBJECT_EVENTS_COUNT][MAP_3D_MAX_INSTANCES];
+    u8 objectEventId;
+    int x;
+    int y;
+    if (!sActive || !renderer || !viewport || !objectMask || !sLastSourceValid
+     || !sPlayerOcclusionTexture)
+        return;
+    memset(objectOccludes, 0, sizeof(objectOccludes));
+    for (objectEventId = 0; objectEventId < OBJECT_EVENTS_COUNT; objectEventId++)
+    {
+        const struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
+        u16 instanceIds[MAP_3D_MAX_INSTANCES];
+        u8 modes[MAP_3D_MAX_INSTANCES];
+        int count;
+        int entryIndex;
+        int instanceIndex;
+        if (!objectEvent->active)
+            continue;
+        count = Map3DOcclusion_Collect(objectEvent->currentCoords.x, objectEvent->currentCoords.y,
+                                       instanceIds, modes, MAP_3D_MAX_INSTANCES);
+        for (entryIndex = 0; entryIndex < count; entryIndex++)
+        {
+            if (modes[entryIndex] != 2)
+                continue;
+            for (instanceIndex = 0; instanceIndex < sInstanceCount; instanceIndex++)
+                if (sInstances[instanceIndex].runtimeInstanceId == instanceIds[entryIndex])
+                    objectOccludes[objectEventId][instanceIndex] = TRUE;
+        }
+    }
+    for (y = 0; y < DISPLAY_HEIGHT; y++)
+    {
+        for (x = 0; x < DISPLAY_WIDTH; x++)
+        {
+            int screenIndex = y * DISPLAY_WIDTH + x;
+            int sceneIndex = (sLastSource.y + y) * MAP_3D_CACHE_WIDTH
+                           + sLastSource.x + x;
+            u8 owner = objectMask[screenIndex];
+            objectEventId = owner - 1;
+            sPlayerOcclusionBuffer[screenIndex] = owner != 0
+                && objectEventId < OBJECT_EVENTS_COUNT
+                && sInstanceOwnerBuffer[sceneIndex] < sInstanceCount
+                && objectOccludes[objectEventId][sInstanceOwnerBuffer[sceneIndex]]
+                ? sOcclusionColorBuffer[sceneIndex] : 0;
+        }
+    }
+    if (SDL_UpdateTexture(sPlayerOcclusionTexture, NULL, sPlayerOcclusionBuffer,
+                          DISPLAY_WIDTH * sizeof(*sPlayerOcclusionBuffer)) == 0)
+        SDL_RenderCopy(renderer, sPlayerOcclusionTexture, NULL, viewport);
 }
 
 #endif

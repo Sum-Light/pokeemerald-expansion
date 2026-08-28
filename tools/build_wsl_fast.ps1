@@ -108,6 +108,22 @@ $stateDriveRoot = [IO.Path]::GetPathRoot($syncFile)
 $stateDrive = $stateDriveRoot.Substring(0, 1).ToLowerInvariant()
 $stateRelative = $syncFile.Substring($stateDriveRoot.Length).Replace('\', '/')
 $wslSyncFile = "/mnt/$stateDrive/$stateRelative"
+$archiveFile = $null
+$wslArchiveFile = ''
+if (-not $hasSyncState) {
+    # Windows Git understands linked-worktree .git files containing Windows
+    # absolute paths; WSL Git cannot resolve those paths through /mnt.
+    $archiveFile = Join-Path $stateRoot "head-$PID-$([guid]::NewGuid().ToString('N')).tar"
+    $archiveArg = "--output=$archiveFile"
+    & git.exe -C $repoRoot archive --format=tar $archiveArg $currentHead
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $archiveFile -PathType Leaf)) {
+        Remove-Item -LiteralPath $syncFile -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $archiveFile -Force -ErrorAction SilentlyContinue
+        throw 'Could not create the Git archive used to bootstrap the WSL mirror.'
+    }
+    $archiveRelative = $archiveFile.Substring($stateDriveRoot.Length).Replace('\', '/')
+    $wslArchiveFile = "/mnt/$stateDrive/$archiveRelative"
+}
 
 # Keep the shell logic in one quoted payload. This avoids PowerShell and bash
 # both trying to interpret paths or make variables before they reach WSL.
@@ -125,6 +141,7 @@ jobs="$4"
 clean="$5"
 checksum="$6"
 bootstrap="$7"
+archive_file="$(decode "$8")"
 
 case "$dst" in
     /home/*|/root/*) ;;
@@ -176,7 +193,10 @@ esac
 dst="$resolved_dst"
 
 if [[ -e "$dst" && ! -f "$dst/Makefile_pc" ]]; then
-    if find "$dst" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null | grep -q .; then
+    if find "$dst" -mindepth 1 -maxdepth 1 \
+        ! -name '.windows-build.lock' \
+        ! -name '.windows-sync-marker' \
+        -print -quit 2>/dev/null | grep -q .; then
         printf 'Refusing non-repository WSL build destination: %s\n' "$dst" >&2
         exit 2
     fi
@@ -193,10 +213,16 @@ trap cleanup EXIT
 
 if [[ "$bootstrap" == 1 ]]; then
     printf 'Bootstrapping WSL mirror from Git HEAD...\n'
+    test -f "$archive_file" || {
+        printf 'Windows Git bootstrap archive is not visible in WSL: %s\n' "$archive_file" >&2
+        exit 2
+    }
     find "$dst" -mindepth 1 -maxdepth 1 \
         ! -name '.windows-build.lock' -exec rm -rf -- {} +
-    git -c safe.directory="$src" -C "$src" archive --format=tar HEAD \
-        | tar -xf - -C "$dst"
+    tar -xf "$archive_file" -C "$dst"
+    # Archive mirrors intentionally have no .git directory. Permit the root
+    # Makefile to prepare generated host inputs without requiring Git history.
+    touch "$dst/.histignore"
 fi
 
 printf 'Syncing %s -> %s\n' "$src" "$dst"
@@ -239,7 +265,6 @@ done < "$sync_log"
 # included header.  Invalidate the object cache when a header, build rule,
 # asset, or generated-data input changed.
 needs_clean="$clean"
-refresh_object_sprites=0
 if [[ "$bootstrap" == 1 ]]; then
     needs_clean=1
 fi
@@ -255,25 +280,9 @@ while IFS='|' read -r change path; do
             needs_clean=1
             ;;
     esac
-    if [[ "$path" == spritesheet_rules.mk ]]; then
-        refresh_object_sprites=1
-    fi
 done < "$sync_log"
 
 cd "$dst"
-
-# INCBIN object sheets are generated beside their PNG sources. Make does not
-# consider a changed recipe sufficient to rebuild an existing target, so a
-# spritesheet-rule update must invalidate those generated tiles explicitly.
-if [[ "$refresh_object_sprites" == 1 ]]; then
-    object_sprite_dir="$(realpath -m "$dst/graphics/object_events/pics")"
-    if [[ "$object_sprite_dir" != "$dst/graphics/object_events/pics" ]]; then
-        printf 'Refusing unsafe object sprite cache path: %s\n' "$object_sprite_dir" >&2
-        exit 2
-    fi
-    find "$object_sprite_dir" -type f -name '*.4bpp' -delete
-    touch src/event_object_movement.c
-fi
 
 # Refresh only the 3D model runtime graph. This consumes scene.json and model
 # catalog inputs; it intentionally does not generate map.bin, layouts, or maps.
@@ -282,16 +291,11 @@ python3 tools/validate_map_scenes.py --project-root "$dst" --source-only
 python3 tools/compile_map_scenes.py --project-root "$dst"
 python3 tools/validate_map_scenes.py --project-root "$dst"
 
-# The host preprocessor consumes generated maps, learnsets, and build/assets.
-# Let the authoritative ARM graph refresh those inputs incrementally before
-# invoking the separate Windows host graph.
-export PATH="/opt/devkitpro/devkitARM/bin:$PATH"
-if ! command -v arm-none-eabi-gcc >/dev/null 2>&1; then
-    printf 'Missing devkitARM at /opt/devkitpro/devkitARM.\n' >&2
-    exit 2
-fi
-printf 'Refreshing generated game data and asset cache...\n'
-generated_were_missing="$bootstrap"
+# The Windows host preprocessor shares generated maps, learnsets, and graphics
+# with the game data cache. Keep that cache across Windows builds; compiling a
+# desktop executable must not implicitly build a GBA ROM.
+printf 'Checking generated Windows host inputs...\n'
+generated_were_missing=0
 for generated in \
     build/assets/graphics/crash_screen/assertf.pal.gbapal \
     data/maps/PetalburgCity/events.inc \
@@ -302,10 +306,10 @@ for generated in \
     fi
 done
 if [[ "$generated_were_missing" == 1 ]]; then
-    printf 'Generated inputs are incomplete; rebuilding the ARM graph from clean state...\n'
-    make -f Makefile clean
+    printf 'Generated host inputs are incomplete in the WSL build mirror.\n' >&2
+    printf 'Restore the persistent WSL cache before compiling the Windows host.\n' >&2
+    exit 2
 fi
-make -j"$jobs" -f Makefile rom
 for generated in \
     build/assets/graphics/crash_screen/assertf.pal.gbapal \
     data/maps/PetalburgCity/events.inc \
@@ -324,9 +328,6 @@ while IFS= read -r sample_bin; do
         exit 2
     fi
 done < <(sed -n 's/^[[:space:]]*\.incbin[[:space:]]*"\([^"]*\.bin\)".*/\1/p' sound/direct_sound_data.inc)
-if [[ "$generated_were_missing" == 1 ]]; then
-    needs_clean=1
-fi
 
 if [[ "$needs_clean" == 1 ]]; then
     make -f Makefile_pc WINDOWS=1 clean
@@ -341,9 +342,15 @@ make -j"$jobs" -f Makefile_pc WINDOWS=1 \
 exe="$dst/build/windows/pokeemerald.exe"
 dll="$dst/build/windows/SDL2.dll"
 speed_overlay="$dst/build/windows/resources/ui/speed_indicator.bmp"
+runtime_root="$dst/resources/maps/runtime"
+scene_table="$dst/src/data/map_scenes.inc.c"
+collision_table="$dst/src/data/map_3d_collision.inc.c"
 test -s "$exe"
 test -s "$dll"
 test -s "$speed_overlay"
+test -s "$runtime_root/manifest.json"
+test -s "$scene_table"
+test -s "$collision_table"
 
 # Copy only the runnable Windows payload back to the source tree. The temp
 # names keep an interrupted WSL build from leaving a truncated executable.
@@ -352,16 +359,31 @@ mkdir -p "$src/build/windows/resources/ui"
 tmp_exe="$src/build/windows/.pokeemerald.exe.tmp.$$"
 tmp_dll="$src/build/windows/.SDL2.dll.tmp.$$"
 tmp_speed_overlay="$src/build/windows/resources/ui/.speed_indicator.bmp.tmp.$$"
-rm -f "$tmp_exe" "$tmp_dll" "$tmp_speed_overlay"
+tmp_scene_table="$src/src/data/.map_scenes.inc.c.tmp.$$"
+tmp_collision_table="$src/src/data/.map_3d_collision.inc.c.tmp.$$"
+rm -f "$tmp_exe" "$tmp_dll" "$tmp_speed_overlay" "$tmp_scene_table" "$tmp_collision_table"
 cp -f "$exe" "$tmp_exe"
 cp -f "$dll" "$tmp_dll"
 cp -f "$speed_overlay" "$tmp_speed_overlay"
+cp -f "$scene_table" "$tmp_scene_table"
+cp -f "$collision_table" "$tmp_collision_table"
 test -s "$tmp_exe"
 test -s "$tmp_dll"
 test -s "$tmp_speed_overlay"
+test -s "$tmp_scene_table"
+test -s "$tmp_collision_table"
 mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"
 mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"
 mv -f "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"
+mv -f "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"
+mv -f "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"
+# The executable must carry the generated scene manifest, GLB batches, and
+# textures it was linked against; a running game must not read mutable source
+# assets that a scene rebuild can replace.
+rm -rf "$src/build/windows/resources/maps/runtime"
+mkdir -p "$src/build/windows/resources/maps/runtime"
+cp -a "$runtime_root/." "$src/build/windows/resources/maps/runtime/"
+test -s "$src/build/windows/resources/maps/runtime/manifest.json"
 touch "$dst/.windows-sync-marker"
 
 printf 'Copied the Windows executable, SDL2 runtime, and host UI assets to %s/build/windows\n' "$src"
@@ -370,18 +392,27 @@ sha256sum "$src/build/windows/pokeemerald.exe" \
     "$src/build/windows/resources/ui/speed_indicator.bmp"
 '@
 
-$script64 = ConvertTo-Base64 $bashScript
+# PowerShell here-strings inherit this file's CRLF checkout. Normalize the
+# payload before Bash parses it inside WSL.
+$script64 = ConvertTo-Base64 ($bashScript -replace "`r`n", "`n")
 $source64 = ConvertTo-Base64 $wslSource
 $repo64 = ConvertTo-Base64 $WslRepo
 $sync64 = ConvertTo-Base64 $wslSyncFile
+# Always provide the eighth positional argument. Bash runs with `set -u`, so
+# an empty archive path would otherwise shift the argument list when an
+# incremental build reuses the existing WSL mirror.
+$archive64 = ConvertTo-Base64 $(if ($wslArchiveFile) { $wslArchiveFile } else { '-' })
 $cleanFlag = if ($Clean) { 1 } else { 0 }
 $checksumFlag = if ($hasSyncState) { 1 } else { 0 }
 $bootstrapFlag = if ($hasSyncState) { 0 } else { 1 }
-$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag"
+$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag $archive64"
 
 & wsl.exe -d $Distro -- bash -lc $wslCommand
 $buildExit = $LASTEXITCODE
 Remove-Item -LiteralPath $syncFile -Force -ErrorAction SilentlyContinue
+if ($archiveFile) {
+    Remove-Item -LiteralPath $archiveFile -Force -ErrorAction SilentlyContinue
+}
 if ($buildExit -ne 0) {
     throw "WSL Windows host build failed with exit code $buildExit."
 }

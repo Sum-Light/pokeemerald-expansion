@@ -37,6 +37,7 @@ extern void (*gIntrTable[])(void);
 struct scanlineData {
     uint16_t layers[4][DISPLAY_WIDTH];
     uint16_t spriteLayers[4][DISPLAY_WIDTH];
+    uint8_t spriteObjectEvents[4][DISPLAY_WIDTH];
     uint16_t bgcnts[4];
     uint16_t winMask[DISPLAY_WIDTH];
     bool windowsEnabled;
@@ -45,6 +46,17 @@ struct scanlineData {
     uint8_t prioritySortedBgs[4][4];
     uint8_t prioritySortedBgsCount[4];
 };
+
+static uint8_t sOamObjectEvents[128];
+
+void FrameDraw_SetOamObjectEvents(const uint8_t *objectEvents, uint32_t count)
+{
+    if (count > sizeof(sOamObjectEvents) / sizeof(sOamObjectEvents[0]))
+        count = sizeof(sOamObjectEvents) / sizeof(sOamObjectEvents[0]);
+    memset(sOamObjectEvents, 0, sizeof(sOamObjectEvents));
+    if (objectEvents && count)
+        memcpy(sOamObjectEvents, objectEvents, count);
+}
 
 struct bgPriority {
     char priority;
@@ -710,6 +722,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
 
                         //write pixel to pixel framebuffer
                         pixels[global_x] = color | (1 << 15);
+                        scanline->spriteObjectEvents[oam->priority][global_x] = sOamObjectEvents[i];
                     }
                 }
             }
@@ -717,7 +730,8 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
     }
 }
 
-static void DrawScanline(uint16_t *pixels, uint16_t *overlayPixels, uint16_t vcount)
+static void DrawScanline(uint16_t *pixels, uint16_t *overlayPixels,
+                         uint8_t *objectMask, uint16_t vcount)
 {
     unsigned int mode = REG_DISPCNT & 7;
     unsigned char numOfBgs = (mode == 0 || mode == 2 ? 4 : 3);
@@ -731,6 +745,7 @@ static void DrawScanline(uint16_t *pixels, uint16_t *overlayPixels, uint16_t vco
     memset(scanline.layers, 0, sizeof(scanline.layers));
     memset(scanline.winMask, 0, sizeof(scanline.winMask));
     memset(scanline.spriteLayers, 0, sizeof(scanline.spriteLayers));
+    memset(scanline.spriteObjectEvents, 0, sizeof(scanline.spriteObjectEvents));
     memset(scanline.prioritySortedBgsCount, 0, sizeof(scanline.prioritySortedBgsCount));
 
     for (bgnum = 0; bgnum < numOfBgs; bgnum++)
@@ -919,9 +934,21 @@ static void DrawScanline(uint16_t *pixels, uint16_t *overlayPixels, uint16_t vco
                     }
                     //write the pixel to scanline buffer output
                     if (overlayPixels != NULL && bgnum == 0)
+                    {
                         overlayPixels[xpos] = color;
+                        if (objectMask != NULL)
+                            objectMask[xpos] = 0;
+                    }
                     else
+                    {
                         pixels[xpos] = color;
+                        // A higher-priority BG1-BG3 pixel must also hide any
+                        // OBJ pixel that was routed to the 3D foreground pass.
+                        if (overlayPixels != NULL)
+                            overlayPixels[xpos] = 0;
+                        if (objectMask != NULL)
+                            objectMask[xpos] = 0;
+                    }
                 }
             }
         }
@@ -936,7 +963,11 @@ static void DrawScanline(uint16_t *pixels, uint16_t *overlayPixels, uint16_t vco
                         continue;
                 //draw the pixel
                 if (overlayPixels != NULL)
+                {
                     overlayPixels[xpos] = src[xpos];
+                    if (objectMask != NULL)
+                        objectMask[xpos] = scanline.spriteObjectEvents[prnum][xpos];
+                }
                 else
                     pixels[xpos] = src[xpos];
             }
@@ -955,7 +986,7 @@ uint16_t *memsetu16(uint16_t *dst, uint16_t fill, size_t count)
     return start;
 }
 
-static void DrawFrameInternal(uint16_t *pixels, uint16_t *overlayPixels)
+static void DrawFrameInternal(uint16_t *pixels, uint16_t *overlayPixels, uint8_t *objectMask)
 {
     int i;
     for (i = 0; i < DISPLAY_HEIGHT; i++)
@@ -979,6 +1010,8 @@ static void DrawFrameInternal(uint16_t *pixels, uint16_t *overlayPixels)
             memsetu16(&pixels[i * DISPLAY_WIDTH], RGB_WHITE, DISPLAY_WIDTH);
             if (overlayPixels != NULL)
                 memsetu16(&overlayPixels[i * DISPLAY_WIDTH], 0, DISPLAY_WIDTH);
+            if (objectMask != NULL)
+                memset(&objectMask[i * DISPLAY_WIDTH], 0, DISPLAY_WIDTH);
         }
         else
         {
@@ -1001,8 +1034,11 @@ static void DrawFrameInternal(uint16_t *pixels, uint16_t *overlayPixels)
             memsetu16(&pixels[i * DISPLAY_WIDTH], backdropColor, DISPLAY_WIDTH);
             if (overlayPixels != NULL)
                 memsetu16(&overlayPixels[i * DISPLAY_WIDTH], 0, DISPLAY_WIDTH);
+            if (objectMask != NULL)
+                memset(&objectMask[i * DISPLAY_WIDTH], 0, DISPLAY_WIDTH);
             DrawScanline(&pixels[i * DISPLAY_WIDTH],
                          overlayPixels != NULL ? &overlayPixels[i * DISPLAY_WIDTH] : NULL,
+                         objectMask != NULL ? &objectMask[i * DISPLAY_WIDTH] : NULL,
                          i);
         }
 
@@ -1022,11 +1058,17 @@ static void DrawFrameInternal(uint16_t *pixels, uint16_t *overlayPixels)
 
 void DrawFrame(uint16_t *pixels)
 {
-    DrawFrameInternal(pixels, NULL);
+    DrawFrameInternal(pixels, NULL, NULL);
 }
 
 void DrawFrameLayers(uint16_t *basePixels, uint16_t *overlayPixels)
 {
-    DrawFrameInternal(basePixels, overlayPixels);
+    DrawFrameInternal(basePixels, overlayPixels, NULL);
+}
+
+void DrawFrameLayersWithObjectMask(uint16_t *basePixels, uint16_t *overlayPixels,
+                                   uint8_t *objectMask)
+{
+    DrawFrameInternal(basePixels, overlayPixels, objectMask);
 }
 #endif

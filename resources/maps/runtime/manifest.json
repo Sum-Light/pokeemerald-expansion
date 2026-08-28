@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "asset_root": "resources/maps/runtime",
   "assets": [
     {
@@ -22,7 +22,13 @@
       ],
       "ground_height": 0,
       "batches": [
-        "map_scene_81c428460143527f"
+        {
+          "asset": "map_scene_81c428460143527f",
+          "model": "building_0212_tex_0007",
+          "instance": "building_0212_tex_0007_0000",
+          "runtime_instance_id": 0,
+          "render_layer": 0
+        }
       ]
     }
   ],
@@ -38,6 +44,8 @@
     "source_scenes": 1,
     "assets": 1,
     "runtime_instances": 1,
+    "model_grid_cells": 0,
+    "model_occlusion_cells": 0,
     "textures": 4,
     "max_neighborhood_assets": 1,
     "max_neighborhood_instances": 1,
