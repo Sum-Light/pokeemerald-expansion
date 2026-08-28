@@ -134,10 +134,13 @@ def load_model(glb_path_text):
     return primitives
 
 
-def transform_position(position, source_scale, transform):
+def transform_position(position, source_scale, transform, visual_offset_px=(0, 0, 0)):
     x = float(position[0]) * source_scale * float(transform["scale"][0])
     y = float(position[1]) * source_scale * float(transform["scale"][1])
     z = float(position[2]) * source_scale * float(transform["scale"][2])
+    x += float(visual_offset_px[0]) / 16.0 * float(transform["scale"][0])
+    y += float(visual_offset_px[1]) / 16.0 * float(transform["scale"][1])
+    z += float(visual_offset_px[2]) / 16.0 * float(transform["scale"][2])
     rx, ry, rz = [math.radians(float(value)) for value in transform["rotation"]]
     sin_x, cos_x = math.sin(rx), math.cos(rx)
     sin_y, cos_y = math.sin(ry), math.cos(ry)
@@ -155,25 +158,38 @@ def transform_position(position, source_scale, transform):
     )
 
 
-def transformed_chunks(project_root, models, scene):
-    objects = []
-    if scene.get("terrain") is not None:
-        objects.append(scene["terrain"])
-    objects.extend(instance for instance in scene.get("instances", []) if instance.get("enabled", True))
+def enabled_model_instances(scene, models):
+    return [instance for instance in scene.get("instances", [])
+            if instance.get("enabled", True)
+            and models[instance["model"]].get("category", "building") in ("building", "tile")]
+
+
+def scene_layer_orders(scene):
+    layers = scene.get("layers", [])
+    if layers:
+        count = len(layers)
+        return {layer["id"]: count - index for index, layer in enumerate(layers)}
+    legacy = ["environment", "surface", "dynamic"]
+    names = legacy + [instance.get("layer", "environment")
+                      for instance in scene.get("instances", [])
+                      if instance.get("layer", "environment") not in legacy]
+    return {name: index for index, name in enumerate(dict.fromkeys(names))}
+
+
+def transformed_chunks(project_root, model, instance):
     chunks = []
-    for instance in objects:
-        model = models[instance["model"]]
-        glb_path = (project_root / model["path"]).resolve()
-        for primitive in load_model(str(glb_path)):
-            chunks.append({
-                "positions": [transform_position(value, float(model["source_scale"]), instance)
-                              for value in primitive["positions"]],
-                "uvs": primitive["uvs"],
-                "indices": primitive["indices"],
-                "material_key": primitive["material_key"],
-                "material": primitive["material"],
-                "texture_path": primitive["texture_path"],
-            })
+    glb_path = (project_root / model["path"]).resolve()
+    for primitive in load_model(str(glb_path)):
+        chunks.append({
+            "positions": [transform_position(value, float(model["source_scale"]), instance,
+                                               model.get("visual_offset_px", [0, 0, 0]))
+                          for value in primitive["positions"]],
+            "uvs": primitive["uvs"],
+            "indices": primitive["indices"],
+            "material_key": primitive["material_key"],
+            "material": primitive["material"],
+            "texture_path": primitive["texture_path"],
+        })
     return chunks
 
 
@@ -342,14 +358,116 @@ def c_float(value):
     return text + "f"
 
 
-def write_runtime_c(project_root, assets, runtime_scenes):
+def compile_collision_rows(scene, models):
+    rows = {}
+    for instance in enabled_model_instances(scene, models):
+        model = models[instance["model"]]
+        collision = model.get("collision", instance.get("collision", {}))
+        if collision.get("mode") not in ("grid", "local_grid"):
+            continue
+        grid = collision.get("grid", {})
+        cells = grid.get("cells", [])
+        width, height = grid.get("width"), grid.get("height")
+        if width not in (16, 32) or height != width or len(cells) != width * height:
+            raise ValueError(f"model collision grid must be 16x16 or 32x32: {instance['model']}")
+        if any(abs(float(instance["rotation"][axis])) > 0.0001 for axis in (0, 2)):
+            raise ValueError(f"model collision grid only supports Y rotation: {instance['id']}")
+        quarter_turn = float(instance["rotation"][1]) / 90.0
+        if not math.isclose(quarter_turn, round(quarter_turn), abs_tol=0.0001):
+            raise ValueError(f"model collision grid rotation must be a multiple of 90: {instance['id']}")
+        if any(not math.isclose(float(value), 1.0, abs_tol=0.0001) for value in instance["scale"]):
+            raise ValueError(f"model collision grid requires unit scale: {instance['id']}")
+        # Platinum model origins can sit on half or finer source coordinates. The
+        # terrain attributes address the containing tile, matching the integer
+        # component recorded by the source manifest.
+        ox = math.floor(float(instance["position"][0]) + 0.0001)
+        oy = math.floor(float(instance["position"][2]) + 0.0001)
+        turns = round(quarter_turn) % 4
+        for index, value in enumerate(cells):
+            if isinstance(value, dict):
+                flags = int(value.get("flags", 0))
+                if flags & ~7:
+                    raise ValueError(f"model collision cell has invalid flags: {instance['id']}")
+                collision_value = int(value.get("collision", 0)) if flags & 1 else 0
+                behavior = int(value.get("behavior", 0)) if flags & 2 else 0
+                elevation = int(value.get("elevation", 0)) if flags & 4 else 0
+            else:
+                packed = int(value)
+                flags = 0 if packed == 0 else 3
+                collision_value, behavior, elevation = (1 if packed & 0x8000 else 0), packed & 0xFF, 0
+            if flags == 0:
+                continue
+            if (not 0 <= collision_value <= 3 or not 0 <= behavior <= 255
+                    or not 0 <= elevation <= 15):
+                raise ValueError(f"model collision cell is out of range: {instance['id']}")
+            x, y = index % width - width // 2, index // width - height // 2
+            if turns == 1: x, y = -y, x
+            elif turns == 2: x, y = -x, -y
+            elif turns == 3: x, y = y, -x
+            key = (scene["map"], ox + x, oy + y)
+            values = (collision_value, behavior, elevation)
+            previous = rows.get(key, (0, 0, 0, 0))
+            merged = list(previous)
+            for field, bit in enumerate((1, 2, 4), start=1):
+                if flags & bit:
+                    if previous[0] & bit and previous[field] != values[field - 1]:
+                        raise ValueError(f"conflicting model collision field at {key}: {instance['id']}")
+                    merged[0] |= bit
+                    merged[field] = values[field - 1]
+            rows[key] = tuple(merged)
+    return [(map_id, x, y, *values) for (map_id, x, y), values in sorted(rows.items())]
+
+
+def compile_player_occlusion_rows(scene, models, runtime_instances):
+    rows = {}
+    for instance, runtime_instance_id in runtime_instances:
+        model = models[instance["model"]]
+        collision = model.get("collision", instance.get("collision", {}))
+        if collision.get("mode") not in ("grid", "local_grid"):
+            continue
+        grid = collision.get("grid", {})
+        cells = grid.get("cells", [])
+        width, height = grid.get("width"), grid.get("height")
+        if width != 16 or height != 16 or len(cells) != 256:
+            raise ValueError(f"building occlusion grid must be 16x16: {instance['model']}")
+        if any(abs(float(instance["rotation"][axis])) > 0.0001 for axis in (0, 2)):
+            raise ValueError(f"model occlusion grid only supports Y rotation: {instance['id']}")
+        quarter_turn = float(instance["rotation"][1]) / 90.0
+        if not math.isclose(quarter_turn, round(quarter_turn), abs_tol=0.0001):
+            raise ValueError(f"model occlusion grid rotation must be a multiple of 90: {instance['id']}")
+        if any(not math.isclose(float(value), 1.0, abs_tol=0.0001) for value in instance["scale"]):
+            raise ValueError(f"model occlusion grid requires unit scale: {instance['id']}")
+        ox = math.floor(float(instance["position"][0]) + 0.0001)
+        oy = math.floor(float(instance["position"][2]) + 0.0001)
+        turns = round(quarter_turn) % 4
+        for index, value in enumerate(cells):
+            occlusion = int(value.get("occlusion", 0)) if isinstance(value, dict) else 0
+            if occlusion not in (0, 1, 2):
+                raise ValueError(f"model occlusion cell must be 0, 1, or 2: {instance['id']}")
+            if occlusion == 0:
+                continue
+            x, y = index % width - width // 2, index // width - height // 2
+            if turns == 1: x, y = -y, x
+            elif turns == 2: x, y = -x, -y
+            elif turns == 3: x, y = y, -x
+            key = (scene["map"], ox + x, oy + y, runtime_instance_id)
+            previous = rows.get(key)
+            if previous is not None and previous != occlusion:
+                raise ValueError(f"conflicting model occlusion for one runtime instance at {key}: {instance['id']}")
+            rows[key] = occlusion
+    return [(map_id, x, y, instance_id, mode)
+            for (map_id, x, y, instance_id), mode in sorted(rows.items())]
+
+
+def write_runtime_c(project_root, assets, runtime_scenes, collision_rows, occlusion_rows):
     sorted_assets = sorted(assets.values(), key=lambda value: value["key"])
     asset_indexes = {asset["key"]: index for index, asset in enumerate(sorted_assets)}
     batch_assets = []
     scene_rows = []
     for scene in sorted(runtime_scenes, key=lambda value: value["map"]):
         start = len(batch_assets)
-        batch_assets.extend(asset_indexes[key] for key in scene["batches"])
+        batch_assets.extend({**batch, "asset_index": asset_indexes[batch["asset"]]}
+                            for batch in scene["batches"])
         scene_rows.append((scene, start, len(scene["batches"])))
     lines = [
         "// Generated by tools/compile_map_scenes.py. Do not edit by hand.",
@@ -361,9 +479,10 @@ def write_runtime_c(project_root, assets, runtime_scenes):
         "{",
     ]
     lines.extend(f'    "{asset["path"]}",' for asset in sorted_assets)
-    lines.extend(["};", "", "static const u16 sMapSceneBatchAssets[MAP_SCENE_BATCH_COUNT] =", "{"])
-    for offset in range(0, len(batch_assets), 16):
-        lines.append("    " + ", ".join(str(value) for value in batch_assets[offset:offset + 16]) + ",")
+    lines.extend(["};", "", "static const struct MapSceneBatch sMapSceneBatches[MAP_SCENE_BATCH_COUNT] =", "{"])
+    for batch in batch_assets:
+        lines.append("    {%d, %d, %d}," % (
+            batch["asset_index"], batch["runtime_instance_id"], batch["render_layer"]))
     lines.extend(["};", "", "static const struct MapScene sMapScenes[MAP_SCENE_COUNT] =", "{"])
     for scene, start, count in scene_rows:
         origin = scene["world_origin"]
@@ -379,6 +498,30 @@ def write_runtime_c(project_root, assets, runtime_scenes):
     if not path.is_file() or path.read_text(encoding="ascii") != text:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="ascii")
+    collision_lines = [
+        "// Generated by tools/compile_map_scenes.py. Do not edit by hand.",
+        f"#define MAP_SCENE_COLLISION_COUNT {len(collision_rows)}",
+        "",
+        "static const struct Map3DCollisionCell sMapSceneCollision[MAP_SCENE_COLLISION_COUNT > 0 ? MAP_SCENE_COLLISION_COUNT : 1] =",
+        "{",
+    ]
+    collision_lines.extend("    {%s, %d, %d, %d, %d, %d, %d}," % row for row in collision_rows)
+    if not collision_rows:
+        collision_lines.append("    {0},")
+    collision_lines.extend([
+        "};", "",
+        f"#define MAP_SCENE_OCCLUSION_COUNT {len(occlusion_rows)}", "",
+        "static const struct Map3DOcclusionCell sMapSceneOcclusion[MAP_SCENE_OCCLUSION_COUNT > 0 ? MAP_SCENE_OCCLUSION_COUNT : 1] =",
+        "{",
+    ])
+    collision_lines.extend("    {%s, %d, %d, %d, %d}," % row for row in occlusion_rows)
+    if not occlusion_rows:
+        collision_lines.append("    {0},")
+    collision_lines.extend(["};", ""])
+    collision_path = project_root / "src" / "data" / "map_3d_collision.inc.c"
+    collision_text = "\n".join(collision_lines)
+    if not collision_path.is_file() or collision_path.read_text(encoding="ascii") != collision_text:
+        collision_path.write_text(collision_text, encoding="ascii")
 
 
 def compile_scenes(project_root):
@@ -394,41 +537,71 @@ def compile_scenes(project_root):
     texture_root.mkdir(parents=True, exist_ok=True)
     assets = {}
     runtime_scenes = []
+    collision_rows = []
+    occlusion_rows = []
+    next_runtime_instance_id = 0
     expected_assets = set()
     expected_textures = set()
     max_stats = {"vertices": 0, "indices": 0, "primitives": 0, "batches_per_map": 0}
     for scene_path in scene_paths:
         scene = read_json(scene_path)
-        batch_keys = []
-        for chunks in partition_chunks(transformed_chunks(project_root, models, scene)):
-            glb, textures, stats = make_glb(chunks)
-            digest = hashlib.sha256(glb).hexdigest()
-            destination = asset_root / (digest + ".glb")
-            if not destination.is_file() or destination.read_bytes() != glb:
-                destination.write_bytes(glb)
-            expected_assets.add(destination.resolve())
-            key = "map_scene_" + digest[:16]
-            assets[key] = {
-                "key": key,
-                "path": destination.relative_to(runtime_root).as_posix(),
-                "sha256": digest,
-                **stats,
-            }
-            batch_keys.append(key)
-            for texture_hash, source in textures.items():
-                texture_destination = texture_root / (texture_hash + ".tga")
-                if not texture_destination.is_file() or sha256_file(texture_destination) != texture_hash:
-                    shutil.copyfile(str(source), str(texture_destination))
-                expected_textures.add(texture_destination.resolve())
-            for name in ("vertices", "indices", "primitives"):
-                max_stats[name] = max(max_stats[name], stats[name])
-        max_stats["batches_per_map"] = max(max_stats["batches_per_map"], len(batch_keys))
+        layer_orders = scene_layer_orders(scene)
+        collision_rows.extend(compile_collision_rows(scene, models))
+        batches = []
+        visual_groups = []
+        tile_groups = {}
+        for instance in enabled_model_instances(scene, models):
+            model = models[instance["model"]]
+            if model.get("category") == "tile":
+                layer_id = instance.get("layer", "environment")
+                tile_groups.setdefault((layer_id, instance["model"]), []).append(instance)
+            else:
+                layer_id = instance.get("layer", "environment")
+                visual_groups.append((instance["id"], model, [instance], layer_orders[layer_id]))
+        for (layer_id, model_id), instances in sorted(tile_groups.items()):
+            visual_groups.append((f"tile_group_{layer_id}_{model_id}", models[model_id], instances,
+                                  layer_orders[layer_id]))
+        visual_groups.sort(key=lambda group: (-group[3], group[0]))
+        for group_id, model, instances, render_layer in visual_groups:
+            runtime_instance_id = next_runtime_instance_id
+            next_runtime_instance_id += 1
+            occlusion_rows.extend(compile_player_occlusion_rows(
+                scene, models, [(instance, runtime_instance_id) for instance in instances]))
+            group_chunks = []
+            for instance in instances:
+                group_chunks.extend(transformed_chunks(project_root, model, instance))
+            for chunks in partition_chunks(group_chunks):
+                glb, textures, stats = make_glb(chunks)
+                digest = hashlib.sha256(glb).hexdigest()
+                destination = asset_root / (digest + ".glb")
+                if not destination.is_file() or destination.read_bytes() != glb:
+                    destination.write_bytes(glb)
+                expected_assets.add(destination.resolve())
+                key = "map_scene_" + digest[:16]
+                assets[key] = {
+                    "key": key,
+                    "path": destination.relative_to(runtime_root).as_posix(),
+                    "sha256": digest,
+                    **stats,
+                }
+                batches.append({"asset": key, "model": model["id"],
+                                "instance": group_id,
+                                "runtime_instance_id": runtime_instance_id,
+                                "render_layer": render_layer})
+                for texture_hash, source in textures.items():
+                    texture_destination = texture_root / (texture_hash + ".tga")
+                    if not texture_destination.is_file() or sha256_file(texture_destination) != texture_hash:
+                        shutil.copyfile(str(source), str(texture_destination))
+                    expected_textures.add(texture_destination.resolve())
+                for name in ("vertices", "indices", "primitives"):
+                    max_stats[name] = max(max_stats[name], stats[name])
+        max_stats["batches_per_map"] = max(max_stats["batches_per_map"], len(batches))
         runtime_scenes.append({
             "map": scene["map"],
             "source": scene_path.relative_to(project_root).as_posix(),
             "world_origin": scene["world_origin"],
             "ground_height": scene["ground_height"],
-            "batches": batch_keys,
+            "batches": batches,
         })
 
     for path in asset_root.glob("*.glb"):
@@ -452,14 +625,14 @@ def compile_scenes(project_root):
             runtime_scene = runtime_by_map.get(map_constant)
             if runtime_scene is None:
                 continue
-            keys.update(runtime_scene["batches"])
+            keys.update(batch["asset"] for batch in runtime_scene["batches"])
             instances += len(runtime_scene["batches"])
         max_neighborhood_assets = max(max_neighborhood_assets, len(keys))
         max_neighborhood_instances = max(max_neighborhood_instances, instances)
     if max_neighborhood_assets > HARD_NEIGHBORHOOD_ASSETS or max_neighborhood_instances > HARD_NEIGHBORHOOD_INSTANCES:
         raise ValueError(f"runtime neighborhood exceeds hard limits: {max_neighborhood_assets} assets, {max_neighborhood_instances} instances")
     manifest = {
-        "schema_version": 1,
+        "schema_version": 3,
         "asset_root": "resources/maps/runtime",
         "assets": sorted(assets.values(), key=lambda value: value["key"]),
         "scenes": sorted(runtime_scenes, key=lambda value: value["map"]),
@@ -475,6 +648,8 @@ def compile_scenes(project_root):
             "source_scenes": len(scene_paths),
             "assets": len(assets),
             "runtime_instances": sum(len(scene["batches"]) for scene in runtime_scenes),
+            "model_grid_cells": len(collision_rows),
+            "model_occlusion_cells": len(occlusion_rows),
             "textures": len(expected_textures),
             "max_neighborhood_assets": max_neighborhood_assets,
             "max_neighborhood_instances": max_neighborhood_instances,
@@ -484,7 +659,7 @@ def compile_scenes(project_root):
     if max_neighborhood_assets > SOFT_NEIGHBORHOOD_ASSETS:
         manifest["summary"]["capacity_warning"] = "soft neighborhood asset limit exceeded"
     write_json_if_changed(runtime_root / "manifest.json", manifest)
-    write_runtime_c(project_root, assets, runtime_scenes)
+    write_runtime_c(project_root, assets, runtime_scenes, collision_rows, occlusion_rows)
     return manifest["summary"]
 
 

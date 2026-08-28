@@ -21,6 +21,7 @@
 #include "wild_encounter.h"
 #ifdef PLATFORM_SDL2
 #include "platform.h"
+#include "platform/map_3d_collision.h"
 #endif
 
 struct ConnectionFlags
@@ -403,6 +404,13 @@ u8 MapGridGetElevationAt(s32 x, s32 y)
 u8 MapGridGetCollisionAt(s32 x, s32 y)
 {
     u16 block = GetMapGridBlockAt(x, y);
+
+#ifdef PLATFORM_SDL2
+    struct Map3DCollisionCell override;
+    if (Map3DCollision_Get(x, y, &override)
+     && (override.flags & MAP_3D_COLLISION_OVERRIDE))
+        return override.collision;
+#endif
 
     if (block == MAPGRID_UNDEFINED)
         return 1;

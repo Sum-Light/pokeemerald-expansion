@@ -1,14 +1,30 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "asset_root": "resources/maps/runtime",
   "assets": [
     {
-      "key": "map_scene_e9ad9e5bfa3e38cd",
-      "path": "assets/e9ad9e5bfa3e38cdfecfc723478f818f97b6db456208085606831901cb5b934b.glb",
-      "sha256": "e9ad9e5bfa3e38cdfecfc723478f818f97b6db456208085606831901cb5b934b",
-      "vertices": 38104,
-      "indices": 6066,
-      "primitives": 11
+      "key": "map_scene_694a0b61ad7deaad",
+      "path": "assets/694a0b61ad7deaadfc6d29623e06b79e1134f65c54b5cac02588e47762fb54ac.glb",
+      "sha256": "694a0b61ad7deaadfc6d29623e06b79e1134f65c54b5cac02588e47762fb54ac",
+      "vertices": 60,
+      "indices": 60,
+      "primitives": 1
+    },
+    {
+      "key": "map_scene_9cedeb2c15b51dd0",
+      "path": "assets/9cedeb2c15b51dd03a8144137b1f7fe74b9b00ef87bf22f7f69aff35f4b62892.glb",
+      "sha256": "9cedeb2c15b51dd03a8144137b1f7fe74b9b00ef87bf22f7f69aff35f4b62892",
+      "vertices": 30,
+      "indices": 30,
+      "primitives": 2
+    },
+    {
+      "key": "map_scene_c8dec1e9096da53e",
+      "path": "assets/c8dec1e9096da53e872d2a7c8d0c864b0792dfdbf7170eda90a19c1afff8a272.glb",
+      "sha256": "c8dec1e9096da53e872d2a7c8d0c864b0792dfdbf7170eda90a19c1afff8a272",
+      "vertices": 84,
+      "indices": 84,
+      "primitives": 2
     }
   ],
   "scenes": [
@@ -22,7 +38,27 @@
       ],
       "ground_height": 0,
       "batches": [
-        "map_scene_e9ad9e5bfa3e38cd"
+        {
+          "asset": "map_scene_9cedeb2c15b51dd0",
+          "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0000",
+          "instance": "tile_group_environment_tilesets_platinum_tileset_13_overworld_by_jiboule_0000",
+          "runtime_instance_id": 0,
+          "render_layer": 1
+        },
+        {
+          "asset": "map_scene_694a0b61ad7deaad",
+          "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+          "instance": "tile_group_environment_tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+          "runtime_instance_id": 1,
+          "render_layer": 1
+        },
+        {
+          "asset": "map_scene_c8dec1e9096da53e",
+          "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0320",
+          "instance": "tile_group_environment_tilesets_platinum_tileset_13_overworld_by_jiboule_0320",
+          "runtime_instance_id": 2,
+          "render_layer": 1
+        }
       ]
     }
   ],
@@ -36,14 +72,16 @@
   },
   "summary": {
     "source_scenes": 1,
-    "assets": 1,
-    "runtime_instances": 1,
-    "textures": 11,
-    "max_neighborhood_assets": 1,
-    "max_neighborhood_instances": 1,
-    "vertices": 38104,
-    "indices": 6066,
-    "primitives": 11,
-    "batches_per_map": 1
+    "assets": 3,
+    "runtime_instances": 3,
+    "model_grid_cells": 0,
+    "model_occlusion_cells": 0,
+    "textures": 5,
+    "max_neighborhood_assets": 3,
+    "max_neighborhood_instances": 3,
+    "vertices": 84,
+    "indices": 84,
+    "primitives": 2,
+    "batches_per_map": 3
   }
 }

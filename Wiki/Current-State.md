@@ -6,8 +6,9 @@
 | --- | --- |
 | Host hardware | 进程内 registers、palette、VRAM、OAM、BIOS、DMA 和 cycle timing |
 | Video | SDL2 window、240x160 integer scaling、forced blank、BG/OBJ/window/affine modes 0/1/2 |
-| 3D maps | GLB/TGA 软件渲染、深度缓冲、地图连接邻域缓存、BG0/OBJ 覆盖合成与滚轮俯仰 |
-| 3D data | 398 项源模型（176 terrain、222 building）；当前只编译未白镇 3 个建筑实例，默认不导出白金地图 |
+| 3D maps | GLB/TGA 软件渲染、深度缓冲、地图连接邻域缓存、保留原生 BG/OBJ 优先级的覆盖合成与滚轮俯仰 |
+| 3D data | 主目录与 porymap 显示 222 个 building 和 30 个 PDSMS tileset 中的 5567 个 Tile；176 个 terrain 独立归档且暂不编辑；当前未白镇为 1 个建筑实例 |
+| 3D model metadata | 无限场景 Layer 的排序/显隐编辑，以及 16x16 单格碰撞、行为、elevation、多模型三态遮挡数据的编辑、校验与编译 |
 | Input | 键盘、热插拔 controller、focus 清理、Windows held-key polling |
 | Pacing | 单一 59.7275 Hz frame clock、1x-9x 和按住无限加速 |
 | Save | Expansion flash sector 映像与跨平台事务式替换 |
@@ -26,7 +27,8 @@
 - `SoftReset` 只做有序线程退出，不执行完整进程内内存重置和重启。
 - `RegisterRamReset` 不清理作为独立宿主全局区存在的 EWRAM/IWRAM。
 - Android 和可选显示设置仍未纳入当前启动路径。
-- 3D 场景不产生碰撞、事件或可行走地图；这些仍必须由原有地图数据定义。
+- 模型网格的 collision 覆盖已接入桌面端 `MapGridGetCollisionAt`；behavior 和 elevation 仍按地图 tile 回退，暂不覆盖运行时逻辑。
+- 模型 16x16 遮挡字节已接入桌面渲染：`0` 继承地图 tile，`1` 对象在前，`2` 模型在前并补画对应模型像素；同格不同 Layer 的模型会分别判定，玩家、NPC 及其影子按各自对象脚下格独立判定。Layer 只在真实深度相同时决定模型显示先后，Porymap 显隐不会禁用运行时数据。GBA 仍保持原生 map-bin 行为。
 
 ## 当前验证快照
 

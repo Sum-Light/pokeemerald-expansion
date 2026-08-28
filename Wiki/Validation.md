@@ -31,9 +31,9 @@ M4A、CGB audio、malloc、runtime boundary 和 text mask。
 .\tools\validate_map_scenes.ps1
 ```
 
-默认 generate 还应确认 `data/maps/` 下没有新增 `Platinum*` 目录、模型类别只有
-`terrain`/`building`，且 runtime manifest 的 source scene 数与实际启用的
-`scene.json` 数一致。
+默认 generate 还应确认 `data/maps/` 下没有新增 `Platinum*` 目录、主模型目录只含
+`building` 与 `tile`、terrain 仅存在于独立归档目录，且 runtime manifest 的 source scene
+数与实际启用的 `scene.json` 数一致。
 
 ## 完整对象与链接审计
 

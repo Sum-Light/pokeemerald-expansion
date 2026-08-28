@@ -60,26 +60,19 @@ def migrate(project_root, force, export_scenes=False):
     source_terrain = {asset["key"]: asset for asset in manifest["assets"]["terrain"]}
     source_buildings = {asset["key"]: asset for asset in manifest["assets"]["buildings"]}
 
-    source_models = {}
+    terrain_models = {}
     for asset in source_terrain.values():
-        source_models[asset["key"]] = model_record(
+        terrain_models[asset["key"]] = model_record(
             project_root, matrix_root, asset, "terrain")
+    building_models = {}
     for asset in source_buildings.values():
-        source_models[asset["key"]] = model_record(
+        building_models[asset["key"]] = model_record(
             project_root, matrix_root, asset, "building")
 
     scenes = []
     for cell in manifest["cells"]:
         x, y = int(cell["x"]), int(cell["y"])
         altitude = int(cell["altitude"])
-        terrain_asset = source_terrain[cell["terrain_asset_key"]]
-        terrain = {
-            "id": "terrain",
-            "model": terrain_asset["key"],
-            "position": [16.0, altitude * 0.5 - PLATINUM_GROUND_OFFSET, 16.0],
-            "rotation": [0.0, 0.0, 0.0],
-            "scale": [1.0, 1.0, 1.0],
-        }
         instances = []
         for index, building in enumerate(cell["buildings"]):
             asset = source_buildings[building["asset_key"]]
@@ -90,7 +83,6 @@ def migrate(project_root, force, export_scenes=False):
             "dimensions": [32, 32],
             "world_origin": [x * 32.0, 0.0, y * 32.0],
             "ground_height": altitude * 0.5,
-            "terrain": terrain,
             "instances": instances,
             "source": {
                 "matrix": 0,
@@ -100,13 +92,35 @@ def migrate(project_root, force, export_scenes=False):
         }
         scenes.append((map_name(x, y), scene))
 
+    catalog_path = project_root / "resources" / "map_models" / "model_catalog.json"
+    terrain_catalog_path = project_root / "resources" / "map_models" / "terrain" / "model_catalog.json"
+    existing_models = {}
+    if catalog_path.is_file():
+        existing_models = {model["id"]: model for model in read_json(catalog_path).get("models", [])}
+    if terrain_catalog_path.is_file():
+        existing_models.update({model["id"]: model for model in read_json(terrain_catalog_path).get("models", [])})
+    for model_id, model in building_models.items():
+        existing = existing_models.get(model_id, {})
+        if "collision" in existing:
+            model["collision"] = existing["collision"]
+        if "visual_offset_px" in existing:
+            model["visual_offset_px"] = existing["visual_offset_px"]
+
+    tile_models = [model for model in existing_models.values()
+                   if model.get("category") == "tile"]
     catalog = {
         "schema_version": 1,
         "coordinate_system": "+x_right,+y_up,+z_down",
-        "models": sorted(source_models.values(), key=lambda item: item["id"]),
+        "models": sorted([*building_models.values(), *tile_models], key=lambda item: item["id"]),
     }
-    catalog_path = project_root / "resources" / "map_models" / "model_catalog.json"
+    terrain_catalog = {
+        "schema_version": 1,
+        "coordinate_system": "+x_right,+y_up,+z_down",
+        "archived": True,
+        "models": sorted(terrain_models.values(), key=lambda item: item["id"]),
+    }
     changed = int(write_json_if_changed(catalog_path, catalog))
+    changed += int(write_json_if_changed(terrain_catalog_path, terrain_catalog))
     if export_scenes:
         for name, scene in scenes:
             scene_path = project_root / "data" / "maps" / name / "scene.json"
@@ -115,6 +129,7 @@ def migrate(project_root, force, export_scenes=False):
             changed += int(write_json_if_changed(scene_path, scene))
     return {
         "catalog_models": len(catalog["models"]),
+        "archived_terrain_models": len(terrain_catalog["models"]),
         "map_scenes": len(scenes) if export_scenes else 0,
         "available_map_scenes": len(scenes),
         "scene_instances": sum(len(scene["instances"]) for _, scene in scenes) if export_scenes else 0,

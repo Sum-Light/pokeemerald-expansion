@@ -7,11 +7,221 @@
     "instances": [
         {
             "enabled": true,
-            "id": "map_0047_tex_0008_0000",
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0000",
             "layer": "environment",
-            "model": "map_0047_tex_0008",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
             "position": [
-                10,
+                13,
+                0,
+                15
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0001",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                14,
+                0,
+                15
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0002",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                15,
+                0,
+                15
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0003",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                16,
+                0,
+                15
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0004",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                17,
+                0,
+                15
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0005",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                17,
+                0,
+                16
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0006",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                13,
+                0,
+                16
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0007",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                14,
+                0,
+                16
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0008",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                15,
+                0,
+                16
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266_0009",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0266",
+            "position": [
+                16,
+                0,
+                16
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        {
+            "enabled": true,
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0000_0000",
+            "layer": "environment",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0000",
+            "position": [
+                14,
                 0,
                 17
             ],
@@ -28,13 +238,13 @@
         },
         {
             "enabled": true,
-            "id": "map_0045_tex_0008_0000",
+            "id": "tilesets_platinum_tileset_13_overworld_by_jiboule_0320_0000",
             "layer": "environment",
-            "model": "map_0045_tex_0008",
+            "model": "tilesets_platinum_tileset_13_overworld_by_jiboule_0320",
             "position": [
-                10,
+                12,
                 0,
-                10
+                14
             ],
             "rotation": [
                 0,
@@ -46,27 +256,18 @@
                 1,
                 1
             ]
+        }
+    ],
+    "layers": [
+        {
+            "id": "layer_1",
+            "name": "Layer 2",
+            "visible": true
         },
         {
-            "enabled": true,
-            "id": "map_0046_tex_0008_0000",
-            "layer": "environment",
-            "model": "map_0046_tex_0008",
-            "position": [
-                10,
-                0,
-                10
-            ],
-            "rotation": [
-                0,
-                0,
-                0
-            ],
-            "scale": [
-                1,
-                1,
-                1
-            ]
+            "id": "environment",
+            "name": "Layer 1",
+            "visible": true
         }
     ],
     "map": "MAP_LITTLEROOT_TOWN",

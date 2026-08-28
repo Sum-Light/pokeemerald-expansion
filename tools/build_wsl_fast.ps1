@@ -350,9 +350,15 @@ make -j"$jobs" -f Makefile_pc WINDOWS=1 \
 exe="$dst/build/windows/pokeemerald.exe"
 dll="$dst/build/windows/SDL2.dll"
 speed_overlay="$dst/build/windows/resources/ui/speed_indicator.bmp"
+runtime_root="$dst/resources/maps/runtime"
+scene_table="$dst/src/data/map_scenes.inc.c"
+collision_table="$dst/src/data/map_3d_collision.inc.c"
 test -s "$exe"
 test -s "$dll"
 test -s "$speed_overlay"
+test -s "$runtime_root/manifest.json"
+test -s "$scene_table"
+test -s "$collision_table"
 
 # Copy only the runnable Windows payload back to the source tree. The temp
 # names keep an interrupted WSL build from leaving a truncated executable.
@@ -361,16 +367,31 @@ mkdir -p "$src/build/windows/resources/ui"
 tmp_exe="$src/build/windows/.pokeemerald.exe.tmp.$$"
 tmp_dll="$src/build/windows/.SDL2.dll.tmp.$$"
 tmp_speed_overlay="$src/build/windows/resources/ui/.speed_indicator.bmp.tmp.$$"
-rm -f "$tmp_exe" "$tmp_dll" "$tmp_speed_overlay"
+tmp_scene_table="$src/src/data/.map_scenes.inc.c.tmp.$$"
+tmp_collision_table="$src/src/data/.map_3d_collision.inc.c.tmp.$$"
+rm -f "$tmp_exe" "$tmp_dll" "$tmp_speed_overlay" "$tmp_scene_table" "$tmp_collision_table"
 cp -f "$exe" "$tmp_exe"
 cp -f "$dll" "$tmp_dll"
 cp -f "$speed_overlay" "$tmp_speed_overlay"
+cp -f "$scene_table" "$tmp_scene_table"
+cp -f "$collision_table" "$tmp_collision_table"
 test -s "$tmp_exe"
 test -s "$tmp_dll"
 test -s "$tmp_speed_overlay"
+test -s "$tmp_scene_table"
+test -s "$tmp_collision_table"
 mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"
 mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"
 mv -f "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"
+mv -f "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"
+mv -f "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"
+# The executable must carry the generated scene manifest, GLB batches, and
+# textures it was linked against; a running game must not read mutable source
+# assets that a scene rebuild can replace.
+rm -rf "$src/build/windows/resources/maps/runtime"
+mkdir -p "$src/build/windows/resources/maps/runtime"
+cp -a "$runtime_root/." "$src/build/windows/resources/maps/runtime/"
+test -s "$src/build/windows/resources/maps/runtime/manifest.json"
 touch "$dst/.windows-sync-marker"
 
 printf 'Copied the Windows executable, SDL2 runtime, and host UI assets to %s/build/windows\n' "$src"
@@ -385,7 +406,10 @@ $script64 = ConvertTo-Base64 ($bashScript -replace "`r`n", "`n")
 $source64 = ConvertTo-Base64 $wslSource
 $repo64 = ConvertTo-Base64 $WslRepo
 $sync64 = ConvertTo-Base64 $wslSyncFile
-$archive64 = ConvertTo-Base64 $wslArchiveFile
+# Always provide the eighth positional argument. Bash runs with `set -u`, so
+# an empty archive path would otherwise shift the argument list when an
+# incremental build reuses the existing WSL mirror.
+$archive64 = ConvertTo-Base64 $(if ($wslArchiveFile) { $wslArchiveFile } else { '-' })
 $cleanFlag = if ($Clean) { 1 } else { 0 }
 $checksumFlag = if ($hasSyncState) { 1 } else { 0 }
 $bootstrapFlag = if ($hasSyncState) { 0 } else { 1 }

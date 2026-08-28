@@ -6,7 +6,11 @@
 #include "string_util.h"
 #include "text.h"
 #include "battle_anim.h"
+#include "field_effect_helpers.h"
 #include "test/test.h"
+#ifdef PORTABLE
+#include "platform/framedraw.h"
+#endif
 
 #define MAX_SPRITE_COPY_REQUESTS 64
 
@@ -265,6 +269,31 @@ EWRAM_DATA static u8 sSpriteCopyRequestCount = 0;
 EWRAM_DATA static struct SpriteCopyRequest sSpriteCopyRequests[MAX_SPRITES] = {0};
 EWRAM_DATA u8 gOamLimit = 0;
 static EWRAM_DATA u8 sOamDummyIndex = 0;
+#ifdef PORTABLE
+static u8 sOamBufferObjectEvent[128];
+
+static u8 GetObjectEventOwnerForSprite(u8 spriteId)
+{
+    u8 objectEventId;
+    struct Sprite *sprite = &gSprites[spriteId];
+
+    for (objectEventId = 0; objectEventId < OBJECT_EVENTS_COUNT; objectEventId++)
+    {
+        const struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
+
+        if (!objectEvent->active)
+            continue;
+        if (objectEvent->spriteId == spriteId)
+            return objectEventId + 1;
+        if (sprite->callback == UpdateShadowFieldEffect
+         && sprite->data[0] == objectEvent->localId
+         && sprite->data[1] == objectEvent->mapNum
+         && sprite->data[2] == objectEvent->mapGroup)
+            return objectEventId + 1;
+    }
+    return 0;
+}
+#endif
 EWRAM_DATA u16 gReservedSpriteTileCount = 0;
 EWRAM_DATA static u8 sSpriteTileAllocBitmap[128] = {0};
 EWRAM_DATA s16 gSpriteCoordOffsetX = 0;
@@ -382,9 +411,21 @@ void BuildOamBuffer(void)
     oamLoadDisabled = gMain.oamLoadDisabled;
     gMain.oamLoadDisabled = TRUE;
 
+#ifdef PORTABLE
+    memset(sOamBufferObjectEvent, 0, sizeof(sOamBufferObjectEvent));
+#endif
     for (i = 0, oamIndex = 0; i < toSort; i++)
     {
-        if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
+        u8 spriteId = spritePriorities[i] & 0xFF;
+#ifdef PORTABLE
+        u8 firstOam = oamIndex;
+#endif
+        bool8 full = AddSpriteToOamBuffer(&gSprites[spriteId], &oamIndex);
+#ifdef PORTABLE
+        memset(&sOamBufferObjectEvent[firstOam], GetObjectEventOwnerForSprite(spriteId),
+               oamIndex - firstOam);
+#endif
+        if (full)
             break;
     }
 
@@ -589,7 +630,12 @@ void ResetOamRange(u32 start, u32 end)
 void LoadOam(void)
 {
     if (!gMain.oamLoadDisabled)
+    {
         CpuCopy32(gMain.oamBuffer, (void *)OAM, sizeof(gMain.oamBuffer));
+#ifdef PORTABLE
+        FrameDraw_SetOamObjectEvents(sOamBufferObjectEvent, ARRAY_COUNT(sOamBufferObjectEvent));
+#endif
+    }
 }
 
 void ClearSpriteCopyRequests(void)
