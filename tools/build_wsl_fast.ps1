@@ -233,8 +233,6 @@ cleanup() {
     restore_synced_timestamps
     rm -f "$sync_log"
 }
-    rm -f "$sync_log"
-}
 trap cleanup EXIT
 
 if [[ "$bootstrap" == 1 ]]; then
@@ -327,6 +325,8 @@ while IFS='|' read -r change path; do
         continue
     fi
     case "$path" in
+        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
+            ;;
         Makefile*|*.mk|*.h|*.inc|*.inc.c|charmap.txt|graphics/*|src/data/*|tools/*|sound/*|data/*)
             needs_clean=1
             ;;
@@ -394,6 +394,8 @@ while IFS='|' read -r change path; do
     [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
     case "$path" in
         data/maps/*/scene.json|resources/map_models/model_catalog.json|tools/compile_map_scenes.py|tools/validate_map_scenes.py)
+            ;;
+        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
             ;;
         data/*|src/data/*|graphics/*|sound/*|Makefile*|*.mk|*.h|*.inc|tools/*)
             host_inputs_changed=1
