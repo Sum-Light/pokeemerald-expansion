@@ -175,12 +175,12 @@ def import_tiles(project_root, jar_path, java_home):
                             "source_name": source_name,
                             "pivot": "source_origin",
                             "source_scale": 1.0,
-                            "visual_offset_px": [-int(width) * 8, 0, int(height) * 8],
+                            "visual_offset_px": [0, 0, 0],
                             "render_mode": "auto",
                             "placement": {"snap": 1.0, "rotation_step": 90.0},
                             "sha256": hashlib.sha256(glb).hexdigest(),
                         }
-                        for key in ("collision", "visual_offset_px"):
+                        for key in ("collision",):
                             if key in old:
                                 model[key] = old[key]
                         models.append(model)

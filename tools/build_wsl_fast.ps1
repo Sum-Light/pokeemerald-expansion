@@ -7,7 +7,7 @@ param(
 
     # Keep the build tree on WSL's ext4 filesystem. Compiling under /mnt is
     # substantially slower for this project.
-    [string] $WslRepo = '/home/summer/pokeemerald-expansion-port',
+    [string] $WslRepo = '/home/summer/maizang-engine-port',
 
     [switch] $Clean,
 
@@ -264,11 +264,10 @@ rsync_args=(
 if [[ "$checksum" == 1 ]]; then
     rsync_args+=(--checksum)
 elif [[ "$incremental" == 1 ]]; then
-    # Windows mtimes are noisy when observed through /mnt; size-only avoids
-    # retransferring unchanged assets during an incremental build. Disable
-    # timestamp preservation as well so metadata-only updates stay invisible
-    # to GNU make inside the WSL mirror.
-    rsync_args+=(--size-only --no-times)
+    # Windows mtimes are noisy when observed through /mnt, but size-only can
+    # miss same-size scene/catalog edits. Check content for the already
+    # narrowed dirty-file list and ignore timestamp-only differences.
+    rsync_args+=(--checksum --no-times)
 fi
 set +e
 rsync "${rsync_args[@]}" \
@@ -326,7 +325,7 @@ while IFS='|' read -r change path; do
         continue
     fi
     case "$path" in
-        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
+        tools/build_wsl_fast.ps1|tools/test_*.py|tools/compile_map_scenes.py|tools/validate_map_scenes.py|tools/import_pdsms_tiles.py|Wiki/*)
             ;;
         Makefile*|*.mk|*.h|*.inc|*.inc.c|charmap.txt|graphics/*|src/data/*|tools/*|sound/*|data/*)
             needs_clean=1
@@ -373,7 +372,7 @@ while IFS='|' read -r change path; do
         data/*|src/data/*|graphics/*|sound/*|Makefile*|*.mk|*.h|*.inc)
             host_inputs_changed=1
             ;;
-        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
+        tools/build_wsl_fast.ps1|tools/test_*.py|tools/compile_map_scenes.py|tools/validate_map_scenes.py|tools/import_pdsms_tiles.py|Wiki/*)
             ;;
         tools/*)
             host_inputs_changed=1
@@ -418,7 +417,7 @@ fi
 build_host_with_generated_inputs() {
     local pass host_log status missing skip_scenes=0
     local -a missing_paths
-    for pass in $(seq 1 16); do
+    for pass in $(seq 1 64); do
         host_log="$(mktemp)"
         # Keep going so one host pass reports every missing preprocessed asset;
         # without this, GNU make stops at the first failed object and forces a

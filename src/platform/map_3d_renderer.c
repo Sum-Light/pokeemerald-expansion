@@ -108,6 +108,7 @@ static float *sProjectedDepths;
 static int sProjectedCapacity;
 static Uint32 *sColorBuffer;
 static Uint32 *sOcclusionColorBuffer;
+static float *sOcclusionDepthBuffer;
 static float *sDepthBuffer;
 static u16 *sInstanceOwnerBuffer;
 static Uint32 *sPlayerOcclusionBuffer;
@@ -609,7 +610,8 @@ static bool AddInstance(int assetIndex, float x, float y, float z,
     return true;
 }
 
-static bool AddMapScene(const char *root, const struct MapScene *scene)
+static bool AddMapScene(const char *root, const struct MapScene *scene,
+                        float worldOffsetX, float worldOffsetZ)
 {
     u16 i;
     int residentSlot;
@@ -626,7 +628,8 @@ static bool AddMapScene(const char *root, const struct MapScene *scene)
         if (assetIndex < 0)
             return false;
         if (!AddInstance(assetIndex,
-                         scene->worldX, scene->worldY, scene->worldZ,
+                         scene->worldX + worldOffsetX, scene->worldY,
+                         scene->worldZ + worldOffsetZ,
                           0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f))
             return false;
         sInstances[sInstanceCount - 1].runtimeInstanceId = batch->runtimeInstanceId;
@@ -658,34 +661,19 @@ static bool IsMap3DResident(u16 group, u16 num)
     return slot >= 0 && sResidentScenes[slot];
 }
 
-static bool IsMapConnectionSetResident(u16 group, u16 num)
-{
-    const struct MapHeader *header = GetMapHeader(group, num);
-    int i;
-    if (!header || !IsMap3DResident(group, num))
-        return false;
-    if (!header->connections)
-        return true;
-    for (i = 0; i < header->connections->count; i++)
-    {
-        const struct MapConnection *connection = &header->connections->connections[i];
-        if (!IsMap3DResident((u16)connection->mapGroup, (u16)connection->mapNum))
-            return false;
-    }
-    return true;
-}
-
 static bool AddMap3DNeighborhood(const char *root, u16 group, u16 num,
-                                 int remainingDepth)
+                                 int remainingDepth, float worldOffsetX,
+                                 float worldOffsetZ)
 {
     const struct MapHeader *header;
+    const struct MapHeader *connectedHeader;
     const struct MapScene *scene = GetMapScene(group, num);
     int i;
     if (!scene)
         return true;
     if (IsMap3DResident(group, num))
         return true;
-    if (!AddMapScene(root, scene))
+    if (!AddMapScene(root, scene, worldOffsetX, worldOffsetZ))
         return false;
     if (remainingDepth <= 0)
         return true;
@@ -695,9 +683,37 @@ static bool AddMap3DNeighborhood(const char *root, u16 group, u16 num,
     for (i = 0; i < header->connections->count; i++)
     {
         const struct MapConnection *connection = &header->connections->connections[i];
+        float connectedOffsetX = worldOffsetX;
+        float connectedOffsetZ = worldOffsetZ;
+        connectedHeader = GetMapHeader((u16)connection->mapGroup,
+                                        (u16)connection->mapNum);
+        if (!connectedHeader || !connectedHeader->mapLayout)
+            continue;
+        switch (connection->direction)
+        {
+        case CONNECTION_SOUTH:
+            connectedOffsetX += (float)connection->offset;
+            connectedOffsetZ += (float)header->mapLayout->height;
+            break;
+        case CONNECTION_NORTH:
+            connectedOffsetX += (float)connection->offset;
+            connectedOffsetZ -= (float)connectedHeader->mapLayout->height;
+            break;
+        case CONNECTION_WEST:
+            connectedOffsetX -= (float)connectedHeader->mapLayout->width;
+            connectedOffsetZ += (float)connection->offset;
+            break;
+        case CONNECTION_EAST:
+            connectedOffsetX += (float)header->mapLayout->width;
+            connectedOffsetZ += (float)connection->offset;
+            break;
+        default:
+            continue;
+        }
         if (!AddMap3DNeighborhood(root, (u16)connection->mapGroup,
                                   (u16)connection->mapNum,
-                                  remainingDepth - 1))
+                                  remainingDepth - 1, connectedOffsetX,
+                                  connectedOffsetZ))
             return false;
     }
     return true;
@@ -719,6 +735,8 @@ void Map3DRenderer_Shutdown(void)
     sColorBuffer = NULL;
     free(sOcclusionColorBuffer);
     sOcclusionColorBuffer = NULL;
+    free(sOcclusionDepthBuffer);
+    sOcclusionDepthBuffer = NULL;
     free(sDepthBuffer);
     sDepthBuffer = NULL;
     free(sInstanceOwnerBuffer);
@@ -779,16 +797,9 @@ bool Map3DRenderer_SyncMap(void)
         return false;
     }
     if (sLoadedGroup == group && sLoadedNum == num) { sActive = sInstanceCount > 0; return sActive; }
-    if (sInstanceCount > 0 && IsMapConnectionSetResident(group, num))
-    {
-        /* The map and the same connection set used by MapGrid are already in
-         * the raster cache. A header transition only changes the camera's
-         * local coordinates, so keep the scene intact. */
-        sLoadedGroup = (s16)group;
-        sLoadedNum = (s16)num;
-        sActive = true;
-        return true;
-    }
+    /* Rebuild the neighborhood with the new map as its coordinate origin.
+     * Keeping a resident set across a connection would retain offsets rooted
+     * at the previous map and place the connected scenes in the wrong frame. */
     /* The catalog can contain hundreds of unique GLBs while the resident
      * connected maps use only a few. Drop stale parsed assets before the fixed
      * cache fills up after repeated seam crossings. */
@@ -806,7 +817,7 @@ bool Map3DRenderer_SyncMap(void)
     /* Depth two means every direct connection is loaded together with its own
      * direct connections. Crossing the first seam therefore needs no disk I/O
      * or scene rasterization, while the resident set still follows MapHeader. */
-    if (!AddMap3DNeighborhood(root, group, num, 2))
+    if (!AddMap3DNeighborhood(root, group, num, 2, 0.0f, 0.0f))
     {
         ClearSceneInstances();
         sLoadedGroup = group;
@@ -923,11 +934,13 @@ static void RasterizeTriangle(const struct Map3DPrimitive *primitive,
             Uint32 source;
             Uint32 alpha;
             int pixelIndex;
+            bool sceneVisible;
             if (weightA < 0.0f || weightB < 0.0f || weightC < 0.0f)
                 continue;
             depth = weightA * depthA + weightB * depthB + weightC * depthC;
             pixelIndex = y * MAP_3D_CACHE_WIDTH + x;
-            if (depth <= sDepthBuffer[pixelIndex])
+            sceneVisible = depth > sDepthBuffer[pixelIndex];
+            if (!sceneVisible && !depthWrite)
                 continue;
             u = weightA * a->tex_coord.x + weightB * b->tex_coord.x + weightC * c->tex_coord.x;
             v = weightA * a->tex_coord.y + weightB * b->tex_coord.y + weightC * c->tex_coord.y;
@@ -937,14 +950,26 @@ static void RasterizeTriangle(const struct Map3DPrimitive *primitive,
                 continue;
             if (!primitive->alphaBlend)
                 source |= 0xFF000000;
+            if (depthWrite)
+            {
+                if (sInstanceOwnerBuffer[pixelIndex] == 0xFFFF
+                 || sInstances[ownerInstanceIndex].renderLayer
+                    > sInstances[sInstanceOwnerBuffer[pixelIndex]].renderLayer
+                 || (sInstances[ownerInstanceIndex].renderLayer
+                     == sInstances[sInstanceOwnerBuffer[pixelIndex]].renderLayer
+                     && depth > sOcclusionDepthBuffer[pixelIndex]))
+                {
+                    sOcclusionDepthBuffer[pixelIndex] = depth;
+                    sOcclusionColorBuffer[pixelIndex] = source;
+                    sInstanceOwnerBuffer[pixelIndex] = ownerInstanceIndex;
+                }
+            }
+            if (!sceneVisible)
+                continue;
             sColorBuffer[pixelIndex] = primitive->alphaBlend
                 ? BlendPixel(sColorBuffer[pixelIndex], source) : source;
             if (depthWrite)
-            {
                 sDepthBuffer[pixelIndex] = depth;
-                sOcclusionColorBuffer[pixelIndex] = source;
-                sInstanceOwnerBuffer[pixelIndex] = ownerInstanceIndex;
-            }
         }
     }
 }
@@ -970,6 +995,8 @@ static bool PrepareFrameBuffers(SDL_Renderer *renderer, int projectedCapacity)
         sColorBuffer = malloc(sizeof(*sColorBuffer) * pixelCount);
     if (!sOcclusionColorBuffer)
         sOcclusionColorBuffer = malloc(sizeof(*sOcclusionColorBuffer) * pixelCount);
+    if (!sOcclusionDepthBuffer)
+        sOcclusionDepthBuffer = malloc(sizeof(*sOcclusionDepthBuffer) * pixelCount);
     if (!sDepthBuffer)
         sDepthBuffer = malloc(sizeof(*sDepthBuffer) * pixelCount);
     if (!sInstanceOwnerBuffer)
@@ -995,7 +1022,7 @@ static bool PrepareFrameBuffers(SDL_Renderer *renderer, int projectedCapacity)
             SDL_SetTextureBlendMode(sPlayerOcclusionTexture, SDL_BLENDMODE_BLEND);
     }
     return sProjectedVertices && sProjectedDepths && sColorBuffer
-        && sOcclusionColorBuffer && sDepthBuffer && sInstanceOwnerBuffer
+        && sOcclusionColorBuffer && sOcclusionDepthBuffer && sDepthBuffer && sInstanceOwnerBuffer
         && sPlayerOcclusionBuffer && sSceneTexture && sPlayerOcclusionTexture;
 }
 
@@ -1071,6 +1098,7 @@ void Map3DRenderer_Render(SDL_Renderer *renderer, const SDL_Rect *viewport)
         for (pixelIndex = 0; pixelIndex < MAP_3D_CACHE_WIDTH * MAP_3D_CACHE_HEIGHT; pixelIndex++)
         {
             sDepthBuffer[pixelIndex] = -1000000.0f;
+            sOcclusionDepthBuffer[pixelIndex] = -1000000.0f;
             sInstanceOwnerBuffer[pixelIndex] = 0xFFFF;
         }
         int pass;

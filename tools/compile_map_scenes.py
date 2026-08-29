@@ -452,9 +452,15 @@ def compile_player_occlusion_rows(scene, models, runtime_instances):
             elif turns == 3: x, y = y, -x
             key = (scene["map"], ox + x, oy + y, runtime_instance_id)
             previous = rows.get(key)
-            if previous is not None and previous != occlusion:
-                raise ValueError(f"conflicting model occlusion for one runtime instance at {key}: {instance['id']}")
-            rows[key] = occlusion
+            if previous is None:
+                rows[key] = occlusion
+            elif previous != occlusion:
+                # Tile instances with the same model/layer are intentionally
+                # packed into one runtime batch. If their footprints overlap,
+                # they share an owner ID in the rasterizer, so keep the
+                # strongest explicit relation for that owner/cell. Records
+                # belonging to different runtime IDs remain separate rows.
+                rows[key] = max(previous, occlusion)
     return [(map_id, x, y, instance_id, mode)
             for (map_id, x, y, instance_id), mode in sorted(rows.items())]
 

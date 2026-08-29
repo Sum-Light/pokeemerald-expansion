@@ -98,6 +98,18 @@ class Map3DCollisionCompilerTest(unittest.TestCase):
             ("MAP_TEST", 10, 20, 9, 2),
         ])
 
+    def test_overlapping_packed_instances_keep_strongest_mode(self):
+        models = {
+            "grass": {"collision": grid((8, 8, {"flags": 0, "occlusion": 1}))},
+            "tree": {"collision": grid((8, 8, {"flags": 0, "occlusion": 2}))},
+        }
+        grass = instance("grass")
+        tree = instance("tree")
+        rows = compile_player_occlusion_rows(
+            {"map": "MAP_TEST", "instances": [grass, tree]}, models,
+            [(grass, 4), (tree, 4)])
+        self.assertEqual(rows, [("MAP_TEST", 10, 20, 4, 2)])
+
 
 if __name__ == "__main__":
     unittest.main()

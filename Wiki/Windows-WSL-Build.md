@@ -9,10 +9,10 @@
 | --- | --- | --- |
 | `-Jobs` | `4` | Make 并行任务数 |
 | `-Distro` | `Ubuntu` | `wsl.exe -d` 使用的发行版 |
-| `-WslRepo` | `/home/summer/pokeemerald-expansion-port` | WSL ext4 镜像目录 |
+| `-WslRepo` | `/home/summer/maizang-engine-port` | WSL ext4 镜像目录 |
 | `-Clean` | false | 清理宿主对象后重建 |
 
-默认路径是当前机器配置。换机器时显式传入 `-Distro` 和 `-WslRepo`。
+默认路径是 MaiZangEngine 专用的 `/home/summer/maizang-engine-port`。换机器时显式传入 `-Distro` 和 `-WslRepo`；不要与 Project-DP 的镜像混用。
 
 ## WSL 依赖
 
@@ -109,6 +109,9 @@ trainer, and sound inputs use ordinary incremental Make rules; the wrapper does
 not force them to rebuild with `make -B`.
 
 ## Incremental no-op builds
+
+MaiZangEngine uses the dedicated WSL mirror `/home/summer/maizang-engine-port`.
+Do not point it at another repository's mirror.
 
 `Makefile_pc` uses generated scene tables as real prerequisites, while avoiding
 the phony `map-scenes` target on individual renderer objects. The aggregate
