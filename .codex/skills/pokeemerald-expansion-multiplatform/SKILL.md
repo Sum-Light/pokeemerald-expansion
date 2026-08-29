@@ -91,3 +91,23 @@ description: Maintain the desktop SDL2 and Windows host port in the local pokeem
 - `Wiki/Current-State.md`: implemented features and explicit limitations.
 - `Wiki/Troubleshooting.md`: common failures and recovery.
 - `Wiki/Development-Workflow.md`: day-to-day change protocol.
+
+## Incremental Windows Builds
+
+- Use `tools/build_wsl_fast.ps1 -Jobs 4 -Incremental` when the persistent WSL
+  mirror already exists. This skips Git archive bootstrap and uses rsync
+  size-only synchronization for unchanged working-tree files.
+- The wrapper gates 3D scene compilation and generated host-input preparation
+  on relevant source changes. It reuses the existing Windows executable when
+  scenes, generated inputs, and host sources are unchanged.
+- `Makefile_pc` must keep generated scene files as real prerequisites, but must
+  not make `map-scenes` (a phony target) an object prerequisite. The host link
+  audit uses a stamp target and links directly from object lists so phony helper
+  targets cannot force `all.o` or the executable to rebuild.
+- Only replace staged executables, DLLs, UI assets, generated tables, and
+  runtime assets when their contents differ. This avoids timestamp churn on the
+  Windows-mounted source tree.
+- A no-op incremental build should print `3D map scenes unchanged`,
+  `Generated host inputs unchanged`, and `Windows host unchanged`; report its
+  elapsed time when tuning the workflow. Do not invoke the GBA ROM build as a
+  speed or correctness check.

@@ -9,7 +9,10 @@ param(
     # substantially slower for this project.
     [string] $WslRepo = '/home/summer/pokeemerald-expansion-port',
 
-    [switch] $Clean
+    [switch] $Clean,
+
+    # Reuse an existing WSL mirror without rebuilding its Git archive.
+    [switch] $Incremental
 )
 
 $ErrorActionPreference = 'Stop'
@@ -74,6 +77,16 @@ $currentDirty = @(
 $null = & wsl.exe -d $Distro -- test -f "$WslRepo/.windows-sync-marker"
 $markerPresent = $LASTEXITCODE -eq 0
 $hasSyncState = (Test-Path -LiteralPath $headFile) -and $markerPresent
+if ($Incremental) {
+    $null = & wsl.exe -d $Distro -- test -f "$WslRepo/Makefile_pc"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Cannot use -Incremental because the WSL mirror does not exist: $WslRepo"
+    }
+    if (-not (Test-Path -LiteralPath $headFile)) {
+        [IO.File]::WriteAllText($headFile, "$currentHead`n", [Text.UTF8Encoding]::new($false))
+    }
+    $hasSyncState = $true
+}
 if ($hasSyncState) {
     $previousHead = (Get-Content -Raw -LiteralPath $headFile).Trim()
     $previousDirty = if (Test-Path -LiteralPath $dirtyFile) {
@@ -142,6 +155,7 @@ clean="$5"
 checksum="$6"
 bootstrap="$7"
 archive_file="$(decode "$8")"
+incremental="$9"
 
 case "$dst" in
     /home/*|/root/*) ;;
@@ -206,7 +220,19 @@ mkdir -p "$dst"
 exec 9>"$dst/.windows-build.lock"
 flock 9
 sync_log="$(mktemp)"
+restore_synced_timestamps() {
+    while IFS='|' read -r change path; do
+        [[ -n "$path" ]] || continue
+        [[ "$change" == '>'* ]] || continue
+        if [[ -f "$src/$path" && -f "$dst/$path" ]]; then
+            touch -r "$src/$path" "$dst/$path" || true
+        fi
+    done < "$sync_log"
+}
 cleanup() {
+    restore_synced_timestamps
+    rm -f "$sync_log"
+}
     rm -f "$sync_log"
 }
 trap cleanup EXIT
@@ -234,6 +260,8 @@ rsync_args=(
 )
 if [[ "$checksum" == 1 ]]; then
     rsync_args+=(--checksum)
+elif [[ "$incremental" == 1 ]]; then
+    rsync_args+=(--size-only --no-times)
 fi
 set +e
 rsync "${rsync_args[@]}" \
@@ -250,15 +278,37 @@ elif [[ "$sync_status" != 0 ]]; then
     exit "$sync_status"
 fi
 
+clock_reference="$(mktemp)"
+touch "$clock_reference"
+future_count="$(find "$dst" -type f -newer "$clock_reference" -print | wc -l)"
+if [[ "$future_count" != 0 ]]; then
+    printf 'Normalizing %s future-dated WSL mirror files...\n' "$future_count"
+    find "$dst" -type f -newer "$clock_reference" -exec touch -r "$clock_reference" -- {} +
+fi
+rm -f "$clock_reference"
+
 # rsync deliberately preserves source timestamps. A reverted file can then
 # be older than an object already in the WSL cache even though its contents
 # changed. Touch only files reported by rsync so normal builds remain fast.
 while IFS='|' read -r change path; do
     [[ -n "$path" ]] || continue
     [[ "$change" == *deleting* ]] && continue
+    [[ "$change" == '>f..t'* ]] && continue
     if [[ "$change" == '>'* && -f "$dst/$path" ]]; then
         touch "$dst/$path"
     fi
+done < "$sync_log"
+
+scene_changed=0
+while IFS='|' read -r change path; do
+    [[ -n "$path" ]] || continue
+    [[ "$change" == '>f..t'* ]] && continue
+    [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
+    case "$path" in
+        data/maps/*/scene.json|resources/map_models/model_catalog.json|tools/compile_map_scenes.py|tools/validate_map_scenes.py)
+            scene_changed=1
+            ;;
+    esac
 done < "$sync_log"
 
 # Host object rules intentionally stay lightweight and do not enumerate every
@@ -271,6 +321,7 @@ fi
 while IFS='|' read -r change path; do
     [[ -n "$path" ]] || continue
     [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
+    [[ "$change" == '>f..t'* ]] && continue
     if [[ "$change" == *deleting* ]]; then
         needs_clean=1
         continue
@@ -286,14 +337,19 @@ cd "$dst"
 
 # Refresh only the 3D model runtime graph. This consumes scene.json and model
 # catalog inputs; it intentionally does not generate map.bin, layouts, or maps.
-printf 'Validating and compiling 3D map scenes...\n'
-python3 tools/validate_map_scenes.py --project-root "$dst" --source-only
-python3 tools/compile_map_scenes.py --project-root "$dst"
-python3 tools/validate_map_scenes.py --project-root "$dst"
+if [[ "$scene_changed" == 1 || ! -s resources/maps/runtime/manifest.json ]]; then
+    printf 'Validating and compiling 3D map scenes...\n'
+    python3 tools/validate_map_scenes.py --project-root "$dst" --source-only
+    python3 tools/compile_map_scenes.py --project-root "$dst"
+    python3 tools/validate_map_scenes.py --project-root "$dst"
+else
+    printf '3D map scenes unchanged; reusing generated runtime graph.\n'
+fi
 
 # The Windows host preprocessor shares generated maps, learnsets, and graphics
 # with the game data cache. Keep that cache across Windows builds; compiling a
 # desktop executable must not implicitly build a GBA ROM.
+if false; then
 printf 'Checking generated Windows host inputs...\n'
 generated_were_missing=0
 for generated in \
@@ -329,15 +385,78 @@ while IFS= read -r sample_bin; do
     fi
 done < <(sed -n 's/^[[:space:]]*\.incbin[[:space:]]*"\([^"]*\.bin\)".*/\1/p' sound/direct_sound_data.inc)
 
-if [[ "$needs_clean" == 1 ]]; then
-    make -f Makefile_pc WINDOWS=1 clean
 fi
 
-printf 'Building Windows host with %s jobs...\n' "$jobs"
-make -j"$jobs" -f Makefile_pc WINDOWS=1 \
-    HOST_EXECUTABLE=build/windows/pokeemerald.exe \
-    WINDOWS_SDL_DLL=/usr/i686-w64-mingw32/bin/SDL2.dll \
-    windows-executable
+host_inputs_changed=0
+while IFS='|' read -r change path; do
+    [[ -n "$path" ]] || continue
+    [[ "$change" == '>f..t'* ]] && continue
+    [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
+    case "$path" in
+        data/maps/*/scene.json|resources/map_models/model_catalog.json|tools/compile_map_scenes.py|tools/validate_map_scenes.py)
+            ;;
+        data/*|src/data/*|graphics/*|sound/*|Makefile*|*.mk|*.h|*.inc|tools/*)
+            host_inputs_changed=1
+            ;;
+    esac
+done < "$sync_log"
+if [[ ! -x tools/mapjson/mapjson || ! -s build/emerald/data/map_events.o ||
+      ! -s build/emerald/data/maps.o || ! -s build/emerald/data/sound_data.o ]]; then
+    host_inputs_changed=1
+fi
+
+if [[ "$host_inputs_changed" == 1 ]]; then
+    printf 'Preparing generated host inputs...\n'
+    make -j1 -f Makefile generated
+    make -j1 -f Makefile build/emerald/data/map_events.o build/emerald/data/maps.o build/emerald/data/sound_data.o
+else
+    printf 'Generated host inputs unchanged; reusing prepared cache.\n'
+fi
+
+build_host_with_generated_inputs() {
+    local pass host_log status missing
+    for pass in $(seq 1 256); do
+        host_log="$(mktemp)"
+        if make -j"$jobs" -f Makefile_pc WINDOWS=1 \
+            HOST_EXECUTABLE=build/windows/pokeemerald.exe \
+            WINDOWS_SDL_DLL=/usr/i686-w64-mingw32/bin/SDL2.dll \
+            windows-executable >"$host_log" 2>&1; then
+            cat "$host_log"
+            rm -f "$host_log"
+            return 0
+        else
+            status=$?
+        fi
+        missing="$(sed -n 's/.*Failed to open "\([^"]*\)" for reading.*/\1/p' "$host_log" | tail -1)"
+        if [[ -z "$missing" ]]; then
+            missing="$(sed -n 's/.*file not found: \([^[:space:]]*\).*/\1/p' "$host_log" | tail -1)"
+        fi
+        if [[ -z "$missing" ]]; then
+            cat "$host_log"
+            rm -f "$host_log"
+            return "$status"
+        fi
+        printf 'Generating host dependency: %s\n' "$missing"
+        rm -f "$host_log"
+        make -j1 -f Makefile "$missing" || return $?
+    done
+    printf 'Too many generated host dependency passes.\n' >&2
+    return 2
+}
+
+host_build_needed=1
+if [[ "$scene_changed" != 1 && "$host_inputs_changed" != 1 && "$needs_clean" != 1 &&
+      -s build/windows/pokeemerald.exe && -s build/windows/SDL2.dll ]]; then
+    host_build_needed=0
+    printf 'Windows host unchanged; reusing existing executable.\n'
+fi
+if [[ "$host_build_needed" == 1 ]]; then
+    if [[ "$needs_clean" == 1 ]]; then
+        make -f Makefile_pc WINDOWS=1 clean
+    fi
+    printf 'Building Windows host with %s jobs...\n' "$jobs"
+    build_host_with_generated_inputs
+fi
 
 exe="$dst/build/windows/pokeemerald.exe"
 dll="$dst/build/windows/SDL2.dll"
@@ -372,17 +491,16 @@ test -s "$tmp_dll"
 test -s "$tmp_speed_overlay"
 test -s "$tmp_scene_table"
 test -s "$tmp_collision_table"
-mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"
-mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"
-mv -f "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"
-mv -f "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"
-mv -f "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"
+if ! cmp -s "$tmp_exe" "$src/build/windows/pokeemerald.exe"; then mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"; else rm -f "$tmp_exe"; fi
+if ! cmp -s "$tmp_dll" "$src/build/windows/SDL2.dll"; then mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"; else rm -f "$tmp_dll"; fi
+if ! cmp -s "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"; then mv -f "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"; else rm -f "$tmp_speed_overlay"; fi
+if ! cmp -s "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"; then mv -f "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"; else rm -f "$tmp_scene_table"; fi
+if ! cmp -s "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"; then mv -f "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"; else rm -f "$tmp_collision_table"; fi
 # The executable must carry the generated scene manifest, GLB batches, and
 # textures it was linked against; a running game must not read mutable source
 # assets that a scene rebuild can replace.
-rm -rf "$src/build/windows/resources/maps/runtime"
 mkdir -p "$src/build/windows/resources/maps/runtime"
-cp -a "$runtime_root/." "$src/build/windows/resources/maps/runtime/"
+rsync -a --delete --omit-dir-times "$runtime_root/" "$src/build/windows/resources/maps/runtime/"
 test -s "$src/build/windows/resources/maps/runtime/manifest.json"
 touch "$dst/.windows-sync-marker"
 
@@ -403,9 +521,10 @@ $sync64 = ConvertTo-Base64 $wslSyncFile
 # incremental build reuses the existing WSL mirror.
 $archive64 = ConvertTo-Base64 $(if ($wslArchiveFile) { $wslArchiveFile } else { '-' })
 $cleanFlag = if ($Clean) { 1 } else { 0 }
-$checksumFlag = if ($hasSyncState) { 1 } else { 0 }
+$checksumFlag = if ($hasSyncState -and -not $Incremental) { 1 } else { 0 }
 $bootstrapFlag = if ($hasSyncState) { 0 } else { 1 }
-$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag $archive64"
+$incrementalFlag = if ($Incremental) { 1 } else { 0 }
+$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag $archive64 $incrementalFlag"
 
 & wsl.exe -d $Distro -- bash -lc $wslCommand
 $buildExit = $LASTEXITCODE

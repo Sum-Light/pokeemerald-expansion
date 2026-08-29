@@ -87,3 +87,23 @@ SDL2 的默认 MinGW 路径为：
 - 拒绝 `.`、`..` 段，并在 WSL 内用 `realpath -m` 再验证。
 - 已存在但不是该仓库镜像的目录不会被接管或删除。
 - 状态文件位于 `%LOCALAPPDATA%\Codex\wsl-build\pokeemerald-expansion-windows\`。
+## Automatic host dependency preparation
+
+The Windows wrapper prepares mapjson outputs, map event/header objects, and
+DirectSound sample inputs without building a GBA ROM. During the host graph it
+also detects missing compressed graphics or generated data files, invokes the
+matching root Makefile rule, and retries. A fresh mirror can therefore be
+bootstrapped with the same command as an incremental build.
+
+## Incremental no-op builds
+
+`Makefile_pc` uses generated scene tables as real prerequisites, avoids the
+phony `map-scenes` target on renderer objects, and timestamps the host link
+audit from its real object inputs. With an existing WSL mirror, run:
+
+```powershell
+.\tools\build_wsl_fast.ps1 -Jobs 4 -Incremental
+```
+
+When no scene, generated-input, or host-source content changed, the wrapper
+reuses the existing executable and skips compilation, linking, and auditing.

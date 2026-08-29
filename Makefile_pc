@@ -63,7 +63,7 @@ HOST_MID ?= tools/mid2agb/mid2agb
 HOST_PREPROC_TOOL_SRCS := $(wildcard tools/preproc/*.cpp tools/preproc/*.h)
 HOST_MID_TOOL_SRCS := $(wildcard tools/mid2agb/*.cpp tools/mid2agb/*.h)
 HOST_PREPROC_FLAGS := -H
-HOST_CPPFLAGS := -m32 -iquote include $(SDL_CFLAGS) -Wno-trigraphs \
+HOST_CPPFLAGS := -m32 -iquote include -I src $(SDL_CFLAGS) -Wno-trigraphs \
 	-DPORTABLE -DPLATFORM_SDL2 -DRENDERER_EASY_DRAW -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17
 HOST_CFLAGS := -m32 -std=gnu17 -fno-pie -Wall -Wextra \
 	-Wno-error=ignored-qualifiers -Wno-error=sign-compare -Wno-error=type-limits \
@@ -127,6 +127,7 @@ HOST_LINK_SHIM_OBJ := $(NATIVE_BUILD_DIR)/host_link_shim.o
 HOST_LINK_AUDIT_OBJ := $(HOST_LINK_BUILD_DIR)/all.o
 HOST_LINK_UNRESOLVED := $(HOST_LINK_BUILD_DIR)/unresolved.txt
 HOST_LINK_GAME_UNRESOLVED := $(HOST_LINK_BUILD_DIR)/game-unresolved.txt
+HOST_LINK_AUDIT_STAMP := $(HOST_LINK_BUILD_DIR)/audit.stamp
 HOST_SCRIPT_LINK_BUILD_DIR ?= $(NATIVE_BUILD_DIR)/script
 HOST_SCRIPT_LINK_OBJ := $(HOST_SCRIPT_LINK_BUILD_DIR)/all.o
 
@@ -217,10 +218,14 @@ SCRIPT_SMOKE := $(NATIVE_BUILD_DIR)/script-pointer-smoke
 .PHONY: check map-scenes runtime-boundary-smoke host-script-smoke host-audit host-objects host-data host-songs host-link-audit host-executable host-executable-prepare windows-executable text-mask-smoke clean
 
 map-scenes:
-	python3 tools/compile_map_scenes.py --project-root .
-	@test -s src/data/map_scenes.inc.c
-	@test -s src/data/map_3d_collision.inc.c
-	@test -s resources/maps/runtime/manifest.json
+	@if [ "$(SKIP_MAP_SCENES)" = "1" ]; then \
+		test -s src/data/map_scenes.inc.c && test -s src/data/map_3d_collision.inc.c && test -s resources/maps/runtime/manifest.json; \
+	else \
+		python3 tools/compile_map_scenes.py --project-root .; \
+		test -s src/data/map_scenes.inc.c; \
+		test -s src/data/map_3d_collision.inc.c; \
+		test -s resources/maps/runtime/manifest.json; \
+	fi
 
 runtime-boundary-smoke: $(RUNTIME_SMOKE)
 	$(RUNTIME_SMOKE)
@@ -255,7 +260,9 @@ host-songs:
 	@empty="$$($(FIND) $(HOST_SONG_BUILD_DIR) -type f -name '*.o' -empty -print -quit)" && test -z "$$empty"
 	@echo "portable host song objects built for $(words $(HOST_MID_SRCS)) MIDI sources"
 
-host-link-audit: $(HOST_LINK_AUDIT_OBJ)
+host-link-audit: $(HOST_LINK_AUDIT_STAMP)
+
+$(HOST_LINK_AUDIT_STAMP): $(HOST_LINK_AUDIT_OBJ)
 	@mkdir -p $(dir $(HOST_LINK_UNRESOLVED))
 ifeq ($(WINDOWS),1)
 	@$(HOST_NM) -u $(HOST_LINK_AUDIT_OBJ) | awk '{name=$$2; sub(/^_/, "", name); print name}' | sort -u > $(HOST_LINK_UNRESOLVED)
@@ -265,6 +272,7 @@ else
 	@grep -Ev '^(SDL_|__|_setjmp$$|ceilf$$|cosf$$|fclose$$|ferror$$|fflush$$|floorf$$|fmaxf$$|fminf$$|fopen$$|fprintf$$|fread$$|free$$|fwrite$$|localtime$$|longjmp$$|malloc$$|memcmp$$|memcpy$$|memmove$$|memset$$|mktime$$|puts$$|realloc$$|remove$$|rename$$|sinf$$|snprintf$$|sprintf$$|stderr$$|strcpy$$|strcmp$$|strlen$$|strncmp$$|strrchr$$|strtod$$|time$$|tolower$$|vsnprintf$$)' $(HOST_LINK_UNRESOLVED) > $(HOST_LINK_GAME_UNRESOLVED) || true
 endif
 	@echo "portable host link audit wrote $(HOST_LINK_UNRESOLVED) and $(HOST_LINK_GAME_UNRESOLVED)"
+	@touch $@
 
 host-executable: map-scenes host-link-audit $(HOST_EXECUTABLE) $(SCRIPT_SMOKE)
 	@test -s $(HOST_EXECUTABLE)
@@ -303,8 +311,8 @@ $(HOST_OBJECT_BUILD_DIR)/%.o: %.c $(HOST_PREPROC)
 	@test -s $@.tmp
 	@mv -f $@.tmp $@
 
-$(HOST_OBJECT_BUILD_DIR)/src/platform/map_3d_renderer.o: map-scenes $(MAP_SCENE_OUTPUTS)
-$(HOST_OBJECT_BUILD_DIR)/src/platform/map_3d_collision.o: map-scenes $(MAP_SCENE_OUTPUTS)
+$(HOST_OBJECT_BUILD_DIR)/src/platform/map_3d_renderer.o: $(MAP_SCENE_OUTPUTS)
+$(HOST_OBJECT_BUILD_DIR)/src/platform/map_3d_collision.o: $(MAP_SCENE_OUTPUTS)
 
 $(HOST_DATA_BUILD_DIR)/%.o: %.s
 	@mkdir -p $(dir $@)
@@ -363,7 +371,7 @@ $(HOST_LINK_SHIM_OBJ): $(HOST_LINK_SHIM)
 	@test -s $@.tmp
 	@mv -f $@.tmp $@
 
-$(HOST_LINK_AUDIT_OBJ): host-objects host-data host-songs $(HOST_LINK_SHIM_OBJ)
+$(HOST_LINK_AUDIT_OBJ): $(HOST_OBJECTS) $(HOST_DATA_OBJS) $(HOST_SONG_OBJS) $(HOST_LINK_SHIM_OBJ)
 	@mkdir -p $(dir $@)
 	@rm -f $@.tmp
 	$(HOST_LD) $(HOST_REL_LDFLAGS) -o $@.tmp $(HOST_OBJECTS) $(HOST_DATA_OBJS) $(HOST_SONG_OBJS) $(HOST_LINK_SHIM_OBJ)
