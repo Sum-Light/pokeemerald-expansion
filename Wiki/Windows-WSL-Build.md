@@ -74,3 +74,50 @@ SDL2 的默认 MinGW 路径为：
 - 已存在但不是该仓库镜像的目录不会被接管或删除；只残留包装器自己的锁或同步标记时允许重新 bootstrap。
 - 传入 WSL 的内嵌 Bash 脚本会先统一为 LF，避免 CRLF 检出污染 shell 语法。
 - 状态文件位于 `%LOCALAPPDATA%\Codex\wsl-build\pokeemerald-expansion-windows\`。
+## Automatic host dependency preparation
+
+The Windows wrapper first builds the ignored tool binaries (including
+`tools/mapjson/mapjson`) and initializes `.map_version`, then prepares mapjson
+outputs, map event/header objects, and DirectSound sample inputs without
+building a GBA ROM. During the host graph it also detects missing compressed
+graphics or generated data files, invokes the matching root Makefile rule, and
+retries without repeating the scene compiler. A fresh mirror can therefore be
+bootstrapped with the same command as an incremental build.
+
+Before the host graph starts, `tools/prepare_host_assets.py` scans every
+`INCGFX_*` reference and generates its compressed output in batches. This keeps
+normal incremental builds to one host compile/link pass. A small fallback loop
+handles only dynamic references that cannot be found by the source scan.
+The scanner ignores C/C++ line and block comments, so disabled asset examples
+do not become nonexistent build targets.
+
+When a previous build was interrupted before writing its sync marker, use
+`-Incremental` to reuse the existing mirror without bootstrapping again:
+
+```powershell
+.\tools\build_wsl_fast.ps1 -Jobs 4 -Incremental
+```
+
+This mode requires the selected WSL directory to already contain
+`Makefile_pc`; it only synchronizes the current working-tree changes and uses
+normal rsync timestamp/size checks instead of hashing every asset.
+
+The wrapper temporarily touches transferred files so reverted content cannot
+evade dependency checks, then restores the Windows source timestamps on exit.
+It also normalizes files dated later than the current WSL clock. Generated map,
+trainer, and sound inputs use ordinary incremental Make rules; the wrapper does
+not force them to rebuild with `make -B`.
+
+## Incremental no-op builds
+
+`Makefile_pc` uses generated scene tables as real prerequisites, while avoiding
+the phony `map-scenes` target on individual renderer objects. The aggregate
+host link and link audit are also timestamped from their real object inputs.
+With an existing mirror, run:
+
+```powershell
+.\tools\build_wsl_fast.ps1 -Jobs 4 -Incremental
+```
+
+When no scene, generated-input, or host-source content changed, the wrapper
+reuses the existing executable and skips compilation, linking, and auditing.

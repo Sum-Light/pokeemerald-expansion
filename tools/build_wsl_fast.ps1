@@ -9,7 +9,12 @@ param(
     # substantially slower for this project.
     [string] $WslRepo = '/home/summer/pokeemerald-expansion-port',
 
-    [switch] $Clean
+    [switch] $Clean,
+
+    # Reuse an existing WSL mirror even when the previous build did not reach
+    # the sync marker. This skips bootstrap/archive creation and only syncs
+    # the current working-tree delta.
+    [switch] $Incremental
 )
 
 $ErrorActionPreference = 'Stop'
@@ -74,6 +79,16 @@ $currentDirty = @(
 $null = & wsl.exe -d $Distro -- test -f "$WslRepo/.windows-sync-marker"
 $markerPresent = $LASTEXITCODE -eq 0
 $hasSyncState = (Test-Path -LiteralPath $headFile) -and $markerPresent
+if ($Incremental) {
+    $null = & wsl.exe -d $Distro -- test -f "$WslRepo/Makefile_pc"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Cannot use -Incremental because the WSL mirror does not exist: $WslRepo"
+    }
+    if (-not (Test-Path -LiteralPath $headFile)) {
+        [IO.File]::WriteAllText($headFile, "$currentHead`n", [Text.UTF8Encoding]::new($false))
+    }
+    $hasSyncState = $true
+}
 if ($hasSyncState) {
     $previousHead = (Get-Content -Raw -LiteralPath $headFile).Trim()
     $previousDirty = if (Test-Path -LiteralPath $dirtyFile) {
@@ -142,6 +157,7 @@ clean="$5"
 checksum="$6"
 bootstrap="$7"
 archive_file="$(decode "$8")"
+incremental="$9"
 
 case "$dst" in
     /home/*|/root/*) ;;
@@ -206,7 +222,20 @@ mkdir -p "$dst"
 exec 9>"$dst/.windows-build.lock"
 flock 9
 sync_log="$(mktemp)"
+restore_synced_timestamps() {
+    # Transferred files are touched below so a reverted source still rebuilds.
+    # Restore their source mtimes on exit; otherwise the next timestamp-based
+    # incremental sync copies the same unchanged dirty files again.
+    while IFS='|' read -r change path; do
+        [[ -n "$path" ]] || continue
+        [[ "$change" == '>'* ]] || continue
+        if [[ -f "$src/$path" && -f "$dst/$path" ]]; then
+            touch -r "$src/$path" "$dst/$path" || true
+        fi
+    done < "$sync_log"
+}
 cleanup() {
+    restore_synced_timestamps
     rm -f "$sync_log"
 }
 trap cleanup EXIT
@@ -234,6 +263,12 @@ rsync_args=(
 )
 if [[ "$checksum" == 1 ]]; then
     rsync_args+=(--checksum)
+elif [[ "$incremental" == 1 ]]; then
+    # Windows mtimes are noisy when observed through /mnt; size-only avoids
+    # retransferring unchanged assets during an incremental build. Disable
+    # timestamp preservation as well so metadata-only updates stay invisible
+    # to GNU make inside the WSL mirror.
+    rsync_args+=(--size-only --no-times)
 fi
 set +e
 rsync "${rsync_args[@]}" \
@@ -249,6 +284,18 @@ if [[ "$sync_status" == 24 ]]; then
 elif [[ "$sync_status" != 0 ]]; then
     exit "$sync_status"
 fi
+
+# A suspended/resumed WSL VM can briefly retain an old clock. Files produced
+# during that interval appear hours in the future after WSL resynchronizes,
+# which makes GNU make rebuild them forever and emit "Clock skew detected".
+clock_reference="$(mktemp)"
+touch "$clock_reference"
+future_count="$(find "$dst" -type f -newer "$clock_reference" -print | wc -l)"
+if [[ "$future_count" != 0 ]]; then
+    printf 'Normalizing %s future-dated WSL mirror files...\n' "$future_count"
+    find "$dst" -type f -newer "$clock_reference" -exec touch -r "$clock_reference" -- {} +
+fi
+rm -f "$clock_reference"
 
 # rsync deliberately preserves source timestamps. A reverted file can then
 # be older than an object already in the WSL cache even though its contents
@@ -271,81 +318,166 @@ fi
 while IFS='|' read -r change path; do
     [[ -n "$path" ]] || continue
     [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
+    # Rsync reports timestamp-only updates as >f..t......; they do not change
+    # generated inputs and must not invalidate the host object cache.
+    [[ "$change" == '>f..t'* ]] && continue
     if [[ "$change" == *deleting* ]]; then
         needs_clean=1
         continue
     fi
     case "$path" in
+        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
+            ;;
         Makefile*|*.mk|*.h|*.inc|*.inc.c|charmap.txt|graphics/*|src/data/*|tools/*|sound/*|data/*)
             needs_clean=1
             ;;
     esac
 done < "$sync_log"
 
+scene_changed=0
+while IFS='|' read -r change path; do
+    [[ -n "$path" ]] || continue
+    [[ "$change" == '>f..t'* ]] && continue
+    [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
+    case "$path" in
+        data/maps/*/scene.json|resources/map_models/model_catalog.json|tools/compile_map_scenes.py|tools/validate_map_scenes.py)
+            scene_changed=1
+            ;;
+    esac
+done < "$sync_log"
+
 cd "$dst"
 
-# Refresh only the 3D model runtime graph. This consumes scene.json and model
-# catalog inputs; it intentionally does not generate map.bin, layouts, or maps.
-printf 'Validating and compiling 3D map scenes...\n'
-python3 tools/validate_map_scenes.py --project-root "$dst" --source-only
-python3 tools/compile_map_scenes.py --project-root "$dst"
-python3 tools/validate_map_scenes.py --project-root "$dst"
-
-# The host preprocessor consumes generated maps, learnsets, and build/assets.
-# Let the authoritative ARM graph refresh those inputs incrementally before
-# invoking the separate Windows host graph.
-export PATH="/opt/devkitpro/devkitARM/bin:$PATH"
-if ! command -v arm-none-eabi-gcc >/dev/null 2>&1; then
-    printf 'Missing devkitARM at /opt/devkitpro/devkitARM.\n' >&2
-    exit 2
-fi
-printf 'Refreshing generated game data and asset cache...\n'
-generated_were_missing="$bootstrap"
-for generated in \
-    build/assets/graphics/crash_screen/assertf.pal.gbapal \
-    data/maps/PetalburgCity/events.inc \
-    src/data/tutor_moves.h \
-    sound/direct_sound_samples/cries/bulbasaur.bin; do
-    if [[ ! -s "$generated" ]]; then
-        generated_were_missing=1
-    fi
-done
-if [[ "$generated_were_missing" == 1 ]]; then
-    printf 'Generated inputs are incomplete; rebuilding the ARM graph from clean state...\n'
-    make -f Makefile clean
-fi
-make -j"$jobs" -f Makefile rom
-for generated in \
-    build/assets/graphics/crash_screen/assertf.pal.gbapal \
-    data/maps/PetalburgCity/events.inc \
-    data/maps/PetalburgCity/header.inc \
-    src/data/tutor_moves.h \
-    src/data/pokemon/teachable_learnsets.h \
-    sound/direct_sound_samples/cries/bulbasaur.bin; do
-    if [[ ! -s "$generated" ]]; then
-        printf 'Required generated build input is missing: %s\n' "$generated" >&2
-        exit 2
-    fi
-done
-while IFS= read -r sample_bin; do
-    if [[ ! -s "$sample_bin" ]]; then
-        printf 'Referenced generated sound sample is missing: %s\n' "$sample_bin" >&2
-        exit 2
-    fi
-done < <(sed -n 's/^[[:space:]]*\.incbin[[:space:]]*"\([^"]*\.bin\)".*/\1/p' sound/direct_sound_data.inc)
-if [[ "$generated_were_missing" == 1 ]]; then
-    needs_clean=1
+# Refresh only the 3D model runtime graph when its inputs changed. This avoids
+# rewriting generated files and rebuilding renderer objects on no-op builds.
+if [[ "$scene_changed" == 1 || ! -s resources/maps/runtime/manifest.json ]]; then
+    printf 'Validating and compiling 3D map scenes...\n'
+    python3 tools/validate_map_scenes.py --project-root "$dst" --source-only
+    python3 tools/compile_map_scenes.py --project-root "$dst"
+    python3 tools/validate_map_scenes.py --project-root "$dst"
+else
+    printf '3D map scenes unchanged; reusing generated runtime graph.\n'
 fi
 
-if [[ "$needs_clean" == 1 ]]; then
-    make -f Makefile_pc WINDOWS=1 clean
+# Generated host inputs are independent from ordinary src/*.c changes. Only
+# refresh them when their source families changed or a required cache artifact
+# is missing; this keeps normal code-only incremental builds fast.
+host_inputs_changed=0
+while IFS='|' read -r change path; do
+    [[ -n "$path" ]] || continue
+    [[ "$change" == '>f..t'* ]] && continue
+    [[ "$change" == '>'* || "$change" == *deleting* ]] || continue
+    case "$path" in
+        data/maps/*/scene.json|resources/map_models/model_catalog.json|tools/compile_map_scenes.py|tools/validate_map_scenes.py)
+            ;;
+        data/*|src/data/*|graphics/*|sound/*|Makefile*|*.mk|*.h|*.inc)
+            host_inputs_changed=1
+            ;;
+        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
+            ;;
+        tools/*)
+            host_inputs_changed=1
+            ;;
+    esac
+done < "$sync_log"
+if [[ ! -x tools/mapjson/mapjson || ! -s build/emerald/data/map_events.o ||
+      ! -s build/emerald/data/maps.o || ! -s build/emerald/data/sound_data.o ]]; then
+    host_inputs_changed=1
 fi
 
-printf 'Building Windows host with %s jobs...\n' "$jobs"
-make -j"$jobs" -f Makefile_pc WINDOWS=1 \
-    HOST_EXECUTABLE=build/windows/pokeemerald.exe \
-    WINDOWS_SDL_DLL=/usr/i686-w64-mingw32/bin/SDL2.dll \
-    windows-executable
+# Prepare only the generated inputs consumed by the Windows host graph.  This
+# deliberately does not build the GBA ROM: mapjson, sound conversion, and
+# host preprocessing are sufficient for the SDL2 executable.
+if [[ "$host_inputs_changed" == 1 ]]; then
+printf 'Preparing generated host inputs...\n'
+# Tool binaries are ignored build products and are not transferred by the
+# source sync. Build them explicitly before the root Makefile evaluates
+# map_data_rules.mk, which invokes mapjson during generated-data preparation.
+make -j1 -f make_tools.mk tools
+# Archive-based WSL mirrors do not contain generated state such as
+# `.map_version`. Initialize the value expected by map_data_rules.mk before
+# invoking any root Makefile target; otherwise its FORCE rule can fail while
+# GNU make is evaluating a later host dependency.
+printf 'emerald\n' > .map_version
+make -j1 -f Makefile generated
+make -j1 -f Makefile build/emerald/data/map_events.o build/emerald/data/maps.o build/emerald/data/sound_data.o
+
+# INCGFX references are textual preprocessor inputs and therefore invisible to
+# the host Makefile dependency graph. Prepare the complete static set once so
+# linking does not need to restart for each missing compressed asset.
+python3 tools/prepare_host_assets.py --jobs "$jobs"
+else
+    printf 'Generated host inputs unchanged; reusing prepared cache.\n'
+fi
+
+# The host graph uses preprocessor include directives for many compressed
+# graphics assets, so those files are not visible to GNU make as prerequisites.
+# When one is missing, generate it through the authoritative root Makefile and
+# retry.  The same loop also handles mapjson and audio files discovered while
+# assembling host data.
+build_host_with_generated_inputs() {
+    local pass host_log status missing skip_scenes=0
+    local -a missing_paths
+    for pass in $(seq 1 16); do
+        host_log="$(mktemp)"
+        # Keep going so one host pass reports every missing preprocessed asset;
+        # without this, GNU make stops at the first failed object and forces a
+        # full host graph restart for each individual asset.
+        if make -k -j"$jobs" -f Makefile_pc WINDOWS=1 SKIP_MAP_SCENES="$skip_scenes" \
+            HOST_EXECUTABLE=build/windows/pokeemerald.exe \
+            WINDOWS_SDL_DLL=/usr/i686-w64-mingw32/bin/SDL2.dll \
+            windows-executable >"$host_log" 2>&1; then
+            cat "$host_log"
+            rm -f "$host_log"
+            return 0
+        else
+            status=$?
+        fi
+        mapfile -t missing_paths < <(
+            {
+                sed -n 's/.*Failed to open "\([^"]*\)" for reading.*/\1/p' "$host_log"
+                sed -n 's/.*file not found: \([^[:space:]]*\).*/\1/p' "$host_log"
+            } | sed '/^$/d' | sort -u
+        )
+        if ((${#missing_paths[@]} == 0)); then
+            cat "$host_log"
+            rm -f "$host_log"
+            return "$status"
+        fi
+        rm -f "$host_log"
+        # Avoid Makefile's parse-time generated-data scan on every retry. The
+        # host prerequisites are generated here, while mapjson/map tables were
+        # prepared explicitly above. Collecting all paths from a parallel host
+        # attempt prevents one-resource-per-pass behavior from hitting the
+        # retry limit on a clean mirror.
+        for missing in "${missing_paths[@]}"; do
+            printf 'Generating host dependency: %s\n' "$missing"
+            make -j1 -f Makefile SETUP_PREREQS=0 "$missing" || return $?
+            if [[ ! -e "$missing" ]]; then
+                printf 'Host dependency rule produced no file: %s\n' "$missing" >&2
+                return 2
+            fi
+        done
+        skip_scenes=1
+    done
+    printf 'Too many generated host dependency passes (last pass: %s).\n' "$pass" >&2
+    return 2
+}
+
+host_build_needed=1
+if [[ "$scene_changed" != 1 && "$host_inputs_changed" != 1 && "$needs_clean" != 1 &&
+      -s build/windows/pokeemerald.exe && -s build/windows/SDL2.dll ]]; then
+    host_build_needed=0
+    printf 'Windows host unchanged; reusing existing executable.\n'
+fi
+
+if [[ "$host_build_needed" == 1 ]]; then
+    if [[ "$needs_clean" == 1 ]]; then
+        make -f Makefile_pc WINDOWS=1 clean
+    fi
+    printf 'Building Windows host with %s jobs...\n' "$jobs"
+    build_host_with_generated_inputs
+fi
 
 exe="$dst/build/windows/pokeemerald.exe"
 dll="$dst/build/windows/SDL2.dll"
@@ -380,17 +512,16 @@ test -s "$tmp_dll"
 test -s "$tmp_speed_overlay"
 test -s "$tmp_scene_table"
 test -s "$tmp_collision_table"
-mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"
-mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"
-mv -f "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"
-mv -f "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"
-mv -f "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"
+if ! cmp -s "$tmp_exe" "$src/build/windows/pokeemerald.exe"; then mv -f "$tmp_exe" "$src/build/windows/pokeemerald.exe"; else rm -f "$tmp_exe"; fi
+if ! cmp -s "$tmp_dll" "$src/build/windows/SDL2.dll"; then mv -f "$tmp_dll" "$src/build/windows/SDL2.dll"; else rm -f "$tmp_dll"; fi
+if ! cmp -s "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"; then mv -f "$tmp_speed_overlay" "$src/build/windows/resources/ui/speed_indicator.bmp"; else rm -f "$tmp_speed_overlay"; fi
+if ! cmp -s "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"; then mv -f "$tmp_scene_table" "$src/src/data/map_scenes.inc.c"; else rm -f "$tmp_scene_table"; fi
+if ! cmp -s "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"; then mv -f "$tmp_collision_table" "$src/src/data/map_3d_collision.inc.c"; else rm -f "$tmp_collision_table"; fi
 # The executable must carry the generated scene manifest, GLB batches, and
 # textures it was linked against; a running game must not read mutable source
 # assets that a scene rebuild can replace.
-rm -rf "$src/build/windows/resources/maps/runtime"
 mkdir -p "$src/build/windows/resources/maps/runtime"
-cp -a "$runtime_root/." "$src/build/windows/resources/maps/runtime/"
+rsync -a --delete --omit-dir-times "$runtime_root/" "$src/build/windows/resources/maps/runtime/"
 test -s "$src/build/windows/resources/maps/runtime/manifest.json"
 touch "$dst/.windows-sync-marker"
 
@@ -411,9 +542,10 @@ $sync64 = ConvertTo-Base64 $wslSyncFile
 # incremental build reuses the existing WSL mirror.
 $archive64 = ConvertTo-Base64 $(if ($wslArchiveFile) { $wslArchiveFile } else { '-' })
 $cleanFlag = if ($Clean) { 1 } else { 0 }
-$checksumFlag = if ($hasSyncState) { 1 } else { 0 }
+$checksumFlag = if ($hasSyncState -and -not $Incremental) { 1 } else { 0 }
 $bootstrapFlag = if ($hasSyncState) { 0 } else { 1 }
-$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag $archive64"
+$incrementalFlag = if ($Incremental) { 1 } else { 0 }
+$wslCommand = "printf '%s' $script64 | base64 --decode | bash -s -- $source64 $repo64 $sync64 $Jobs $cleanFlag $checksumFlag $bootstrapFlag $archive64 $incrementalFlag"
 
 & wsl.exe -d $Distro -- bash -lc $wslCommand
 $buildExit = $LASTEXITCODE
