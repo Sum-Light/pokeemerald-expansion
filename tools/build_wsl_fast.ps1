@@ -7,7 +7,7 @@ param(
 
     # Keep the build tree on WSL's ext4 filesystem. Compiling under /mnt is
     # substantially slower for this project.
-    [string] $WslRepo = '/home/summer/pokeemerald-expansion-port',
+    [string] $WslRepo = '/home/summer/project-dp-port',
 
     [switch] $Clean,
 
@@ -259,7 +259,9 @@ rsync_args=(
 if [[ "$checksum" == 1 ]]; then
     rsync_args+=(--checksum)
 elif [[ "$incremental" == 1 ]]; then
-    rsync_args+=(--size-only --no-times)
+    # Check content for the narrowed dirty-file list; size-only can miss
+    # same-size scene or catalog edits while Windows mtimes are noisy.
+    rsync_args+=(--checksum --no-times)
 fi
 set +e
 rsync "${rsync_args[@]}" \
@@ -325,7 +327,7 @@ while IFS='|' read -r change path; do
         continue
     fi
     case "$path" in
-        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
+        tools/build_wsl_fast.ps1|tools/test_*.py|tools/compile_map_scenes.py|tools/validate_map_scenes.py|tools/import_pdsms_tiles.py|Wiki/*)
             ;;
         Makefile*|*.mk|*.h|*.inc|*.inc.c|charmap.txt|graphics/*|src/data/*|tools/*|sound/*|data/*)
             needs_clean=1
@@ -395,7 +397,7 @@ while IFS='|' read -r change path; do
     case "$path" in
         data/maps/*/scene.json|resources/map_models/model_catalog.json|tools/compile_map_scenes.py|tools/validate_map_scenes.py)
             ;;
-        tools/build_wsl_fast.ps1|tools/test_*.py|Wiki/*)
+        tools/build_wsl_fast.ps1|tools/test_*.py|tools/compile_map_scenes.py|tools/validate_map_scenes.py|tools/import_pdsms_tiles.py|Wiki/*)
             ;;
         data/*|src/data/*|graphics/*|sound/*|Makefile*|*.mk|*.h|*.inc|tools/*)
             host_inputs_changed=1
@@ -417,7 +419,7 @@ fi
 
 build_host_with_generated_inputs() {
     local pass host_log status missing
-    for pass in $(seq 1 256); do
+    for pass in $(seq 1 64); do
         host_log="$(mktemp)"
         if make -j"$jobs" -f Makefile_pc WINDOWS=1 \
             HOST_EXECUTABLE=build/windows/pokeemerald.exe \

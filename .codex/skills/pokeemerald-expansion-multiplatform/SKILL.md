@@ -94,9 +94,12 @@ description: Maintain the desktop SDL2 and Windows host port in the local pokeem
 
 ## Incremental Windows Builds
 
+- The default WSL mirror is `/home/summer/project-dp-port`; keep it separate
+  from every other repository mirror.
 - Use `tools/build_wsl_fast.ps1 -Jobs 4 -Incremental` when the persistent WSL
   mirror already exists. This skips Git archive bootstrap and uses rsync
-  size-only synchronization for unchanged working-tree files.
+  content checksums on the narrowed dirty-file list, avoiding timestamp-only
+  transfers without missing same-size edits.
 - The wrapper gates 3D scene compilation and generated host-input preparation
   on relevant source changes. It reuses the existing Windows executable when
   scenes, generated inputs, and host sources are unchanged.

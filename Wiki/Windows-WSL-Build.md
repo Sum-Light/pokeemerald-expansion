@@ -24,10 +24,10 @@ Use:
 | --- | --- | --- |
 | `-Jobs` | `4` | Make 并行任务数 |
 | `-Distro` | `Ubuntu` | `wsl.exe -d` 使用的发行版 |
-| `-WslRepo` | `/home/summer/pokeemerald-expansion-port` | WSL ext4 镜像目录 |
+| `-WslRepo` | `/home/summer/project-dp-port` | WSL ext4 镜像目录 |
 | `-Clean` | false | 清理宿主对象后重建 |
 
-默认路径是当前机器配置。换机器时显式传入 `-Distro` 和 `-WslRepo`。
+默认路径是 Project-DP 专用的 `/home/summer/project-dp-port`。换机器时显式传入 `-Distro` 和 `-WslRepo`；不要与 MaiZangEngine 的镜像混用。
 
 ## WSL 依赖
 
@@ -96,6 +96,9 @@ matching root Makefile rule, and retries. A fresh mirror can therefore be
 bootstrapped with the same command as an incremental build.
 
 ## Incremental no-op builds
+
+Project-DP uses the dedicated WSL mirror `/home/summer/project-dp-port`. Do not
+point it at another repository's mirror.
 
 `Makefile_pc` uses generated scene tables as real prerequisites, avoids the
 phony `map-scenes` target on renderer objects, and timestamps the host link
